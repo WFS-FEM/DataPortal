@@ -1,0 +1,2 @@
+"id","name","units","encoding","file_pattern","summary_file","total_column","fill","precision","description"
+"mini","A toy layer, cells/L","cells/L","long_sparse","values/mini/<yyyy>.csv","summary/mini.csv","exposure",0,"15 significant digits, 17 where 15 do not round-trip","the fixture of the WFS-Portal tests"

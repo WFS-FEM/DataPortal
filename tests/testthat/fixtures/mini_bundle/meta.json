@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "mini_toy",
+  "product": "mini",
+  "product_name": "Mini",
+  "res_arcmin": 10,
+  "grid": {
+    "ncols": 6,
+    "nrows": 5,
+    "xllcorner": -83,
+    "yllcorner": 26,
+    "cellsize": 0.166666666666667,
+    "nodata": -3.4e+38,
+    "crs": "EPSG:4326",
+    "extent": [-83, -82, 26, 26.5],
+    "n_cells": 30,
+    "n_water": 25,
+    "n_domain": 20,
+    "domain_rule": "water cells outside the last column",
+    "cell_order": "row-major from the northwest corner",
+    "template": "none (a fixture)",
+    "atlantic_box": {
+      "lon_gt": -82.1666666666667,
+      "lat_gt": 26
+    }
+  },
+  "months": {
+    "first": "202401",
+    "last": "202412",
+    "n": 12,
+    "last_data": "202402",
+    "n_placeholder": 10
+  },
+  "samples": {
+    "file_pattern": "samples/fwc_<yyyy>.csv",
+    "source": "a fixture",
+    "file": "none",
+    "date_from": "2024-01-01",
+    "date_to": "2024-02-28",
+    "n_rows_filtered": 7,
+    "n_rows_bundle": 7,
+    "last_month": "202402",
+    "coordinate_note": "exact doubles"
+  },
+  "nearshore": {
+    "rule": "toy",
+    "n_cells": 5,
+    "km2": 87
+  },
+  "clipping": {
+    "hybrid": 1,
+    "viirs": 0,
+    "hybrid_modis": 0,
+    "modis": 0,
+    "pred": 11,
+    "hybrid_changed": 1,
+    "hull_flagged": 0
+  },
+  "source": {
+    "repo": "none",
+    "branch": "none",
+    "ascii_dir": "none",
+    "ascii_commit": "unknown",
+    "ascii_dirty": null,
+    "ascii_md5": "6ab07879a56eb3c31b57b4577ec4c90a",
+    "head_commit": "unknown",
+    "schema_url": null
+  },
+  "build": {
+    "built_at": "2024-03-01T00:00:00Z",
+    "r_version": "fixture",
+    "raster_version": "fixture",
+    "writer": "tests/testthat/fixtures/make_mini_bundle.R",
+    "run_log": null,
+    "mode": "standalone",
+    "toggles": {
+      "write_bundle": true
+    }
+  },
+  "cfg": {
+    "res": 10,
+    "styr": 2024,
+    "enyr": 2024
+  }
+}

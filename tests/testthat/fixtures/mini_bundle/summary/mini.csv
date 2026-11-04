@@ -1,0 +1,13 @@
+"yrmo","year","month","use","hybrid_changed","n_changed","hull_span_km","hull_flagged","fit_status","converged","viirs_status","n_samples","n_samples_water","n_samples_pos","s_le1k","s_1k_10k","s_10k_100k","s_100k_1M","s_gt1M","samples_ge10k","in_ge10k","exposure","n_pos","n_le1k","n_1k_10k","n_10k_100k","n_100k_1M","n_gt1M","n_ge10k","km2_ge10k","n_ge100k","n_ge1M","max_cells","max_cell"
+"202401",2024,1,"pred",FALSE,0,0,FALSE,"none",NA,"no_coverage",1,1,0,0,0,0,0,0,0,NA,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202402",2024,2,"hybrid",TRUE,2,40.5,FALSE,"fitted",TRUE,"positive",6,6,4,0,1,1,1,1,3,3,5555500,5,1,1,1,1,1,3,52.099999999999994,2,1,5000000,15
+"202403",2024,3,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202404",2024,4,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202405",2024,5,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202406",2024,6,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,NA,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202407",2024,7,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,NA,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202408",2024,8,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202409",2024,9,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202410",2024,10,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202411",2024,11,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA
+"202412",2024,12,"pred",FALSE,0,NA,NA,"none",NA,"no_coverage",0,0,0,0,0,0,0,0,0,NA,0,0,0,0,0,0,0,0,0,0,0,0,NA

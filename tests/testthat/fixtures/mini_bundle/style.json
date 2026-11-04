@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "units": "cells/L",
+  "palette": {
+    "type": "ramp",
+    "anchors": ["white", "purple", "blue", "darkblue", "cyan", "green", "darkgreen", "yellow", "orange", "red", "darkred"],
+    "bias": 2,
+    "breaks": {
+      "zero": 0,
+      "first_colored": 10000,
+      "step": 10000,
+      "last": 4000000
+    },
+    "above": "darkred"
+  },
+  "bands": {
+    "breaks": [
+      0,
+      1000,
+      10000,
+      100000,
+      1000000,
+      "Inf"
+    ],
+    "right_closed": true,
+    "columns": ["n_le1k", "n_1k_10k", "n_10k_100k", "n_100k_1M", "n_gt1M"],
+    "sample_columns": ["s_le1k", "s_1k_10k", "s_10k_100k", "s_100k_1M", "s_gt1M"],
+    "labels": ["<= 1k", "1k to 10k", "10k to 100k", "100k to 1M", "> 1M"]
+  },
+  "codes": {
+    "use": {
+      "hybrid": "VIIRS clip, hull footprint added inside the nearshore set",
+      "pred": "hull-clipped prediction (no satellite coverage)"
+    },
+    "fit_status": {
+      "fitted": "a model was fit",
+      "none": "no fit attempted"
+    },
+    "viirs_status": {
+      "positive": "VIIRS layer with detections",
+      "no_coverage": "outside the VIIRS era"
+    }
+  }
+}
