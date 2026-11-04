@@ -1,0 +1,16 @@
+{
+  "bundle_id": "redtide_5min",
+  "source_repo": "WFS-FEM/RedTideMaps",
+  "source_path": "out/5min/bundle",
+  "source_branch": "main",
+  "commit": "bbde22833c8d24789db420f36680abb702f6b663",
+  "mode": "local",
+  "fetched_at": "2026-11-04T21:45:51Z",
+  "n_files": 94,
+  "bytes": 9936086,
+  "md5_ok": true,
+  "schema_version": "1.0",
+  "ascii_commit": "543bc8ef17aee7f70cd5b9e4dc5f12a7ba1c9610",
+  "ascii_md5_checked": true,
+  "previous_commit": null
+}
