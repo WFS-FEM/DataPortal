@@ -1,0 +1,45 @@
+{
+  "_comment": "The look of the red tide product: every display setting of the portal, laid over the facts of the bundle's style.json (units, the palette recipe, the band definition). Change this file, then re-run scripts/prerender.R; the style hash gives the cache a new key.",
+  "bands": {
+    "colors": ["#FDE725", "#5DC863", "#21908C", "#3B528B", "#440154"]
+  },
+  "map": {
+    "land": "wheat",
+    "sea": "white",
+    "nodata": "gray88",
+    "placeholder": "darkgray",
+    "asp_lat": 27.5,
+    "colorbar": {"at": [10000, 1000000, 2000000, 3000000, 4000000], "labels": ["10k", "1M", "2M", "3M", "4M"], "title": "cells/L"}
+  },
+  "samples": {
+    "zero_color": "gray45", "zero_pch": ".", "zero_cex": 1.8,
+    "pch": 21, "cex": 0.6, "border": "black",
+    "legend": {"position": "bottomleft", "cex": 0.6, "title": "samples, cells/L"}
+  },
+  "series": {
+    "default": "exposure",
+    "metrics": {
+      "exposure":  {"label": "Total exposure (million cells/L, summed over the Gulf domain)", "divisor": 1000000},
+      "n_ge10k":   {"label": "Cells at or above 10k cells/L", "divisor": 1},
+      "km2_ge10k": {"label": "km2 at or above 10k cells/L", "divisor": 1},
+      "n_gt1M":    {"label": "Cells above 1M cells/L", "divisor": 1}
+    },
+    "era": {"hybrid": ["gold", 0.22], "viirs": ["gold", 0.22], "hybrid_modis": ["steelblue", 0.18], "modis": ["steelblue", 0.18], "pred": ["gray40", 0.12]},
+    "line": "purple3",
+    "month_line": "red"
+  },
+  "labels": {
+    "use": {"hybrid": "VIIRS + hulls nearshore", "viirs": "VIIRS", "hybrid_modis": "MODIS + hulls nearshore", "modis": "MODIS", "pred": "hulls (no satellite coverage)"},
+    "fit_status": {"fitted": "fitted", "failed": "fit failed", "none": "no fit"}
+  },
+  "sizes": {
+    "main":      {"w": 1200, "h": 1000, "res": 150},
+    "thumb":     {"w": 320,  "h": 270,  "res": 96},
+    "hist":      {"w": 600,  "h": 400,  "res": 120},
+    "samples":   {"w": 800,  "h": 670,  "res": 120},
+    "series":    {"w": 1800, "h": 420,  "res": 120},
+    "dashboard": {"w": 16,   "h": 10,   "res": 150},
+    "export":    {"w": 2400, "h": 2000, "res": 300}
+  },
+  "text": {"cex_main": 1.1, "cex_info": 0.8, "cex_pts": 0.6, "font_family": ""}
+}

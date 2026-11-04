@@ -1,6 +1,6 @@
 # The product contract: a product is a bundle on the RedTideMaps bundle schema plus one of its layers.
-# product_def() is the registry entry (config/products.R); make_product() (step P2) turns it, with
-# the bundle read from data/<bundle_id>/, into the object every module consumes.
+# product_def() is the registry entry (config/products.R); make_product() turns it, with the bundle
+# read from data/<bundle_id>/, into the object every module consumes; validate_product() checks it.
 
 #' A product definition: validated fields, nothing read from disk.
 #' @param id       the product id (a short identifier used in URLs and the cache folder).
@@ -27,4 +27,77 @@ find_product_by_bundle <- function(products, bundle_id) {
   hit <- Filter(function(p) identical(p$bundle, bundle_id), products)
   if (length(hit) == 0) stop("No product in config/products.R uses the bundle \"", bundle_id, "\"", call. = FALSE)
   hit[[1]]
+}
+
+#' One product definition per layer of a bundle (the Ecospace case: a species or a fleet per layer).
+#' @param bundle_id the bundle; its layers.csv is read from data/<bundle_id>/.
+#' @param layers    the layer ids to include (NULL: all).
+products_from_bundle <- function(bundle_id, source, panels, style_file, info, layers = NULL, root = ".", id_prefix = "") {
+  lf <- file.path(root, "data", bundle_id, "layers.csv")
+  if (!file.exists(lf)) stop("No layers.csv for the bundle ", bundle_id, " under data/", call. = FALSE)
+  tab <- utils::read.csv(lf, stringsAsFactors = FALSE)
+  if (!is.null(layers)) tab <- tab[tab$id %in% layers, ]
+  out <- lapply(seq_len(nrow(tab)), function(i)
+    product_def(id = paste0(id_prefix, tab$id[i]), name = tab$name[i], bundle = bundle_id, layer = tab$id[i],
+                source = source, panels = panels, style_file = style_file, info = info))
+  names(out) <- vapply(out, function(p) p$id, character(1))
+  out
+}
+
+#' The months a viewer offers: the bundle's months without the placeholders.
+viewer_months_of <- function(months) months$yrmo[!months$placeholder]
+
+#' The union of the viewer months of several products, ascending (the shared month control).
+union_months <- function(products) sort(unique(unlist(lapply(products, function(p) p$viewer_months))))
+
+#' Build the product object every module consumes.
+#' @param def    a product_def.
+#' @param bundle the bundle read by read_bundle() (data/<def$bundle>/).
+#' @param root   the WFS-Portal root (the style file and the cache folder are relative to it).
+make_product <- function(def, bundle, root = ".") {
+  if (!identical(bundle$id, def$bundle)) stop("The bundle ", bundle$id, " is not the product's (", def$bundle, ")", call. = FALSE)
+  lay <- read_layer(bundle, def$layer)
+  style <- merge_style(style_from_bundle(bundle$style), read_style_file(file.path(root, def$style_file)))
+  geometry <- map_geometry(bundle$grid, bundle$cells, style)
+  palette <- palette_of(style$palette)
+  key <- style_hash(style)
+  info_fn <- get0(def$info, mode = "function")
+  if (is.null(info_fn)) stop("The info function \"", def$info, "\" of product ", def$id, " is not defined", call. = FALSE)
+  p <- list(id = def$id, name = def$name, short = def$short, bundle_id = def$bundle, layer = def$layer,
+            grid = bundle$grid, cells = bundle$cells, months = bundle$months, viewer_months = viewer_months_of(bundle$months),
+            values = lay$values, summary = lay$summary, n_rows = lay$n_rows,
+            samples = if ("samples" %in% def$panels) bundle$samples else NULL,
+            style = style, panels = def$panels, units = lay$layer$units, total_column = lay$layer$total_column,
+            info = info_fn, geometry = geometry, palette = palette, key = key,
+            cache = file.path("cache", def$bundle, key),
+            source = list(bundle_id = bundle$id, schema_version = bundle$meta$schema_version,
+                          ascii_commit = bundle$meta$source$ascii_commit, built_at = bundle$meta$build$built_at,
+                          samples_to = if (is.null(bundle$meta$samples)) NULL else bundle$meta$samples$date_to,
+                          fetched_commit = if (is.null(bundle$fetched)) NULL else bundle$fetched$commit,
+                          fetched_at = if (is.null(bundle$fetched)) NULL else bundle$fetched$fetched_at))
+  if (!("samples" %in% def$panels) || is.null(p$samples)) p$panels <- setdiff(p$panels, "samples")
+  if (is.null(p$style$bands)) p$panels <- setdiff(p$panels, "bands")
+  validate_product(p)
+  p
+}
+
+#' Checks of a product object; stops with the first problem.
+validate_product <- function(p) {
+  req <- c("cell", "row", "col", "lon", "lat", "water", "domain", "km2")
+  miss <- setdiff(req, names(p$cells))
+  if (length(miss)) stop("grid.csv lacks the required column(s): ", paste(miss, collapse = ", "), call. = FALSE)
+  if (nrow(p$cells) != nrow(p$values)) stop("grid.csv and the values matrix disagree on the number of cells", call. = FALSE)
+  if (nrow(p$months) != ncol(p$values)) stop("months.csv and the values matrix disagree on the number of months", call. = FALSE)
+  m <- p$months
+  exp <- sprintf("%04d%02d", rep(m$year[1]:m$year[nrow(m)], each = 12), 1:12)
+  if (m$month[1] != 1 || m$month[nrow(m)] != 12 || !identical(m$yrmo, exp)) stop("months.csv is not a contiguous January-to-December sequence", call. = FALSE)
+  if (anyDuplicated(m$yrmo)) stop("months.csv repeats a month", call. = FALSE)
+  if (!identical(is.na(p$values[, 1]), !p$cells$domain)) stop("the values matrix is NA somewhere other than off the domain", call. = FALSE)
+  need <- c(p$total_column, if (!is.null(p$style$series)) names(p$style$series$metrics), if (!is.null(p$style$bands)) p$style$bands$columns)
+  miss <- setdiff(need, names(p$summary))
+  if (length(miss)) stop("the summary lacks the column(s) the style names: ", paste(miss, collapse = ", "), call. = FALSE)
+  if (!is.null(p$style$bands) && !all(rowSums(p$summary[, p$style$bands$columns, drop = FALSE]) == p$summary$n_pos))
+    stop("the summary's classes do not sum to n_pos", call. = FALSE)
+  if (length(p$palette$colors) != length(p$palette$breaks) - 1) stop("the palette has ", length(p$palette$colors), " colors for ", length(p$palette$breaks) - 1, " intervals", call. = FALSE)
+  invisible(TRUE)
 }
