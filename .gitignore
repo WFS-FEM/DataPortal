@@ -1,0 +1,17 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Logs, local copies, rendered docs
+*.log
+hoard/
+*.html
+
+# Local settings (copy the .example files; see config/)
+config/active.R
+config/local.R
+
+# The pre-rendered PNG cache (rebuilt by scripts/prerender.R) and deploy records
+cache/
+rsconnect/

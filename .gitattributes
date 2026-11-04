@@ -1,0 +1,2 @@
+# The fetched data bundles are LF text; keep them LF in every checkout so their manifest md5s hold.
+data/** text eol=lf

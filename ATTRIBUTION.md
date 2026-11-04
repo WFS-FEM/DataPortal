@@ -1,0 +1,7 @@
+# Attribution
+
+The text below is shown in the application's About panel, condensed in its footer, and printed on every export. The data providers' wording is to be confirmed with FWC-FWRI and the USF Optical Oceanography Laboratory before the first public deployment; the funding acknowledgment line is supplied by the project.
+
+> The red tide maps are produced by the [WFS-FEM/RedTideMaps](https://github.com/WFS-FEM/RedTideMaps) pipeline (Chagaris, Vilas, Harris; MIT license) on the West Florida Shelf Ecospace grid ([Vilas et al. 2023](https://www.nature.com/articles/s41598-023-29327-z)), as part of the project "Operationalizing the West Florida Shelf ecosystem model and application to red tides, stock assessment, and catch advice for Gulf of Mexico reef fish" (PI David Chagaris, University of Florida). In situ *Karenia brevis* cell counts: Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute, Harmful Algal Bloom (HAB) Events layers of the FWC GIS Open Data (ArcGIS REST services). Satellite bloom detection: University of South Florida Optical Oceanography Laboratory (PI Chuanmin Hu), monthly VIIRS red tide probability maps (Hu et al. 2015; Yao et al. 2023) and MODIS nFLH served by NOAA CoastWatch ERDDAP (Hu et al. 2005). Model: sdmTMB. The maps are model products, not observations, and not an FWC or USF product; the RedTideMaps README describes the method and its limits.
+
+The application's own code is MIT licensed (see `LICENSE`).
