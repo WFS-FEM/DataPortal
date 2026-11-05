@@ -8,7 +8,8 @@
 #' @param bundle   the bundle id (the folder data/<bundle_id>/).
 #' @param layer    the layer id inside the bundle (layers.csv).
 #' @param source   list(repo, path, branch): where scripts/fetch_bundle.R fetches the bundle from.
-#' @param panels   the panels the product shows, among "map", "series", "bands", "samples", "thumbs", "info".
+#' @param panels   the panels the product shows, among "map", "series", "bands" (the class histogram), "dist" (the
+#'                 value histogram), "samples", "thumbs", "info".
 #' @param style_file the JSON file of display settings laid over the bundle's style.json.
 #' @param info     the name of the function that writes the key-information lines of a month (R/summary.R).
 product_def <- function(id, name, short = name, bundle, layer, source, panels, style_file, info) {
@@ -16,7 +17,7 @@ product_def <- function(id, name, short = name, bundle, layer, source, panels, s
   chr1(id, "id"); chr1(name, "name"); chr1(short, "short"); chr1(bundle, "bundle"); chr1(layer, "layer"); chr1(style_file, "style_file"); chr1(info, "info")
   if (!grepl("^[a-z][a-z0-9_]*$", id)) stop("product_def: id must be lowercase letters, digits and underscores: ", id, call. = FALSE)
   for (k in c("repo", "path", "branch")) chr1(source[[k]], paste0("source$", k))
-  known <- c("map", "series", "bands", "samples", "thumbs", "info")
+  known <- c("map", "series", "bands", "dist", "samples", "thumbs", "info")
   if (!is.character(panels) || !all(panels %in% known)) stop("product_def: panels must be among ", paste(known, collapse = ", "), call. = FALSE)
   structure(list(id = id, name = name, short = short, bundle = bundle, layer = layer, source = source[c("repo", "path", "branch")],
                  panels = panels, style_file = style_file, info = info), class = "product_def")

@@ -27,31 +27,31 @@ sample_info_lines <- function(row, style) {
     sprintf("%s %s", fmt_n(as.integer(row[cols])), style$bands$labels))
 }
 
-#' The key-information lines of a red tide month (named by the product definition).
+#' The key-information lines of a red tide month (named by the product definition): what the count
+#' boxes of the map and the samples panel do not show. The clipping method, the nearshore hull fill
+#' (with the fit status), the hull footprint when flagged, the maximum cell, the area above 10k, 100k
+#' and 1M (km2 and cells, summed over the cells at or above each threshold), the rank of the month's
+#' exposure in the record.
 #' @param row     the summary row of the month.
-#' @param product the product (style, cells for the maximum's location).
+#' @param product the product (style; values and cells for the areas; summary for the rank).
 info_lines_redtide <- function(row, product) {
   st <- product$style
-  lab <- function(set, code) { v <- st$labels[[set]][[code]]; if (is.null(v)) code else v }
-  method <- lab("use", row$use)
-  if (isTRUE(row$hybrid_changed) && !is.na(row$n_changed)) method <- sprintf("%s (%s cells changed by the nearshore hull fill)", method, fmt_n(row$n_changed))
-  out <- c(sprintf("Month: %s", format(as.Date(paste0(row$yrmo, "01"), "%Y%m%d"), "%B %Y")),
-           sprintf("Method: %s", method))
+  v <- product$values[, row$yrmo]
+  area <- function(th) {
+    on <- !is.na(v) & v >= th
+    sprintf("Area > %s: %s km2 (%s cells)", fmt_big(th), fmt_n(round(sum(product$cells$km2[on]))), fmt_n(sum(on)))
+  }
+  fit <- if (!is.na(row$converged)) sprintf("fit %s", if (isTRUE(row$converged)) "converged" else "not converged") else style_label(st, "fit_status", row$fit_status)
+  hull <- switch(row$use,
+    hybrid = , hybrid_modis = sprintf("%s cells (%s)", fmt_n(row$n_changed), fit),
+    pred = if (row$n_pos > 0) sprintf("the whole map, no satellite (%s)", fit) else sprintf("none (%s; the map is zero)", fit),
+    "none")
+  out <- c(sprintf("Clipping method: %s", style_label(st, "use", row$use)),
+           sprintf("Nearshore hull fill: %s", hull))
   if (isTRUE(row$hull_flagged)) out <- c(out, sprintf("Hull footprint spans %s km (flagged)", fmt_n(round(row$hull_span_km))))
-  fit <- lab("fit_status", row$fit_status)
-  if (!is.na(row$converged)) fit <- sprintf("%s, %s", fit, if (isTRUE(row$converged)) "converged" else "not converged")
-  out <- c(out, sprintf("Model: %s", fit))
-  if (!is.null(row$n_samples) && !is.na(row$n_samples))
-    out <- c(out, sprintf("FWC samples: %s (%s positive; %s at or above 10k, %s of them where the map is positive)",
-                          fmt_n(row$n_samples), fmt_n(row$n_samples_pos), fmt_n(row$samples_ge10k), fmt_n(row$in_ge10k)))
-  out <- c(out,
-           sprintf("Total exposure: %s %s", fmt_big(row$exposure), st$units),
-           sprintf("Positive cells: %s", fmt_n(row$n_pos)),
-           sprintf("By class: %s", paste(sprintf("%s %s", fmt_n(as.integer(row[st$bands$columns])), st$bands$labels), collapse = ", ")),
-           sprintf("At or above 10k: %s cells, %s km2", fmt_n(row$n_ge10k), fmt_n(round(row$km2_ge10k))))
-  if (!is.na(row$max_cell)) {
-    c <- product$cells[row$max_cell, ]
-    out <- c(out, sprintf("Maximum: %s %s at %.2f, %.2f", fmt_big(row$max_cells), st$units, c$lon, c$lat))
-  } else out <- c(out, "Maximum: none (the map is zero everywhere)")
+  out <- c(out, if (!is.na(row$max_cell)) sprintf("Maximum cell: %s %s", fmt_big(row$max_cells), st$units) else "Maximum cell: none (the map is zero everywhere)",
+           area(1e4), area(1e5), area(1e6))
+  S <- product$summary[product$summary$yrmo %in% product$viewer_months, ]
+  if (nrow(S) && row$exposure > 0) out <- c(out, sprintf("Exposure rank: %s of %s months", fmt_n(sum(S$exposure > row$exposure) + 1), fmt_n(nrow(S))))
   out
 }

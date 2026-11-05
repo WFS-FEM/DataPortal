@@ -10,7 +10,7 @@ products <- list(
     bundle     = "redtide_5min",
     layer      = "redtide",
     source     = list(repo = "WFS-FEM/RedTideMaps", path = "out/5min/bundle", branch = "main"),
-    panels     = c("map", "series", "bands", "samples", "thumbs", "info"),
+    panels     = c("map", "series", "bands", "dist", "samples", "thumbs", "info"),
     style_file = "config/style/redtide.json",
     info       = "info_lines_redtide")   # the function (R/summary.R) that writes the key-information lines of a month
 )

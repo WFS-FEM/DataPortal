@@ -7,13 +7,13 @@
 # (cache_month_files); the app never fails for want of a PNG.
 #
 # Layout of a cache folder:
-#   main/<yrmo>.png  thumb/<yrmo>.png  hist/<yrmo>.png  samples/<yrmo>.png   one per viewer month
-#   thumb/none.png                                                           the placeholder at the ends
-#   series_<metric>.png  series_geometry.json                                once per metric
-#   manifest.csv                                                             kind, yrmo, year, file, bytes, digest
-#   cache_info.json                                                          the build report
+#   main/<yrmo>.png  thumb/<yrmo>.png  hist/<yrmo>.png  dist/<yrmo>.png  samples/<yrmo>.png   one per viewer month
+#   thumb/none.png                                                                            the placeholder at the ends
+#   series_<metric>.png  series_geometry.json                                                 once per metric
+#   manifest.csv                                                                              kind, yrmo, year, file, bytes, digest
+#   cache_info.json                                                                           the build report
 
-CACHE_KINDS <- c("main", "thumb", "hist", "samples")
+CACHE_KINDS <- c("main", "thumb", "hist", "dist", "samples")
 
 #' The cache folder of a product under a root.
 cache_dir <- function(product, root = ".") file.path(root, product$cache)
@@ -28,9 +28,9 @@ cache_url <- function(product, kind, yrmo) paste(product$cache, kind, paste0(yrm
 series_file <- function(product, metric, root = ".") file.path(cache_dir(product, root), sprintf("series_%s.png", metric))
 series_url <- function(product, metric) paste(product$cache, sprintf("series_%s.png", metric), sep = "/")
 
-#' The kinds a product needs: its panels ("map" -> main, "thumbs" -> thumb, "bands" -> hist, "samples").
+#' The kinds a product needs: its panels ("map" -> main, "thumbs" -> thumb, "bands" -> hist, "dist", "samples").
 cache_kinds <- function(product) {
-  k <- c(map = "main", thumbs = "thumb", bands = "hist", samples = "samples")
+  k <- c(map = "main", thumbs = "thumb", bands = "hist", dist = "dist", samples = "samples")
   unname(k[intersect(names(k), product$panels)])
 }
 
@@ -62,13 +62,6 @@ year_digests <- function(product) {
   }, character(1))
 }
 
-#' The top of the class histogram axis, fixed over the viewer months (the bars comparable during play).
-bands_ymax <- function(product) {
-  if (is.null(product$style$bands)) return(NULL)
-  S <- product$summary[product$summary$yrmo %in% product$viewer_months, product$style$bands$columns, drop = FALSE]
-  max(as.matrix(S), 1)
-}
-
 #' The label of a month for titles: 2018-09.
 month_label <- function(yrmo) paste0(substr(yrmo, 1, 4), "-", substr(yrmo, 5, 6))
 
@@ -79,24 +72,26 @@ draw_panel <- function(product, kind, yrmo, ymax = bands_ymax(product)) {
   if (nrow(row) != 1) stop("No summary row for ", yrmo, call. = FALSE)
   switch(kind,
     main = {
-      par(mar = c(0.6, 0.6, 2.2, 4.6))
-      draw_map(p$values[, yrmo], g, p$palette, st, main = sprintf("%s: %s", month_label(yrmo), p$name), info = map_info_lines(row, st), cbar = TRUE)
-      use <- if (is.null(st$labels$use[[row$use]])) row$use else st$labels$use[[row$use]]
-      mtext(sprintf("method: %s", use), side = 3, line = 0.15, cex = 0.55 * st$text$cex_info, adj = 0)
+      par(mar = c(0.6, 0.6, 2.2, 5.0))
+      draw_map(p$values[, yrmo], g, p$palette, st, main = month_name(yrmo), info = map_info_lines(row, st),
+               info_pos = st$map$info$position, info_inset = st$map$info$inset, cbar = TRUE)
     },
     thumb = {
       par(mar = c(0.4, 0.4, 1.8, 0.4))
-      draw_map(p$values[, yrmo], g, p$palette, st, main = month_label(yrmo), cbar = FALSE, cex_main = 0.9 * st$text$cex_main)
+      draw_map(p$values[, yrmo], g, p$palette, st, main = month_short(yrmo), cbar = FALSE, cex_main = 0.85 * st$text$cex_main)
     },
     hist = {
-      par(mar = c(2.4, 3.8, 2.2, 0.8))
-      draw_bands(row, st, ymax = ymax, main = "Cells by class", cex_main = 0.9 * st$text$cex_main, cex_info = st$text$cex_info)
+      par(mar = c(3.4, 4.6, 2.4, 0.8))
+      draw_bands(row, st, ymax = ymax)
+    },
+    dist = {
+      par(mar = c(3.6, 4.6, 2.4, 0.8))
+      draw_dist(p$values[, yrmo], p$palette, st)
     },
     samples = {
-      par(mar = c(0.6, 0.6, 2.2, 0.6))
+      par(mar = c(0.6, 0.6, 2.0, 0.6))
       pts <- if (is.null(p$samples)) NULL else p$samples[p$samples$yrmo == yrmo, ]
-      draw_samples(pts, g, st, main = sprintf("FWC samples %s", month_label(yrmo)), info = sample_info_lines(row, st),
-                   cex_main = 0.9 * st$text$cex_main, cex_info = 0.85 * st$text$cex_info, cex_pts = 0.8 * st$text$cex_pts)
+      draw_samples(pts, g, st, main = sprintf("FWC samples, %s", month_name(yrmo)), row = row)
     },
     stop("Unknown panel kind: ", kind, call. = FALSE))
   invisible(NULL)
@@ -104,7 +99,7 @@ draw_panel <- function(product, kind, yrmo, ymax = bands_ymax(product)) {
 
 #' The device size of a kind from the style: list(w, h, res) in pixels.
 panel_size <- function(product, kind) {
-  key <- c(main = "main", thumb = "thumb", hist = "hist", samples = "samples", series = "series")[[kind]]
+  key <- c(main = "main", thumb = "thumb", hist = "hist", dist = "dist", samples = "samples", series = "series")[[kind]]
   sz <- product$style$sizes[[key]]
   if (is.null(sz)) stop("The style has no size for ", kind, call. = FALSE)
   sz
@@ -131,7 +126,7 @@ render_placeholders <- function(product, root = ".") {
   sz <- panel_size(product, "thumb"); st <- product$style
   render_png(f, sz$w, sz$h, sz$res, {
     par(mar = c(0.4, 0.4, 1.8, 0.4))
-    draw_map(NULL, product$geometry, product$palette, st, main = "", placeholder = "none", cbar = FALSE, cex_main = 0.9 * st$text$cex_main)
+    draw_map(NULL, product$geometry, product$palette, st, main = "", placeholder = "none", cbar = FALSE, cex_main = 0.85 * st$text$cex_main)
   })
   c(none = f)
 }
@@ -145,8 +140,8 @@ render_series <- function(product, metric, root = ".") {
   sz <- panel_size(product, "series"); st <- product$style
   geom <- NULL
   render_png(f, sz$w, sz$h, sz$res, {
-    par(mar = c(2.6, 4.6, 1.6, 1.2))
-    geom <- draw_series(product$summary, product$months, st, metric = metric, viewer_months = product$viewer_months, at = NULL, cex_axis = 0.7, cex_lab = 0.75)
+    par(mar = c(2.8, 4.4, 2.2, 1.2))
+    geom <- draw_series(product$summary, product$months, st, metric = metric, viewer_months = product$viewer_months, at = NULL)
   })
   c(geom, list(metric = metric, file = basename(f), w = sz$w, h = sz$h, first = product$viewer_months[1], last = product$viewer_months[length(product$viewer_months)]))
 }

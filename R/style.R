@@ -2,7 +2,13 @@
 # band definition, the code vocabularies) laid under the portal's own style file (config/style/*.json:
 # colors, sizes, labels, everything about the look). The style hash names the pre-render cache.
 
-PLOT_VERSION <- "1"   # bump on any visual change of the plot functions; part of the cache key
+PLOT_VERSION <- "3"   # bump on any visual change of the plot functions; part of the cache key
+
+#' A display label of a code from the style's label sets (labels$use, labels$fit_status); the code itself when unlabeled.
+style_label <- function(style, set, code) {
+  v <- style$labels[[set]][[code]]
+  if (is.null(v)) code else v
+}
 
 #' The style entries that come from a bundle's style.json.
 style_from_bundle <- function(bstyle) {
@@ -50,6 +56,10 @@ style_hash <- function(style, sizes = style$sizes, plot_version = PLOT_VERSION) 
 
 #' Numbers for the count boxes: 1,234,567.
 fmt_n <- function(x) format(x, big.mark = ",", trim = TRUE, scientific = FALSE)
+
+#' Month titles from a yrmo, independent of the locale: "September 2018" (month_name), "Sep 2018" (month_short).
+month_name <- function(yrmo) paste(month.name[as.integer(substr(yrmo, 5, 6))], substr(yrmo, 1, 4))
+month_short <- function(yrmo) paste(month.abb[as.integer(substr(yrmo, 5, 6))], substr(yrmo, 1, 4))
 
 #' Short numbers for the info box: 950, 12.3k, 310.5M, 1.2B.
 fmt_big <- function(x) {

@@ -8,7 +8,7 @@
 draw_colorbar <- function(palette, cb, xlim, ylim, cex = 0.55, units = "cells/L") {
   op <- par(xpd = NA); on.exit(par(op))
   n <- 40; w <- diff(xlim)
-  x1 <- xlim[2] + 0.02 * w; x2 <- xlim[2] + 0.065 * w
+  x1 <- xlim[2] + 0.02 * w; x2 <- xlim[2] + 0.07 * w
   yy <- seq(ylim[1], ylim[2], length.out = n + 1)
   rect(x1, yy[-(n + 1)], x2, yy[-1], col = palette$colors[1 + 10 * seq_len(n) - 4], border = NA)
   rect(x1, ylim[1], x2, ylim[2], border = "gray30", lwd = 0.5)
@@ -19,35 +19,58 @@ draw_colorbar <- function(palette, cb, xlim, ylim, cex = 0.55, units = "cells/L"
   text((x1 + x2) / 2, ylim[2] + 0.02 * diff(ylim), if (is.null(cb$title)) units else cb$title, adj = c(0.5, 0), cex = cex)
 }
 
-#' The sample points of a month: zero counts as small dots, positives filled by class.
+#' The sample points of a month: zero counts as small dots, positives filled by class, translucent
+#' (samples$alpha) with a thin translucent border (samples$border_alpha, samples$lwd) so overlaps show.
 draw_sample_points <- function(pts, style, cex_pts = style$samples$cex) {
   if (is.null(pts) || nrow(pts) == 0) return(invisible(NULL))
+  s <- style$samples
   z0 <- pts[pts$cells == 0, ]
-  if (nrow(z0)) points(z0$lon, z0$lat, pch = style$samples$zero_pch, cex = style$samples$zero_cex, col = style$samples$zero_color)
+  if (nrow(z0)) points(z0$lon, z0$lat, pch = s$zero_pch, cex = s$zero_cex, col = s$zero_color)
   pp <- pts[pts$cells > 0, ]
   if (nrow(pp)) {
     pp <- pp[order(pp$cells), ]   # the high counts on top
     k <- cut(pp$cells, style$bands$breaks, labels = FALSE, include.lowest = TRUE)
-    points(pp$lon, pp$lat, pch = style$samples$pch, bg = style$bands$colors[k], col = style$samples$border, cex = cex_pts, lwd = 0.5)
+    points(pp$lon, pp$lat, pch = s$pch, bg = grDevices::adjustcolor(style$bands$colors[k], if (is.null(s$alpha)) 1 else s$alpha),
+           col = grDevices::adjustcolor(s$border, if (is.null(s$border_alpha)) 1 else s$border_alpha), cex = cex_pts, lwd = if (is.null(s$lwd)) 0.5 else s$lwd)
   }
   invisible(NULL)
 }
 
-#' The class legend of a samples panel.
-draw_sample_legend <- function(style, cex = style$samples$legend$cex) {
-  lg <- style$samples$legend
-  legend(lg$position, legend = style$bands$labels, pt.bg = style$bands$colors, pch = style$samples$pch, pt.cex = 0.9,
-         cex = cex, title = lg$title, bg = "white", box.col = "gray60")
+#' The legend of a samples panel, the count box and the class key in one: the samples and the positives
+#' of the month, then one row per class with its symbol, its count and its label, the zero dot first
+#' (samples$legend$zero names it). Placed by samples$legend$position and inset.
+#' @param row the summary row of the month (n_samples, n_samples_pos, the sample class columns).
+draw_sample_legend <- function(row, style, cex = style$samples$legend$cex) {
+  lg <- style$samples$legend; s <- style$samples
+  a <- function(col, alpha) grDevices::adjustcolor(col, if (is.null(alpha)) 1 else alpha)
+  n <- length(style$bands$labels)
+  counts <- c(row$n_samples - row$n_samples_pos, as.integer(row[style$bands$sample_columns]))
+  rows <- c(sprintf("%s samples", fmt_n(row$n_samples)), sprintf("%s positives", fmt_n(row$n_samples_pos)),
+            sprintf("%s %s", fmt_n(counts), c(if (is.null(lg$zero)) "0" else lg$zero, style$bands$labels)))
+  legend(lg$position, legend = rows, pch = c(NA, NA, s$zero_pch, rep(s$pch, n)),
+         pt.bg = c(NA, NA, NA, a(style$bands$colors, s$alpha)), col = c(NA, NA, s$zero_color, rep(a(s$border, s$border_alpha), n)),
+         pt.cex = c(0, 0, if (is.null(lg$zero_cex)) 0.5 else lg$zero_cex, rep(1.2, n)), pt.lwd = if (is.null(s$lwd)) 0.5 else s$lwd,
+         cex = cex, bg = "white", box.col = "gray60", inset = if (is.null(lg$inset)) 0.01 else lg$inset, x.intersp = 0.6, y.intersp = 0.95)
 }
 
 #' A map panel: the land (wheat), the no-data water (the Atlantic-side box), the values in the pipeline
 #' palette, optional sample points, the count box, the color bar.
 #' @param v          the cell-order values of the month (NA off the domain), or NULL for a placeholder.
+#' @param main       the title, drawn 0.6 lines above the panel, or 1.5 lines when a note is given.
+#' @param note       a small left-aligned line under the title (the method of the month); the top margin needs 3.2 lines.
 #' @param placeholder text to print instead of a map ("no map", "none").
-draw_map <- function(v, geometry, palette, style, main = "", info = NULL, pts = NULL, cbar = TRUE, placeholder = NULL,
-                     cex_main = style$text$cex_main, cex_info = style$text$cex_info, cex_pts = style$text$cex_pts, frame = TRUE) {
+#' @param info_pos, info_inset where the count box sits (a legend() keyword and inset): the middle of the left
+#'        side by default; the main map puts it near the bottom-left corner (style map$info).
+#' @param frame   draw the black frame around the map (the style's "frame", TRUE unless the style says false).
+draw_map <- function(v, geometry, palette, style, main = "", note = NULL, info = NULL, pts = NULL, cbar = TRUE, placeholder = NULL,
+                     cex_main = style$text$cex_main, cex_info = style$text$cex_info, cex_pts = style$samples$cex, frame = !isFALSE(style$frame),
+                     info_pos = "left", info_inset = 0.01) {
+  if (is.null(info_pos)) info_pos <- "left"
+  if (is.null(info_inset)) info_inset <- 0.01
   g <- geometry
-  plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab = "", asp = g$asp, main = main, cex.main = cex_main, xaxs = "i", yaxs = "i", axes = FALSE)
+  plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab = "", asp = g$asp, main = "", xaxs = "i", yaxs = "i", axes = FALSE)
+  if (nzchar(main)) mtext(main, side = 3, line = if (is.null(note)) 0.6 else 1.5, cex = cex_main, font = 2)
+  if (!is.null(note)) mtext(note, side = 3, line = 0.25, cex = style$text$cex_small, adj = 0)
   rect(g$xlim[1], g$ylim[1], g$xlim[2], g$ylim[2], col = style$map$sea, border = NA)
   image(g$xs, g$ys, g$land_z, col = style$map$land, add = TRUE, useRaster = TRUE)
   image(g$xs, g$ys, g$nodata_z, col = style$map$nodata, add = TRUE, useRaster = TRUE)
@@ -58,8 +81,8 @@ draw_map <- function(v, geometry, palette, style, main = "", info = NULL, pts = 
     text(mean(g$xlim), mean(g$ylim), placeholder, cex = cex_main, col = style$map$placeholder)
   }
   draw_sample_points(pts, style, cex_pts)
-  if (!is.null(info)) legend("left", legend = info, bty = "o", bg = "white", box.col = "gray60", cex = cex_info, inset = 0.01, x.intersp = 0.3, y.intersp = 0.9)
-  if (cbar) draw_colorbar(palette, style$map$colorbar, g$xlim, g$ylim, cex = 0.85 * cex_info, units = style$units)
+  if (!is.null(info)) legend(info_pos, legend = info, bty = "o", bg = "white", box.col = "gray60", cex = cex_info, inset = info_inset, x.intersp = 0.3, y.intersp = 0.9)
+  if (cbar) draw_colorbar(palette, style$map$colorbar, g$xlim, g$ylim, cex = 0.9 * cex_info, units = style$units)
   if (frame) box(col = "black", lwd = 1)
   invisible(NULL)
 }
