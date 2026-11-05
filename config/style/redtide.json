@@ -7,19 +7,19 @@
     "land": "wheat",
     "sea": "white",
     "nodata": "gray88",
-    "placeholder": "darkgray",
+    "placeholder": "gray30",
     "asp_lat": 27.5,
     "colorbar": {"at": [10000, 1000000, 2000000, 3000000, 4000000], "labels": ["10k", "1M", "2M", "3M", "4M"], "title": "cells/L"}
   },
   "samples": {
     "zero_color": "gray45", "zero_pch": ".", "zero_cex": 1.8,
     "pch": 21, "cex": 0.6, "border": "black",
-    "legend": {"position": "bottomleft", "cex": 0.6, "title": "samples, cells/L"}
+    "legend": {"position": "bottomright", "cex": 0.6, "title": "samples, cells/L"}
   },
   "series": {
     "default": "exposure",
     "metrics": {
-      "exposure":  {"label": "Total exposure (million cells/L, summed over the Gulf domain)", "divisor": 1000000},
+      "exposure":  {"label": "Total exposure (million cells/L)", "divisor": 1000000},
       "n_ge10k":   {"label": "Cells at or above 10k cells/L", "divisor": 1},
       "km2_ge10k": {"label": "km2 at or above 10k cells/L", "divisor": 1},
       "n_gt1M":    {"label": "Cells above 1M cells/L", "divisor": 1}
