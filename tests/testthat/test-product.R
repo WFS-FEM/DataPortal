@@ -22,9 +22,9 @@ test_that("make_product builds the object, drops the placeholder from the viewer
   expect_true(all(c("map", "bands", "samples") %in% p$panels))
   expect_true(validate_product(p))
   lines <- p$info(p$summary[2, ], p)
-  expect_match(lines[1], "February 2024")
-  expect_match(lines[2], "VIIRS \\+ hulls nearshore \\(2 cells changed")
-  expect_true(any(grepl("^Total exposure: 5.6M cells/L", lines)))
+  expect_match(lines[1], "^Clipping method: VIIRS \\+ hulls nearshore$")
+  expect_match(lines[2], "^Nearshore hull fill: 2 cells \\(fit converged\\)$")
+  expect_true(any(grepl("^Exposure rank: 1 of 2 months$", lines)))
 })
 
 test_that("validate_product refuses a grid without a required column and a product whose classes do not sum", {

@@ -17,7 +17,20 @@ test_that("the cache paths carry the bundle id and the style key", {
   expect_equal(cache_kinds(p), c("main", "thumb", "hist", "samples"))
   p2 <- p; p2$panels <- c("map", "info")
   expect_equal(cache_kinds(p2), "main")
+  p3 <- p; p3$panels <- c(p3$panels, "dist")
+  expect_equal(cache_kinds(p3), c("main", "thumb", "hist", "dist", "samples"))
   expect_equal(unname(cache_rel("series", "exposure")), "series_exposure.png")
+})
+
+test_that("the value histogram renders as a cache kind when the product shows it", {
+  skip_if_not_installed("png")
+  p <- cache_product(); p$panels <- c(p$panels, "dist")
+  root <- file.path(tempdir(), "cache_dist_test"); unlink(root, recursive = TRUE)
+  files <- render_month(p, "202402", "dist", root)
+  expect_equal(unname(files[["dist"]]), cache_file(p, "dist", "202402", root))
+  expect_true(file.exists(files[["dist"]]))
+  expect_equal(dim(png::readPNG(files[["dist"]]))[2:1], c(p$style$sizes$dist$w, p$style$sizes$dist$h))
+  unlink(root, recursive = TRUE)
 })
 
 test_that("year_digests is stable and changes with a value, a summary cell or a sample", {

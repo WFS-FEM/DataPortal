@@ -28,6 +28,6 @@ test_that("the style hash is stable and changes with any key or the plot version
   h1 <- style_hash(st); h2 <- style_hash(st)
   expect_equal(nchar(h1), 8); expect_equal(h1, h2)
   expect_false(style_hash(merge_style(st, list(map = list(land = "khaki")))) == h1)
-  expect_false(style_hash(st, plot_version = "2") == h1)
+  expect_false(style_hash(st, plot_version = "x") == h1)
   expect_false(style_hash(st, sizes = merge_style(st$sizes, list(main = list(w = 1201)))) == h1)
 })

@@ -25,3 +25,8 @@ test_that("the number formats", {
   expect_equal(fmt_big(c(950, 12345, 310492554, 1.2e9)), c("950", "12.3k", "310.5M", "1.2B"))
   expect_equal(fmt_big(1000), "1k")
 })
+
+test_that("the month titles", {
+  expect_equal(month_name("201809"), "September 2018")
+  expect_equal(month_short(c("201809", "202601")), c("Sep 2018", "Jan 2026"))
+})
