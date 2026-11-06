@@ -42,16 +42,17 @@ info_lines_redtide <- function(row, product) {
     sprintf("Area > %s: %s km2 (%s cells)", fmt_big(th), fmt_n(round(sum(product$cells$km2[on]))), fmt_n(sum(on)))
   }
   fit <- if (!is.na(row$converged)) sprintf("fit %s", if (isTRUE(row$converged)) "converged" else "not converged") else style_label(st, "fit_status", row$fit_status)
+  # a flagged hull footprint (the pipeline's flag on hull-served months) rides on the hull-fill line, so the box has the same number of lines every month
+  if (isTRUE(row$hull_flagged)) fit <- sprintf("%s; footprint %s km, flagged", fit, fmt_n(round(row$hull_span_km)))
   hull <- switch(row$use,
     hybrid = , hybrid_modis = sprintf("%s cells (%s)", fmt_n(row$n_changed), fit),
     pred = if (row$n_pos > 0) sprintf("the whole map, no satellite (%s)", fit) else sprintf("none (%s; the map is zero)", fit),
     "none")
   out <- c(sprintf("Clipping method: %s", style_label(st, "use", row$use)),
            sprintf("Nearshore hull fill: %s", hull))
-  if (isTRUE(row$hull_flagged)) out <- c(out, sprintf("Hull footprint spans %s km (flagged)", fmt_n(round(row$hull_span_km))))
   out <- c(out, if (!is.na(row$max_cell)) sprintf("Maximum cell: %s %s", fmt_big(row$max_cells), st$units) else "Maximum cell: none (the map is zero everywhere)",
            area(1e4), area(1e5), area(1e6))
+  # always the same line, so the box keeps its height from month to month: NA when the map is zero
   S <- product$summary[product$summary$yrmo %in% product$viewer_months, ]
-  if (nrow(S) && row$exposure > 0) out <- c(out, sprintf("Exposure rank: %s of %s months", fmt_n(sum(S$exposure > row$exposure) + 1), fmt_n(nrow(S))))
-  out
+  c(out, if (nrow(S) && row$exposure > 0) sprintf("Exposure rank: %s of %s months", fmt_n(sum(S$exposure > row$exposure) + 1), fmt_n(nrow(S))) else "Exposure rank: NA")
 }

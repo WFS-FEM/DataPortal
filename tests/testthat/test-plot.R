@@ -80,7 +80,13 @@ test_that("the key-information lines name the method, the hull fill and the maxi
     expect_true(any(grepl("^Maximum cell: ", l)))
     expect_equal(sum(grepl("^Area > (10k|100k|1M): [0-9,]+ km2 \\([0-9,]+ cells\\)$", l)), 3)
     expect_false(any(grepl("^Month: |^Total exposure: |^By class: |FWC samples", l)))   # the title and the count boxes carry those
+    expect_match(l[length(l)], "^Exposure rank: ")
   }
+  # the same number of lines for a zero month and a month with data, so the box keeps its height
+  z <- p$info(p$summary[p$summary$yrmo == "202401", ], p); d <- p$info(p$summary[p$summary$yrmo == "202402", ], p)
+  expect_length(z, length(d))
+  expect_equal(z[length(z)], "Exposure rank: NA")
+  expect_match(d[length(d)], "^Exposure rank: 1 of 2 months$")
   # the areas agree with the bundle's own summary columns
   row <- p$summary[p$summary$yrmo == "202402", ]
   l <- p$info(row, p)
