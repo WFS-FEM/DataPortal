@@ -1,11 +1,11 @@
 // The series plot as a slider. A press on the plot picks the month under the pointer and a drag
 // scrubs through the months; the red line follows the pointer at once and the index goes to the
-// server as the module's "pick" input (at most every 60 ms, the last position always sent), where
-// the month control jumps to it. The geometry comes from the wrap's data attributes: x0 and x1, the
+// server as the module's "pick" input (at most ten times a second, the last position always sent),
+// where the month control jumps to it. The geometry comes from the wrap's data attributes: x0 and x1, the
 // positions of the first and last months' centers as fractions of the image width, and n, the
 // number of months.
 (function () {
-  var dragging = null, lastSent = 0, pending = null, timer = null;
+  var dragging = null, lastSent = 0, lastIndex = null, pending = null, timer = null;
   function wrapOf(e) { return e.target && e.target.closest ? e.target.closest(".series-wrap") : null; }
   function indexAt(wrap, clientX) {
     var img = wrap.querySelector(".series-img");
@@ -22,11 +22,12 @@
   }
   function send(wrap, i) {
     var name = wrap.dataset.input, now = Date.now();
-    var fire = function (v) { lastSent = Date.now(); pending = null; Shiny.setInputValue(name, v, { priority: "event" }); };
-    if (now - lastSent > 60) { fire(i); return; }
+    if (i === lastIndex && pending === null) return;   // the pointer has not moved to another month
+    var fire = function (v) { lastSent = Date.now(); lastIndex = v; pending = null; Shiny.setInputValue(name, v, { priority: "event" }); };
+    if (now - lastSent > 100) { fire(i); return; }
     pending = i;
     clearTimeout(timer);
-    timer = setTimeout(function () { if (pending !== null) fire(pending); }, 70);
+    timer = setTimeout(function () { if (pending !== null) fire(pending); }, 110);
   }
   function pick(wrap, clientX) {
     var i = indexAt(wrap, clientX);
@@ -42,7 +43,7 @@
     pick(w, e.clientX);
   });
   document.addEventListener("mousemove", function (e) { if (dragging) pick(dragging, e.clientX); });
-  document.addEventListener("mouseup", function () { dragging = null; });
+  document.addEventListener("mouseup", function () { dragging = null; lastIndex = null; });
   document.addEventListener("touchstart", function (e) {
     var w = wrapOf(e);
     if (!w || !e.touches.length) return;

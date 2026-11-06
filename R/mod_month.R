@@ -50,6 +50,20 @@ mod_month_server <- function(id, months, site, keys = NULL, jump = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     n <- length(months)
     idx <- shiny::reactiveVal(n)   # the control opens on the last month offered
+    # The values this module sends to its own slider and year select, waiting to come back. The browser
+    # echoes every update as an input change, and an echo must not pass for a user action: in a burst of
+    # key presses or picks the echoes of earlier values arrive after later moves and would replay them,
+    # and an old year's echo would jump the month back to that year's January. Echoes come back in the
+    # order sent, so an incoming value found in the queue clears it and everything before it.
+    sent <- list(idx = integer(0), year = character(0))
+    expose <- function() if (is.environment(session$userData)) session$userData$month_sent <- sent
+    note_sent <- function(what, v) { sent[[what]] <<- c(sent[[what]], v); expose() }
+    is_echo <- function(what, v) {
+      k <- match(v, sent[[what]])
+      if (is.na(k)) return(FALSE)
+      sent[[what]] <<- sent[[what]][-seq_len(k)]; expose()
+      TRUE
+    }
     output$slider <- shiny::renderUI({
       speed <- as.integer(if (is.null(input$speed)) site$play_interval_ms else input$speed)
       cur <- shiny::isolate(idx())
@@ -60,17 +74,27 @@ mod_month_server <- function(id, months, site, keys = NULL, jump = NULL) {
     })
     go <- function(i) {
       i <- max(1L, min(n, as.integer(i)))
-      if (i != idx()) { idx(i); shiny::updateSliderInput(session, "idx", value = i) }
+      if (i != idx()) { idx(i); note_sent("idx", i); shiny::updateSliderInput(session, "idx", value = i) }
     }
-    shiny::observeEvent(input$idx, { if (as.integer(input$idx) != idx()) idx(as.integer(input$idx)) })
+    shiny::observeEvent(input$idx, {
+      v <- as.integer(input$idx)
+      if (is_echo("idx", v)) return()
+      if (v != idx()) idx(v)
+    })
     shiny::observeEvent(input$yearprev, go(idx() - 12L))
     shiny::observeEvent(input$prev, go(idx() - 1L))
     shiny::observeEvent(input[["next"]], go(idx() + 1L))
     shiny::observeEvent(input$yearnext, go(idx() + 12L))
     shiny::observeEvent(input$year, {
-      if (!identical(input$year, substr(months[idx()], 1, 4))) go(match(TRUE, substr(months, 1, 4) == input$year))
+      y <- input$year
+      if (is_echo("year", y)) return()
+      if (!identical(y, substr(months[idx()], 1, 4))) go(match(TRUE, substr(months, 1, 4) == y))
     }, ignoreInit = TRUE)
-    shiny::observe(shiny::updateSelectInput(session, "year", selected = substr(months[idx()], 1, 4)))
+    year_shown <- substr(months[n], 1, 4)   # what the year select shows; updated only when the month's year changes
+    shiny::observe({
+      y <- substr(months[idx()], 1, 4)
+      if (!identical(y, year_shown)) { year_shown <<- y; note_sent("year", y); shiny::updateSelectInput(session, "year", selected = y) }
+    })
     if (!is.null(keys)) shiny::observeEvent(keys(), {
       k <- keys()$key
       if (identical(k, "ArrowLeft")) go(idx() - 1L) else if (identical(k, "ArrowRight")) go(idx() + 1L)

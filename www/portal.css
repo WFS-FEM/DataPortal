@@ -69,9 +69,9 @@
   .dash.auto .dash-thumbs, .dash.auto .dash-info { min-width: 0; min-height: 0; }
 }
 
-.panel { display: block; height: 100%; min-height: 0; }
 .panel-img { width: 100%; height: 100%; object-fit: contain; object-position: top center; display: block; }
-.panel-missing { display: flex; align-items: center; justify-content: center; height: 100%; color: #666; }
+/* the panels are swapped in place; no output fades while the server works */
+.dash .recalculating { opacity: 1; }
 
 /* shiny 1.12 makes a uiOutput wrapper with children display: contents (a pass-through); every wrapper
    styled here sets its own display so that its border, size and grid placement hold */

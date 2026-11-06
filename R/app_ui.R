@@ -16,6 +16,7 @@ app_ui <- function(site, products) {
                                           lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p))),
                  header = htmltools::tags$head(
                    htmltools::tags$link(rel = "stylesheet", href = "portal.css"),
+                   htmltools::tags$script(src = "panels.js"),
                    htmltools::tags$script(src = "keys.js"),
                    htmltools::tags$script(src = "series.js"),
                    htmltools::tags$script(src = "preload.js")),

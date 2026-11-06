@@ -21,13 +21,17 @@
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".month-play")) togglePlay();
   });
+  var lastKey = 0;
   document.addEventListener("keydown", function (e) {
     var t = document.activeElement, tag = t && t.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (t && t.isContentEditable)) return;
-    if (e.key === " ") { e.preventDefault(); togglePlay(); return; }
+    if (e.key === " ") { e.preventDefault(); if (!e.repeat) togglePlay(); return; }
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) >= 0) {
       e.preventDefault();
-      Shiny.setInputValue("keys", { key: e.key, t: Date.now() }, { priority: "event" });
+      // a held key repeats about thirty times a second; ten steps a second is as fast as the panels follow
+      if (e.repeat && Date.now() - lastKey < 100) return;
+      lastKey = Date.now();
+      Shiny.setInputValue("keys", { key: e.key, t: lastKey }, { priority: "event" });
     }
   });
   // the slider is rebuilt when the speed changes: the new animate button starts stopped
