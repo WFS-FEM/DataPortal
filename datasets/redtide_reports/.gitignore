@@ -1,0 +1,5 @@
+# Fetched bytes (HTML, PDF, the county polygons, the sample pull) and the fetch index: rebuilt by scripts/02_fetch.R
+hoard/
+.Rhistory
+.RData
+config.local.R

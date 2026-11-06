@@ -1,0 +1,5 @@
+# Local copies and renders, never tracked
+hoard/
+*.html
+# Drafts of the comments posted to #5
+issue5-*-comment.md
