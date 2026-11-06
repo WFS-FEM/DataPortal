@@ -1,13 +1,6 @@
-# The plot functions on the fixture product: every panel renders to a PNG of the requested size for a
-# month with data, an all-zero month and a placeholder; no pixel comparison (the look is judged by eye).
-mini_product <- function() {
-  def <- product_def(id = "mini", name = "Mini", bundle = "mini_toy", layer = "mini",
-                     source = list(repo = "none/none", path = "none", branch = "main"),
-                     panels = c("map", "series", "bands", "samples", "thumbs", "info"),
-                     style_file = "config/style/redtide.json", info = "info_lines_redtide")
-  make_product(def, read_bundle(fixture_dir), root = portal_root)
-}
-
+# The plot functions on the fixture product (mini_product(), helper-source.R): every panel renders to
+# a PNG of the requested size for a month with data, an all-zero month and a placeholder; no pixel
+# comparison (the look is judged by eye).
 png_dims <- function(file) {
   skip_if_not_installed("png")
   dim(png::readPNG(file))[2:1]   # width, height
