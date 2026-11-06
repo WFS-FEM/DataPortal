@@ -1,0 +1,33 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_303278d",
+  "id": "303278d",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/303278d",
+  "archive_url": "http://web.archive.org/web/20211230000000id_/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/303278d",
+  "archive_timestamp": "20211230000000",
+  "title": "Red Tide Status Update for December 29, 2021",
+  "sent_at": "12/29/2021 04:10 PM EST",
+  "title_date": "2021-12-29",
+  "sent_date": "2021-12-29",
+  "report_date": "2021-12-29",
+  "kind": "report",
+  "fetched_at": "2026-11-06T20:44:24Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/303278d",
+  "bytes_raw": 24743,
+  "sha256_raw": "136e37586f2934a40927ba015f0e161545310ed742d7a077a41218e0a2a072ec",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2021-12-29",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "tests/testthat/fixtures/raw/fwc_govdelivery/2021/20211229_gd303278d.txt",
+  "sha256_text": "44295526b347b92152278f4a76640bddca0ad451da89e352676e24eaba8ad41e",
+  "n_chars": 2500,
+  "extractor_version": "1"
+}

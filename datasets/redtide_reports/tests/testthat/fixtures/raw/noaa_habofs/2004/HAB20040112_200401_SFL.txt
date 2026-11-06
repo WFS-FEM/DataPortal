@@ -1,0 +1,51 @@
+Analysis
+SW Florida:
+The elevated chlorophyll feature extending offshore from the Crystal
+River (82d50’W, 28d46’N) to Clearwater (82d46’W, 27d38’N) persists.
+Chlorophyll has reached above 8 ug/L. The state reported medium lev-
+els of K. brevis at the mouth of the Crystal River and Clearwater Beach
+from January 6-8. In addition, respiratory irritation was reported from
+Clearwater to St. Pete Beach, along with fish kills. Due to northerly
+winds the next few days, southward transport is likely. Northwesterly
+winds in the afternoon today and tomorrow could cause fish kills and
+respiratory irritation at the beaches.
+-Tomlinson
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+12 January 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: December 22, 2003
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from December 30, 2003 shown as red squares (high), red triangles (medium), red diamonds
+(low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21 Dec 26 Dec 31 Jan 05 Jan 10
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+North to northwesterly winds are expected to continue through Tuesday.
+
+Wind conditions from Venice Pier
+
+
+-2-
