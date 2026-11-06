@@ -81,6 +81,16 @@ test_that("the product module drives the panels by messages that carry the key a
     msgs <- function() session$userData$panel_msgs
     by_suffix <- function(s) { m <- msgs(); m[[grep(paste0(s, "$"), names(m))[1]]] }
     expect_match(by_suffix("map-img")$src, sprintf("%s/main/202402.png", p$key), fixed = TRUE)
+    # the main map's hover: the grid once, the month's positive cells with the image, no browser title
+    grid <- by_suffix("map-img-grid")
+    expect_equal(grid$type, "portal-map-grid"); expect_match(grid$target, "map-img$")
+    expect_equal(c(grid$ncols, grid$nrows), c(6, 5)); expect_equal(as.numeric(grid$extent), c(-83, -82, 26, 26.5))
+    expect_equal(nchar(grid$domain), 30); expect_equal(grid$domain, paste(as.integer(p$cells$domain), collapse = ""))
+    expect_length(grid$plt, 4); expect_length(grid$usr, 4)
+    expect_equal(grid$label, "Mini"); expect_equal(grid$units, "cells/L"); expect_equal(grid$na, "Land / NA")
+    mm <- by_suffix("map-img")
+    expect_equal(as.integer(mm$cells), c(8L, 9L, 10L, 14L, 15L)); expect_equal(as.numeric(mm$vals), c(500, 5000, 50000, 5e5, 5e6)); expect_equal(mm$title, "")
+    expect_null(by_suffix("bands-img")$cells); expect_equal(by_suffix("bands-img")$title, "February 2024")   # the other panels keep their titles
     expect_match(by_suffix("bands-img")$src, "hist/202402.png", fixed = TRUE)
     expect_match(by_suffix("dist-img")$src, "dist/202402.png", fixed = TRUE)
     expect_match(by_suffix("samples-img")$src, "samples/202402.png", fixed = TRUE)
@@ -94,14 +104,18 @@ test_that("the product module drives the panels by messages that carry the key a
     s <- by_suffix("series-wrap")
     expect_match(s$src, "series_exposure.png", fixed = TRUE)
     expect_equal(s$n, 2); expect_true(s$left > 0 && s$left < 100 && s$height > 0)
-    expect_match(s$title, "Feb 2024", fixed = TRUE)
+    expect_equal(s$title, "")   # the hover tip replaces the browser's title
+    expect_equal(as.character(s$tips), c("2024-01 | 0 cells/L", "2024-02 | 5,560,000 cells/L"))   # the exposure to three significant figures, as the count box
     # the panels follow the month at most ten times a second: a change inside the window waits for it
     month$yrmo("202401"); session$flushReact()
     session$elapse(150); session$flushReact()
     expect_match(by_suffix("map-img")$src, "main/202401.png", fixed = TRUE)
-    expect_match(by_suffix("series-wrap")$title, "Jan 2024", fixed = TRUE)
+    expect_length(by_suffix("map-img")$cells, 0)   # the zero month: no positive cell
+    s2 <- by_suffix("series-wrap")
+    expect_true(s2$left < s$left); expect_null(s2$tips)   # a month change moves the line and sends no tips again
     session$setInputs(`series-metric` = "n_ge10k"); session$flushReact()
     expect_match(by_suffix("series-wrap")$src, "series_n_ge10k.png", fixed = TRUE)
+    expect_equal(as.character(by_suffix("series-wrap")$tips), c("2024-01 | 0 grid cells", "2024-02 | 3 grid cells"))   # a new metric brings its tips
     session$setInputs(`series-pick` = 2); session$flushReact()      # a pick on the plot asks the month control to jump
     expect_equal(jump(), "202402")
     session$setInputs(`series-pick` = 9); session$flushReact()      # beyond the months: ignored
@@ -116,6 +130,8 @@ test_that("the panel messages blank a month the product lacks", {
   p <- mini_product()
   msg <- image_message(p, "main", "199001", "x-img")
   expect_equal(msg$src, BLANK_IMG); expect_equal(msg$alt, "no month")
+  msg <- image_message(p, "main", "199001", "x-img", hover = TRUE)
+  expect_equal(msg$src, BLANK_IMG); expect_equal(msg$title, ""); expect_length(msg$cells, 0); expect_length(msg$vals, 0)
   th <- thumb_messages(p, "199001", function(x) x)
   expect_true(all(vapply(th, function(x) x$none, logical(1))))
   s <- series_message(p, list(), "exposure", "202402", "w")
@@ -131,6 +147,7 @@ test_that("the page carries the title, the month control, the product panels and
   expect_match(r$head, "keys.js", fixed = TRUE)
   expect_match(r$head, "panels.js", fixed = TRUE)
   expect_match(r$head, "series.js", fixed = TRUE)
+  expect_match(r$head, "hover.js", fixed = TRUE)
   expect_match(r$html, "Mini Portal", fixed = TRUE)
   expect_match(r$html, "month-label", fixed = TRUE)
   expect_match(r$html, "Jump to year", fixed = TRUE)

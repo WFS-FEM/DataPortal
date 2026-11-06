@@ -52,4 +52,5 @@
   }, { passive: true });
   document.addEventListener("touchmove", function (e) { if (dragging && e.touches.length) pick(dragging, e.touches[0].clientX); }, { passive: true });
   document.addEventListener("touchend", function () { dragging = null; });
+  window.portalSeriesIndexAt = indexAt;   // the hover (hover.js) names the month under the pointer with the same arithmetic
 })();

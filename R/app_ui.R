@@ -19,6 +19,7 @@ app_ui <- function(site, products) {
                    htmltools::tags$script(src = "panels.js"),
                    htmltools::tags$script(src = "keys.js"),
                    htmltools::tags$script(src = "series.js"),
+                   htmltools::tags$script(src = "hover.js"),
                    htmltools::tags$script(src = "preload.js")),
                  footer = footer_ui(products)),
             unname(panels))

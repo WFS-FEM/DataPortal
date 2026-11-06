@@ -93,6 +93,11 @@
 .series-img { height: 100%; width: auto; max-width: 100%; display: block; -webkit-user-drag: none; }
 .month-line { position: absolute; width: 2px; margin-left: -1px; background: red; pointer-events: none; }
 
+/* the hover tips (www/hover.js): one element that follows the pointer over the map and the series */
+.portal-tip { position: fixed; z-index: 2000; pointer-events: none; background: rgba(255, 255, 255, .96); border: 1px solid #888; border-radius: 3px;
+              padding: .15rem .45rem; font-size: .9rem; line-height: 1.3; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.panel-main { cursor: crosshair; }
+
 .about { max-width: 60rem; font-size: 1.05rem; line-height: 1.5; }
 .about-note { color: #555; }
 .portal-footer { font-size: .8rem; color: #555; padding: .4rem 1rem; border-top: 1px solid #ddd; }

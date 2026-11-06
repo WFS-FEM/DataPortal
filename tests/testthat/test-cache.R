@@ -67,6 +67,11 @@ test_that("prerender writes the panels of the viewer months, the placeholder, th
   expect_equal(names(geom), names(p$style$series$metrics))
   expect_equal(geom$exposure$n, 2); expect_equal(geom$exposure$first, "202401"); expect_equal(geom$exposure$last, "202402")
   expect_true(geom$exposure$x0 > 0 && geom$exposure$x0 < geom$exposure$x1 && geom$exposure$x1 < 1)
+  expect_true(file.exists(file.path(dir, "map_geometry.json")))   # the map region for the hover
+  region <- map_region(p, root)
+  expect_equal(names(region), c("plt", "usr", "w", "h")); expect_equal(c(region$w, region$h), c(p$style$sizes$main$w, p$style$sizes$main$h))
+  expect_true(all(region$plt > 0 & region$plt < 1) && region$plt[1] < region$plt[2] && region$plt[3] < region$plt[4])
+  expect_true(region$usr[1] <= p$geometry$xlim[1] && region$usr[2] >= p$geometry$xlim[2])
   man <- read_cache_manifest(p, root)
   expect_equal(nrow(man), 4 * 2 + 1 + length(p$style$series$metrics))
   expect_true(all(file.exists(file.path(dir, man$file))))
@@ -124,4 +129,54 @@ test_that("a changed value re-renders its year; a missing panel renders lazily; 
   prerender_product(q, root = root, prune = TRUE, quiet = TRUE)
   expect_false(dir.exists(other)); expect_true(dir.exists(cache_dir(q, root)))
   unlink(root, recursive = TRUE)
+})
+
+# The pixel arithmetic of the hover (www/hover.js, R/geometry.R cell_at) against the main panel as
+# rendered: pixel <- (plt, usr) <- longitude and latitude; the color under a cell center is the color
+# of its value.
+pixel_of <- function(region, lon, lat) {
+  list(x = (region$plt[1] + (lon - region$usr[1]) / (region$usr[2] - region$usr[1]) * (region$plt[2] - region$plt[1])) * region$w,
+       y = (1 - (region$plt[3] + (lat - region$usr[3]) / (region$usr[4] - region$usr[3]) * (region$plt[4] - region$plt[3]))) * region$h)
+}
+lonlat_of <- function(region, x, y) {
+  list(lon = region$usr[1] + (x / region$w - region$plt[1]) / (region$plt[2] - region$plt[1]) * (region$usr[2] - region$usr[1]),
+       lat = region$usr[3] + ((1 - y / region$h) - region$plt[3]) / (region$plt[4] - region$plt[3]) * (region$usr[4] - region$usr[3]))
+}
+color_at <- function(img, px) unname(img[round(px$y), round(px$x), 1:3])
+# the color of a value as image() picks it: right-closed intervals, (breaks[i], breaks[i + 1]]
+palette_color <- function(p, v) unname(grDevices::col2rgb(p$palette$colors[findInterval(v, p$palette$breaks_img, left.open = TRUE)])[, 1] / 255)
+
+test_that("the map region puts every cell of the rendered main panel under its own pixel (the hover)", {
+  skip_if_not_installed("png")
+  p <- cache_product()
+  root <- file.path(tempdir(), "cache_region"); unlink(root, recursive = TRUE)
+  region <- map_region(p, root)   # measured and written when the cache has none
+  expect_true(file.exists(file.path(cache_dir(p, root), "map_geometry.json")))
+  expect_equal(map_region(p, root), region)
+  img <- png::readPNG(cache_month_files(p, "202402", "main", root)[["main"]])
+  v <- p$values[, "202402"]
+  for (i in which(!is.na(v) & v > 0)) expect_equal(color_at(img, pixel_of(region, p$cells$lon[i], p$cells$lat[i])), palette_color(p, v[i]), tolerance = 0.02)
+  land <- which(!p$cells$water)[1]
+  expect_equal(color_at(img, pixel_of(region, p$cells$lon[land], p$cells$lat[land])), unname(grDevices::col2rgb(p$style$map$land)[, 1] / 255), tolerance = 0.02)
+  # the pointer arithmetic lands on the cell: every center's pixel maps back to its own cell
+  px <- pixel_of(region, p$cells$lon, p$cells$lat); ll <- lonlat_of(region, px$x, px$y)
+  expect_equal(cell_at(ll$lon, ll$lat, p$grid), p$cells$cell)
+  expect_true(is.na(cell_at(lonlat_of(region, 2, 2)$lon, lonlat_of(region, 2, 2)$lat, p$grid)))   # the top-left corner of the image is off the map
+  unlink(root, recursive = TRUE)
+})
+
+test_that("the map region of the real product matches its cached main panel of 2018-09", {
+  skip_if_not_installed("png")
+  skip_if_not(dir.exists(real_bundle), "data/redtide_5min is not fetched")
+  source(file.path(portal_root, "config", "products.R"), local = TRUE)
+  p <- make_product(products$redtide, read_bundle(real_bundle, verify = FALSE), root = portal_root)
+  f <- cache_file(p, "main", "201809", portal_root)
+  skip_if_not(file.exists(f), "the main panel of 2018-09 is not pre-rendered")
+  region <- measure_map_region(p)   # measured, not written: the tests leave the real cache alone
+  img <- png::readPNG(f)
+  v <- p$values[, "201809"]
+  set.seed(18)
+  for (i in sample(which(!is.na(v) & v > 1e4), 40)) expect_equal(color_at(img, pixel_of(region, p$cells$lon[i], p$cells$lat[i])), palette_color(p, v[i]), tolerance = 0.02)
+  box <- which(p$cells$water & !p$cells$domain)[1]   # the Atlantic-side box: no data, gray
+  expect_equal(color_at(img, pixel_of(region, p$cells$lon[box], p$cells$lat[box])), unname(grDevices::col2rgb(p$style$map$nodata)[, 1] / 255), tolerance = 0.02)
 })

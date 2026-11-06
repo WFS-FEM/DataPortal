@@ -10,6 +10,7 @@
 #   main/<yrmo>.png  thumb/<yrmo>.png  hist/<yrmo>.png  dist/<yrmo>.png  samples/<yrmo>.png   one per viewer month
 #   thumb/none.png                                                                            the placeholder at the ends
 #   series_<metric>.png  series_geometry.json                                                 once per metric
+#   map_geometry.json                                                                         the plot region of the main map (the hover)
 #   manifest.csv                                                                              kind, yrmo, year, file, bytes, digest
 #   cache_info.json                                                                           the build report
 
@@ -65,36 +66,54 @@ year_digests <- function(product) {
 #' The label of a month for titles: 2018-09.
 month_label <- function(yrmo) paste0(substr(yrmo, 1, 4), "-", substr(yrmo, 5, 6))
 
+#' The margins of the panels in lines (bottom, left, top, right), by kind: the same for every month, so
+#' the main map's plot region can be measured once (measure_map_region).
+PANEL_MAR <- list(main = c(0.6, 0.6, 2.2, 5.0), thumb = c(0.4, 0.4, 1.8, 0.4), hist = c(3.4, 4.6, 2.4, 0.8),
+                  dist = c(3.6, 4.6, 2.4, 0.8), samples = c(0.6, 0.6, 2.0, 0.6), series = c(2.8, 4.4, 2.2, 1.2))
+
 #' Draw one panel of one month on the current device (the same look as the dashboard's panels).
 draw_panel <- function(product, kind, yrmo, ymax = bands_ymax(product)) {
   p <- product; st <- p$style; g <- p$geometry
   row <- p$summary[p$summary$yrmo == yrmo, ]
   if (nrow(row) != 1) stop("No summary row for ", yrmo, call. = FALSE)
+  if (is.null(PANEL_MAR[[kind]])) stop("Unknown panel kind: ", kind, call. = FALSE)
+  par(mar = PANEL_MAR[[kind]])
   switch(kind,
-    main = {
-      par(mar = c(0.6, 0.6, 2.2, 5.0))
-      draw_map(p$values[, yrmo], g, p$palette, st, main = month_name(yrmo), info = map_info_lines(row, st),
-               info_pos = st$map$info$position, info_inset = st$map$info$inset, cbar = TRUE)
-    },
-    thumb = {
-      par(mar = c(0.4, 0.4, 1.8, 0.4))
-      draw_map(p$values[, yrmo], g, p$palette, st, main = month_short(yrmo), cbar = FALSE, cex_main = 0.85 * st$text$cex_main)
-    },
-    hist = {
-      par(mar = c(3.4, 4.6, 2.4, 0.8))
-      draw_bands(row, st, ymax = ymax)
-    },
-    dist = {
-      par(mar = c(3.6, 4.6, 2.4, 0.8))
-      draw_dist(p$values[, yrmo], p$palette, st)
-    },
+    main = draw_map(p$values[, yrmo], g, p$palette, st, main = month_name(yrmo), info = map_info_lines(row, st),
+                    info_pos = st$map$info$position, info_inset = st$map$info$inset, cbar = TRUE),
+    thumb = draw_map(p$values[, yrmo], g, p$palette, st, main = month_short(yrmo), cbar = FALSE, cex_main = 0.85 * st$text$cex_main),
+    hist = draw_bands(row, st, ymax = ymax),
+    dist = draw_dist(p$values[, yrmo], p$palette, st),
     samples = {
-      par(mar = c(0.6, 0.6, 2.0, 0.6))
       pts <- if (is.null(p$samples)) NULL else p$samples[p$samples$yrmo == yrmo, ]
       draw_samples(pts, g, st, main = sprintf("FWC samples, %s", month_name(yrmo)), row = row)
     },
     stop("Unknown panel kind: ", kind, call. = FALSE))
   invisible(NULL)
+}
+
+#' Measure the plot region of the main map as the cache renders it: a device of the main panel's size
+#' with its margins and the empty map frame, nothing drawn; returns the normalized device coordinates
+#' of the plot region (plt), its user limits (usr) and the pixel size. The app's hover (www/hover.js)
+#' turns a pointer position on the image into a longitude and latitude from them.
+measure_map_region <- function(product) {
+  sz <- panel_size(product, "main"); g <- product$geometry
+  tmp <- tempfile("map_region_", fileext = ".png")
+  on.exit(unlink(tmp))
+  region <- NULL
+  render_png(tmp, sz$w, sz$h, sz$res, { par(mar = PANEL_MAR$main); map_frame(g); region <- list(plt = par("plt"), usr = par("usr")) })
+  c(region, list(w = sz$w, h = sz$h))
+}
+
+#' The plot region of the main map from the cache folder (map_geometry.json, written by the pre-render);
+#' measured and written now when the file is missing (a cache built before it existed).
+map_region <- function(product, root = ".") {
+  f <- file.path(cache_dir(product, root), "map_geometry.json")
+  if (file.exists(f)) return(jsonlite::fromJSON(f, simplifyVector = TRUE))
+  region <- measure_map_region(product)
+  dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
+  write_json_lf(region, f)
+  region
 }
 
 #' The device size of a kind from the style: list(w, h, res) in pixels.
@@ -125,7 +144,7 @@ render_placeholders <- function(product, root = ".") {
   dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
   sz <- panel_size(product, "thumb"); st <- product$style
   render_png(f, sz$w, sz$h, sz$res, {
-    par(mar = c(0.4, 0.4, 1.8, 0.4))
+    par(mar = PANEL_MAR$thumb)
     draw_map(NULL, product$geometry, product$palette, st, main = "", placeholder = "none", cbar = FALSE, cex_main = 0.85 * st$text$cex_main)
   })
   c(none = f)
@@ -140,7 +159,7 @@ render_series <- function(product, metric, root = ".") {
   sz <- panel_size(product, "series"); st <- product$style
   geom <- NULL
   render_png(f, sz$w, sz$h, sz$res, {
-    par(mar = c(2.8, 4.4, 2.2, 1.2))
+    par(mar = PANEL_MAR$series)
     geom <- draw_series(product$summary, product$months, st, metric = metric, viewer_months = product$viewer_months, at = NULL)
   })
   c(geom, list(metric = metric, file = basename(f), w = sz$w, h = sz$h, first = product$viewer_months[1], last = product$viewer_months[length(product$viewer_months)]))
@@ -193,6 +212,7 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
     }
     write_json_lf(geoms, file.path(dir, "series_geometry.json"))
   }
+  if ("main" %in% kinds) write_json_lf(measure_map_region(product), file.path(dir, "map_geometry.json"))
   t_fixed <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
   # the months: by year, where the digest changed or a file is missing
   vm <- product$viewer_months
@@ -240,13 +260,15 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
   invisible(info)
 }
 
-#' At app start: the fixed images (the placeholder, the series and its geometry) and the manifest exist,
-#' else they are rendered now (about a second); the month panels are left to scripts/prerender.R or to
-#' the lazy path, so a start never waits for a full prerender. Returns TRUE when something was rendered.
+#' At app start: the fixed images (the placeholder, the series and its geometry, the map region) and the
+#' manifest exist, else they are rendered now (about a second); the month panels are left to
+#' scripts/prerender.R or to the lazy path, so a start never waits for a full prerender. Returns TRUE
+#' when something was rendered.
 ensure_cache <- function(product, root = ".", quiet = TRUE) {
   dir <- cache_dir(product, root)
   need <- c(file.path(dir, "manifest.csv"), file.path(dir, "cache_info.json"),
             if ("thumb" %in% cache_kinds(product)) cache_file(product, "thumb", "none", root),
+            if ("main" %in% cache_kinds(product)) file.path(dir, "map_geometry.json"),
             if (!is.null(product$style$series) && "series" %in% product$panels) file.path(dir, "series_geometry.json"))
   if (all(file.exists(need))) return(FALSE)
   prerender_product(product, root, months = character(0), quiet = quiet)

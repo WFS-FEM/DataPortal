@@ -53,6 +53,10 @@ draw_sample_legend <- function(row, style, cex = style$samples$legend$cex) {
          cex = cex, bg = "white", box.col = "gray60", inset = if (is.null(lg$inset)) 0.01 else lg$inset, x.intersp = 0.6, y.intersp = 0.95)
 }
 
+#' The empty frame every map panel draws in: the extent, the aspect, no axes. measure_map_region
+#' (R/cache.R) opens the same frame to read the plot region the app's hover converts pointer positions with.
+map_frame <- function(g) plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab = "", asp = g$asp, main = "", xaxs = "i", yaxs = "i", axes = FALSE)
+
 #' A map panel: the land (wheat), the no-data water (the Atlantic-side box), the values in the pipeline
 #' palette, optional sample points, the count box, the color bar.
 #' @param v          the cell-order values of the month (NA off the domain), or NULL for a placeholder.
@@ -68,7 +72,7 @@ draw_map <- function(v, geometry, palette, style, main = "", note = NULL, info =
   if (is.null(info_pos)) info_pos <- "left"
   if (is.null(info_inset)) info_inset <- 0.01
   g <- geometry
-  plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab = "", asp = g$asp, main = "", xaxs = "i", yaxs = "i", axes = FALSE)
+  map_frame(g)
   if (nzchar(main)) mtext(main, side = 3, line = if (is.null(note)) 0.6 else 1.5, cex = cex_main, font = 2)
   if (!is.null(note)) mtext(note, side = 3, line = 0.25, cex = style$text$cex_small, adj = 0)
   rect(g$xlim[1], g$ylim[1], g$xlim[2], g$ylim[2], col = style$map$sea, border = NA)

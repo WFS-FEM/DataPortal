@@ -19,3 +19,16 @@ map_geometry <- function(grid, cells, style) {
        land_z = to_z(ifelse(!cells$water, 1, NA), ncols, nrows),
        nodata_z = to_z(ifelse(cells$water & !cells$domain, 1, NA), ncols, nrows))
 }
+
+#' The cell under a point, in the bundle's cell order (row-major from the northwest corner); NA outside
+#' the extent. The cell width and height come from the extent and the shape (the fixture's toy grid is
+#' not square). The same arithmetic as the hover's (www/hover.js), kept here for the tests.
+#' @param grid meta$grid of the bundle (ncols, nrows, extent).
+cell_at <- function(lon, lat, grid) {
+  ext <- as.numeric(grid$extent)
+  col <- floor((lon - ext[1]) / ((ext[2] - ext[1]) / grid$ncols)) + 1
+  row_s <- floor((lat - ext[3]) / ((ext[4] - ext[3]) / grid$nrows)) + 1   # counted from the south
+  cell <- (grid$nrows - row_s) * grid$ncols + col
+  cell[lon < ext[1] | lon >= ext[2] | lat < ext[3] | lat >= ext[4]] <- NA
+  cell
+}
