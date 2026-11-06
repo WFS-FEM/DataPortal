@@ -1,0 +1,25 @@
+Package: WFSPortal
+Title: WFS Portal, the interactive viewer and data portal of the West Florida Shelf red tide maps and, later, the Ecospace outputs
+Version: 0.1.0
+Authors@R: c(
+    person("Holden", "Harris", role = c("aut", "cre")),
+    person("David", "Chagaris", role = "aut"))
+Description: A Shiny application that shows the monthly red tide maps of the
+    WFS-FEM/RedTideMaps pipeline month by month with their summary metrics,
+    exports figures, and serves the maps and tables as data. It reads data
+    bundles fetched from the producing repositories at pinned commits
+    (data/<bundle_id>/) and is built so that Ecospace species and fleet
+    layers can be added as further products on the same grid. Not an R
+    package: this file documents the dependencies for installers and hosts.
+License: MIT + file LICENSE
+Depends: R (>= 4.2)
+Imports:
+    shiny (>= 1.8),
+    bslib,
+    jsonlite
+Suggests:
+    ragg,
+    testthat (>= 3.0),
+    png,
+    rsconnect
+Encoding: UTF-8

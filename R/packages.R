@@ -1,0 +1,13 @@
+# The packages the application needs, checked up front (the pattern of RedTideMaps' rt_check_packages()).
+# Runtime: shiny (which brings bslib, htmltools and jsonlite as its own imports; the three are called
+# directly here, so they are named). Build and tests: ragg (optional, faster PNGs), testthat, png.
+# Deployment: rsconnect, only if a host needs it.
+check_packages <- function(pkgs = c("shiny", "bslib", "jsonlite"), optional = c("ragg", "testthat", "png", "rsconnect")) {
+  missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing))
+    stop("Missing package(s): ", paste(missing, collapse = ", "),
+         "\nInstall with: install.packages(c(", paste0("\"", missing, "\"", collapse = ", "), "))", call. = FALSE)
+  absent <- optional[!vapply(optional, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(absent)) message("Optional package(s) not installed: ", paste(absent, collapse = ", "))
+  invisible(list(required = pkgs, optional_absent = absent))
+}

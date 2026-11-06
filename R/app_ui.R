@@ -1,0 +1,43 @@
+# The page: a navbar with the site title, the month control in a sidebar on the left (shared by every
+# product), one panel per enabled product (no product tabs when there is one) and a footer that names
+# the data behind the maps. The panels are images from the pre-render cache and a few text outputs;
+# the layout is CSS grid (www/portal.css), not cards, so the maps carry no frames.
+
+#' The months the month control offers: the ascending union of the products' viewer months.
+union_months <- function(products) sort(unique(unlist(lapply(products, function(p) p$viewer_months), use.names = FALSE)))
+
+app_ui <- function(site, products) {
+  months <- union_months(products)
+  one <- length(products) == 1
+  panels <- c(lapply(products, function(p) bslib::nav_panel(title = if (one) "Maps" else p$short, value = p$id, mod_product_ui(p$id, p, site$layout))),
+              list(bslib::nav_panel(title = "About", value = "about", about_ui(site, products))))
+  args <- c(list(title = site$title, id = "nav", fillable = FALSE,
+                 sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL, mod_month_ui("month", months, site),
+                                          lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p))),
+                 header = htmltools::tags$head(
+                   htmltools::tags$link(rel = "stylesheet", href = "portal.css"),
+                   htmltools::tags$script(src = "panels.js"),
+                   htmltools::tags$script(src = "keys.js"),
+                   htmltools::tags$script(src = "series.js"),
+                   htmltools::tags$script(src = "hover.js"),
+                   htmltools::tags$script(src = "preload.js")),
+                 footer = footer_ui(products)),
+            unname(panels))
+  do.call(bslib::page_navbar, args)
+}
+
+#' The footer line of a product: the data commit, the build date, the sample end date, the schema and the render key.
+footer_ui <- function(products) {
+  lines <- lapply(products, function(p) {
+    s <- p$source
+    sha <- if (is.null(s$fetched_commit)) "local copy" else substr(s$fetched_commit, 1, 7)
+    link <- if (is.null(s$fetched_commit)) sha else htmltools::tags$a(href = sprintf("https://github.com/%s/tree/%s/%s", p$origin$repo, s$fetched_commit, p$origin$path), sha, target = "_blank")
+    htmltools::div(class = "footer-line",
+      sprintf("%s. Data: %s @ ", p$name, p$bundle_id), link,
+      if (!is.null(s$fetched_at)) sprintf(" (fetched %s)", substr(s$fetched_at, 1, 10)) else "",
+      if (!is.null(s$built_at)) sprintf(" . maps built %s", substr(s$built_at, 1, 10)) else "",
+      if (!is.null(s$samples_to)) sprintf(" . FWC samples through %s", s$samples_to) else "",
+      sprintf(" . schema %s . render %s", s$schema_version, p$key))
+  })
+  htmltools::div(class = "portal-footer", unname(lines))
+}

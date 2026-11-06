@@ -1,0 +1,104 @@
+/* The portal's layout: the month control in the sidebar, the panels in a CSS grid that follows the
+   approved dashboard (the map with the key information and the thumbnails to its right; the class
+   histogram, the value histogram and the samples across the middle; the series across the bottom).
+   The grid takes the window's height and the dashboard's proportions (12 x 13.5), so every panel shows
+   on one screen; the images fit their cells. The images carry their own titles and legends; nothing
+   here draws a frame. */
+
+/* the month control */
+.month-label { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0 0 .4rem 0; }
+.month-buttons { display: flex; gap: .25rem; margin: .4rem 0 .9rem 0; }
+.month-buttons .btn { flex: 1 1 0; min-width: 0; padding: .3rem .15rem; line-height: 1.1; font-size: .9rem; }
+.month-buttons .btn-caption { display: block; font-size: .7rem; margin-top: .15rem; white-space: nowrap; }
+.month-help { font-size: .85rem; color: #666; margin-top: .5rem; }
+/* the slider's own numbers are month indexes; the month name above the slider says where we are */
+.irs--shiny .irs-min, .irs--shiny .irs-max, .irs--shiny .irs-single { display: none; }
+/* Shiny's animate button stays in the page (the play button and Space press it) but off screen */
+.slider-animate-container { position: absolute; left: -9999px; top: 0; }
+.slider-years { position: relative; height: 1.1rem; margin: 0 11px .2rem 11px; font-size: .72rem; color: #555; }
+.slider-year { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.slider-year::before { content: ""; position: absolute; left: 50%; top: -.35rem; width: 1px; height: .3rem; background: #999; }
+
+/* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
+   than the page; the arrangement of the approved PNGs */
+.dash {
+  display: grid;
+  grid-template-columns: 4fr 3fr 1fr 1.5fr 2.5fr;
+  grid-template-rows: 6.6fr 4.2fr 2.7fr;
+  gap: 8px;
+  height: calc(100vh - 150px);
+  min-height: 560px;
+  aspect-ratio: 12 / 13.5;
+  max-width: 100%;
+}
+.dash > div { min-width: 0; min-height: 0; }
+.dash-map { grid-column: 1 / 3; grid-row: 1; }
+.dash-side { grid-column: 3 / 6; grid-row: 1; display: flex; flex-direction: column; gap: 8px; }
+.dash-hist { grid-column: 1; grid-row: 2; }
+.dash-dist { grid-column: 2 / 4; grid-row: 2; }
+.dash-samples { grid-column: 4 / 6; grid-row: 2; }
+.dash-series { grid-column: 1 / 6; grid-row: 3; }
+
+/* the dashboard, landscape: fills a wide screen; the map with the series under it on the left (three
+   fifths), the key information, the two histograms, the samples and the thumbnails on the right */
+.dash.landscape {
+  grid-template-columns: 3fr 1fr 1fr;
+  grid-template-rows: auto 1fr 1fr 0.8fr;
+  aspect-ratio: auto;
+  width: 100%;
+}
+.dash.landscape .dash-map { grid-column: 1; grid-row: 1 / 4; }
+.dash.landscape .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
+.dash.landscape .dash-info { grid-column: 2 / 4; grid-row: 1; }
+.dash.landscape .dash-thumbs { grid-column: 3; grid-row: 3; }
+.dash.landscape .dash-hist { grid-column: 2; grid-row: 2; }
+.dash.landscape .dash-dist { grid-column: 3; grid-row: 2; }
+.dash.landscape .dash-samples { grid-column: 2; grid-row: 3; }
+.dash.landscape .dash-series { grid-column: 1; grid-row: 4; }
+.dash.landscape .dash-thumbs, .dash.landscape .dash-info { min-width: 0; min-height: 0; }
+@media (min-aspect-ratio: 5/4) {
+  .dash.auto { grid-template-columns: 3fr 1fr 1fr; grid-template-rows: auto 1fr 1fr 0.8fr; aspect-ratio: auto; width: 100%; }
+  .dash.auto .dash-map { grid-column: 1; grid-row: 1 / 4; }
+  .dash.auto .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
+  .dash.auto .dash-info { grid-column: 2 / 4; grid-row: 1; }
+  .dash.auto .dash-thumbs { grid-column: 3; grid-row: 3; }
+  .dash.auto .dash-hist { grid-column: 2; grid-row: 2; }
+  .dash.auto .dash-dist { grid-column: 3; grid-row: 2; }
+  .dash.auto .dash-samples { grid-column: 2; grid-row: 3; }
+  .dash.auto .dash-series { grid-column: 1; grid-row: 4; }
+  .dash.auto .dash-thumbs, .dash.auto .dash-info { min-width: 0; min-height: 0; }
+}
+
+.panel-img { width: 100%; height: 100%; object-fit: contain; object-position: top center; display: block; }
+/* the panels are swapped in place; no output fades while the server works */
+.dash .recalculating { opacity: 1; }
+
+/* shiny 1.12 makes a uiOutput wrapper with children display: contents (a pass-through); every wrapper
+   styled here sets its own display so that its border, size and grid placement hold */
+.dash-info { display: block; flex: 0 0 auto; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.8rem, 1.45vh, 1.05rem); line-height: 1.3; overflow: hidden; }
+.info-line { margin: 0; }
+.info-key { font-weight: 700; }
+
+.dash-thumbs { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.thumb-grid { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.thumb { display: flex; flex-direction: column; min-height: 0; cursor: pointer; text-align: center; }
+.thumb-none { cursor: default; }
+.thumb:hover .thumb-img { outline: 2px solid #888; }
+.thumb-none:hover .thumb-img { outline: none; }
+.thumb-caption { flex: 0 0 auto; font-weight: 700; font-size: clamp(.8rem, 1.4vh, 1.05rem); line-height: 1.2; }
+.thumb-img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: top center; }
+
+/* the series: the image at its own aspect, the month line at a percentage of the image's width */
+.series-wrap { position: relative; display: inline-block; height: 100%; max-width: 100%; cursor: pointer; user-select: none; }
+.series-img { height: 100%; width: auto; max-width: 100%; display: block; -webkit-user-drag: none; }
+.month-line { position: absolute; width: 2px; margin-left: -1px; background: red; pointer-events: none; }
+
+/* the hover tips (www/hover.js): one element that follows the pointer over the map and the series */
+.portal-tip { position: fixed; z-index: 2000; pointer-events: none; background: rgba(255, 255, 255, .96); border: 1px solid #888; border-radius: 3px;
+              padding: .15rem .45rem; font-size: .9rem; line-height: 1.3; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.panel-main { cursor: crosshair; }
+
+.about { max-width: 60rem; font-size: 1.05rem; line-height: 1.5; }
+.about-note { color: #555; }
+.portal-footer { font-size: .8rem; color: #555; padding: .4rem 1rem; border-top: 1px solid #ddd; }
+.footer-line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
