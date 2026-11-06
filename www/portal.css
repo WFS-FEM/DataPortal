@@ -1,0 +1,42 @@
+/* The portal's layout: the month control in the sidebar, the panels in a CSS grid that follows the
+   approved dashboard (the map with the key information and the thumbnails to its right; the class
+   histogram, the value histogram and the samples across the middle; the series across the bottom).
+   The images carry their own titles and legends; nothing here draws a frame. */
+.month-label { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0 0 .4rem 0; }
+.month-buttons { display: flex; gap: .3rem; margin: .2rem 0 .8rem 0; }
+.month-buttons .btn { flex: 1 1 0; min-width: 0; padding: .375rem .25rem; }
+/* the slider's own numbers are month indexes; the month name above the slider says where we are */
+.irs--shiny .irs-min, .irs--shiny .irs-max, .irs--shiny .irs-single { display: none; }
+.month-help { font-size: .85rem; color: #666; margin-top: .5rem; }
+.slider-animate-container { text-align: left; margin-top: .2rem; }
+.slider-animate-button { font-size: 1.3rem; }
+
+.dash { display: flex; flex-direction: column; gap: 14px; max-width: 1500px; }
+.dash-top { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; align-items: start; }
+.dash-side { display: flex; flex-direction: column; gap: 12px; }
+.dash-info { border: 1px solid #999; padding: .5rem .8rem; font-size: 1.05rem; line-height: 1.35; min-height: 8rem; }
+.info-line { margin: 0; }
+.info-key { font-weight: 700; }
+.dash-middle { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: start; }
+.dash-series { position: relative; }
+.series-wrap { position: relative; }
+.series-img { width: 100%; height: auto; display: block; }
+.month-line { position: absolute; width: 2px; margin-left: -1px; background: red; pointer-events: none; }
+.series-note { font-size: .85rem; color: #555; text-align: right; }
+
+.panel { display: block; }
+.panel-img { width: 100%; height: auto; display: block; }
+.panel-missing { display: flex; align-items: center; justify-content: center; min-height: 12rem; color: #666; }
+
+.thumb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.thumb { cursor: pointer; text-align: center; }
+.thumb-none { cursor: default; }
+.thumb:hover .thumb-img { outline: 2px solid #888; }
+.thumb-none:hover .thumb-img { outline: none; }
+.thumb-caption { font-weight: 700; font-size: 1.05rem; margin-bottom: 2px; }
+.thumb-img { width: 100%; height: auto; display: block; }
+
+.about { max-width: 60rem; font-size: 1.05rem; line-height: 1.5; }
+.about-note { color: #555; }
+.portal-footer { font-size: .85rem; color: #555; padding: .6rem 1rem; border-top: 1px solid #ddd; }
+.footer-line { margin: 0; }

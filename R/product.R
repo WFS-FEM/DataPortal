@@ -71,6 +71,7 @@ make_product <- function(def, bundle, root = ".") {
             style = style, panels = def$panels, units = lay$layer$units, total_column = lay$layer$total_column,
             info = info_fn, geometry = geometry, palette = palette, key = key,
             cache = file.path("cache", def$bundle, key),
+            origin = def$source[c("repo", "path", "branch")],
             source = list(bundle_id = bundle$id, schema_version = bundle$meta$schema_version,
                           ascii_commit = bundle$meta$source$ascii_commit, built_at = bundle$meta$build$built_at,
                           samples_to = if (is.null(bundle$meta$samples)) NULL else bundle$meta$samples$date_to,
