@@ -14,7 +14,7 @@ The conventions of the RedTideMaps docs folders apply here: one folder per issue
 | P4 | the pre-render cache | the timing and size report; sampled PNGs; a second run rendering nothing | 867095a feat, 57f0369 test |
 | P5 | the app: the month control, the map, the thumbnails | Holden's local run (the first found the page empty, see the checklist) | d91d35f feat |
 | P6 | the remaining panels, the About page, the module tests | the full layout; the checklist | accfa62 feat, 3b02f02 test; then 991da8d feat (one screen, the year steps and the play button, the series as a slider) |
-| P7 | the presets, the README, the update script, an rsconnect manifest dry run (no deploy) | both titles; the manifest resolves; the checklist | (this step) |
+| P7 | the presets, the README, the update script, an rsconnect manifest dry run (no deploy) | both titles; the manifest resolves; the checklist | 6aba2f7 feat (the burst bug of Holden's review), bd7e05e feat (update.R), 9decc29 docs, 4d7ae0a config |
 
 ## Files
 
