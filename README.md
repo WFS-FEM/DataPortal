@@ -21,7 +21,7 @@ On Windows without `Rscript` on the PATH, use the full path, for example `"C:/Pr
 
 One screen, no scrolling: the month's map with its count box and color bar; the key information (clipping method, nearshore hull fill, maximum cell, the areas above 10k, 100k and 1M cells/L, the month's exposure rank in the record); the four neighboring months as thumbnails (a click jumps to one); the grid cells by class and by value; the FWC samples of the month with one legend; the record series of the chosen metric with the month marked. A tall window gets the arrangement of the approved dashboards, a wide screen a landscape one (the preset's `layout`).
 
-The month control sits in the sidebar: the slider over the months with data (placeholder months after the last FWC sample date are not offered), year marks every five years, a year back, a month back, play and pause, a month forward, a year forward, the play speed, a jump to a year. Keys: the left and right arrows step a month, the down and up arrows a year, Home and End jump to the ends, Space plays and pauses. The series plot is a slider too: press or drag on it to pick a month.
+The month control sits in the sidebar: the slider over the months with data (placeholder months after the last FWC sample date are not offered), year marks every five years, a year back, a month back, play and pause, a month forward, a year forward, the play speed, a jump to a year. Keys: the left and right arrows step a month, the down and up arrows a year, Home and End jump to the ends, Space plays and pauses. The series plot is a slider too: press or drag on it to pick a month. Hover over the map to read the cell under the pointer ("Red tide: 584,321 cells/L"; "Land / NA" on land and in the Atlantic-side box) and over the series to read the month and its value ("2005-08 | 86,800,000 cells/L").
 
 Every panel is a pre-rendered PNG served from `cache/`; no R graphics run while you step or play. The browser preloads the months around the one shown. The footer and the About panel name the bundle commit, the build date, the FWC sample end date, the schema and the render key.
 
@@ -59,7 +59,8 @@ R/                        the fetch, the bundle reader, the product contract, th
 scripts/                  check_packages.R, fetch_bundle.R, prerender.R, render_dashboard.R, update.R
 data/<bundle_id>/         the fetched bundles (tracked) with FETCH.json
 cache/                    the pre-rendered PNGs (gitignored)
-www/                      portal.css, keys.js (the keyboard and the play button), series.js (the series as a slider), preload.js
+www/                      portal.css, panels.js (the image swaps), keys.js (the keyboard and the play button), series.js (the series as a slider),
+                          hover.js (the tips on the map and the series), preload.js
 tests/testthat/           the tests and the fixture bundle
 docs/issue<N>_<slug>/     one folder per issue: the plan, the figures approved at the checkpoints, the checklist
 ```
@@ -70,7 +71,7 @@ A product is a bundle on the schema (one grid, one or more layers, a per-month s
 
 ## Tests
 
-`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the Shiny modules on a fixture bundle (265 assertions in November 2026), plus the manual checklist of `docs/issue1_part1-visualization/checklist.md` for the app in a browser.
+`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the map region of the hover, and the Shiny modules on a fixture bundle (387 assertions in November 2026), plus the manual checklist of `docs/issue1_part1-visualization/checklist.md` for the app in a browser.
 
 ## Data sources and attribution
 
