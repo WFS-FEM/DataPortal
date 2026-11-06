@@ -2,7 +2,7 @@
 # slot as caption ("2 mo. prior" ... "2 mo. forward") and the month as the image's tooltip; the
 # placeholder thumbnail beyond the ends of the product's months. A click asks the month control to
 # jump to that month (the shared `jump` value).
-mod_thumbs_ui <- function(id) shiny::uiOutput(shiny::NS(id, "grid"))
+mod_thumbs_ui <- function(id) shiny::uiOutput(shiny::NS(id, "grid"), class = "dash-thumbs")
 
 #' @param jump a reactiveVal the month control observes, or NULL.
 #' @param root the folder the cache lives under.

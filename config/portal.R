@@ -4,5 +4,6 @@ site <- list(
   products         = c("redtide"),         # the Ecospace products join this vector when their bundles exist
   play_interval_ms = 200,
   speeds_ms        = c(500, 200, 100),
-  preload_all      = FALSE
+  preload_all      = FALSE,
+  layout           = "auto"
 )

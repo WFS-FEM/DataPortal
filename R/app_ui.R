@@ -9,7 +9,7 @@ union_months <- function(products) sort(unique(unlist(lapply(products, function(
 app_ui <- function(site, products) {
   months <- union_months(products)
   one <- length(products) == 1
-  panels <- c(lapply(products, function(p) bslib::nav_panel(title = if (one) "Maps" else p$short, value = p$id, mod_product_ui(p$id, p))),
+  panels <- c(lapply(products, function(p) bslib::nav_panel(title = if (one) "Maps" else p$short, value = p$id, mod_product_ui(p$id, p, site$layout))),
               list(bslib::nav_panel(title = "About", value = "about", about_ui(site, products))))
   args <- c(list(title = site$title, id = "nav", fillable = FALSE,
                  sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL, mod_month_ui("month", months, site),
@@ -17,6 +17,7 @@ app_ui <- function(site, products) {
                  header = htmltools::tags$head(
                    htmltools::tags$link(rel = "stylesheet", href = "portal.css"),
                    htmltools::tags$script(src = "keys.js"),
+                   htmltools::tags$script(src = "series.js"),
                    htmltools::tags$script(src = "preload.js")),
                  footer = footer_ui(products)),
             unname(panels))

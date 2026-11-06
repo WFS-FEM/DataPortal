@@ -1,21 +1,25 @@
-# One product's panels, composed from product$panels in the dashboard's arrangement: the map with the
-# key information and the thumbnails to its right, the class histogram, the value histogram and the
-# samples across the middle, the series across the bottom. Every panel follows month$yrmo(). After
-# every month change the browser is told which images to preload (the next 24 and the previous 6
-# months of every kind); with site$preload_all the whole record is queued once.
-mod_product_ui <- function(id, product) {
+# One product's panels, composed from product$panels in the dashboard's arrangement and sized to the
+# window's height so that everything shows on one screen (www/portal.css: a CSS grid in the
+# dashboard's proportions): the map with the key information and the thumbnails to its right, the
+# class histogram, the value histogram and the samples across the middle, the series across the
+# bottom. Every panel follows month$yrmo(). After every month change the browser is told which images
+# to preload (the next 24 and the previous 6 months of every kind); with site$preload_all the whole
+# record is queued once.
+#' @param layout "auto" (the dashboard's portrait arrangement on tall windows, a landscape one that fills a
+#'        wide screen otherwise), "portrait" or "landscape" (site$layout).
+mod_product_ui <- function(id, product, layout = "auto") {
   ns <- shiny::NS(id)
   has <- function(panel) panel %in% product$panels
-  middle <- c(if (has("bands")) "bands", if (has("dist")) "dist", if (has("samples")) "samples")
-  htmltools::div(class = "dash",
-    htmltools::div(class = "dash-top",
-      htmltools::div(class = "dash-map", if (has("map")) mod_map_ui(ns("map"))),
-      htmltools::div(class = "dash-side",
-        if (has("info")) mod_info_ui(ns("info")),
-        if (has("thumbs")) mod_thumbs_ui(ns("thumbs")))),
-    if (length(middle)) htmltools::div(class = "dash-middle", style = sprintf("grid-template-columns: repeat(%d, 1fr);", length(middle)),
-                                       lapply(middle, function(k) mod_image_ui(ns(k)))),
-    if (has("series")) htmltools::div(class = "dash-series", mod_series_ui(ns("series"))))
+  if (is.null(layout) || !(layout %in% c("auto", "portrait", "landscape"))) layout <- "auto"
+  htmltools::div(class = paste("dash", layout),
+    htmltools::div(class = "dash-map", if (has("map")) mod_map_ui(ns("map"))),
+    htmltools::div(class = "dash-side",
+      if (has("info")) mod_info_ui(ns("info")),
+      if (has("thumbs")) mod_thumbs_ui(ns("thumbs"))),
+    htmltools::div(class = "dash-hist", if (has("bands")) mod_image_ui(ns("bands"))),
+    htmltools::div(class = "dash-dist", if (has("dist")) mod_image_ui(ns("dist"))),
+    htmltools::div(class = "dash-samples", if (has("samples")) mod_image_ui(ns("samples"))),
+    htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
 }
 
 #' The product's controls for the sidebar (the series metric).
@@ -33,7 +37,7 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     if (has("bands")) mod_image_server("bands", product, month, "hist", root)
     if (has("dist")) mod_image_server("dist", product, month, "dist", root)
     if (has("samples")) mod_image_server("samples", product, month, "samples", root)
-    if (has("series")) mod_series_server("series", product, month, root)
+    if (has("series")) mod_series_server("series", product, month, root, jump)
     # the preload window around the month shown
     vm <- product$viewer_months; n <- length(vm); kinds <- cache_kinds(product)
     shiny::observeEvent(month$yrmo(), {
