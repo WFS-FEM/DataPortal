@@ -15,3 +15,6 @@ config/local.R
 # The pre-rendered PNG cache (rebuilt by scripts/prerender.R) and deploy records
 cache/
 rsconnect/
+
+# The rsconnect manifest of the dry run (regenerate with rsconnect::writeManifest(); tracked only when a host deploys from git)
+manifest.json
