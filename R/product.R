@@ -12,15 +12,18 @@
 #'                 value histogram), "samples", "thumbs", "info".
 #' @param style_file the JSON file of display settings laid over the bundle's style.json.
 #' @param info     the name of the function that writes the key-information lines of a month (R/summary.R).
-product_def <- function(id, name, short = name, bundle, layer, source, panels, style_file, info) {
+#' @param notes    a notes folder (R/notes_read.R; relative to the portal root) for the "notes" panel, or NULL.
+product_def <- function(id, name, short = name, bundle, layer, source, panels, style_file, info, notes = NULL) {
   chr1 <- function(x, what) if (!is.character(x) || length(x) != 1 || !nzchar(x)) stop("product_def: ", what, " must be one non-empty string", call. = FALSE)
   chr1(id, "id"); chr1(name, "name"); chr1(short, "short"); chr1(bundle, "bundle"); chr1(layer, "layer"); chr1(style_file, "style_file"); chr1(info, "info")
+  if (!is.null(notes)) chr1(notes, "notes")
   if (!grepl("^[a-z][a-z0-9_]*$", id)) stop("product_def: id must be lowercase letters, digits and underscores: ", id, call. = FALSE)
   for (k in c("repo", "path", "branch")) chr1(source[[k]], paste0("source$", k))
-  known <- c("map", "series", "bands", "dist", "samples", "thumbs", "info")
+  known <- c("map", "series", "bands", "dist", "samples", "thumbs", "info", "notes")
   if (!is.character(panels) || !all(panels %in% known)) stop("product_def: panels must be among ", paste(known, collapse = ", "), call. = FALSE)
+  if ("notes" %in% panels && is.null(notes)) stop("product_def: the notes panel needs a notes folder (notes = ...)", call. = FALSE)
   structure(list(id = id, name = name, short = short, bundle = bundle, layer = layer, source = source[c("repo", "path", "branch")],
-                 panels = panels, style_file = style_file, info = info), class = "product_def")
+                 panels = panels, style_file = style_file, info = info, notes = notes), class = "product_def")
 }
 
 #' The product definition whose bundle is bundle_id, from the registry (config/products.R).
@@ -64,6 +67,12 @@ make_product <- function(def, bundle, root = ".") {
   key <- style_hash(style)
   info_fn <- get0(def$info, mode = "function")
   if (is.null(info_fn)) stop("The info function \"", def$info, "\" of product ", def$id, " is not defined", call. = FALSE)
+  notes <- NULL
+  if (!is.null(def$notes) && "notes" %in% def$panels) {
+    nd <- file.path(root, def$notes)
+    if (!dir.exists(nd)) stop("The notes folder of product ", def$id, " is missing: ", nd, " (build it, or drop \"notes\" from its panels)", call. = FALSE)
+    notes <- read_notes(nd)
+  }
   p <- list(id = def$id, name = def$name, short = def$short, bundle_id = def$bundle, layer = def$layer,
             grid = bundle$grid, cells = bundle$cells, months = bundle$months, viewer_months = viewer_months_of(bundle$months),
             values = lay$values, summary = lay$summary, n_rows = lay$n_rows,
@@ -72,12 +81,18 @@ make_product <- function(def, bundle, root = ".") {
             info = info_fn, geometry = geometry, palette = palette, key = key,
             cache = file.path("cache", def$bundle, key),
             origin = def$source[c("repo", "path", "branch")],
+            notes = notes,
             source = list(bundle_id = bundle$id, schema_version = bundle$meta$schema_version,
                           ascii_commit = bundle$meta$source$ascii_commit, built_at = bundle$meta$build$built_at,
                           samples_to = if (is.null(bundle$meta$samples)) NULL else bundle$meta$samples$date_to,
                           fetched_commit = if (is.null(bundle$fetched)) NULL else bundle$fetched$commit,
-                          fetched_at = if (is.null(bundle$fetched)) NULL else bundle$fetched$fetched_at))
+                          fetched_at = if (is.null(bundle$fetched)) NULL else bundle$fetched$fetched_at,
+                          notes_id = if (is.null(notes)) NULL else notes$meta$notes_id,
+                          notes_version = if (is.null(notes)) NULL else notes$meta$version,
+                          notes_built_at = if (is.null(notes)) NULL else notes$meta$built_at,
+                          notes_last = if (is.null(notes)) NULL else notes$meta$months$last))
   if (!("samples" %in% def$panels) || is.null(p$samples)) p$panels <- setdiff(p$panels, "samples")
+  if (is.null(p$notes)) p$panels <- setdiff(p$panels, "notes")
   if (is.null(p$style$bands)) p$panels <- setdiff(p$panels, "bands")
   validate_product(p)
   p
