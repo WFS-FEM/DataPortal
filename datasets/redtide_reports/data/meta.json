@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "notes_id": "redtide_reports",
   "title": "Florida red tide status reports: a monthly record from FWC and NOAA bulletins",
-  "title_short": "FWC red tide reports",
+  "title_short": "Red tide reports",
   "version": "0.9.0",
-  "built_at": "2026-11-08T04:27:58Z",
+  "built_at": "2026-11-08T04:29:09Z",
   "months": {
     "first": "198501",
     "last": "202610",
