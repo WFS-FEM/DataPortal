@@ -1,0 +1,69 @@
+Conditions: Harmful algal blooms have been identified in patches in
+Levy, southern Pinellas, Sarasota and southern Collier counties. A sec-
+ond bloom has been identified in patches along the Florida panhandle
+and Alabama from Franklin County to Mobile County. None to very
+low impacts are expected in Franklin, Levy, Sarasota and Collier Coun-
+ties through Monday. Low to moderate impacts are possible in Bay
+County on Friday and Saturday followed by very low impacts on Sun-
+day and Monday. Dead fish have been reported in Okaloosa County,
+Bay, and Hernando counties over the past few days. Dead fish smell,
+while unpleasant, doesn’t produce the same respiratory irritation as
+harmful algal blooms.
+Analysis: The bloom continues to weaken along southwest Florida
+coastline. Strong, consistent northeasterlies may have caused bloom
+transport offshore. Upwelling favorable conditions favor intensifica-
+tion of K. brevis. An elevated chlorophyll band (8- 50 µ g/l) is located
+approximately 10 miles offshore and parallel to coastline, from Sara-
+sota Bay (27°18’, 82°48’) to Captiva Island (26°32’,82°25’). Hot spots
+are offshore of Venice (˜43 µ g/l; 27°8’, 82°41’) and Boca Grande (˜30
+g/l; 26°36’, 82°25’). Recommend sampling offshore. Some resus- Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+pension due to Hurricane Wilma remains. Wind transport model indi- pling data from October 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low
+cates possible bloom expansion of 7 km north-westward since last bul- b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+letin. Northeasterlies and easterlies will continue offshore and northern black "X" (not present).
+transport and will minimize coastal impacts. Upwelling favorable con-
+ditions persist.
+Chlorophyll remains elevated near Marco Island (˜10 µ g/L). This is
+likely due to an ongoing diatom bloom.
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+3 November 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 31, 2005
+
+˜Fenstermacher, Bronder
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 27 Nov 01 Nov 05
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Northeasterlies to easterlies through Sunday (10-15 knots; 5-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for November 4, 2005 12Z with cell concentration sam-
+pling data from October 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

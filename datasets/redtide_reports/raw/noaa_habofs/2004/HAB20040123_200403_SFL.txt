@@ -1,0 +1,48 @@
+Analysis
+SW Florida:
+Imagery indicates that the K. brevis bloom now extends south of Venice
+to 82d26’W 26d54’N (green flag in imagery). Southward movement
+was probable, due to 4 day period of northerly winds. Medium levels
+of K. brevis are still being reported just south of Tampa Bay. Chloro-
+phyll remains above ug/L. Northerly winds through Saturday will
+favor southward transport.
+-Tomlinson
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+23 January 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: January 13, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from January 15, 2004 shown as red squares (high), red triangles (medium), red diamonds (low
+b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Dec 11 Dec 16 Dec 21 Dec 26 Dec 31 Jan 05 Jan 10 Jan 15 Jan 20
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Northerly winds are expected to continue through Saturday night.
+
+Wind conditions from Venice Pier
+
+
+-2-

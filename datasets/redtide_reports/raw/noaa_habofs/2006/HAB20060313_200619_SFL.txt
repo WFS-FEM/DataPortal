@@ -1,0 +1,75 @@
+Conditions Report
+No impacts are expected in any Florida Counties this week. Due to cur-
+rent harmful algal bloom inactivity, bulletins are issued each Monday,
+until conditions warrant continuance of twice weekly bulletins.
+Analysis
+K. brevis was not present in any samples along the coast of Western
+Florida last week. Recent samples verified that patches of elevated
+chlorophyll at Boca Grande and Marco Island were due to nonharmful
+algae (FWRI). Discolored water is possible.
+Chlorophyll levels remain elevated throughout much of the Lower
+Ke ys. No recent sampling is available. Samples from 3/1 (MML) indi-
+cated that K. brevis was not present on either gulf or oceanside of the
+Ke ys from Cudjoe Key to northeast of Marquesas Keys. Imagery from
+March 11 reveals the highest concentration of chlorophyll just west of
+Ke West at 24°22.6’N 81°59.9’W. Sampling is recommended. Discol-
+ored water is possible from Key West to Marquesas Keys and along the
+oceanside Lower Keys.
+Stolz, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+13 March 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: March 6, 2006
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data from March 3- 8
+shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow cir-
+cles (very low a), green circles (present), and black "X" (not present).
+)
+-1
+Wind conditions from Vaca Key, FL
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 24 Mar 01 Mar 06 Mar 11 Mar 16
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: Southwesterly to southerly winds today around 5-10 knots (3-5 m/s)
+becoming northwesterly Tuesday afternoon and northerly Tuesday evening at 10-15
+knots (5-8 m/s). Northeasterly winds Wednes- day, shifting to the southeast by Thursday.
+Westerly winds Friday at 5-10 knots (3-5 m/s)
+Ke ys: Southeasterly winds today and tomorrow at 10-15 knots (5-8 m/s), shifting to the
+northeast by Wednesday. East to southeasterly winds Thursday, and southeast to
+southerly winds Friday.
+
+
+Satellite chlorophyll image and forecast winds for March 14, 2006 06Z with cell concentration sampling data from March 3- 8 shown as red
+squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green
+circles (present), and black "X" (not present).
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+Wind conditions from Egmont Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Feb 24 Mar 01 Mar 06 Mar 11 Mar 16
+
+-3-

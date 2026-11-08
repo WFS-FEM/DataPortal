@@ -1,0 +1,136 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data tributing, in part, to the respiratory irritation in northern Collier County.
+from January 11 to 19 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b),
+purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to Elevated chlorophyll levels (5-9 µ g/L) continue to be visible in recent MODIS imagery
+the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: Southwest Florida
+21 January 2010
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: January 19, 2010
+
+Conditions Report
+A harmful algal bloom has been identified in patches in northern to central Collier
+County and offshore in the gulfside region of the Lower Florida Keys. Reports of respira-
+tory irritation have been received alongshore northern Collier County this week. Patchy
+low impacts are possible today through Saturday and patchy very low impacts are possi-
+ble on Sunday in northern to central Collier County. Also, harmful algae was last identi-
+fied in patches in the Pine Island Sound region on January 11. Patchy very low impacts
+are possible in the Pine Island Sound region today through Sunday. No additional respira-
+tory irritation impacts due to Florida Red Tide are expected at the coast in the Florida
+Ke ys region or elsewhere alongshore southwest Florida today through Sunday, January
+24.
+Dead fish have been reported in several counties alongshore southwest Florida due to
+abnormally cold water temperatures. Dead fish smell, while unpleasant, does not produce
+the same respiratory irritation as the Florida Red Tide caused by Karenia brevis.
+Analysis
+Patchy harmful algal blooms have been confirmed in northern to central Collier County
+and north of the Lower Florida Keys. ’Low a’ Karenia brevis concentrations were identi-
+fied at Caxambas Pass in central Collier County and ’very low a’ concentrations were
+identified at Clam Pass and South Marco Beach in northern Collier County on 1/19
+(CCPCPD, FWRI). Also, four ’low a’ to ’medium’ K. brevis concentrations were identi-
+fied approximately 3-7 miles north of the Lower Florida Keys on 1/18-1/19 (MML).
+Remnants of a harmful algal bloom may still be present in the Pine Island Sound region
+where ’very low a’ K. brevis concentrations or less were detected on 1/11-1/13 (FWRI).
+No recent sample information is available south of Sanibel Island where ’medium’ K.
+brevis concentrations were last identified on 1/7 (FWRI). No elevated chlorophyll fea-
+tures are visible in recent imagery alongshore southwest Florida from Pinellas to Lee
+County.
+Slight respiratory irritation continued to be reported at several beaches in northern Collier
+County this week (MML, CCPCPD, 1/18-1/20). Several reports of dead fish have also
+been received this week in several locations along the coast of southwest Florida from
+Pasco to Monroe counties (MML, FWRI, CCPCPD). The fish kill events are a result of
+unusually cold water temperatures. The unpleasant smell from the dead fish may be con-
+(1/19, shown) among clouds near shore and offshore northern to central Collier County
+(maximum visible chlorophyll located offshore Marco Island at 25°55’20’’N 81°50’W).
+Recent SeaWiFS imagery (1/20, not shown) shows a patchy elevated chlorophyll feature
+stretching alongshore and offshore of the Lower Florida Keys including the region where
+’low a’ to ’medium’ K. brevis concentrations were identified. This feature stretches fur-
+ther eastward to the Content Keys and into the Florida Bay region. Elevated chlorophyll
+features in the Florida Bay region are not necessarily indicative of harmful algae pres-
+ence.
+
+
+Northerly transport of the bloom identified in Collier County is possible through Sunday.
+Onshore winds today through Saturday will increase the potential for impacts at the
+beach in Collier County. Intensification of this bloom is not expected through Sunday.
+Variable winds forecasted through Sunday will likely minimize transport of the bloom
+located north of the Lower Florida Keys.
+Due to technical difficulties SeaWiFS imagery is currently unavailable for display.
+MODIS imagery is shown on this bulletin.
+-Fisher, Lindley
+
+-2-
+Wind conditions from Naples, FL
+10
+-1 )
+(ms
+Speed
+0
+Wind
+-10
+Dec 31 Jan 05 Jan 10 Jan 15 Jan 20 Jan 25
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+-1 )
+(ms
+Speed
+0
+Wind
+-10
+Dec 31 Jan 05 Jan 10 Jan 15 Jan 20 Jan 25
+Wind conditions from Vaca Key, FL
+10
+-1 )
+(ms
+Speed
+0
+Wind
+-10
+Dec 31 Jan 05 Jan 10 Jan 15 Jan 20 Jan 25
+
+
+Wind conditions from Sand Key, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 31 Jan 05 Jan 10 Jan 15 Jan 20 Jan 25 Sunday (10-15kn).
+
+-3-
+Wind Analysis
+SW Florida: South winds today (10-20kn, 5-10m/s). South to southwest winds tonight
+(6-15kn, 3-8m/s). Southwest to west winds Friday (10-15kn, 5-8m/s). Variable winds Fri-
+day night (5-10kn, 3-5m/s). South to southeast winds Saturday (5-15kn, 3-8m/s) through
+Sunday (15-20kn, 8-10m/s).
+FL Keys (gulfside): Southeast to south winds today (10-15kn, 5-8m/s), shifting south to
+southwest tonight. Southwest to west winds Friday (10-15kn). Variable winds Friday
+night (5-10kn, 3-5m/s). Northeast to east winds Saturday (10-15kn). Southeast winds
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for January 22, 2010 12Z with Cell concentration sampling data from January 11 to 19 shown as
+red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a
+list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-4-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_32e9dbd",
+  "id": "32e9dbd",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/32e9dbd",
+  "archive_url": "http://web.archive.org/web/20220923194422/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/32e9dbd",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/32e9dbd",
+  "archive_timestamp": "20220923194422",
+  "title": "Red Tide Status Update for September 23, 2022",
+  "sent_at": "09/23/2022 02:55 PM EDT",
+  "title_date": "2022-09-23",
+  "sent_date": "2022-09-23",
+  "report_date": "2022-09-23",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:14Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/32e9dbd",
+  "bytes_raw": 25838,
+  "sha256_raw": "0b0e7647178d55c5de44a10028ba853f8008a39e89adca6e5328817c6940b78a",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2022-09-23",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2022/20220923_gd32e9dbd.txt",
+  "sha256_text": "c388138f8db6028c7499873f617c055ce73cb13694ba9e2cbc7d358cf473100e",
+  "n_chars": 2257,
+  "extractor_version": "1"
+}

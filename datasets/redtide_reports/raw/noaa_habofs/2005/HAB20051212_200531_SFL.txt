@@ -1,0 +1,88 @@
+Conditions Report
+Harmful algal blooms have been identified in patches from Pinellas to
+Charlotte Counties, and in Dixie, Levy and Monroe Counties. The fol-
+lowing patchy impacts are possible through Thursday: none to very low
+impacts in Pinellas County, Manatee, Charlotte, Dixie and Levy Coun-
+ties. In Sarasota County, patchy low to moderate impacts are possible
+today and Thursday and very low impacts on possible on Tuesday and
+Wednesday. In Monroe County, patchy none to very low impacts are
+possible in the northern lower Keys through Thursday. Discolored
+water may be present.
+Analysis
+Cloudy imagery limits the analysis of the blooms located in Dixie and
+Levy Counties and from Pinellas to Charlotte Counties. The bloom off-
+shore of Lee and Collier Counties continues to dissipate. An elevated
+chlorophyll hot spot (up to 17 µ g/l) persists approximately 9 miles off-
+shore of Marco Beach. The continuation of variable, upwelling favor-
+able winds may increase bloom intensity offshore, maintain bloom
+location, and reduce impacts onshore through Thursday. The blooms
+may have moved slightly south since the last bulletin (12/8).
+Cloudy imagery limits analysis of the bloom around the Keys. K. brevis (ms 10
+concentrations range from not present to medium, with the highest con-
+centrations primarily north of the Keys, from Marathon to Key West
+(12/6; MML). Based on imagery, the bloom appears to extend up to 9
+miles south, from Key Colony Beach to Big Pine Key, and up to 12
+miles south, from Big Pine Key to Key West. A single sample has con-
+firmed low concentration as far east as Plantation Key (12/8; MML). Wind
+Imagery indicates the bloom may extend up to 50 miles west of Key
+West. If possible, sampling is recommended. Strong north to north-
+easterlies winds today and tomorrow may cause southwesterly transport Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+and increase impacts on the northern shores. Strong easterlies on
+Wednesday and Thursday will continue westerly transport of the
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+12 December 2005
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: December 8, 2005
+
+northern section of the bloom and likely maintain bloom location south
+of the Keys.
+˜Fenstermacher & Stolz
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data from December 2
+shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow cir-
+cles (very low a), green circles (present), and black "X" (not present).
+)
+-1
+Speed
+0
+-10
+Nov 21 Nov 26 Dec 01 Dec 06 Dec 11 Dec 16
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: Northwesterlies clocking to northeasterlies through Tuesday (10 knots; 5
+m/s). Easterlies on Wednesday followed by northwesterlies on Thursday (10-15 knots;
+5-8 m/s).
+Florida Keys: North to northeasterlies today followed by northeasterlies on Tuesday (15
+knots; 8 m/s). Easterlies on Wednesday and Thursday (15 knots; 8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for December 13, 2005 12Z with cell concentration sampling data from December 2 shown as red
+squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green
+circles (present), and black "X" (not present).
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+-1
+(ms 10
+Speed
+Wind
+-10
+Nov 21 Nov 26 Dec 01 Dec 06 Dec 11 Dec 16
+
+Wind conditions from Vaca Key, FL
+
+-3-

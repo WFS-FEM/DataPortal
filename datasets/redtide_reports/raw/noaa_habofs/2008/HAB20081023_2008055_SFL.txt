@@ -1,0 +1,106 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data Urízar, Lindley
+from October 13 to 22 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b),
+purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to
+the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: South Florida
+23 October 2008
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: October 21, 2008
+
+Conditions Report
+SW Florida: A harmful algal bloom has been identified in patches in the southern
+Lee/northern Collier County region and in northern Lee County. Patchy very low impacts
+are possible today, Friday, Saturday night and Sunday in northern Lee County and the
+southern Lee/northern Collier County region. Patchy moderate impacts are possible in
+northern Lee County and patchy low impacts are possible in the southern Lee/northern
+Collier County region Friday night and Saturday. Additionally, harmful algae have been
+identified in central Collier County. No impacts are expected in central Collier County or
+elsewhere alongshore southwest Florida today through Sunday, October 26.
+Analysis
+A harmful algal bloom has been identified in the southern Lee/northern Collier County
+region and persists from Cayo Costa State Park to Captiva Island in northern Lee County.
+Samples taken along Sarasota County indicate that Karenia brevis is either not present or
+at background concentrations (FWRI 10/14, 10/20,10/21). Additionally, samples taken at
+Boca Grande, Captiva and Redfish Passes, in the Pine Island Sound and along the south-
+ern portion of Sanibel Island in Lee County indicate that K. brevis is not present but that
+various species of non-harmful algae remain at elevated levels (FWRI 10/15, 10/21).
+Satellite imagery (10/19-21) indicates that chlorophyll levels have remained constant in
+the past few days. Also, the imagery (10/21) indicates that the elevated chlorophyll fea-
+tures have remained in place; although they hav e increased in size. The northern patch of
+elevated chlorophyll (> 5 µ g/L) extends from 27°7’57’’N, 83°22’29’’W southeastward to
+26°14’N, 82°16’53’’W with the bottom half of the patch located next to Lee County. The
+patches (6-10 µ g/L) seen previously offshore central to southern Collier County currently
+extend from 25°49’30’’N, 81°53’22’’W southeastward to 25°26’48’’N, 81°35’19’’W.
+High levels of chlorophyll (> 10 µ g/L) are visible at the coast in northern Collier County.
+Continued sampling throughout these regions is highly recommended. In the Florida
+Ke ys, samples collected north of Sawyer and Harbor Keys indicate that K. brevis is not
+present (MML 10/16-18).
+Onshore winds will increase the potential for impacts at the coast Friday night and Satur-
+day. Bloom intensification is possible today and tomorrow in the southern Lee/northern
+Collier County region. Also, conditions are favorable for additional bloom formation in
+southwest Florida today and tomorrow. Alongshore transport of the blooms is not
+expected today through Sunday, October 26.
+
+
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Oct 06 Oct 11 Oct 16 Oct 21 Oct 26
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Oct 06 Oct 11 Oct 16 Oct 21 Oct 26
+Wind conditions from Fort Meyers, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Oct 06 Oct 11 Oct 16 Oct 21 Oct 26
+
+-2-
+Wind Analysis
+Pinellas to Lee County: Easterly winds (15-20 kn, 8-10 m/s) today. Southeasterly winds
+(10-20 kn, 5-10 m/s) Friday and southwest to westerly winds (5-10 kn, 3-5 m/s) Friday
+night. Northwesterly winds (5-15 kn, 3-8 m/s) Saturday. Northerly winds (10-15 kn, 5-8
+m/s) Saturday night and Sunday.
+Collier County: Easterly winds (10-20 kn) today. Southerly winds (10-15 kn) Friday and
+southwesterly winds (5-10 kn) Friday night. Westerly winds (5 kn) Saturday. Northerly
+winds (5-10 kn) Saturday night. Northeasterly winds (5-10 kn) Sunday.
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for October 24, 2008 06Z with Cell concentration sampling data from October 13 to 22 shown as
+red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a
+list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

@@ -1,0 +1,133 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from March 26 to April 4 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low Florida Keys: Several samples received from the Keys this week indentified K. brevis
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key north of the Lower Florida Keys. ’Medium’ K. brevis concentrations were identified 3-6
+to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA Harmful Algal Bloom Operational Forecast System bulletin archive:
+http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin A patchy harmful algal bloom is present in northern Monroe County and offshore the
+Region: Southwest Florida
+Thursday, 05 April 2012
+NOAA Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, April 2, 2012
+
+Conditions Report
+Gulf side region of the Lower Florida Keys. Patchy moderate impacts are possible in
+northern Monroe County today and Friday, with patchy very low impacts possible on Sat-
+urday and Sunday. Patchy very low impacts are possible in the Gulf side region of the
+lower Florida Keys today, with patchy moderate impacts possible Friday and Saturday,
+and patchy high impacts possible on Sunday. No additional impacts are expected along-
+shore southwest Florida today through Sunday, April 8.
+Analysis
+Southwest Florida: A harmful algal bloom has been re-identified in the Pavilion Key
+region of northern Monroe County where a bloom was last identified on 2/2 (MML). Two
+samples collected 1-3 miles offshore southwest of Pavilion Key on 3/27 indicate back-
+ground to ’low b’ Karenia brevis concentrations (MML). Several samples collected ear-
+lier this week also indentified background to ’very low a’ concentrations throughout the
+Marco Island region of southern Collier County, including South Marco Beach, Big
+Marco Pass, and Caxambas Pass (4/2; CCPCPD, FWRI). No K. brevis was identified in
+the Venice Beach area of Sarasota County, where ’very low’ K. brevis concentrations
+were reported offshore South Venice on 3/27 (MML). No additional K. brevis has been
+identified alongshore from Pinellas to Collier counties (3/27-4/3; CCPCPD, FWRI,
+MML). Additional sampling information can be obtained through FWRI at
+http://myfwc.com/research/redtide/events/status/statewide/.
+A large elevated chlorophyll feature is visible in recent MODIS imagery (4/3, shown left)
+alongshore and offshore southern Collier County and northern Monroe from Clam Pass to
+approximately 22 miles south of Cape Romano. This same feature extends approximately
+9 miles west of Cape Romano to the north and is located within the Pavilion Key region
+to the south where ’low’ K. brevis concentrations were recently identified. Continued
+sampling is recommended. Recent imagery also continues to indicate elevated to high
+chlorophyll levels (8 to >10 µ g/L) alongshore Cape Sable and extending west up to 12
+miles. Continued sampling is highly recommended. Imagery does not indicate a decrease
+in chlorophyll levels in this region since ’medium’ K. brevis concentrations were last
+identified here.
+Forecasted winds will increase the potential for impacts at the coast today and Friday.
+Bloom transport will likely be minimal through Sunday.
+miles north of Sawyer Key on 3/27, as well as 5-11 miles north to northeast of Harbor
+Ke y on 4/2, where several ’low b’ samples were also identified (4/2; MML).
+An elevated chlorophyll feature is visible in recent MODIS imagery north of the Lower
+Ke ys, including approximately 6-12 miles northeast of the Content Key (Harbor Key)
+area where low to medium concentrations of K. brevis have been reported. This feature
+stretches north in patches to a much higher chlorophyll feature that is visible alongshore
+and offshore Cape Sable (reported above for southwest Florida). Elevated chlorophyll
+(3-6 µ g/L) also remains visible throughout the Gulfside Lower Keys region, with
+
+
+distinctly high chlorophyll patches (>10 µ g/L) less than 1 mile northwest of Key West at
+24°36’4’’N 81°48’26’’W and in the eastern Marquesas Keys region. Very slightly ele- −1 )
+vated chlorophyll (<2 µ g/L) is also visible in the Dry Tortugas region where reports of
+reddish discolored water have been received. Continued sampling throughout the Lower
+Ke ys region is recommended as confirmed K. brevis continue to transport south from the
+southwest Florida coast.
+Forecasted winds may transport the bloom further west and possibly closer to shore on
+Saturday and Sunday.
+Derner, Fisher, Yang
+
+-2-
+Wind conditions from Naples, FL
+10
+(ms
+Speed
+0
+Wind
+−10
+Mar 15 Mar 20 Mar 25 Mar 30 Apr 04 Apr 09
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Mar 15 Mar 20 Mar 25 Mar 30 Apr 04 Apr 09
+Wind conditions from Vaca Key, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Mar 15 Mar 20 Mar 25 Mar 30 Apr 04 Apr 09
+
+
+Wind conditions from Sand Key, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Mar 15 Mar 20 Mar 25 Mar 30 Apr 04 Apr 09 Pinellas to Lee Counties: Southwest to west (15kn, 8m/s). Northwest winds Friday
+
+-3-
+Wind Analysis
+Collier to Monroe Counties: Southwest to west winds today (10-17kn, 5-9m/s). West
+winds Friday, shifting northwest Friday night (17-22kn, 9-11m/s). East northeast winds
+(16-21kn, 8-11m/s) Saturday through Sunday.
+Gulf side of Florida Keys: South to southwest wind today (10-15kn, 5-8m/s). West
+winds Friday, shifting northwest to north Friday night (10-15kn, 5-8m/s). North to north-
+east winds Saturday (15kn, 8m/s). Northeast to east winds Sunday (15-20kn, 8-10m/s).
+(20kn, 10m/s), becoming northeast Friday night. Northeast winds Saturday through Sun-
+day (15-20kn, 8-10m/s).
+
+
+Satellite chlorophyll image and forecast winds for April 6, 2012 06Z with cell concentration sampling data from March 26 to April 4 shown as
+red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a
+list of cell count data providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-4-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

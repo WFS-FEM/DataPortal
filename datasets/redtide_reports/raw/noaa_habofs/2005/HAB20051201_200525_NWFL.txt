@@ -1,0 +1,64 @@
+Conditions Report
+harmful algal bloom has been identified in patches from Wakulla to
+Okaloosa County. Today through Sunday, patchy very low to low
+impacts are possible from Walton to Wakulla County, with patchy low
+to moderate impacts possible in Okaloosa County. Dead fish have been
+reported in Okaloosa County over the past few days. Dead fish smell,
+while unpleasant, does not produce the same respiratory irritation as
+harmful algal blooms.
+Analysis
+The bloom remains in patches along the Florida Panhandle. Low con-
+centrations of K. brevis were found in Choctawhatchee Bay, Okaloosa
+County on 11/29; no K. brevis above background levels was found in
+Apalachicola Bay this week. Chlorophyll levels average <4 µ g/L along
+the coast from Okaloosa to Franklin County, with more elevated levels
+(9 g/L) just south of Cape San Blas at 29°36N, 85°20W and along-
+shore eastern Franklin County. Wind transport model analyses indicate
+westward bloom movement 13-17km since 11/28. Continued sampling
+recommended. Offshore winds should minimize coastal impacts
+through Friday, although dead fish may continue to be reported within
+the bays. Impacts will increase Saturday and Sunday as winds shift
+onshore. Significant movement and intensification of the bloom is
+unlikely over the weekend.
+˜Fisher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+1 December 2005
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: December 1, 2005
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+-1 )
+(ms 10
+Speed
+0
+Wind
+-10
+Nov 11 Nov 16 Nov 21 Nov 26 Dec 01 Dec 06
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+FL Panhandle: Mild (5-10kts, 3-5m/s) northwesterlies today will shift northerly on Fri-
+day at 10-15kts (5-8m/s), then easterly Friday night (5-10kts, 3-5m/s). Southerly winds
+(10-15kts, 5-8m/s) on Saturday expected to turn southwesterly Sunday. Stronger
+northerly winds forecasted for Monday.
+
+Wind conditions from Tyndall AFB Tower C
+
+
+Satellite chlorophyll image and forecast winds for December 2, 2005 12Z with cell concentration sampling data from November 21-22 shown as
+red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a),
+green circles (present), and black "X" (not present).
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

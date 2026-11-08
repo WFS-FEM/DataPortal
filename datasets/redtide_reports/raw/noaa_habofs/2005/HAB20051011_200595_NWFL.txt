@@ -1,0 +1,68 @@
+Conditions: Harmful algal blooms have been identified from Pinellas to
+Collier County, Dixie to Levy County, and in patches from Escambia to
+Franklin County. Patchy low impacts are expected through Thursday
+from Pinellas to northern Sarasota County, and southern Lee to Collier
+County, with very low impacts expected from southern Sarasota to
+northern Lee County. Patchy very low impacts expected through Thurs-
+day from Dixie to Levy County, and from Escambia to Walton Coun-
+ties. Patchy low impacts are possible in Santa Rosa, Bay, Gulf, and
+Franklin Counties through Thursday. Dead fish have been reported over
+the last few days in Okaloosa, Bay, Franklin, Taylor, and Lee Counties.
+Dead fish smell, while unpleasant, does not produce the same respira- Chlorophyll concentration from satellite with HAB areas shown by red polygon(s).
+tory irritation as red tide.
+Analysis: The bloom persists along the Florida Panhandle west of
+Franklin County, and has been confirmed in low to medium concentra-
+tions in Santa Rosa and Escambia County (FWRI, Oct. 6). A patch of Speed
+very high chlorophyll (>40 µ g/L) is detected via satellite in Franklin
+County at 29°32N 84°50W. A patch of high chlorophyll (15-20 µ g/L) is
+also evident south of Okaloosa County, at 30°11N 86°37W. Sampling is
+recommended at both locations, as well as continued sampling along
+the coast. Chlorophyll levels remain high throughout the panhandle
+region due to nonharmful algal presence; thus K. brevis extents are less
+distinguishable. Northeasterly to northerly winds throughout the week
+will decrease coastal impacts. Some slight westerly movement of the
+bloom is possible. Dead fish impacts may be greater in Gulf and
+Franklin Counties.
+-Stolz and Fisher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+11 October 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 11, 2005
+
+)
+-1
+(ms 10
+0
+Wind
+-10
+Aug 28 Sep 02 Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 11
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Northeasterly winds through tonight at 10 knots (5 m/s) becoming northerly Wednesday at 5-10 knots (3-5
+m/s).
+
+Wind conditions from Tyndall AFB Tower C
+
+
+Chlorophyll concentration from satellite and forecast winds for October 12, 2005 12Z with cell concentration sam-
+pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

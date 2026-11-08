@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_20240503163325",
+  "page": "statewide",
+  "url": "https://myfwc.com/research/redtide/statewide/",
+  "archive_url": "http://web.archive.org/web/20240503163325/https://myfwc.com/research/redtide/statewide/",
+  "fetch_url": "http://web.archive.org/web/20240503163325id_/https://myfwc.com/research/redtide/statewide/",
+  "archive_timestamp": "20240503163325",
+  "capture_date": "2024-05-03",
+  "era_guess": "current",
+  "fetched_at": "2026-11-07T04:39:17Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20240503163325id_/https://myfwc.com/research/redtide/statewide/",
+  "bytes_raw": 746897,
+  "sha256_raw": "2b3dcd1de25b8f1108ce416ef7a1f98f43388ce8fcb6be71ef77536cf2082793",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2024-04-26",
+      "start": 312
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2024/20240503_wb20240503163325.txt",
+  "sha256_text": "007d9d6d417274fddbf4d0a9c989110d129428f74003e37a0f6f0f6a7348205f",
+  "n_chars": 5199,
+  "extractor_version": "1"
+}

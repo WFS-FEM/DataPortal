@@ -1,0 +1,83 @@
+Conditions: harmful algal bloom has been identified from northern
+Pinellas to northern Lee County. Very low impacts are possible in
+northern Pinellas; patchy low to moderate impacts are possible from
+southern Pinellas to northern Sarasota County through Sunday. Patchy
+low to high impacts are possible in Charlotte and northern Lee County
+through Sunday. Dead fish have been reported in the past few days from
+central Pinellas to southern Manatee County.
+Analysis: The current bloom persists offshore of Pasco county with
+southward expansion to northern Lee County, though appears to be dis-
+sipating along southern Manatee and Sarasota counties. A high chloro-
+phyll band continues to extend along the entire coast. A patchy band
+extends out 31 miles offshore of Pasco, with levels from 9-20 µ g/L.
+Though obscured by clouds, the band appears to extend in patches out
+to 12 miles offshore of Pinellas County, with levels from 1-20 µ g/L. A
+hot spot remains offshore of Clearwater (20 µ g/L; 27°47’, 82°56’). A
+separate high patch is located 32 miles offshore of Clearwater (20-40
+g/L; 27°46’, 82°24’). Chlorophyll band extends out 11-13 miles off- Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+shore from Manatee to Sarasota counties, with levels from 3-10 µ g/L. pling data from August 5, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b),
+hot spot remains near Siesta Key (15 µ g/L; 27°15’, 82°37’). Higher red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+chlorophyll levels are visible(8-30 µ g/L) offshore of Charlotte and Lee black "X" (not present).
+counties, although cloudiness obscures nearshore areas and southward
+extent. Sampling confirms persistence of bloom offshore of Pasco (low -1
+counts; FWRI). Recent northwesterly winds may have transported off-
+shore K. brevis towards shore. Recommend sampling in Pasco county.
+Since previous bulletin, wind transport model indicates primarily south-
+ward transport, from 7-12 km. Variable winds today through Sunday
+will likely maintain bloom location. Onshore winds every afternoon
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+11 August 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: August 8, 2005
+
+will increase likelihood of respiratory distress reports and dead fish.
+˜Fenstermacher & Fisher
+)
+(ms 10
+Speed
+0
+Wind
+-10
+Jun 29 Jul 04 Jul 09 Jul 14 Jul 19 Jul 24 Jul 29 Aug 03 Aug 08 Aug 12
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: NWS forecasts southwesterlies today (5-10 knots; 3-5 m/s). Southeasterlies followed by
+onshore winds every afternoon tonight through Saturday (5-10 knots; 3-5 m/s). Easterlies followed by
+onshore winds in the afternoon on Sunday and Monday (5-10 knots; 3-5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for August 12, 2005 06Z with cell concentration sam-
+pling data from August 5, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Egmont Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Jun 29 Jul 04 Jul 09 Jul 14 Jul 19 Jul 24 Jul 29 Aug 03 Aug 08 Aug 12
+
+-3-

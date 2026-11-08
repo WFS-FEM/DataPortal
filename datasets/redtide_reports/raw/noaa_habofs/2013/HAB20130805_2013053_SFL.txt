@@ -1,0 +1,69 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from July 26 to August 1: red (high), orange (medium), yel-
+low (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) is not present along the coast of
+Region: Southwest Florida
+Monday, 05 August 2013
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, July 29, 2013
+
+Conditions Report
+southwest Florida, including the Florida Keys. No respiratory irritation is expected Mon-
+day, August 5 through Monday, August 12. Check http://tidesandcur-
+rents.noaa.gov/hab/beach_conditions.html for recent, local observations.
+Analysis
+A background concentration of Karenia brevis was identified from one sample collected
+at Sarasota County (FWRI, MML; 7/29). All other recent samples collected along- and
+offshore southwest Florida, from Pinellas to Monroe County, including the Florida Keys,
+did not indicate the presence of K. brevis (FWRI, MML, SCHD, CCPCPD; 7/29-8/1).
+MODIS imagery has been partially obscured by clouds alongshore southwest Florida
+over the past several days, limiting analysis (8/4 imagery, shown left). A patchy band of
+elevated to very high chlorophyll (3 to >20 µ g/L) persists in recent MODIS Aqua
+imagery along- and offshore from southern Pinellas to Collier counties (8/1 imagery; not
+shown). Elevated chlorophyll at the coast is likely the result of mixed non-harmful algal
+blooms that continue to be reported in many southwest Florida counties. In addition,
+fresh, tannin-rich water has recently caused patches of discoloration in the waters along-
+shore Lee County (FWRI, 7/26).
+Harmful algal bloom formation alongshore southwest Florida is not expected today
+through Monday, August 12.
+Fenstermacher, Derner
+Wind conditions from Fort Meyers, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Jul 19 Jul 24 Jul 29 Aug 03 Aug 08
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind Analysis
+Southwest Florida: West to northwest winds today (5-10 kn, 3-5 m/s). North to northewst
+winds on Tuesday (5 kn, 3 m/s). East winds on Wednesday becoming to northeast winds
+on Wednesday afternoon (10 kn, 5 m/s). Southeast winds on Thursday (5-10 kn). South-
+east winds on Friday becoming east winds on Friday afternoon (5-15 kn, 3-8 m/s).
+
+
+Satellite chlorophyll image and forecast winds for August 6, 2013 06Z with points representing cell concentration sampling data from July 26 to
+August 1: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not
+present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a
+list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

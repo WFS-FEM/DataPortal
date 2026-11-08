@@ -1,0 +1,62 @@
+Conditions: Harmful algal blooms have been identified in patches in
+Dixie, Levy, Sarasota, and Lee Counties. Patchy very low to low
+impacts are possible in Dixie, Levy, Lee, and Sarasota Counties today
+through Sunday. second bloom has been identified in patches in
+Okaloosa, Bay, and Franklin Counties. Patchy very low impacts are
+possible today through Sunday in Okaloosa and Bay County. Patchy
+very low impacts are possible today in Franklin County, with patchy
+low to moderate impacts possible Friday and Saturday, and patchy very
+low impacts on Sunday.
+Analysis: Bloom remains in patches in Okaloosa, Bay, and Franklin Chlorophyll concentration from satellite with HAB areas shown by red polygon(s).
+counties. Clouded imagery obscures analysis of bloom extents. Recent
+sampling results indicate low concentrations of K. brevis in
+Apalachicola Bay and at East Pass offshore of Franklin County (FWRI,
+11/ 14). Background to very low concentrations of K. brevis were
+recorded at St. Andrew Bay and East Bay in Bay County on 11/15
+(FWRI). Alabama Department of Health reported very low concentra-
+tions of K. brevis at Fort Morgan and around Gulf Shores Beach in
+Alabama on 11/16.
+Strong northeasterly winds on Friday and Saturday may increase
+impacts for Franklin County. Slight southwesterly transport is possible.
+˜Keller, Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+17 November 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: November 17, 2005
+
+)
+Wind conditions from Tyndall AFB Tower C
+-1 (ms 10
+Speed
+0
+Wind
+-10
+Oct 07 Oct 12 Oct 17 Oct 22 Oct 27 Nov 01 Nov 06 Nov 11 Nov 16 Nov 20
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+NW Florida: North winds today (20-25 knots, 10-13m/s). Northeast winds tonight through Saturday (20 -25
+knots, 10-13 m/s) and northerly winds on Sunday (10 -15 knots, 5-8 m/s).
+
+
+Chlorophyll concentration from satellite and forecast winds for November 18, 2005 12Z with cell concentration
+sampling data from October 31, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

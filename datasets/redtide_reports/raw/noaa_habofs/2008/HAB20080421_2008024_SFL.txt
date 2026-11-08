@@ -1,0 +1,88 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from April 14 to 15 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b),
+purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to
+the cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: South Florida
+21 April 2008
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: April 17, 2008
+
+Conditions Report
+A harmful algal bloom has been identified in northern Monroe County. Patchy very low
+impacts are possible today through Thursday in northern Monroe County. No additional
+impacts are expected elsewhere alongshore southwest Florida today through Thursday,
+April 24.
+Analysis
+A harmful algal bloom persists in northern Monroe County (very low to low southwest of
+Pavilion Key, MML, 4/8). No new Karenia brevis concentrations have been reported else-
+where in southwest Florida since 4/14 (background concentrations in central Sarasota
+County, SCHD). No reports of impacts have been received over the past several days.
+Chlorophyll levels offshore Collier County appear to have weakened (presently ˜1 µ g/L)
+in both SeaWIFS and MODIS imagery (4/19; centrally located at 26°4’59’’N,
+82°0’26’’W). An elevated chlorophyll feature (up to 4 µ g/L) remains visible ˜16miles off-
+shore northern Monroe County with a central location of 25°30’38’’N, 81°35’41’’W.
+Sampling is recommended.
+A large elevated chlorophyll feature continues to be visible in SeaWiFS imagery (up to
+5 µ g/L; 4/20) approximately 20-40 miles offshore Pinellas, Pasco, Hernando and Citrus
+Counties from 27°54’26’’N, 83°34’45’’W to 28°57’29’’N, 83°47’53’’W (south-north
+axis) and from 28°13’45’’N, 83°54’42’’W to 28°13’1’’N, 83°6’9’’W (west-east axis).
+This feature has been visible in this general location for over 2 months and continues to
+intensify according to both SeaWiFS and MODIS imagery. This feature continues to
+maintain its general location, but has expanded slightly eastward.
+Slight southerly transport of features is possible this afternoon through Wednesday. Con-
+ditions are favorable for bloom formation and intensification alongshore southwest
+Florida beginning on Wednesday.
+Please note that due to past technical difficulties, SeaWiFS imagery is temporarily
+unavailable for display on this bulletin; MODIS imagery is shown on pages 1 and 3 of
+this bulletin.
+˜Fisher, Urizar
+
+
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Apr 04 Apr 09 Apr 14 Apr 19 Apr 24
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts.
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Apr 04 Apr 09 Apr 14 Apr 19 Apr 24
+
+-2-
+Wind Analysis
+Northwest winds today through Tuesday (5-10kn, 3-5m/s). North winds Tuesday night
+through Wednesday (5-15kn, 3-8m/s). Northeast winds Wednesday night (5-10kn,
+3-5m/s). Continued northeast winds expected Thursday.
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for April 22, 2008 06Z with Cell concentration sampling data from April 14 to 15 shown as red
+(high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a list
+of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

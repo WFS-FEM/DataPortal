@@ -1,0 +1,160 @@
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Tuesday, October 02, 2018
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Instructions for viewing this geospatial pdf are available at: https://go.usa.gov/xn9g2.
+In the map above, the highest level of potential respiratory irritation forecast is displayed as a layer for each day from 10- Florida Fish and Wildlife Conservation Commission:
+02-18 to 10-05-18. See next page for a table of the respiratory irritation forecasts.
+
+Conditions Report
+Very low to medium concentrations of Karenia brevis
+(commonly known as red tide) are present along- and
+offshore portions of east Florida. K. brevis concentrations
+are patchy in nature and levels of respiratory irritation will
+vary locally based upon nearby bloom concentrations, ocean
+currents, and wind speed and direction.
+Recently Reported Impacts (Listed by County):
+Respiratory irritation: Palm Beach
+Dead fish: Palm Beach
+Definition of respiratory irritation levels.
+Additional Resources
+Health Information:
+Florida Department of Health:
+None http://www.floridahealth.gov/environmental-health/aquatic-
+Very low toxins/red-tide.html
+Other resources: https://go.usa.gov/xQNWp
+Low
+Moderate
+Recent, Local Observations and Data:
+High
+0 5 10 20 Miles Mote Marine Laboratory Daily Beach Conditions:
+http://visitbeaches.org
+http://myfwc.com/redtidestatus
+
+Region: East Florida
+Esri, HERE, DeLorme,
+
+
+State Name County Region
+Florida
+Martin
+Northern Palm Beach
+Southern Palm Beach
+The table lists the highest level of potential respiratory irritation forecast. K. brevis concentrations are patchy in nature and levels of respiratory irritation will vary
+locally based upon nearby bloom concentrations, ocean currents, and wind speed and direction.
+Cells are marked 'none' if K. brevis was detected, but no respiratory irritation is forecasted in the region. Cells are blank if no K. brevis has been detected in the region.
+
+Tue 10/02 Wed 10/03 Thu 10/04 Fri 10/05
+Low Low Low Low
+Moderate Moderate Moderate Moderate
+Moderate Moderate Moderate Moderate
+
+East Florida p. 2
+
+
+Wi nd speed and di r ect i o n ar e aver aged o ver 12 ho ur s f r o m buo y measur ement s. Lengt h o f l i ne i ndi c at es speed; angl e i ndi c at es
+di r ect i o n. Red i ndi cat es t hat t he wi nd di r ect i o n f avo r s upwel l i ng near t he co ast . Val ues t o t he l ef t o f t he do t t ed ver t i cal l i ne ar e
+measur ed val ues; val ues t o t he r i ght ar e f o r ecast s . Wi nd o bser vat i o n and f o r ecast dat a p r o vi ded by NOAA’ s Nat i o nal Weat her
+Ser vi c e ( NWS) . A t ex t summar y o f t he mar i ne f o r ecast by r eg i o n i s avai l abl e f r o m NWS at ht t ps: / / go . usa. go v / x nx 4B.
+
+Wind conditions from Lake Worth, FL
+
+East Florida p. 3
+
+
+(! (! -&
+(!
+Karenia brevis Cells/L - & - &
+Not Present: 0
+Background: Very Low a: 1001-4999 1-1,000 - & -& & -& -
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+High: >1,000,000
+Karenia brevis cell concentration sampling data from: 09/22/18 through 10/01/18. Cell count data are provided by
+Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentration
+categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information
+can be obtained through the Florida FWC Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (10/01/18) with possible K. brevis HAB areas shown by red polygon(s).
+
+- &
+- &
+- &
+- &
+- &
+& -
+- &
+- &
+- &
+- &
+& -
+- &
+! ( ! ( & - ( ! ( ! ( ! ( !
+( ! ( ! ( ! ( !
+- &
+0 10 20 40 Miles
+- & & - & - & -
+
+Analysis
+Summary of Recent Water Samples:
+K. brevis Cell Concentrations:
+Range: Not Present to Medium
+Date: 09/22-10/01
+Source: FWRI
+Imagery:
+In recent ensemble imagery (MODIS Aqua, 10/1) small
+patches of elevated to very high chlorophyll (2 to >20 µg/L)
+with the optical characteristics of K. brevis is visible
+alongshore and up to 4 miles offshore east Florida from
+northern Palm Beach to northern Miami-Dade counties.
+Additional sampling of Martin, Broward, and Miami-Dade
+counties is recommended.
+Forecasts:
+Forecast winds and currents today through Friday (10/2-
+10/5) will promote the potential for northerly transport of
+surface K. brevis. Onshore winds may increase the potential
+for respiratory irritation alongshore east Florida through
+Friday.
+Davis, Yang
+
+East Florida p. 4
+
+
+Karenia brevis Cells/L
+Not Present: 0
+Background: 1-1,000
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+High: >1,000,000
+30 60 120 Miles
+Karenia brevis cell concentration sampling data from: 09/22/18 through 10/01/18. Cell count data are provided by Florida FWC Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information can be obtained through the Florida shown in red. Other areas with K. brevis
+FWC Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (10/01/18).
+
+-& & - - & - &
+( ! - & ! ( ( ! & - & - ! ( ( ! ( ! - & ! ( - & - & - & & - - & - & & - - & - & - & - & -& & -
+
+East Florida p. 5
+- &
+& -
+- &
+-& & - & -
+- & & -
+- & ! ( ! ( ! ( ! ( ( ! ( ! - & - & ( ! ! ( ( ! ( ! - & - & ( ! ! ( ( ! - & - & ( ! - & ! ( - & ( ! ! ( ! ( ! ( ( ! ( ! ! ( - & - & ( ! - & ! ( ( ! ( ! ( ! - & - & - & ( ! ( ! - & ! ( - & ! ( ( ! ( ! ! ( ( ! - & - & - & ( ! ( ! - & - & - & - & - & - & ( ! ! ( ! ( ! ( - & ( ! ( ! ! ( & - ! ( - & ( ! - & ! - & & - - & - & - & - & - & ! ( ! ( - & ( ! ( ! ( !
+- & - &
+- & - & - &
+- &
+- & - &
+- & - &
+- &
+Verified and suspected HAB areas
+optical characteristics shown in yellow
+(see p. 4 analysis for interpretation).

@@ -1,0 +1,54 @@
+Analysis
+SW Florida. Several chl features have dev eloped from Tampa Bay
+north. These are probably non-toxic. Winds have not been favorable
+for development of Karenia. Chlorophyll is generally below 3 ug/L in
+these areas. Concerning chl feature in Boca Grande area (26.7dN) pre-
+viously identified as non-toxic, cell counts also show no Karenia
+present in that area.
+The offshore diatom bloom starting extending suthward over the week-
+end and is now found as far south as 25.3dN. South of 26dN chloro-
+phyll is 1.5 ug/L within the bloom. Slow movement south expected
+through this week. This could lead to reports of discolored water well
+north of Tortugas, but the feature is not expected to reach Tortugas by
+end of week.
+Disregard chl feature SE of Cape Romano (81.5W, 25.5N).
+--Stumpf
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+12 July 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: July 7, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from July 8, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+May 29 Jun 03 Jun 08 Jun 13 Jun 18 Jun 23 Jun 28 Jul 03 Jul 08
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Winds southerly to westerly in Tampa-Sarasota area over the next several days
+
+Wind conditions from Dry Tortugas, FL
+
+
+-2-

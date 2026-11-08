@@ -1,0 +1,57 @@
+This bulletin is being issued as a special report for the Florida Panhan-
+dle.
+Analysis: Fish kills and two dolphin mortalities were reported May 11
+in St. Joe’s Bay. Sampling is planned for early next week. Imagery indi-
+cates presence of bloom in early May. A Karenia brevis bloom has
+never been documented along the Panhandle in the spring, but cell
+counts are not available to discount its presence. There have been rela-
+tively high chlorophyll levels south of St. George, miscellaneous spring
+blooms and river flows to the east, which are common for this area.
+Several recent dolphin mortalities have also been reported at the mouth
+of Mobile Bay. Cause of fatalities is being investigated.
+Additional bulletins will be issued as more information becomes avail-
+able.
+-Fisher and Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+13 May 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: May 12, 2005
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s).
+)
+-1 (ms 10
+Speed
+0
+Wind
+-10
+Mar 31 Apr 05 Apr 10 Apr 15 Apr 20 Apr 25 Apr 30 May 05 May 10 May 14
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Southeast winds this afternoon, shifting to the south tonight through Saturday night. Winds light and vari-
+able Sunday, with Northerly winds Monday and Tuesday.
+
+Wind conditions from Dauphin Island, AL
+
+
+Chlorophyll concentration from satellite and forecast winds for May 14, 2005 12Z with cell concentration sampling
+data from May 2, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low
+a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

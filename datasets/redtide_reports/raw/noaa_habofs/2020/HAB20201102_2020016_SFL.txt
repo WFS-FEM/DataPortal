@@ -1,0 +1,85 @@
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Monday, November 2, 2020
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Instructions for viewing this geospatial pdf are available at: https://go.usa.gov/xn9g2.
+.
+. .
+. - & . .
+. - & .. . .
+. . . . . .
+. . . . - & .
+.
+. ..
+. . . . .. . . . . ... . - & . . .
+.
+.
+0 20 40 80 Miles
+Karenia brevis cell concentration sampling data from: 10/23/20 through 10/29/20. Cell count https://tidesandcurrents.noaa.gov/hab/gomx/data/Imagery-
+data are provided by Florida FWC Fish and Wildlife Research Institute. For a list of sample
+providers and key to the cell concentration categories, please see the HAB-OFS bulletin
+guide: https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf.
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife
+Research Institute: http://myfwc.com/REDTIDESTATUS.
+VIIRS satellite chlorophyll image (10/30/20) with possible K. brevis HAB areas shown by red
+polygon(s).
+
+Conditions Report
+Not present to background concentrations of Karenia brevis (commonly
+known as red tide) are present alongshore portions of southwest Florida.
+No respiratory irritation associated with Karenia brevis (commonly known
+as red tide) is expected in this region.
+Analysis
+Imagery:
+Recent ensemble imagery has been partially obscured by clouds along-
+and regions. offshore Imagery Charlotte from 10/30 and Lee (VIIRS) counties, shows limiting two patches analysis of of elevated those to
+high chlorophyll (2 to 19 µg/L) present alongshore Pinellas and Collier
+counties, brevis. A patch though of they high do chlorophyll not contain with the some optical of the characteristics optical characteristics of K.
+of K. brevis is present alongshore Charlotte County, corresponding with
+newly sampled background concentrations.
+Forecasts:
+Upwelling favorable winds have been observed since 10/31 and are
+forecast to continue this week. Harmful algal bloom formation at the
+coast of southwest Florida is possible through Monday, November 9.
+Additional satellite imagery available here:
+EasternGOMX/
+-Davis, Keeney
+
+Region: Southwest Florida
+Esri, HERE, Garmin, ©
+
+
+Wi nd speed and di rec t i on are averaged over 12 hours f rom buoy measurement s. Lengt h of l i ne i ndi cat es speed; angl e i ndi cat es
+di rect i on. Red i ndi cat es t hat t he wi nd di rect i on f avors upwel l i ng near t he coast . Val ues t o t he l ef t of t he vert i cal l i ne are
+measured val ues; val ues t o t he ri ght are f orecas t s. Wi nd observat i on and f orecast dat a prov i ded by NOAA’s Nat i onal Weat her
+Servi ce ( NWS) . A t ex t s ummary of t he mari ne f orecast by regi on i s avai l abl e f rom NWS at
+ht t ps: / / www. weat her. gov/ mari ne/ st heas t mz .
+
+Wind conditions from Venice Pier, FL
+
+Southwest Florida p. 2
+
+
+30 60 120 Miles
+Karenia brevis cell concentration sampling data from: 10/23/20 through 10/29/20. Cell count data are provided by Florida FWC Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information can be obtained through the Florida FWC in red. Other areas with K. brevis optical
+Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+VIIRS satellite chlorophyll image (10/30/20).
+
+. .
+. . .
+
+Southwest Florida p. 3
+.
+. .
+. - & . .
+. - & . . . . . . . .
+. . . . - & .
+.
+. . . . . . . . . . . ... . - & . . . .
+.
+Verified and suspected HAB areas shown
+characteristics shown in yellow (see p. 1
+analysis for interpretation).

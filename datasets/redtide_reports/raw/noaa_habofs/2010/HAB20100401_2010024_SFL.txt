@@ -1,0 +1,111 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data Chlorophyll levels in recent MODIS imagery have decreased alongshore and offshore
+from March 22 to 31 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), (˜6-9 miles) southern Lee and northern Collier counties but still remain elevated to
+purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to 3-8 µ g/L. An elevated chlorophyll feature is also visible approximately 18-27 miles off-
+the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: Southwest Florida
+1 April 2010
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: March 29, 2010
+
+Conditions Report
+A patchy harmful algal bloom continues alongshore in the ocean side region of the lower
+Florida Keys and offshore in the gulfside region of the lower Florida Keys. Patchy very
+low impacts are possible today through Sunday along south facing coasts of the lower
+Florida Keys. No impacts are expected at the coast in gulfside regions of the lower
+Florida Keys or elsewhere in southwest Florida through Sunday, April 4.
+Analysis
+Florida Keys: A harmful algal bloom continues south of the lower Florida Keys, both
+alongshore and offshore. Samples collected on 3/30 detected ’very low b’ to ’low a’ con-
+centrations of Karenia brevis approximate 4-5 miles south of the Newfound Harbor Keys
+and West Summerland Key (MML). An elevated chlorophyll feature (2-3 µ g/L) continues
+to be visible in recent MODIS imagery within the sampled locations, presently extending
+from 24°33’52’’N 81°19’32’’W east to Plantation Key in the upper Florida Keys region.
+This feature is located primarily offshore (˜4-6 miles) between the sampled region and the
+western edge of Long Key, then extends eastward at the coast to Plantation Key. Contin-
+ued sampling is recommended.
+The harmful algal bloom identified north of the lower Florida Keys on 3/19 may have dis-
+sipated or migrated westward. Samples collected on 3/29 showed ’very low a’ to no K.
+brevis concentrations at the initial bloom location originally containing ’medium’ K. bre-
+vis concentrations (MML). Recent MODIS imagery indicates that the bloom may have
+transported to the southwest over the past few days, and may not necessarily be dissipat-
+ing. Although imagery is obscured within the sample region, an elevated chlorophyll fea-
+ture (˜3 µ g/L) is visible further west from 24°52’11’’N 81°37’1’’W to 24°49’29’’N
+81°48’4’’W, with maximum concentrations near 24°50’10’’N 81°34’17’’W. Observed
+wind conditions at Sand Key generally support westward transport as well.
+Forecasted winds favor slight northwestward transport of the bloom south of the lower
+Florida Keys through Sunday. Prevailing currents will likely minimize westward
+movement. Westward to northwestward transport of the bloom north of the lower Florida
+Ke ys is possible through Sunday.
+Southwest Florida: Recent samples collected alongshore southwest Florida from Pinel-
+las to Collier County indicate that K. brevis is not present (FWRI, MML; 3/29-3/31).
+shore Naples in northern Collier County, centralized at 26°6’22’’N 82°6’53’’W. These
+features are likely associated with non-harmful diatom blooms that have been identified
+in recent samples (FWRI; 3/29-3/30), and not K. brevis. Variable offshore winds will
+likely minimize alongshore transport of these features through Sunday.
+Due to technical difficulties SeaWifs imagery is currently unavailable for display. MODIS
+imagery is shown on this bulletin.
+-Fisher, Derner
+
+
+Wind conditions from Vaca Key, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Mar 11 Mar 16 Mar 21 Mar 26 Mar 31 Apr 05
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Mar 11 Mar 16 Mar 21 Mar 26 Mar 31 Apr 05
+Wind conditions from Sand Key, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Mar 11 Mar 16 Mar 21 Mar 26 Mar 31 Apr 05
+
+-2-
+Wind Analysis
+Florida Keys (gulfside and oceanside): Northeast to east winds today (gulfside: 10-15kn,
+5-8m/s; oceanside: 10-20kn, 5-10m/s). East winds tonight through Sunday (gulfside:
+10-15kn; oceanside: 15-20 tonight through Saturday, 10-15kn Sunday).
+Southwest Florida: Northeast winds today (5-10kn, 3-5m/s). East winds Friday (5-12kn,
+3-6m/s). Southeast winds Saturday (5-10kn). Northeast winds Saturday night (5-10kn).
+East winds Sunday, becoming variable Sunday night (5-10kn). Variable east winds today
+through Sunday north of Collier County.
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for April 2, 2010 12Z with Cell concentration sampling data from March 22 to 31 shown as red
+(high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a list
+of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

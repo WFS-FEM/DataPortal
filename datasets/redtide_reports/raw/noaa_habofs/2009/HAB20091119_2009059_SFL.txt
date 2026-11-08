@@ -1,0 +1,91 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from November to 17 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low -Lindley, Fenstermacher
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key
+to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: Southwest Florida
+19 November 2009
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: November 16, 2009
+
+Conditions Report
+A harmful algal bloom has been identified in patches onshore northern and central Lee
+County, and in central Collier County. Also, a harmful algal bloom has been identified
+offshore southern Lee and northern Collier counties and harmful algae have been identi-
+fied onshore northern Collier County. No impacts are expected today through Sunday in
+central Collier County. Patchy very low impacts are expected today through Sunday in
+central Lee County. No additional impacts are expected alongshore southwest Florida
+today through Sunday, November 22.
+Analysis
+A harmful algal bloom containing ’present’ to ’very low a’ concentrations of Karenia
+brevis was identified in central Collier County on 11/16 (CCPCPD). Sampling reports on
+11/9 indicated the presence of a patchy harmful algal bloom (up to ’medium’ concentra-
+tions at Sanibel Ramp) onshore northern and central Lee County (FWRI, CCPCPD;
+11/9). However, we hav e not received any recent sampling reports for this region. Sam-
+ples on 11/16 indicate that Karenia brevis is no longer present in the Pine Island
+Sound/San Carlos Bay region of Lee County (FWRI).
+No additional sample information is available to confirm the continued presence of a
+harmful algal bloom offshore southern Lee and northern Collier counties, however recent
+satellite imagery indicates the bloom has almost dissipated.
+High chlorophyll levels continue to be visible in a patch approximately 6-7 miles offshore
+southern Collier County (northern extent: 25°44’43’’N 81°44’33’’W; southern extent:
+25°30’26’’N 81°42’57’’W). Sampling is recommended in this area.
+Background concentrations of K. brevis were identified in Sarasota County (11/9-11/13;
+SCHD, MML) and background concentrations of K. sp. were identified in Manatee
+County (11/17; FWRI).
+No additional information is available regarding an elevated chlorophyll feature appear-
+ing in imagery on 11/7 offshore southern Pinellas, Manatee and northern Sarasota Coun-
+ties. It is unlikely that this feature is a harmful algal bloom.
+Easterly winds expected over the next several days will likely decrease the potential for
+impacts.
+
+
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Nov 01 Nov 06 Nov 11 Nov 16 Nov 21
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Nov 01 Nov 06 Nov 11 Nov 16 Nov 21
+
+-2-
+Wind Analysis
+North winds today becoming Northeast tonight and tomorrow (10 kn, 5 m/s). East winds
+Friday night becoming Southeast Saturday and Saturday night (10 kn, 5 m/s). South
+winds Sunday becoming Westerly Sunday night (10-15 kn, 5-8 m/s).
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for November 20, 2009 12Z with Cell concentration sampling data from November 9 to 17 shown
+as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For
+list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

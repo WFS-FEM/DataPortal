@@ -1,0 +1,78 @@
+Analysis
+No harmful algal blooms have been confirmed along Floridas Gulf
+Coast. Sustained strong winds and heavy surf from Hurricane Jeanne
+have stirred up the water so some harmless water discoloration may
+occur over the next few days.
+SW Florida. region of high chlorophyll (>3µg/L) was present off-
+shore of Sanibel and Captiva Islands (82º19W 26º27N) on September
+24, before Hurricane Jeanne. Cell counts last week in Sarasota, Naples,
+Marco Island, and Venice indicate that there was no Karenia brevis
+present, but cell counts are not available for Sanibel-Captiva. Jeanne
+produced potential for strong upwelling, but also potential for strong
+southerly movement. Onshore transport is possible through tomorrow
+and upwelling favorable conditions are forecasted through Friday.
+Florida Panhandle. Elevated chlorophyll is present to the south and
+west of Cape San Blas from 85º45W 29º47N to 82ºW 29º23N. Chloro- Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+phyll concentrations above 5µg/L along the shoreline just west of
+Apalachicola Bay. This is likely due to resuspension resulting from monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+Tropical Storm Ivan and a cold front. Reports of discolored water are (present), and black "X" (not present).
+possible.
+Stolz, Fenstermacher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+27 September 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: September 24, 2004
+
+tion sampling data from September 22, 2004 shown as red squares (high), red triangles (medium), red dia-
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Aug 12 Aug 17 Aug 22 Aug 27 Sep 01 Sep 06 Sep 11 Sep 16 Sep 21 Sep 26 Oct 02
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Strong northerly winds have been replaced by strong westerlies today and tomorrow. Contrary
+to this model prediction, the NWS Marine forecast calls for northerly to northeasterly winds through Fri-
+day. FL Panhandle: Strong northerly winds the past few days have shifted to strong westerly and southwest-
+erly winds through tomorrow. Winds clocking around to the northeast through Friday.
+
+Wind conditions from Egmont Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for September 28, 2004 00Z with cell concentration
+sampling data from September 22, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Tyndall AFB Tower C
+-1
+(ms 10
+Speed
+Wind
+-10
+Aug 17 Aug 22 Aug 27 Sep 01 Sep 06 Sep 11 Sep 16 Sep 21 Sep 26 Oct 02
+
+-3-

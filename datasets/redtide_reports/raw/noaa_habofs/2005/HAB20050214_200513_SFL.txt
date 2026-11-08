@@ -1,0 +1,89 @@
+Conditions: harmful algal bloom has been identified off southern
+Manatee, Sarasota, Charlotte, and northern Lee counties. Patchy moder-
+ate to high impacts are expected through Wednesday.
+harmful algal bloom has also been reported north and south of the
+lower Keys at Sev en Mile Bridge. Low impacts are possible at Bahia
+Honda Beach.
+Analysis: The K. brevis bloom persists between Tampa Bay and Char-
+lotte Harbor, and has continued to move south along the shoreline. The
+bloom is onshore from Bradenton to Captiva, from 27°24’N to 26°17’N
+along its North/South axis, with the southwestern edge extending south
+to 26°8’N and west to 82°44’W. Chlorophyll concentrations are highest
+along the coast, at about 6-9 µ g/L from Venice to Boca Grande. Sam-
+ples last week confirmed high concentrations of K. brevis at Sarasota,
+with medium concentrations to the north and south from the mouth of
+Tampa Bay to Venice. Reports of fish kills, respiratory irritation, and
+discolored water have been received from Siesta Key to Venice and are
+likely to continue through the week. Southerly winds through tomorrow Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+will slow southern movement and promote impacts onshore. Seabreeze tion sampling data from January 31, 2005 shown as red squares (high), red triangles (medium), red dia-
+makes impacts at the beach likely tomorrow and Wednesday after-
+noons.
+The bloom located north of the Keys continues to dissipate. Some has
+moved through Moser Channel and lies in Hawk Channel, although the -1
+extent is difficult to determine. The northern extent remains north of the
+lower Keys and northeast of Key West. Very low lev els of K. brevis
+were identified offshore last week from the Content Keys to offshore Speed
+north of Key West, and was present at the Marquesas, but was not pre-
+sent closer to shore in the lower Keys. Chlorophyll levels are about
+3-4 g/L from Key West to Marathon and down through Moser Chan-
+nel, and 2-3 g/L from Key West to the Marquesas. Fish kills have been
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+14 February 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: February 10, 2005
+
+reported north of the lower keys and northeast of Key West. Southeast
+winds through Wednesday will slow movement through the Channel and keep bloom offshore of the north
+coast of the Keys. -Stolz and Bronder
+monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+(present), and black "X" (not present).
+)
+(ms 10
+0
+Wind
+-10
+Jan 04 Jan 09 Jan 14 Jan 19 Jan 24 Jan 29 Feb 03 Feb 08 Feb 13 Feb 18
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Venice: Southerly winds today at 10-15 knots (5-8m/s), becoming southwesterly tonight and southeasterly
+Tuesday. Light and variable winds Tuesday night and Wednesday becoming northwesterly Wednesday
+night and northerly Thursday. Keys: Southeast winds at 10-15 knots (5-8 m/s) through Wednesday, north-
+west to north on Thursday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for February 15, 2005 12Z with cell concentration sam-
+pling data from January 31, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Sand Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Jan 04 Jan 09 Jan 14 Jan 19 Jan 24 Jan 29 Feb 03 Feb 08 Feb 13 Feb 18
+
+-3-

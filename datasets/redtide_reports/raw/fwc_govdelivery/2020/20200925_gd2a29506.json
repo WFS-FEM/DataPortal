@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_2a29506",
+  "id": "2a29506",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2a29506",
+  "archive_url": "http://web.archive.org/web/20201028192703/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2a29506",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2a29506",
+  "archive_timestamp": "20201028192703",
+  "title": "Red Tide Status Update for September 25, 2020",
+  "sent_at": "09/25/2020 04:01 PM EDT",
+  "title_date": "2020-09-25",
+  "sent_date": "2020-09-25",
+  "report_date": "2020-09-25",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:09Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2a29506",
+  "bytes_raw": 25043,
+  "sha256_raw": "f66411b0ce31b9e0fffad839b00777d16bb7ca59464f8f539e2106cefea5259c",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2020-09-25",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2020/20200925_gd2a29506.txt",
+  "sha256_text": "d998ceb737d28431e5eb9794a34ed4f16a01d08900a6a65c85f0acaff648557a",
+  "n_chars": 2443,
+  "extractor_version": "1"
+}

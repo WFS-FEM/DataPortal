@@ -1,0 +1,68 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from August 27 to September 5: red (high), orange (medium), −10
+yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present).
+Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to very
+Region: Southwest Florida
+Tuesday, 06 September 2016
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, August 29, 2016
+
+Conditions Report
+low concentrations along the coast of southwest Florida, and is not present in the Florida
+Ke ys. No respiratory irritation is expected alongshore southwest Florida Tuesday,
+September 6 through Monday, September 12.
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations.
+Analysis
+Recent samples received from along- and offshore southwest Florida from Pinellas to
+Monroe counties all indicate that Karenia brevis is not present, with the exception of two
+’v ery low a’ samples and two background samples collected near New Pass in the bay
+regions of northern Sarasota County (FWRI, MML, SCHD, CCENRD; 8/27-9/5).
+Detailed sample information and a summary of impacts can be obtained through FWC
+Fish and Wildlife Research Institute at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 9/5), is mostly obscured by clouds alongshore
+southwest Florida from central Lee to Monroe counties, limiting analysis. Patches of ele-
+vated to very high chlorophyll (2 to >20 µ g/L) with the optical characteristics of K. brevis
+are present alongshore southwest Florida from Pinellas to central Lee counties and extend
+up to 20 miles offshore.
+Upwelling favorable conditions are present today through Friday, which may increase the
+potential for bloom formation.
+Yang, Keeney
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+Aug 17 Aug 22 Aug 27 Sep 01 Sep 06 Sep 11
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind Analysis
+Englewood to Tarpon Springs (Venice): Northeast to east winds (5-15kn, 3-8m/s) today
+through Friday. Southeast winds (10kn, 5m/s) Saturday.
+
+
+Satellite chlorophyll image and forecast winds for September 7, 2016 06Z with points representing cell concentration sampling data from August
+27 to September 5: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green
+(not present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute.
+For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

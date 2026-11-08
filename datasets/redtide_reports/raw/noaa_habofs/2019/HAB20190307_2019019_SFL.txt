@@ -1,0 +1,120 @@
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Thursday, March 7, 2019
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Instructions for viewing this geospatial pdf are available at: https://go.usa.gov/xn9g2.
+- & - & - &
+- &
+- & - &
+- &
+- & - &
+-& -
+- &
+- & - &
+- &
+- & & -
+- & - & - &
+- &
+- & - & & -
+-& & - - &
+- &
+- & & - - & & - - & - & & - - & - & - & & - - & - & - & - & - & - & - & - & - & - & & - - & - & - & - & - & - & - & - & - & & - - & - & - & - & - & - & - & - &
+- & - & - & - & - & - &
+- & - & - & & - & - - & - & - & - & - & - & - & & - - & - & - & - & - & - & & - - & - & - & - & - & - &
+- & - &
+- &
+Karenia brevis Cells/L
+- & - & - & - & & - - & - & & -
+Not Present:
+-& & - - & - &
+Background: 1-1,000
+-& -
+&
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+- &
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+0 20 40 80 Miles
+High: >1,000,000
+Karenia brevis cell concentration sampling data from: 02/25/19 through 03/05/19. Cell count
+data are provided by Florida FWC Fish and Wildlife Research Institute. For a list of sample
+providers and key to the cell concentration categories, please see the HAB-OFS bulletin
+guide: https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf.
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife
+Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (03/06/19) with possible K. brevis HAB areas shown
+by red polygon(s).
+
+Conditions Report
+The bloom of Karenia brevis (commonly known as red tide) is no longer
+detectable along the coast of southwest Florida. No respiratory irritation
+associated with K. brevis is expected in this region.
+**Note: As of today, March 7, southwest Florida bulletins (Taylor County,
+FL to Florida Keys) will no longer be issued. The region will continue to
+be monitored and twice weekly bulletins will resume as conditions
+warrant.**
+Analysis
+Imagery: In to contain recent 6 µg/L) the ensemble is optical visible characteristics alongshore imagery (MODIS the of southwest K. Aqua, brevis. 3/6), Florida elevated coast chlorophyll but does not (2
+Forecasts:
+Harmful algal bloom formation at the coast of southwest Florida is not
+expected today through Monday, March 11.
+Davis, Keeney
+
+Region: Southwest Florida
+Esri, HERE, Garmin, ©
+
+
+Wi nd sp eed and di r ect i on ar e aver aged over 12 hour s f r om buoy measur ement s. Lengt h of l i ne i ndi c at es sp eed; angl e i ndi c at es
+di r ect i on. Red i ndi cat es t hat t he wi nd di r ect i on f avor s up wel l i ng near t he coast . Val ues t o t he l ef t of t he dot t ed ver t i cal l i ne ar e
+measur ed val ues; val ues t o t he r i ght ar e f or ecast s . Wi nd obser vat i on and f or ecast dat a p r ovi ded by NOAA’s Nat i onal Weat her
+Ser vi c e ( NWS) . A t ext summar y of t he mar i ne f or ecast by r egi on i s avai l abl e f r om NWS at ht t p s: / / go. usa. gov/ xnx4y.
+
+Wind conditions from Venice Pier, FL
+
+Southwest Florida p. 2
+
+
+Karenia brevis Cells/L
+Not Present: 0
+Background: 1-1,000
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+High: >1,000,000
+30 60 120 Miles
+Karenia brevis cell concentration sampling data from: 02/25/19 through 03/05/19. Cell count data are provided by Florida FWC Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information can be obtained through the Florida FWC in red. Other areas with K. brevis optical
+Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (03/06/19).
+
+Southwest Florida p. 3
+-& & - & - - & - &
+- &
+- & - & - & - & - & - & - & - & - &
+- & - &
+-& & -
+- &
+- &
+- &
+- & & - - &
+- & - & - & - &
+- & - & & -
+- & - & - &
+- & - & & - - & & - & - - & - & - & - & - & - & - & - & - & - & - &
+- & - &
+- & - & - & - & - & - & - & - & - & - & - & - & - & - & - & - & - & & - - & - & - & - & - & - & & - - & - & - & - & - & - & - & - & - & - & - & - &
+- & - & - &
+- &
+- & - & - & - & & -
+- & - & - & - &
+- &
+- &
+Verified and suspected HAB areas shown
+characteristics shown in yellow (see p. 1
+analysis for interpretation).

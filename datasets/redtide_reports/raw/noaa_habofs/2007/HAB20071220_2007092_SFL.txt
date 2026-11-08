@@ -1,0 +1,103 @@
+Conditions Report
+Florida: harmful algal bloom persists from central Volusia to northern St. Lucie
+County. Patchy moderate impacts are possible today, Saturday, and Sunday for central
+Volusia, and southern Brevard County, with patchy very low impacts possible on Friday.
+Patchy high impacts are possible today, Saturday, and Sunday in southern Volusia, north-
+ern Brevard, and southern Indian River County, with patchy moderate impacts possible
+on Friday. Patchy low impacts are possible today, Saturday, and Sunday in St. Lucie
+County, with patchy very low impacts possible on Friday. No other impacts are expected
+today through Sunday, December 23, along eastern Florida.
+SW Florida: There is currently no indictation of harmful algal bloom presence alongshore
+southwest Florida. No impacts are expected in southwest Florida today through Sunday,
+December 23.
+Analysis
+SW Florida: harmful algal bloom was confirmed in northern Collier County, but
+samples over the past two weeks have not indicated the presence of K. brevis onshore.
+Elevated chlorophyll levels (5-7 µ g/L), south and west of Cape Romano indicate that the
+bloom has moved south. NOAA will continue to to track this feature. Continued sampling
+is recommended. Southerly transport is likely through Sunday. Recent sampling results
+along southwest Florida this week indicated no presence of K. brevis in Charlotte, Sara- (ms
+sota, or Manatee Counties (FWRI; 12/18). A high chlorophyll feature (>10 µ g/L) extends
+alongshore Sarasota County from 27°39’41"N 82°54’2"W to 27°12’13"N 82°37’1"W
+along its north-south axis. Sampling is recommended. Additional elevated chlorophyll
+features (4-6 g/L) continue to remain offshore of Monroe County, with the most promi- Wind
+nent extending northeast to southwest from 25°34’16"N, 81°31’51"W to 25°11’53"N,
+81°43’24"W. Continued sampling is recommended. Imagery (12/19) continues to indicate
+high chlorophyll levels northwest of Key West, with concentrations up to 10 µ g/L at
+24°36’29"N 81° 57’24"W. No recent sampling results are available at this time. Sampling Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+is recommended. **Due to extended holiday closure on Monday, December 24, the speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+next bulletin will be disseminated on Wednesday, December 26. An updated Condi- Values to the left of the dotted vertical line are measured values; values to the right are forecasts.
+tions Report will be sent Friday, December 21, stating expected impacts through the
+closure.
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin **Please refer to previous South Florida Bulletin (number 91) for analysis and infor-
+20 December 2007
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: December 20, 2007
+
+˜Keller, Allen
+mation regarding northeast Florida.
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from December 10 to 18 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key
+to the cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+Wind conditions from Naples, FL
+10
+) -1
+Speed
+0
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21
+SW Florida: Northeasterly winds today, becoming southerly this evening (10-15 knots;
+5-8 m/s). Northwesterly to northeasterly winds on Friday (10-20 knots; 5-10 m/s). East-
+erly winds on Saturday and Sunday (10 knots; 5m/s).
+FL Keys: Northeasterly to easterly winds today, with variable winds on Friday (10-15
+knots; 5-8 m/s). Northwesterly to northerly winds Friday night, with northeasterly winds
+on Saturday (10 knots; 5 m/s). Easterly winds on Sunday and Monday (10 knots; 5 m/s).
+
+
+Satellite chlorophyll image and forecast winds for December 21, 2007 12Z with Cell concentration sampling data from December 10 to 18 shown
+as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For
+list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).
+
+
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21
+Wind conditions from Vaca Key, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21
+Wind conditions from Sand Key, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21
+
+-3-

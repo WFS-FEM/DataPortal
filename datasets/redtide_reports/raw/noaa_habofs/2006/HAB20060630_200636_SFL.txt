@@ -1,0 +1,68 @@
+Conditions Report
+Very low concentrations of harmful algae have been identified in north-
+ern Sarasota and southern Lee Counties in the past week and a half.
+Very low impacts are possible at southern Sanibel Island, Lee County,
+Friday night and Saturday and in northern Sarasota County in the after-
+noon on Friday and Sunday. No other impacts are expected in either
+northern Sarasota, southern Lee, or in any other Florida Counties today
+through Tuesday.
+Analysis
+This bulletin is being issued as supplemental for the upcoming Indepen-
+dence Day holiday weekend.
+K. brevis was reported by FWRI in northern Sarasota and southern Lee
+Counties within the past week and a half; specifically at Siesta Key
+Beach (very low on 6/18) and in both surface and bottom samples 3.5
+miles south of Sanibel Island (very low on 6/20). No additional K. bre-
+vis samples are available at this time in these regions.
+South of Sanibel Island in Lee County chlorophyll levels are elevated to
+approximately g/L, with levels up to 12 µ g/L further inland at
+26°24’N,81°58’W and up to 18 µ g/L at 26°22’N,81°56’W. In Sarasota -1 )
+County to the west of Siesta Key chlorophyll levels have decreased sub- (ms 10
+stantially and are presently elevated to 3 µ g/L at 27°14’N,82°35’W. A
+small patch of elevated chlorophyll (3 µ g/L) is also visible at 27°
+18’N,82°38’W west of Lido Key and northwest of Venice at
+27°7’N,82°32’W.
+Identification of these features as blooms can not be confirmed without Wind
+further sampling. Persistently moderate easterlies over the next few
+days will promote upwelling-favorable conditions and the possibility
+for intensification of K. brevis populations in both regions. Impacts at
+the coast should be minimal throughout the weekend. Westerly,
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+30 June 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: June 26, 2006
+
+offshore movement of the populations is possible; no substantial
+southerly or onshore transport is expected through Tuesday.
+˜Fisher, Bronder
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+Speed
+0
+-10
+Jun 09 Jun 14 Jun 19 Jun 24 Jun 29 Jul 04
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: Easterly (5-10kts, 3-5m/s) winds today will become onshore near the coast
+in the afternoon and shift southeasterly tonight into Saturday at 10kts (5m/s). Easterlies
+will reappear Saturday night (10-15kts, 5-8m/s) and continue through Tuesday, with
+onshore winds near the coast in the afternoon on Sunday.
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for July 1, 2006 06Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

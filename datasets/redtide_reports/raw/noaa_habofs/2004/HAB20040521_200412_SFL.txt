@@ -1,0 +1,45 @@
+Analysis
+SW Florida: phytoplankton bloom has developed north of the lower
+Ke ys; peak of about ug/L at about 81d40’W 24d52’N. This bloom is
+most likely to be diatom related. The strong easterly winds over the
+last two weeks have transported coastal water and blooms well off-
+shore. Reports of discolored water are possible near the Tortugas.
+Stumpf
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+21 May 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: April 15, 2004
+
+Cell concentration sampling data from May 7, 2004 shown as red squares (high), red triangles (medium),
+red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green cir-
+cles (present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Apr 09 Apr 14 Apr 19 Apr 24 Apr 29 May 04 May 09 May 14 May 19
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+East winds expected to persist well into next week.
+
+Wind conditions from Sand Key, FL
+
+
+-2-

@@ -1,0 +1,74 @@
+Conditions: harmful algal bloom has been identified in Manatee
+County. Patchy very low impacts are possible in Manatee County today
+through Thursday. The bloom continues to dissipate along the coast.
+Analysis: Much of recent imagery has been obscured by clouds.
+Imagery from April 28 indicates a chlorophyll level of >4 µ g/L just
+west of the mouth of Tampa Bay at 27°36’N, 82°49’W. Most recent
+samples in SW Florida from last week had normal levels of Karenia
+brevis. Samples in Manatee County from last week had low and very
+low lev els of brevis. Movement and intensification of the bloom is
+unlikely through Thursday.
+There is high chlorophyll feature south of Cape Romano centered at
+25°33’N, 81°43’W. Recent samples in this area had background levels
+of K. brevis. This feature is most likely a non-harmful bloom.
+Cedar Key: FWRI reported a visual sighting of discolored water off of
+Cedar Key on April 13. Imagery from April 28 indicates a chlorophyll
+level >9 g/L just south of Cedar Key at 29°2’N, 83°4’W. No recent Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+sample data from this area are available. Sampling is recommended. tion sampling data from April 21, 2005 shown as red squares (high), red triangles (medium), red diamonds
+Bronder, Stolz, Keller
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+2 May 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: April 28, 2005
+
+(low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Mar 21 Mar 26 Mar 31 Apr 05 Apr 10 Apr 15 Apr 20 Apr 25 Apr 30 May 04
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Winds will be northeast (15 kts, 8 m/s) today and tomorrow, east tomorrow night through
+Wednesday, and southeast (10 kts, 5 m/s) on Thursday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for May 3, 2005 12Z with cell concentration sampling
+data from April 21, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low
+a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Cedar Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Mar 21 Mar 26 Mar 31 Apr 05 Apr 10 Apr 15 Apr 20 Apr 25 Apr 30 May 04
+
+-3-

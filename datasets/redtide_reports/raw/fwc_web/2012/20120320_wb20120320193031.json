@@ -1,0 +1,35 @@
+{
+  "source": "fwc_web",
+  "key": "events_status_20120320193031",
+  "page": "events_status",
+  "url": "http://myfwc.com/research/redtide/events/status/statewide",
+  "archive_url": "http://web.archive.org/web/20120320193031/http://myfwc.com/research/redtide/events/status/statewide",
+  "fetch_url": "http://web.archive.org/web/20120320193031id_/http://myfwc.com:80/research/redtide/events/status/statewide",
+  "archive_timestamp": "20120320193031",
+  "capture_date": "2012-03-20",
+  "era_guess": "myfwc",
+  "fetched_at": "2026-11-07T16:14:21Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20120320193031id_/http://myfwc.com:80/research/redtide/events/status/statewide",
+  "bytes_raw": 41927,
+  "sha256_raw": "9ee052a7c082503fee2db9485764a78946009878bd9603ec89dfe211f19cc365",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "regional",
+      "date": "2012-03-16",
+      "start": 3680
+    },
+    {
+      "format": "regional",
+      "date": "2012-03-16",
+      "start": 4212
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2012/20120320_wb20120320193031.txt",
+  "sha256_text": "d8ca93827df228ae2a590081e342037ba4aaeb503981b1c14c836ca7c1eaae89",
+  "n_chars": 8589,
+  "extractor_version": "1"
+}

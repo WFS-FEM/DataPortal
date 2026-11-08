@@ -1,0 +1,65 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from July 14 to 21: red (high), orange (medium), yellow (low observation and forecast data provided by NOAA’s National Weather Service (NWS).
+b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell count data
+are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Insti-
+tute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bul-
+letin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: https://tidesandcurrents.noaa.gov/hab/gomx.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to back-
+Region: Southwest Florida
+Monday, 24 July 2017
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, July 17, 2017
+
+Conditions Report
+ground concentrations along the coast of southwest Florida, including the Florida Keys.
+No respiratory irritation is expected Monday, July 24 through Monday, July 31. For
+recent local observations and data, check Mote Marine Laboratory Daily Beach Condi-
+tions (http://visitbeaches.org/) and the Florida Fish and Wildlife Conservation Commis-
+sion Red Tide Status ( http://myfwc.com/redtidestatus).
+Analysis
+Recent samples received from alongshore southwest Florida, from Pinellas to Collier
+counties, all indicate that Karenia brevis is not present, with the exception of background
+concentrations collected from Pinellas County (FWRI, SCHD; 7/14-21). Detailed sample
+information and a summary of impacts can be obtained through FWC Fish and Wildlife
+Research Institute at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 7/23; shown left) has been obscured by clouds
+along- and offshore southwest Florida, preventing analysis.
+Harmful algal bloom formation at the coast of southwest Florida is not expected today
+through Monday, July 31.
+Kavanaugh, Keeney
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Jul 04 Jul 09 Jul 14 Jul 19 Jul 24 Jul 29
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+Wind Analysis
+Englewood to Tarpon Springs (Venice): Variable winds (5-10kn, 3-5m/s) today through
+Friday.
+
+
+Satellite chlorophyll image and forecast winds for July 25, 2017 06Z with points representing cell concentration sampling data from July 14 to
+21: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present).
+Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a list of
+sample providers and key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

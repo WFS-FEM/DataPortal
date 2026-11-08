@@ -1,0 +1,51 @@
+Analysis
+Chlorophyll levels have increased since March 17 (above 5 ug/L) from
+south of Apalachicola Bay (85dW 29d24"N) to Cape San Blas and
+extending to Panama City (85d39"W 29d5"N). Northeasterly winds on
+Sunday (March 21) caused an intensification of the coastal bloom. In
+addition to dolphin deaths, the state reports a limited number of dead
+fish and horseshoe crabs. A total of 85 dead dolphins have been col-
+lected at this time. Karenia brevis has not been observed as of March
+19. Currently, the cause of the dolphin mortalities is unknown and is
+under investigation. In the event that this is K. brevis, easterly winds
+through Friday may intensify the bloom along the coast.
+-Tomlinson
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+23 March 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: March 18, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from March 18, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 09 Feb 14 Feb 19 Feb 24 Feb 29 Mar 05 Mar 10 Mar 15 Mar 20
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Strong northeasterly winds occurred on March 21 and 22. Easterly winds are predicted through Friday.
+
+Wind conditions from Tyndall AFB Tower C
+
+
+-2-

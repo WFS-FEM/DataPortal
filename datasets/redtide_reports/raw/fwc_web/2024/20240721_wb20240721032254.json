@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_20240721032254",
+  "page": "statewide",
+  "url": "https://myfwc.com/research/redtide/statewide/?fbclid=IwAR1--mrLk7GwIImEtgm-sq0Z3oh59xfBihBnoKP6gIqtsUlD6YxLo4AFU10",
+  "archive_url": "http://web.archive.org/web/20240721032254/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR1--mrLk7GwIImEtgm-sq0Z3oh59xfBihBnoKP6gIqtsUlD6YxLo4AFU10",
+  "fetch_url": "http://web.archive.org/web/20240721032254id_/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR1--mrLk7GwIImEtgm-sq0Z3oh59xfBihBnoKP6gIqtsUlD6YxLo4AFU10",
+  "archive_timestamp": "20240721032254",
+  "capture_date": "2024-07-21",
+  "era_guess": "current",
+  "fetched_at": "2026-11-07T04:40:13Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20240721032254id_/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR1--mrLk7GwIImEtgm-sq0Z3oh59xfBihBnoKP6gIqtsUlD6YxLo4AFU10",
+  "bytes_raw": 746601,
+  "sha256_raw": "c8aafbed702e2fcafcf97c4b7eb95faa14b8394b388bdce18e28eef9d7649db7",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2024-07-19",
+      "start": 312
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2024/20240721_wb20240721032254.txt",
+  "sha256_text": "f22a5749485ae3fa9b963b62d1e583cadfba682a56943a9839eb6f869dc775dc",
+  "n_chars": 4869,
+  "extractor_version": "1"
+}

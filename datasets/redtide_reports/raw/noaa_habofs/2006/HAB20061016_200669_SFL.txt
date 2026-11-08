@@ -1,0 +1,86 @@
+Conditions Report
+harmful algal bloom has been identified from Pinellas to central Col-
+lier Counties. In northern Pinellas, no impacts are expected today and
+patchy very low impacts are possible Tuesday to Thursday. In southern
+Pinellas, southern Charlotte, and northern Lee Counties, patch very low
+impacts are possible today and patchy low impacts are possible Tues-
+day to Thursday. In Manatee, northern Charlotte, southern Lee, and
+northern Collier Counties, patchy very low impacts are possible today
+and moderate impacts are possible Tuesday to Thursday. In Sarasota
+County, patchy low impacts are possible today and high impacts are
+possible Tuesday to Thursday.
+Analysis
+The harmful algal bloom persists from Pinellas to central Collier Coun-
+ties and far offshore Monroe County. The results of a transport model
+indicate only very slight net northward movement of the bloom since
+the last bulletin (10-15 km southward movement followed by 18-30 km
+northward movement since 10/14). Present imagery (10/15) is
+obscured by clouds making the analysis of northern portions of the
+bloom difficult; however, elevated chlorophyll levels (>25 µ g/L) are
+visible at 26°38’4’’N 82°19’50’’W west of Mondongo Island in Lee
+County and 26°19’46’’N 81°58’21’’W west of the Lee County/Collier
+County border. The most recent samples indicate that K. brevis is pre-
+sent at high concentrations offshore Sarasota County, at medium con- -1 )
+centrations offshore southern Lee, Collier, and Manatee Counties, and (ms 10
+at low concentrations offshore Charlotte County (FWRI; 10/11-12).
+Recent sample results from the Florida Keys in Monroe County have Speed
+not present levels of K. brevis. Reports of respiratory irritation in Col-
+lier County have been received (FWRI; 10/12).
+Offshore winds today will decrease impacts at the coast; while onshore Wind
+winds Tuesday to Thursday will increase impacts at the coast. No sig-
+nificant intensification of the bloom is expected. Bloom will maintain
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive GeoEye approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+16 October 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: October 12, 2006
+
+location at the coast.
+Urizar, Bronder
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration categories and corresponding cell
+count values from Florida Fish and Wildlife Research Institute. For a key to the cell concentration descriptions, visit
+http://research.myfwc.com.
+0
+-10
+Sep 27 Oct 02 Oct 07 Oct 12 Oct 17
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: Offshore winds today (15-20 kts, 8-10 m/s). Onshore winds on Tuesday
+(10-20 kts, 5-10 m/s), Wednesday (10 kts, 5 m/s), and Thursday (5-10 kts, 3-5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for October 17, 2006 06Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+Wind conditions from Naples, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Sep 27 Oct 02 Oct 07 Oct 12 Oct 17
+Wind conditions from Clearwater Beach, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Sep 27 Oct 02 Oct 07 Oct 12 Oct 17
+
+-3-

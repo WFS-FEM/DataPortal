@@ -1,0 +1,93 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data out the bloom region on Friday.
+from December 14 to 22 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key -Fisher, Fenstermacher
+to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: Southwest Florida
+24 December 2009
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: December 22, 2009
+
+Conditions Report
+A harmful algal bloom has been identified in patches alongshore and offshore Sarasota
+County and alongshore Charlotte County. Today, Saturday and Sunday, patchy very low
+impacts are possible in Sarasota County and no impacts are expected in Charlotte County.
+On Friday, patchy moderate impacts are possible in Sarasota County and patchy very low
+impacts are possible in Charlotte County. No additional impacts are expected at the coast
+in southwest Florida today through Sunday, December 27.
+Analysis
+A harmful algal bloom continues to be present alongshore and offshore Sarasota County
+and has expanded onshore into Charlotte County as of this week. Karenia brevis concen-
+trations alongshore Sarasota County increased slightly this week at many sample sites
+likely due to upwelling favorable conditions as forecasted in the previous bulletin issued
+on 12/22. Concentrations currently range from ’not present’ to ’low b’ alongshore Sara-
+sota County (12/14-12/21; SCHD, FWRI, MML) and from ’very low b’ to ’low a’
+approximately 3-5 miles offshore Sarasota County (12/15; FWRI, MML). ’Very low b’
+concentrations were identified alongshore Charlotte County on 12/22 (FWRI). No reports
+of respiratory irritation or dead fish have been received over the past week.
+A harmful algal bloom has also been reconfirmed offshore northern Monroe County.
+’Medium’ K. brevis concentrations were identified approximately 10 miles southwest of
+Pavilion Key on 12/22 (MML).
+Satellite imagery has been predominantly obscured by clouds over the past two days, lim-
+iting bloom analysis. Recent SeaWiFS imagery (12/22, not shown) indicates that chloro-
+phyll levels remain elevated at approximately 3-4 µ g/L nearshore to offshore Sarasota
+County; portions alongshore are not presently visible in imagery. Clouds continue to hin-
+der the ability to distinguish any distinct features in this region, either onshore or off-
+shore.
+Bloom intensification may continue at the coast into today due to strong upwelling condi-
+tions over the past several days, however further intensification of the bloom at the coast
+should be minimized through the weekend. Northerly winds will increase the potential
+for southward bloom transport and/or expansion Friday night through Sunday, and also
+increase the potential for impacts inside the southern Sarasota Bay System. Forecasted
+moderate to strong onshore winds will increase the potential for coastal impacts through-
+
+
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 06 Dec 11 Dec 16 Dec 21 Dec 26
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Dec 06 Dec 11 Dec 16 Dec 21 Dec 26
+
+-2-
+Wind Analysis
+Southeast to east winds today (15-20kn, 8-10m/s). Southwest winds Friday (15-20kn),
+becoming north to northwest (15kn) Friday afternoon and night. North to northeast winds
+on Saturday and Sunday (10-15kn, 5-8m/s).
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for December 25, 2009 06Z with Cell concentration sampling data from December 14 to 22 shown
+as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For
+list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

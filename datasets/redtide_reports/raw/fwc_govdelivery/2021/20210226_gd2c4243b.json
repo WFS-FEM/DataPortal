@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_2c4243b",
+  "id": "2c4243b",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2c4243b",
+  "archive_url": "http://web.archive.org/web/20210227034824/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2c4243b",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2c4243b",
+  "archive_timestamp": "20210227034824",
+  "title": "Red Tide Status Update for February 26, 2021",
+  "sent_at": "02/26/2021 04:50 PM EST",
+  "title_date": "2021-02-26",
+  "sent_date": "2021-02-26",
+  "report_date": "2021-02-26",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:10Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2c4243b",
+  "bytes_raw": 24574,
+  "sha256_raw": "dbc792bb4eeea4843290fc9a46eb02b28f4d8ba6d43839bba02b42dd37a51e2c",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2021-02-26",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2021/20210226_gd2c4243b.txt",
+  "sha256_text": "4414d511f005370eaf6617f935cc85e192893d316cc51d1f204b97bdcde853c4",
+  "n_chars": 2862,
+  "extractor_version": "1"
+}

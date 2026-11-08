@@ -1,0 +1,52 @@
+Conditions Report
+No impacts are expected in any Florida counties this week. Due to cur-
+rent harmful algal bloom inactivity, bulletins are issued each Monday,
+until conditions warrant continuance of twice weekly bulletins.
+Analysis
+Recent imagery does not indicate any harmful algal blooms along the
+Florida coast. Samples taken last week along southwestern Florida con-
+tained no Karenia brevis, except one sample at background concentra-
+tions off of Mullet Key, Hillsborough County (FWRI, 5/8-12). Many of
+these samples did contain non-harmful species. Reports of discolored
+water are possible. Forecasted conditions are not favorable for harmful
+algal bloom formation.
+˜Fenstermacher, Keller
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+15 May 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: May 8, 2006
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Apr 25 Apr 30 May 05 May 10 May 15 May 20
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: South to southwest winds today and Tuesday morning followed by north-
+west to northeastlies Tuesday afternoon and Wednesday (10-15 knots; 5-8 m/s). Wester-
+lies on Thursday and Friday (10 knots; 5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for May 16, 2006 06Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

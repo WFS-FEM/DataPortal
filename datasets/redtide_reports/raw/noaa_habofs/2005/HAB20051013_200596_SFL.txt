@@ -1,0 +1,73 @@
+Conditions: Harmful algal blooms have been identified in Florida from
+Pinellas to Collier County, Dixie to Levy County, and in patches along
+the Alabama and Florida Panhandle from Mobile County, AL to
+Franklin County, FL. Patchy low impacts are expected today through
+Sunday from Pinellas to northern Sarasota County and from southern
+Lee to Collier County, with very low impacts expected for southern
+Sarasota to northern Lee County. Patchy low impacts are possible in
+Bay, Gulf, and Franklin counties today through Sunday, with patchy
+very low impacts possible from Escambia to Walton counties and
+Mobile and Baldwin Counties. Dead fish have been reported over the
+last few days in Collier, Lee, Charlotte, Okaloosa, and Walton counties.
+Dead fish smell, while unpleasant, does not produce the same respira-
+tory irritation as red tide.
+Analysis: Bloom persists in patches along the coast from northern
+Pinellas to southern Collier County. Due to persistent elevated chloro-
+phyll levels the anomaly is not present from Clearwater to Sanibel.
+Imagery on October 11 indicates a high chlorophyll band (> 25 µ g/L)
+along Collier and Monroe Counties extending from 82° 2’W 26° 23’N
+to 81° 20W 25° 12’N, sampling is recommended in Monroe County. Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+Fish kills were reported in Collier and Charlotte County (10/11-12, pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds
+FWRI). Recent sampling results (10/11) indicate very low to low con- (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+centrations of K. brevis at Naples Pier, Big Marco Pass, and Gasparilla and black "X" (not present).
+Pass in Charlotte County. High chlorophyll concentrations persist off-
+shore from southern Sarasota to northern Lee counties (>15 µ g/L).
+Sampling is recommended. Northeasterly to northerly winds will mini-
+mize impacts to the coast throughout the weekend. Minimal movement
+of the bloom along the coast is expected.
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+13 October 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 11, 2005
+
+Recent sampling results (10/11) indicate none to very low concentrations of K. brevis in Dixie County.
+High chlorophyll concentrations remain offshore of Dixie County (>20 µ g/L). Northerly winds will mini-
+mize coastal impacts and prevent onshore movement throughout the weekend.
+˜ Keller, Stolz
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 02 Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 16
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Rotating northeasterly and northerly winds today through Sunday at 5-15 knots (3-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 14, 2005 06Z with cell concentration sam-
+pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

@@ -1,0 +1,64 @@
+Analysis
+Conditions:
+Patchy areas of very low harmful algae concentrations identified near
+Sarasota October 4-7. Some intermittent very low impacts at the beach
+are possible through Saturday. Analysis does not indicate harmful algae
+presence elsewhere in Florida.
+Analysis:
+Although most recent satellite imagery has been obscured by clouds,
+imagery from October 8 indicated patchy regions of high chlorophyll
+(above 10ug/L) at the mouth of Tampa Bay and offshore near Sarasota.
+Sampling reported by FWRI from October 4-7 indicated a very low
+presence of K. brevis in and near New Pass and the Sarasota area. Ele-
+vated chlorophyll levels up to 9ug/L also indicated by imagery just
+south of Sanibel at 26d22’N, 82d07’W. No K. brevis found between
+Fort Myers and Naples, between Venice and Boca Grande, or north of Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+Sarasota to St. Petersburg. As winds shift to the west, southerly and tion sampling data from October 10, 2004 shown as red squares (high), red triangles (medium), red dia-
+onshore transport of blooms is likely. Very low impact effects on the monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+coast are possible in the Sarasota area.
+˜Fisher, Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+13 October 2004
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 7, 2004
+
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 01 Sep 06 Sep 11 Sep 16 Sep 21 Sep 26 Oct 01 Oct 06 Oct 11 Oct 17
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Southeasterly winds dominating the SW Florida coast over the past few days are expected to shift to west-
+erly and northwesterly through Saturday.
+
+Wind conditions from Egmont Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 14, 2004 06Z with cell concentration sam-
+pling data from October 10, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

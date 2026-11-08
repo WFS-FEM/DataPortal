@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_20230312233601",
+  "page": "statewide",
+  "url": "https://myfwc.com/research/redtide/statewide/?fbclid=IwAR0GeVEd6rEQSnEp1BqegXovd1YE_YsGBlCx7yFVQyIx7puWrqdwVmbYhCM",
+  "archive_url": "http://web.archive.org/web/20230312233601/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR0GeVEd6rEQSnEp1BqegXovd1YE_YsGBlCx7yFVQyIx7puWrqdwVmbYhCM",
+  "fetch_url": "http://web.archive.org/web/20230312233601id_/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR0GeVEd6rEQSnEp1BqegXovd1YE_YsGBlCx7yFVQyIx7puWrqdwVmbYhCM",
+  "archive_timestamp": "20230312233601",
+  "capture_date": "2023-03-12",
+  "era_guess": "current",
+  "fetched_at": "2026-11-07T04:34:23Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20230312233601id_/https://myfwc.com/research/redtide/statewide/?fbclid=IwAR0GeVEd6rEQSnEp1BqegXovd1YE_YsGBlCx7yFVQyIx7puWrqdwVmbYhCM",
+  "bytes_raw": 753822,
+  "sha256_raw": "e427ca5478a7b376416d410a364d2f69bf48810311946d96ac3e406386785355",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2023-03-10",
+      "start": 312
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2023/20230312_wb20230312233601.txt",
+  "sha256_text": "45009134e6f761b8b056c119c738a3564c6e36a0e958e93cff98184ac8e5582e",
+  "n_chars": 6160,
+  "extractor_version": "1"
+}

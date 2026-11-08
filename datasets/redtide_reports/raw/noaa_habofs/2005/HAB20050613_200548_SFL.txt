@@ -1,0 +1,82 @@
+Conditions: harmful algal bloom has been identified in Manatee and
+Sarasota counties. Patchy low to moderate impacts possible in ocean-
+side and bayside vicinities through Thursday.
+Analysis: Due to recent cloudiness, imagery is from June 11th. Last
+unclouded image was from June 6th. June 11th imagery demonstrates
+the half way mark of Tropical Storm Arlene winds. Slight resuspension
+ev ent from strong southeasterly winds and northward transport. Com-
+pared to June 6th, previously identified patchy blooms within Manatee
+and Sarasota counties have expanded offshore and southward to
+approximately 10 miles offshore of Captiva (westernmost edge at
+26°36’N, 82°46’W; southeastern edge at 26°18’N, 82°20’W), with
+chlorophyll ranges generally from 1-3 µ g/l. High chlorophyll locations
+are offshore of Venice (3.6 µ g/l, 27°0’N, 82°31’W) and near Boca
+Grande (5.75 g/l, 26°40’N, 82°19’W). As of June 6-9th, sampling
+confirms two medium samples in Sarasota, four medium samples in
+Manatee and K. brevis was not present in Charlotte or Lee counties
+(FWRI, MML).
+Onshore winds every afternoon this week and on Thursday may
+increase impacts in coastal areas and cause slight southward transport. and black "X" (not present).
+Resupsension event and variable, light to moderate winds decrease lik-
+lihood of intensification.
+Discolored water was previously reported 5- 11 miles west of Gordon
+Pass. single sample taken contained Trichodesmium (FWRI).
+Fenstermacher Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+13 June 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: June 9, 2005
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from June 3, 2005 shown as red squares (high), red triangles (medium), red diamonds
+(low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Apr 30 May 05 May 10 May 15 May 20 May 25 May 30 Jun 04 Jun 09 Jun 13
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Onshore winds this afternoon becoming easterlies in the evening(10 knots; 5 m/s). Morning
+southeast winds becoming westerlies in the afternoon (5-10 knots; 3-5 m/s). Variable winds Wednesday
+morning and westerlies on Wednesday and Thursday (5-10 knots; 3-5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for June 14, 2005 12Z with cell concentration sampling
+data from June 3, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low
+a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Egmont Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Apr 30 May 05 May 10 May 15 May 20 May 25 May 30 Jun 04 Jun 09 Jun 13
+
+-3-

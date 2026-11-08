@@ -1,0 +1,86 @@
+Conditions: harmful algal bloom has been identified offshore of
+Clearwater and Sarasota (Pinellas, Manatee and Sarasota Counties).
+Medium westerly winds expected today. Impacts at the beach are
+expected to be patchy and moderate today followed by very low
+impacts through Saturday. Patchy, low impacts possible Sunday and
+Monday. Discolored water is likely along Florida coast.
+harmful algal bloom has been identified southwest of Cape Sable and
+north of the lower Keys. Discolored water is possible in the area. No
+impacts expected at Key West through Monday.
+Analysis: The previously identified harmful algal bloom in the Tampa
+Bay region has expanded southward, trailing offshore of North Captiva.
+Resuspension event continues to limit analysis of bloom extent. Respi-
+ratory distress has been reported at Longboat and Siesta Keys today due
+to onshore winds. Previous upwelling favorable winds appear to have Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+intensified chlorophyll concentrations (3-6 µ g/L band extends approx. tion sampling data from January 19, 2005 shown as red squares (high), red triangles (medium), red dia-
+21 miles offshore). High chlorophyll patches were located outside the monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+Tampa Bay entrance (9 µ g/L, 82°46’W, 27°29’N) and near Venice (up (present), and black "X" (not present).
+to 33 g/L, 82°32’W, 26°56’N). Approximate extent of the large,
+southernmost high patch is 82°39’W, 27°11’N (north edge), 82°30’W, -1
+26°26’N (south edge) and 82°39’W, 26°47’N (west edge). Recom-
+mend sampling at these locations. Onshore winds may continue patchy
+impacts at beaches today. Strong, upwelling favorable, northeasterlies Speed
+tonight and Friday may cause further intensification but minimize
+beach impacts. Alongshore winds Saturday night and Monday may
+result in patchy, low beach impacts. Variable winds will maintain
+bloom location or southward current may cause slightly southerly
+movement.
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+27 January 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: January 25, 2005
+
+Ke y West: Chlorophyll concentrations have increased in the offshore parallel band (up to 7 µ g/L) and is
+likely related to the resuspension event. Offshore and westerly transport is expected through Monday.
+˜Fenstermacher & Fisher
+)
+(ms 10
+0
+Wind
+-10
+Dec 15 Dec 20 Dec 25 Dec 30 Jan 04 Jan 09 Jan 14 Jan 19 Jan 24 Jan 29
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Tampa Bay region to Englewood: West winds at 10 knots (5 m/s) clocking around to the northeast tonight
+and Friday (10-15 knots, 5-8 m/s). Strong (10-15 knots, 5-8 m/s) east winds on Friday night through Satur-
+day afternoon, followed by strong southeast winds on Saturday night and through Monday. Keys: West
+winds at 5-10 knots (3-5 m/s) becoming northeast tonight. Northeast to easterlies expected on Friday fol-
+lowed by easterlies through Monday (10-15 knots, 5-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for January 28, 2005 12Z with cell concentration sam-
+pling data from January 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Sand Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Dec 15 Dec 20 Dec 25 Dec 30 Jan 04 Jan 09 Jan 14 Jan 19 Jan 24 Jan 29
+
+-3-

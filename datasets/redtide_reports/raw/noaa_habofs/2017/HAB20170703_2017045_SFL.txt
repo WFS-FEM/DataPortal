@@ -1,0 +1,68 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from June 23 to 28: red (high), orange (medium), yellow (low
+b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell count data
+are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Insti- Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+tute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bul- speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+letin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: https://tidesandcurrents.noaa.gov/hab/gomx.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin There is currently no indication of Karenia brevis (commonly known as Florida red tide)
+Region: Southwest Florida
+Monday, 03 July 2017
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, June 26, 2017
+
+Conditions Report
+along the coast of southwest Florida, including the Florida Keys. No respiratory irritation
+is expected Monday, July 3 through Monday, July 10. For recent local observations and
+data, check Mote Marine Laboratory Daily Beach Conditions (http://visitbeaches.org/)
+and the Florida Fish and Wildlife Conservation Commission Red Tide Status
+(http://myfwc.com/redtidestatus).
+Analysis
+Recent samples received from along- and offshore southwest Florida, from Pinellas to
+Monroe counties, including the Florida Keys, all indicate that Karenia brevis is not
+present, with the exception of one sample with background concentrations collected in
+southern Pinellas County (FWRI, MML, SCHD, CCPCD; 6/23-6/28). Detailed sample
+information and a summary of impacts can be obtained through FWC Fish and Wildlife
+Research Institute at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 7/1) is partially obscured by clouds along- and
+offshore southwest Florida from Pinellas to Collier counties, limiting analysis. Patches of
+elevated to high chlorophyll (2-16 µ g/L) are visible alongshore southwest Florida from
+Lee to Collier counties with some of the optical characteristics of K. brevis, and are likely
+the result of mixed non-harmful algal blooms that continue to be reported in the region.
+Harmful algal bloom formation at the coast of southwest Florida is not expected today
+through Monday, July 10.
+Ludema, Lalime
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Jun 14 Jun 19 Jun 24 Jun 29 Jul 04
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind Analysis
+Englewood to Tarpon Springs (Venice): Variable winds (5-10kn, 3-5m/s) today through
+Friday.
+
+
+Satellite chlorophyll image and forecast winds for July 4, 2017 06Z with points representing cell concentration sampling data from June 23 to 28:
+red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a list of sample
+providers and key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

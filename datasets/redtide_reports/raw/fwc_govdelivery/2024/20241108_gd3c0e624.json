@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_3c0e624",
+  "id": "3c0e624",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3c0e624",
+  "archive_url": "http://web.archive.org/web/20241116015125/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3c0e624",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3c0e624",
+  "archive_timestamp": "20241116015125",
+  "title": "Red Tide Status Update for November 8, 2024",
+  "sent_at": "11/08/2024 04:45 PM EST",
+  "title_date": "2024-11-08",
+  "sent_date": "2024-11-08",
+  "report_date": "2024-11-08",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:15Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/3c0e624",
+  "bytes_raw": 26649,
+  "sha256_raw": "1a125fe167aa38af338fce3c7097cc53815f1e19a5467723358eb464b4bcf575",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2024-11-08",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2024/20241108_gd3c0e624.txt",
+  "sha256_text": "e49661d2d96e7071a3adae8e5a7f9a8c41cb5304ce693bc49bb8b7e264ddf01c",
+  "n_chars": 3338,
+  "extractor_version": "1"
+}

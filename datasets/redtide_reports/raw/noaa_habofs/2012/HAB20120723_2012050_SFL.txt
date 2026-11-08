@@ -1,0 +1,61 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data Wind Analysis
+from July 14 to 19 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), pur-
+ple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to the Southwest Florida: South winds this afternoon 10kn (5m/s), shifting to the southeast 5kn
+cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/research/redtide/events/status/statewide/
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin There is currently no indication of a harmful algal bloom in southwest Florida, including
+Region: Southwest Florida
+Monday, 23 July 2012
+NOAA Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, July 16, 2012
+
+Conditions Report
+the Florida Keys. No impacts are expected alongshore southwest Florida today through
+Sunday, July 29.
+Analysis
+There is currently no indication of a harmful algal bloom in southwest Florida, including
+the Florida Keys. Karenia brevis was not identified in samples collected alongshore Pinel-
+las, Manatee, Sarasota, Charlotte, Lee or Collier counties, offshore Pinellas, Sarasota, or
+Lee counties, or in the Florida Keys (7/14-20; FWRI, MML, CCPCPD, SCHD). Recent
+MODIS imagery (7/21; shown left) is completely obscured by clouds, limiting analysis
+along the coast of southwest Florida. Discolored water and elevated chlorophyll identified
+at the coast may be the result of various non-toxic blooms that continue to be reported
+throughout the region.
+Harmful algal bloom formation alongshore southwest Florida, including the Florida
+Ke ys, is not expected today through Sunday, July 29.
+-Burrows, Urizar, Davis
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Jul 03 Jul 08 Jul 13 Jul 18 Jul 23 Jul 28
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+(3m/s). Tuesday south winds around 5kn becoming west in the afternoon then shifting to
+the northwest Tuesday night. South winds on Wednesday (5kn) becoming west winds
+Wednesday night. Thursday through Friday winds from the southwest at 5kn.
+
+
+Satellite chlorophyll image and forecast winds for July 24, 2012 06Z with cell concentration sampling data from July 14 to 19 shown as red
+(high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a list
+of cell count data providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

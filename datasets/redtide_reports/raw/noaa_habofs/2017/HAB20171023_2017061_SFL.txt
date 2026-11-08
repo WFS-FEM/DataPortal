@@ -1,0 +1,69 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from October 13 to 19: red (high), orange (medium), yellow
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the
+HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: https://tidesandcurrents.noaa.gov/hab/gomx.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to low
+Region: Southwest Florida
+Monday, 23 October 2017
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, October 16, 2017
+
+Conditions Report
+concentrations along the coast of southwest Florida, and is not present in the Florida
+Ke ys. No respiratory irritation is expected alongshore southwest Florida Monday, Octo-
+ber 23 through Monday, October 30. For recent, local observations and data, check Mote
+Marine Laboratory Daily Beach Conditions (http://visitbeaches.org/) and the Florida Fish
+and Wildlife Conservation Commission Red Tide Status ( http://myfwc.com/redtidesta-
+tus).
+Analysis
+Recent samples collected alongshore southwest Florida from Pinellas to Monroe coun-
+ties, including the Florida Keys, indicate Karenia brevis ranges from ’not present’ to ’low
+a’, with the highest concentrations present at Mullet Key alongshore southern Pinellas
+County (FWRI, MML, SCHD, CCPCD; 10/13-10/19). Detailed sample information and a
+summary of impacts can be obtained through FWC Fish and Wildlife Research Institute
+at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 10/20; shown left) has been obscured by
+clouds, preventing analysis.
+Forecasted winds Thursday and Friday may increase the potential for K. brevis bloom
+formation at the coast.
+Davis, Kavanaugh
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 27
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind Analysis
+Englewood to Tarpon Springs (Venice): South to southeast winds (10-15kn, 5-8m/s)
+today becoming northwest winds after midnight. North to northeast winds (5-20kn,
+3-10m/s) Tuesday through Friday.
+
+
+Satellite chlorophyll image and forecast winds for October 24, 2017 06Z with points representing cell concentration sampling data from October
+13 to 19: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not
+present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a
+list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

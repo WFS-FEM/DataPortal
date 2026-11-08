@@ -1,0 +1,62 @@
+Analysis
+No harmful algal blooms have been found along Florida’s coast. Two
+tropical storms will likely stir up the water, so some harmless water dis-
+coloration may occur over the weekend.
+Clouds have obscured satellite imagery since last bulleting. Samples
+taken at Barefoot Beach, Clam Pass, Naples Pier, and Marco Island
+detect no Karenia Brevis. Depending on the track and strength of Ivan
+and Jeanne (Tropical Storm Ivan off the coasts of Louisiana and Texas,
+and Hurricane Jeanne off the coast of Florida), winds and wav es could
+be strong with varying direction. These winds could cause resuspension
+of sediment and benthic chlorophyll. This may cause discolored water
+over the weekend.
+Bronder, Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+24 September 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: September 21, 2004
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from September 22, 2004 shown as red squares (high), red triangles (medium), red dia-
+monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Aug 12 Aug 17 Aug 22 Aug 27 Sep 01 Sep 06 Sep 11 Sep 16 Sep 21 Sep 27
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Southwest Florida: Winds have been out of the east for the past two days, and are forecasted to be north-
+easterly for the next couple of days. The NWS marine forecast calls for winds to become more northerly
+and strong over the weekend as Hurricane Jeanne approaches from the east.
+
+Wind conditions from Egmont Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for September 25, 2004 00Z with cell concentration
+sampling data from September 22, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

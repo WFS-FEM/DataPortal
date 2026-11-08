@@ -1,0 +1,54 @@
+Analysis
+NW Florida. Reports of dead dolphins in St Joe Bay. High chlorophyll
+evident in the Bay Marh 9-11, which was a Pseudo-nitzschia bloom.
+However pockets of new blooms appeared in the area as early as March
+2, which covered the area from Cape San Blas to near Tyndall AFB
+(30dN). Reduced somewhat by March 9, but with strong blooms near
+Mexico Beach and off Cape St. Joe. A few pockets of elevated chloro-
+phyll off St. George Island (about 85dW), but this has been an area of
+frequent generic blooms. If Karenia is a cause of the dolphin deaths it
+is more likely to be present after March 7, because of the shift to
+upwelling favorable. Cannot dismiss the March 2 coastal bloom
+though. No surface manifestations exist far offshore prior to that time.
+In general, chlorophyll has increased in the entire Mississippi Bight,
+this overall increase would not be Karenia.
+--Stumpf
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+17 March 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: March 12, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from March 11, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+Wind conditions from Tyndall AFB Tower C
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 04 Feb 09 Feb 14 Feb 19 Feb 24 Feb 29 Mar 05 Mar 10 Mar 15
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Winds were downwelling favorable on panhandle, the first week in March. This changed to upwelling
+favorable about March 8.
+
+
+-2-

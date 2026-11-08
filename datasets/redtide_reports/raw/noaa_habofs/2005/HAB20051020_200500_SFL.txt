@@ -1,0 +1,84 @@
+Conditions: Harmful algal blooms have been identified in Florida from
+Pinellas to Sarasota County, Dixie to Levy County, and in patches
+along Alabama and the Florida Panhandle. Patchy very low impacts are
+possible from Pinellas to Charlotte County and from Dixie to Levy
+today through Saturday. Variable impacts are expected Saturday night
+through Sunday due to Hurricane Wilma. Patchy moderate impacts are
+expected from Franklin to Okaloosa County, FL today through Friday,
+with patchy low impacts possible Saturday through Sunday. Patchy
+very low to low impacts are possible today through Sunday in Escam-
+bia, Santa Rosa, and Wakulla Counties in FL. Patchy low to moderate
+impacts are possible for Mobile and Baldwin County in AL today
+through Friday, with patchy very low impacts possible Saturday
+through Sunday. Dead fish have been reported in the last few days in
+Okaloosa, Walton, and Gulf counties. Dead fish smell, while unpleas-
+ant, does not produce the same respiratory irritation as red tide.
+Analysis: The bloom has continued to decrease in intensity over the
+past week and now extends from Pinellas to Sarasota County. Samples
+from FWRI on 10/17-19 indicate no K. brevis in Lee and Collier
+County, with background concentrations found in Charlotte County. pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds
+Imagery on October 18 indicates that chlorophyll concentrations have (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+decreased along the coast from northern Manatee to southern Charlotte and black "X" (not present).
+County (<10 g/L). higher chlorophyll patch greater than 10 µ g/L
+remains offshore of Sarasota County at 82° 44’W 27° 18’N. Sampling -1
+is recommended. Offshore of Pinellas County chlorophyll concentra-
+tions greater than 10 g/L were found at 83° 12’W 27° 52’N. Easterly
+to southeasterly winds through Saturday will minimize coastal impacts. Speed
+Tropical storm conditions Saturday night through Sunday may cause
+resuspension along the coast, intensification is not expected.
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal county a high chlorophyll patch (>20 µ g/L) was found at 83° 26’W 28° 48’N. Sampling is recommended.
+Bloom Bulletin
+20 October 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 17, 2005
+
+No recent samples have been reported from Levy to Dixie Counties. Imagery on October 18 indicates that
+chlorophyll levels have decreased slightly, with a high of 27 µ g/L at 83° 13W 29° 15N. Offshore of Citrus
+Easterly and southeasterly winds through Saturday will minimize coastal impacts. ˜ Keller, Fisher
+Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+)
+(ms 10
+0
+Wind
+-10
+Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 21
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: East winds today through tonight at 10-15 knots (5-8 m/s). East to southeast winds Friday
+through Saturday at 15-30 knots (8-15 m/s). Tropical storm conditions Saturday night through Sunday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 21, 2005 06Z with cell concentration sam-
+pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Cedar Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 21
+
+-3-

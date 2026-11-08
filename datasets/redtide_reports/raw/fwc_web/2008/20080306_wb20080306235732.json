@@ -1,0 +1,45 @@
+{
+  "source": "fwc_web",
+  "key": "research_myfwc_20080306235732",
+  "page": "research_myfwc",
+  "url": "http://research.myfwc.com/features/view_article.asp?id=9670",
+  "archive_url": "http://web.archive.org/web/20080306235732/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "fetch_url": "http://web.archive.org/web/20080306235732id_/http://research.myfwc.com:80/features/view_article.asp?id=9670",
+  "archive_timestamp": "20080306235732",
+  "capture_date": "2008-03-06",
+  "era_guess": "fwri",
+  "fetched_at": "2026-11-07T16:14:05Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20080306235732id_/http://research.myfwc.com:80/features/view_article.asp?id=9670",
+  "bytes_raw": 34928,
+  "sha256_raw": "a1e00c17b485d16e946ffcd9f59a2aca91b0ee04003bb2cfeb03a88ba4770933",
+  "charset": "WINDOWS-1252 (fallback)",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "midweek",
+      "date": "2008-03-04",
+      "start": 1192
+    },
+    {
+      "format": "regional",
+      "date": "2008-02-29",
+      "start": 1232
+    },
+    {
+      "format": "midweek",
+      "date": "2008-03-04",
+      "start": 1463
+    },
+    {
+      "format": "regional",
+      "date": "2008-02-29",
+      "start": 1884
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2008/20080306_wb20080306235732.txt",
+  "sha256_text": "b6463df870d18dad90a84f9e67312bedbda0651d72d15f9c1d81056f350e4e23",
+  "n_chars": 10106,
+  "extractor_version": "1"
+}

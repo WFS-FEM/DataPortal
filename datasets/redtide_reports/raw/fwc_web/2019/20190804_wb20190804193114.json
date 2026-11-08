@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_20190804193114",
+  "page": "statewide",
+  "url": "https://myfwc.com/research/redtide/statewide/",
+  "archive_url": "http://web.archive.org/web/20190804193114/https://myfwc.com/research/redtide/statewide/",
+  "fetch_url": "http://web.archive.org/web/20190804193114id_/https://myfwc.com/research/redtide/statewide/",
+  "archive_timestamp": "20190804193114",
+  "capture_date": "2019-08-04",
+  "era_guess": "current",
+  "fetched_at": "2026-11-07T03:29:32Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20190804193114id_/https://myfwc.com/research/redtide/statewide/",
+  "bytes_raw": 161691,
+  "sha256_raw": "69ef87d714fa7ee91c2864bcb866c5bd17ae56ea372158acfb141d5ed6048c64",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2019-08-02",
+      "start": 321
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2019/20190804_wb20190804193114.txt",
+  "sha256_text": "f3744bcda0b83b68e95facad986b20386d4832aa14b951ecde4324fe17551dc7",
+  "n_chars": 4398,
+  "extractor_version": "1"
+}

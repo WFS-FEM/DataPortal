@@ -1,0 +1,67 @@
+Conditions: Harmful algal blooms have been identified in patches in
+Dixie, Levy, Sarasota, and Lee Counties. Patchy very low impacts are
+possible in Dixie, Levy, Lee, and Sarasota counties today through Tues-
+day, with patchy low to moderate impacts possible Wednesday and
+Thursday. second bloom has been identified in patches in Okaloosa,
+Bay, and Franklin Counties. Patchy very low to low impacts are possi-
+ble in Okaloosa County, with patchy very low to moderate impacts pos-
+sible in Bay and Franklin Counties today through Thursday.
+Analysis: The bloom persists offshore and in patches along the south-
+west Florida coast. Recent sampling results indicate an offshore bloom
+extending from Manatee to Lee County. High concentrations of K.
+brevis were recorded offshore of Manatee and Lee Counties (FWRI,
+11/7-9). Low to medium K. brevis concentrations were reported at
+Boca Grande Pass FWRI, 11/9). A high chlorophyll patch (>20 µ g/L)
+extends alongshore from 82° 46’W to as far west as 82° 16’W. Sam-
+pling is recommended.
+Bloom persists offshore of the Dixie/Levy County line. Imagery on Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+11/13 indicates high chlorophyll concentrations (>25 µ g/L) around 83° pling data from October 31, 2005 shown as red squares (high), red triangles (medium), red diamonds (low
+15’W 29° 19’N. High samples were reported (FWRI, 11/7) at Seven b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+Sisters Reef (83 15’W 29 ° 22’N).
+Easterly winds through most of the week will continue to minimize
+impacts along the coast. Slight westerly movement is possible.
+˜Keller, Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+14 November 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: November 10, 2005
+
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 27 Nov 01 Nov 06 Nov 11 Nov 15
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: East winds today through Tuesday (10 knots, 5 m/s). Variable winds on Wednesday (5 knots, 3
+m/s). Northeast winds on Thursday (15 knots, 8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for November 15, 2005 12Z with cell concentration
+sampling data from October 31, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

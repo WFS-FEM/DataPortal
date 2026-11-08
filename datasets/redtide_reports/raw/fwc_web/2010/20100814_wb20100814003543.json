@@ -1,0 +1,35 @@
+{
+  "source": "fwc_web",
+  "key": "research_myfwc_20100814003543",
+  "page": "research_myfwc",
+  "url": "http://research.myfwc.com/features/view_article.asp?id=9670",
+  "archive_url": "http://web.archive.org/web/20100814003543/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "fetch_url": "http://web.archive.org/web/20100814003543id_/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "archive_timestamp": "20100814003543",
+  "capture_date": "2010-08-14",
+  "era_guess": "fwri",
+  "fetched_at": "2026-11-07T02:58:13Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20100814003543id_/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "bytes_raw": 48625,
+  "sha256_raw": "333c91ab6393d789e852c6fbd1b5ffc31957f54aca82db3afd6b618da5545ebc",
+  "charset": "WINDOWS-1252 (fallback)",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "regional",
+      "date": "2010-08-13",
+      "start": 1143
+    },
+    {
+      "format": "regional",
+      "date": "2010-08-13",
+      "start": 1414
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2010/20100814_wb20100814003543.txt",
+  "sha256_text": "a6bce2251749a11f44c29e25a37c99be9ca851ef484b05321bafbf6c688d19b3",
+  "n_chars": 10154,
+  "extractor_version": "1"
+}

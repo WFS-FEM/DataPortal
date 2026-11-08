@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_31d9fa3",
+  "id": "31d9fa3",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/31d9fa3",
+  "archive_url": "http://web.archive.org/web/20220624223044/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/31d9fa3",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/31d9fa3",
+  "archive_timestamp": "20220624223044",
+  "title": "Red Tide Status Update for June 24, 2022",
+  "sent_at": "06/24/2022 03:20 PM EDT",
+  "title_date": "2022-06-24",
+  "sent_date": "2022-06-24",
+  "report_date": "2022-06-24",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:13Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/31d9fa3",
+  "bytes_raw": 27099,
+  "sha256_raw": "46f72188c5dfba3e0bab366a4cf0f5d39a416ef82211f269488dac2ef5047cc6",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2022-06-24",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2022/20220624_gd31d9fa3.txt",
+  "sha256_text": "f60039037daa3893fba28d301fa2056ea5b4ab304d553847f8f91c237d8af1c6",
+  "n_chars": 2584,
+  "extractor_version": "1"
+}

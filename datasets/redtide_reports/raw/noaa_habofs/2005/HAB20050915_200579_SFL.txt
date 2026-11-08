@@ -1,0 +1,74 @@
+Conditions: harmful algal bloom has been identified from northern
+Pinellas to southern Collier County. Today through Saturday patchy
+moderate to high impacts are possible in Pinellas, Manatee and Sara-
+sota Counties; and patchy low to moderate impacts in Lee and Collier
+Counties. Patchy very low to low impacts are possible in each of these
+counties Sunday and Monday. A harmful algal bloom has also been
+identified from Bay County east to Dixie County. Today through Fri-
+day patchy low to moderate impacts are possible in Bay, Gulf, Franklin
+and Wakulla Counties; and patchy moderate to high impacts in Taylor,
+Dixie and Levy Counties. Patchy very low to low impacts are possible
+in these Panhandle counties Sunday and Monday. Dead fish have been
+reported from Barefoot Beach to Marco Island in Collier County over
+the past few days. Dead fish smell, while unpleasant, does not produce
+the same respiratory irritation as red tide.
+Analysis: The ongoing bloom persists along the coast of Southwest
+Florida, extending from northern Pinellas to southern Collier County.
+Satellite imagery indicates the bloom has expanded further southward Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+and closer to shore. This is concurrent with sampling results confirming pling data from September 9, 2005 shown as red squares (high), red triangles (medium), red diamonds
+the presence of K. brevis at Big Marco Pass in Collier County and also (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+with results of transport model indicating bloom expansion approxi- and black "X" (not present).
+mately 30km southward since September 12. Dead fish have been
+reported in Pinellas, Lee, and Collier Counties over the past few days. -1
+Low to medium concentrations of K. brevis were found this week off-
+shore Clearwater with low counts persisting at the mouth of Tampa Bay
+and Venice. Chlorophyll levels are >50 µ g/L offshore of northern Col- Speed
+lier County at 26°17’N, 82°21’W and are continually high along the
+coast from the mouth of Tampa Bay to Marco Island in varying intensi-
+ties. Northwesterly and westerly winds through Saturday may increase
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+15 September 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: September 12, 2005
+
+impacts along the coast. Offshore winds will likely minimize beach
+impacts on Sunday and Monday. Reports of discolored water are likely. Continued southern expansion of
+the bloom is likely.
+˜Fisher, Bronder
+)
+(ms 10
+0
+Wind
+-10
+Aug 03 Aug 08 Aug 13 Aug 18 Aug 23 Aug 28 Sep 02 Sep 07 Sep 12 Sep 16
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Northwesterly winds through tonight at 5-10 knots (3-5 m/s), becoming westerly Friday and
+returning to northwesterlies Friday night into Saturday. Mild north winds Saturday night shifting to 10-15
+knot (5-8 m/s) winds Sunday. Gusty 15 knot (8m/s) easterlies expected Monday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for September 16, 2005 12Z with cell concentration
+sampling data from September 9, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
