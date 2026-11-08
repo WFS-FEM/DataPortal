@@ -41,11 +41,18 @@
 
 /* the dashboard, landscape: fills a wide screen; the map with the series under it on the left (three
    fifths), the key information, the two histograms, the samples and the thumbnails on the right */
+/* The last row holds the series (left) and the red tide reports (right, columns 2 to 4, to the
+   thumbnails' edge). That row is sized by its content: the reports box grows with its text and the
+   page scrolls when a bloom month fills it (Holden, 7 Nov 2026); the series keeps at least 22vh and
+   the histogram and samples rows at least 24vh each, so the grid is one screen when the box is short
+   and taller than the screen when it is long. */
 .dash.landscape {
   grid-template-columns: 3fr 1fr 1fr;
-  grid-template-rows: auto 1fr 1fr 0.8fr;
+  grid-template-rows: auto minmax(24vh, 1fr) minmax(24vh, 1fr) auto;
   aspect-ratio: auto;
   width: 100%;
+  height: auto;
+  min-height: calc(100vh - 150px);
 }
 .dash.landscape .dash-map { grid-column: 1; grid-row: 1 / 4; }
 .dash.landscape .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
@@ -54,10 +61,11 @@
 .dash.landscape .dash-hist { grid-column: 2; grid-row: 2; }
 .dash.landscape .dash-dist { grid-column: 3; grid-row: 2; }
 .dash.landscape .dash-samples { grid-column: 2; grid-row: 3; }
-.dash.landscape .dash-series { grid-column: 1; grid-row: 4; }
+.dash.landscape .dash-series { grid-column: 1; grid-row: 4; min-height: 22vh; }
+.dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; overflow: visible; min-width: 0; }
 .dash.landscape .dash-thumbs, .dash.landscape .dash-info { min-width: 0; min-height: 0; }
 @media (min-aspect-ratio: 5/4) {
-  .dash.auto { grid-template-columns: 3fr 1fr 1fr; grid-template-rows: auto 1fr 1fr 0.8fr; aspect-ratio: auto; width: 100%; }
+  .dash.auto { grid-template-columns: 3fr 1fr 1fr; grid-template-rows: auto minmax(24vh, 1fr) minmax(24vh, 1fr) auto; aspect-ratio: auto; width: 100%; height: auto; min-height: calc(100vh - 150px); }
   .dash.auto .dash-map { grid-column: 1; grid-row: 1 / 4; }
   .dash.auto .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
   .dash.auto .dash-info { grid-column: 2 / 4; grid-row: 1; }
@@ -65,7 +73,8 @@
   .dash.auto .dash-hist { grid-column: 2; grid-row: 2; }
   .dash.auto .dash-dist { grid-column: 3; grid-row: 2; }
   .dash.auto .dash-samples { grid-column: 2; grid-row: 3; }
-  .dash.auto .dash-series { grid-column: 1; grid-row: 4; }
+  .dash.auto .dash-series { grid-column: 1; grid-row: 4; min-height: 22vh; }
+  .dash.auto .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; overflow: visible; min-width: 0; }
   .dash.auto .dash-thumbs, .dash.auto .dash-info { min-width: 0; min-height: 0; }
 }
 
@@ -78,16 +87,12 @@
 .dash-info { display: block; flex: 0 0 auto; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.8rem, 1.45vh, 1.05rem); line-height: 1.3; overflow: hidden; }
 .info-line { margin: 0; }
 .info-key { font-weight: 700; }
-/* the notes box (R/mod_notes.R): the agency reports of the month. Portrait: in the right column under the
-   thumbnails, at most 46% of the column, scrolling when a bloom month fills it (the thumbnails keep at least
-   28%). Landscape: beside the series, in the two right columns of the last row. */
+/* the notes box (R/mod_notes.R): the agency reports of the month. Landscape (the presets): beside the series,
+   columns 2 to 4 of the last row, as tall as its text (the rules above). Portrait: in the right column under
+   the thumbnails, at most 46% of the column, scrolling when a bloom month fills it (the thumbnails keep 28%). */
 .dash-notes { display: block; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.75rem, 1.3vh, 1rem); line-height: 1.3; overflow-y: auto; }
 .dash-side .dash-notes { flex: 0 1 auto; max-height: 46%; }
 .dash-side .dash-thumbs { min-height: 28%; }
-.dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; min-width: 0; min-height: 0; }
-@media (min-aspect-ratio: 5/4) {
-  .dash.auto .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; min-width: 0; min-height: 0; }
-}
 .notes-title { font-weight: 700; margin-bottom: .15rem; }
 .notes-line { margin: 0; }
 .notes-links a { margin-right: .1rem; }
