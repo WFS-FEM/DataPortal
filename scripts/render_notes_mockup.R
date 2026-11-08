@@ -55,7 +55,7 @@ thumbs <- function(m) {
                    if (!is.na(j) && j >= 1 && j <= length(vm)) img("thumb", vm[j], "thumb-img") else htmltools::tags$img(class = "thumb-img", src = BLANK_IMG))
   })))
 }
-notes_box <- function(m) htmltools::div(class = "dash-notes", htmltools::div(class = "notes-title", "FWC red tide reports"), lapply(notes_lines(product$notes, m), notes_line_tag))
+notes_box <- function(m) htmltools::div(class = "dash-notes", htmltools::div(class = "notes-title", product$notes$meta$title_short %||% "Red tide reports"), lapply(notes_lines(product$notes, m), notes_line_tag))
 dash <- function(m, layout, placement) {
   htmltools::div(class = paste("dash", layout),
     htmltools::div(class = "dash-map", img("main", m)),

@@ -78,8 +78,16 @@
 .dash-info { display: block; flex: 0 0 auto; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.8rem, 1.45vh, 1.05rem); line-height: 1.3; overflow: hidden; }
 .info-line { margin: 0; }
 .info-key { font-weight: 700; }
-/* the notes box (R/mod_notes.R): the agency reports of the month; its place in the grid is set with the layouts above once chosen */
-.dash-notes { display: block; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.75rem, 1.3vh, 1rem); line-height: 1.3; overflow: hidden; }
+/* the notes box (R/mod_notes.R): the agency reports of the month. Portrait: in the right column under the
+   thumbnails, at most 46% of the column, scrolling when a bloom month fills it (the thumbnails keep at least
+   28%). Landscape: beside the series, in the two right columns of the last row. */
+.dash-notes { display: block; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.75rem, 1.3vh, 1rem); line-height: 1.3; overflow-y: auto; }
+.dash-side .dash-notes { flex: 0 1 auto; max-height: 46%; }
+.dash-side .dash-thumbs { min-height: 28%; }
+.dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; min-width: 0; min-height: 0; }
+@media (min-aspect-ratio: 5/4) {
+  .dash.auto .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; min-width: 0; min-height: 0; }
+}
 .notes-title { font-weight: 700; margin-bottom: .15rem; }
 .notes-line { margin: 0; }
 .notes-links a { margin-right: .1rem; }
