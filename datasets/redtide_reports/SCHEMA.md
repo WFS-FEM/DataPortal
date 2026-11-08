@@ -95,3 +95,4 @@ Categories, ordered: `not_detected` < `background` < `very_low` < `low` < `mediu
 ## Changelog
 
 - 1.0 (draft, 6 Nov 2026): first definition.
+- 7 Nov 2026 (parser version 2): the formats of 2001 to 2003 ("RED TIDE STATUS AS OF" headings, region paragraphs with "status-" or "region:", an undated page dated by its capture with the flag `date_from_capture_bound`), the 2020-2021 page dated by its map caption (flag `date_from_map_caption`), sample counts in parentheses after the county (2021), sections of headings and links only yield no report; `reports.csv` gains `regions_none` and `copies_disagree`, `copies.csv` carries `agrees_with_preferred` instead of a digest comparison.

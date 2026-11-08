@@ -8,12 +8,12 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 
 | step | what | evidence at the checkpoint | commits |
 |---|---|---|---|
-| N0 | the dataset skeleton (README, CITATION.cff placeholders, SCHEMA.md draft, LICENSE, DESCRIPTION, the ignore and attribute rules, the writers, the polite fetcher and the CDX client), this folder with the plan | the folder; a smoke test of the fetcher against the CDX index | (this step) |
-| N1 | the census of candidate reports per source | `checks/fig_census_candidates.png`, the counts per source and year, the NCEI years found and missing, the GovDelivery near misses | |
-| N2 | the fetch and the text extraction into `raw/` | the retrieved census; ten raw texts beside their sources; the hoard size | |
-| N3 | the parsers, era by era, with fixtures and tests | `parse_quality` by era; ten reports beside their parsed rows | |
-| N4 | dedupe and the monthly compilation; the notes folder with its manifest | the 17 regression months beside the hand table; the dedupe report | |
-| N5 | the review checks and the audit sample | the disagreement list and rate, the cross-check agreement by era, the regression table, the audit sample | |
+| N0 | the dataset skeleton and, written ahead of their steps, the whole build (census, fetch, extractors, parsers, dedupe, compile, checks), the weekly workflow, the portal's reader and box, the tests | the folder; the trial chain on nine stored copies; 216 dataset and 441 portal assertions | 30017be docs, 8bd95a2 feat, 0c2d7f2 test |
+| N1 | the census of candidate reports per source | `figures/fig_census_candidates.png`: 1,037 FWC page captures on 925 days (2001-2026), 98 red tide bulletins among 2,740 FWC bulletins in the archive's index (the 22 near misses all news releases), 1,563 NOAA bulletins for Florida (2004 to July 2021) | |
+| N2 | the fetch and the text extraction into `raw/` | `figures/fig_census_reports.png`: 2,713 stored texts (34 MB); the 41 captures without a report are navigation shells; two captures read by the plain tag stripper | |
+| N3 | the parsers, era by era, with fixtures and tests | `checks/parse_summary.csv`: current 99% full, status 95%, regional 94%, midweek 70%; 13 fixture copies, 290 assertions; the 2001-2003 and 2021 page forms added after the first full parse | |
+| N4 | dedupe and the monthly compilation; the notes folder with its manifest | 2,241 distinct reports (691 FWC, 1,550 NOAA), 8 with disagreeing copies; 502 months, tiers A 165, B 84, C 37, D 24, pre-2001 192; `data/` 4.3 MB | |
+| N5 | the review checks and the audit sample | the regression 16 of 16 bulletins, 71 of 71 county rows; the second extraction 98% (current) to 72% (regional); the cross-check 93% within one class (current) and 150 of 249 months exact (`figures/fig_crosscheck.png`); `checks/audit_sample.csv`, 40 reports | |
 | N6 | packaging: README, SCHEMA.md final, the rebuild, the update.R fold, the weekly snapshot workflow | the first bot commit from Actions; the update end to end | |
 | N7 | static mockups of the panel placements | the screenshots | |
 | N8 | the portal code: the notes contract reader, the panel, tests, About and attribution, README | the app; the checklist | |
