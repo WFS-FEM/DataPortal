@@ -82,6 +82,25 @@ test_that("the notes box renders the lines with bold keys and links in new tabs"
   })
 })
 
+test_that("the product composes the notes box in the right column and starts its server", {
+  d <- product_def(id = "x", name = "X", bundle = "mini_toy", layer = "mini", source = list(repo = "none/none", path = "p", branch = "main"),
+                   panels = c("map", "info", "thumbs", "notes"), style_file = "config/style/redtide.json", info = "info_lines_redtide", notes = "tests/testthat/fixtures/mini_notes")
+  p <- make_product(d, read_bundle(fixture_dir), root = portal_root)
+  html <- as.character(htmltools::renderTags(mod_product_ui("x", p, "portrait"))$html)
+  side <- regmatches(html, regexpr("<div class=\"dash-side\">.*?<div class=\"dash-hist\">", html))
+  expect_match(side, "id=\"x-info-box\"")
+  expect_match(side, "id=\"x-notes-box\"")
+  expect_true(regexpr("x-thumbs", side) < regexpr("x-notes-box", side))   # under the thumbnails
+  tmp <- file.path(tempdir(), "notes_cache_root"); dir.create(tmp, showWarnings = FALSE)
+  shiny::testServer(mod_product_server, args = list(product = p, month = list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2)), site = list(preload_all = FALSE), jump = shiny::reactiveVal(NULL), root = tmp), {
+    session$elapse(150)
+    expect_match(as.character(output[["notes-box"]]$html), "Red tide reports|Agency reports")
+    expect_match(as.character(output[["notes-box"]]$html), "FWC reports: ")
+  })
+  html2 <- as.character(htmltools::renderTags(mod_product_ui("m", mini_product(), "portrait"))$html)
+  expect_false(grepl("notes-box", html2))
+})
+
 test_that("the About panel names the reports dataset when a product carries notes", {
   d <- product_def(id = "x", name = "X", bundle = "mini_toy", layer = "mini", source = list(repo = "none/none", path = "p", branch = "main"),
                    panels = c("map", "info", "notes"), style_file = "config/style/redtide.json", info = "info_lines_redtide", notes = "tests/testthat/fixtures/mini_notes")
