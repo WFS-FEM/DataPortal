@@ -16,8 +16,8 @@ The verification of the plan (`issue5-redtide-reports-plan.md`, section 9), fill
 | 10 | Holden's audit of 40 reports returned (`checks/audit_sample.csv`, columns holden_ok and holden_note) | Holden's |
 | 11 | The weekly snapshot workflow: a manual run produces one bot commit, a second run none (same report date) | |
 | 12 | `Rscript scripts/update.R redtide_5min --notes` runs end to end on the unchanged bundle | |
-| 13 | The notes folder verifies against its manifest from the portal (`read_notes()`), and `verify_bundle()` accepts it unchanged | |
-| 14 | The app with the notes panel in headless Chrome for 2018-09, 2005-10, 1990-09 and the last month: the box shows the quote, the counts and the links; the console clean | |
-| 15 | Every existing panel byte-identical after the change (the cache key unchanged; no style change) | |
-| 16 | The placement chosen from the mockups (`figures/mockup_*.png`) and the box's wording | Holden's |
+| 13 | The notes folder verifies against its manifest from the portal (`read_notes()`), and `verify_bundle()` accepts it unchanged | checked: `read_notes("datasets/redtide_reports/data")` at app start, the tests of `test-notes.R` on the fixture folder (a tampered copy refused) |
+| 14 | The app with the notes panel in headless Chrome for 2018-09, 2005-10, 1990-09 and the last month: the box shows the quote, the counts and the links; the console clean | checked for the last month in the live app (2100 by 1150, console clean); the four months through the mockup renderer on the real data (`figures/mockup_a1_*.png`) |
+| 15 | Every existing panel byte-identical after the change (the cache key unchanged; no style change) | checked: the cache key 9e4b93ef unchanged (no change of the plot code or the style file) |
+| 16 | The placement chosen from the mockups (`figures/mockup_*.png`) and the box's wording | Holden's: the right column in the landscape arrangement; the title "Red tide reports" (7 Nov 2026) |
 | 17 | The links open the archived page (a capture), the bulletin (GovDelivery) or the PDF (NOAA) in a new tab | Holden's |

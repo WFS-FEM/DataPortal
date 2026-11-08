@@ -15,8 +15,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | N4 | dedupe and the monthly compilation; the notes folder with its manifest | 2,241 distinct reports (691 FWC, 1,550 NOAA), 8 with disagreeing copies; 502 months, tiers A 165, B 84, C 37, D 24, pre-2001 192; `data/` 4.3 MB | |
 | N5 | the review checks and the audit sample | the regression 16 of 16 bulletins, 71 of 71 county rows; the second extraction 98% (current) to 72% (regional); the cross-check 93% within one class (current) and 150 of 249 months exact (`figures/fig_crosscheck.png`); `checks/audit_sample.csv`, 40 reports | |
 | N6 | packaging: README, SCHEMA.md final, the rebuild, the update.R fold, the weekly snapshot workflow | the first bot commit from Actions; the update end to end | |
-| N7 | static mockups of the panel placements | the screenshots | |
-| N8 | the portal code: the notes contract reader, the panel, tests, About and attribution, README | the app; the checklist | |
+| N7 | static mockups of the panel placements | `figures/mockup_*.png`: the right column under the thumbnails, a full-width row and the sidebar for September 2018 in both layouts; Holden chose the right column in the landscape arrangement (the box beside the series), 7 Nov 2026, and the title "Red tide reports" | |
+| N8 | the portal code: the registry names the notes folder and the `notes` panel, the box composed in the right column, the landscape arrangement in both presets, the About paragraph, README | the app in headless Chrome (2100 by 1150, the console clean); 447 portal assertions | |
 
 ## Files
 
