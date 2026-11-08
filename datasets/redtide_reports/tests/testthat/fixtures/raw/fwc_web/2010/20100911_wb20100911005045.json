@@ -3,11 +3,12 @@
   "key": "research_myfwc_20100911005045",
   "page": "research_myfwc",
   "url": "http://research.myfwc.com/features/view_article.asp?id=9670",
-  "archive_url": "http://web.archive.org/web/20100911005045id_/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "archive_url": "http://web.archive.org/web/20100911005045/http://research.myfwc.com/features/view_article.asp?id=9670",
+  "fetch_url": "http://web.archive.org/web/20100911005045id_/http://research.myfwc.com/features/view_article.asp?id=9670",
   "archive_timestamp": "20100911005045",
   "capture_date": "2010-09-11",
   "era_guess": "fwri",
-  "fetched_at": "2026-11-06T20:44:08Z",
+  "fetched_at": "2026-11-07T02:58:34Z",
   "http_status": 200,
   "final_url": "http://web.archive.org/web/20100911005045id_/http://research.myfwc.com/features/view_article.asp?id=9670",
   "bytes_raw": 48869,
@@ -19,6 +20,11 @@
       "format": "regional",
       "date": "2010-09-10",
       "start": 1186
+    },
+    {
+      "format": "regional",
+      "date": "2010-09-10",
+      "start": 1468
     }
   ],
   "flags": [],
