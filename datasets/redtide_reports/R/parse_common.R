@@ -118,6 +118,7 @@ REPORT_DATE_PATTERNS <- c(
   summary  = paste0("Red Tide Summary\\s*", DATE_IN_PARENS),
   regional = paste0("Regional Red Tide Summar(y|ies)[^(\n]{0,20}", DATE_IN_PARENS),
   regional2 = paste0("Regional Red Tide Summar(y|ies) for +(", MONTHS_RE, "\\.? +[0-9]{1,2},? +[0-9]{4})"),
+  asof     = paste0("Red Tide Status as of:?\\s+([0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4}|", MONTHS_RE, "\\.? +[0-9]{1,2},? +[0-9]{4})"),
   report   = paste0("Red Tide Report\\s*", DATE_IN_PARENS),
   numeric  = "Red Tide (Status )?(Update|Report)[^\n]{0,20}?\\b([0-9]{1,2}[./-][0-9]{1,2}[./-][0-9]{2,4})\\b",
   map      = paste0("(Statewide Red Tide Status Map|Red Tide Status Map)[^(\n]{0,20}", DATE_IN_PARENS))

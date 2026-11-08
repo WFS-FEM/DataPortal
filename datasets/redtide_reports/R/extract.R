@@ -43,7 +43,8 @@ html_to_text <- function(html, root = NULL, drop = c("//script", "//style", "//n
   # the source's own line breaks are whitespace (old pages wrap paragraphs in the HTML); only block
   # elements end a line, marked with a paragraph separator the text cannot contain
   html <- gsub("[\r\n\t]+", " ", html)
-  doc <- xml2::read_html(html, options = c("RECOVER", "NOERROR", "NOBLANKS"))
+  doc <- tryCatch(xml2::read_html(html, options = c("RECOVER", "NOERROR", "NOBLANKS")), error = function(e) NULL)
+  if (is.null(doc)) return(html_to_text_regex(html))   # libxml2 refuses a few archived pages ("Memory allocation failed"): the plain stripper then
   for (xp in drop) { nodes <- xml2::xml_find_all(doc, xp); if (length(nodes)) xml2::xml_remove(nodes) }
   node <- if (!is.null(root)) xml2::xml_find_first(doc, root) else xml2::xml_find_first(doc, "//body")
   if (inherits(node, "xml_missing")) node <- doc
@@ -55,6 +56,29 @@ html_to_text <- function(html, root = NULL, drop = c("//script", "//style", "//n
   lines <- strsplit(txt, " ", fixed = TRUE)[[1]]
   lines <- gsub("\\s+", " ", lines)
   lines <- trimws(lines)
+  keep <- !(lines == "" & c(TRUE, lines[-length(lines)] == ""))
+  lines <- lines[keep]
+  lines <- lines[!(seq_along(lines) == 1 & lines == "")]
+  paste(lines, collapse = "\n")
+}
+
+#' A plain tag stripper for the pages libxml2 refuses: scripts, styles, comments and the archive's
+#' toolbar removed, block elements ending lines, the common entities decoded. The result is the same
+#' kind of text as html_to_text's, a little rougher; the sidecar's extractor field names it.
+html_to_text_regex <- function(html) {
+  s <- gsub("(?is)<(script|style|noscript|svg|iframe)[^>]*>.*?</\\1>", " ", html, perl = TRUE)
+  s <- gsub("(?is)<!--.*?-->", " ", s, perl = TRUE)
+  s <- gsub("(?is)<div id=\"wm-ipp-base\".*?<!-- END WAYBACK TOOLBAR INSERT -->", " ", s, perl = TRUE)
+  s <- gsub(paste0("(?i)</?(", paste(BLOCK_TAGS, collapse = "|"), ")\\b[^>]*>"), " ", s, perl = TRUE)
+  s <- gsub("<[^>]+>", " ", s, perl = TRUE)
+  ents <- c("&amp;" = "&", "&lt;" = "<", "&gt;" = ">", "&quot;" = "\"", "&#39;" = "'", "&apos;" = "'", "&nbsp;" = " ", "&ndash;" = "–", "&mdash;" = "—",
+            "&rsquo;" = "’", "&lsquo;" = "‘", "&rdquo;" = "”", "&ldquo;" = "“", "&hellip;" = "…", "&deg;" = "°", "&micro;" = "µ")
+  for (e in names(ents)) s <- gsub(e, ents[[e]], s, fixed = TRUE)
+  s <- gsub("&#x([0-9A-Fa-f]+);", "\\1", s, perl = TRUE)   # the hexadecimal forms are rare in these pages; left as their code
+  nums <- unique(regmatches(s, gregexpr("&#[0-9]+;", s))[[1]])
+  for (n in nums) s <- gsub(n, intToUtf8(as.integer(gsub("[^0-9]", "", n))), s, fixed = TRUE)
+  s <- gsub(" ", " ", s, fixed = TRUE)
+  lines <- trimws(gsub("\\s+", " ", strsplit(s, " ", fixed = TRUE)[[1]]))
   keep <- !(lines == "" & c(TRUE, lines[-length(lines)] == ""))
   lines <- lines[keep]
   lines <- lines[!(seq_along(lines) == 1 & lines == "")]

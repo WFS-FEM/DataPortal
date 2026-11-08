@@ -73,8 +73,10 @@ notes_lines <- function(notes, yrmo, show_regions = c("sw", "nw")) {
   head_link <- if (!is.na(row$headline_report_id) && nzchar(row$headline_report_id)) { r <- m$reports[m$reports$report_id == row$headline_report_id, ]; if (nrow(r)) data.frame(text = format(as.Date(r$report_date), "%b %e, %Y"), href = href_of(r), title = r$source, stringsAsFactors = FALSE) else NULL } else NULL
   other_regions <- if (!is.null(m$regions) && nrow(m$regions)) m$regions[!(m$regions$region %in% show_regions), ] else NULL
   other_txt <- if (!is.null(other_regions) && nrow(other_regions)) paste0("East coast: ", cat_label(other_regions$max_category[1])) else ""
-  noaa_val <- if (nrow(m$noaa)) sprintf("%d bulletin%s", nrow(m$noaa), if (nrow(m$noaa) == 1) "" else "s") else "none"
-  noaa_links <- if (nrow(m$noaa)) data.frame(text = format(as.Date(m$noaa$report_date), "%b %e"), href = m$noaa$url, title = "NOAA HAB-OFS bulletin (PDF)", stringsAsFactors = FALSE) else NULL
+  # a bloom month can hold a dozen NOAA bulletins: the latest four are linked, the count says how many there were
+  n_noaa <- nrow(m$noaa); shown <- if (n_noaa > 4) m$noaa[(n_noaa - 3):n_noaa, ] else m$noaa
+  noaa_val <- if (n_noaa) sprintf("%d bulletin%s%s", n_noaa, if (n_noaa == 1) "" else "s", if (n_noaa > 4) " (the latest four linked)" else "") else "none"
+  noaa_links <- if (n_noaa) data.frame(text = format(as.Date(shown$report_date), "%b %e"), href = shown$url, title = "NOAA HAB-OFS bulletin (PDF)", stringsAsFactors = FALSE) else NULL
   third <- if (!is.null(m$links) && nrow(m$links)) data.frame(text = paste0(m$links$host, " (", format(as.Date(m$links$report_date), "%b %e"), ")"), href = m$links$url, title = m$links$note, stringsAsFactors = FALSE) else NULL
   list(
     list(key = "FWC reports", value = header_val, links = rep_links),

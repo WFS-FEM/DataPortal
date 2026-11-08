@@ -40,7 +40,7 @@ headings_for_sidecar <- function(text) {
 fetch_fwc_web_copy <- function(row, hoard = "hoard", force = FALSE) {
   cap <- row$archive_timestamp
   stem <- raw_stem("fwc_web", substr(cap, 1, 4), sprintf("%s_wb%s", substr(cap, 1, 8), cap))
-  if (!force && raw_exists(stem, row$original)) return(raw_index_row(stem, "fwc_web", row$key, cached = TRUE))
+  if (!force && raw_exists(stem, sub(":80/", "/", row$original, fixed = TRUE))) return(raw_index_row(stem, "fwc_web", row$key, cached = TRUE))
   flags <- character(0)
   r <- polite_get(row$url, hoard, ext = "html")
   used <- row$url
@@ -71,17 +71,19 @@ fetch_govdelivery_copy <- function(row, hoard = "hoard", force = FALSE) {
   stem <- raw_stem("fwc_govdelivery", yyyy, name)
   if (!force && raw_exists(stem, row$url)) return(raw_index_row(stem, "fwc_govdelivery", row$key, cached = TRUE))
   flags <- character(0)
+  has_archive <- !is.na(row$archive_url) && nzchar(row$archive_url) && !is.na(row$first_capture) && nzchar(row$first_capture)
   r <- polite_get(row$url, hoard, ext = "html"); used <- row$url
-  if (is.na(r$status) || r$status != 200L || is.na(r$file)) { r <- polite_get(row$archive_url, hoard, ext = "html"); used <- row$archive_url; flags <- c(flags, "from_wayback") }
+  if ((is.na(r$status) || r$status != 200L || is.na(r$file)) && has_archive) { r <- polite_get(row$archive_url, hoard, ext = "html"); used <- row$archive_url; flags <- c(flags, "from_wayback") }
   if (is.na(r$status) || r$status != 200L || is.na(r$file)) return(NULL)
+  if (isTRUE(row$seeded == "TRUE" | row$seeded == TRUE)) flags <- c(flags, "seeded_id")
   raw <- readBin(r$file, "raw", file.info(r$file)$size)
   dec <- html_decode(raw, r$content_type)
   text <- strip_govdelivery_boilerplate(html_to_text(dec$text))
   if (is.na(rd) || !nzchar(rd)) flags <- c(flags, "no_date")
   if (!is.na(row$title_date) && nzchar(row$title_date) && !is.na(row$sent_date) && nzchar(row$sent_date) && row$title_date != row$sent_date) flags <- c(flags, "title_sent_mismatch")
   if (nchar(text) < 300) flags <- c(flags, "text_short")
-  meta <- list(source = "fwc_govdelivery", key = row$key, id = row$id, url = row$url, archive_url = wayback_page_url(row$first_capture, row$url), fetch_url = used,
-               archive_timestamp = row$first_capture, title = row$title, sent_at = row$sent_at, title_date = row$title_date,
+  meta <- list(source = "fwc_govdelivery", key = row$key, id = row$id, url = row$url, archive_url = if (has_archive) wayback_page_url(row$first_capture, row$url) else NA, fetch_url = used,
+               archive_timestamp = if (has_archive) row$first_capture else NA, title = row$title, sent_at = row$sent_at, title_date = row$title_date,
                sent_date = row$sent_date, report_date = rd, kind = row$kind, fetched_at = now_iso(), http_status = r$status,
                final_url = r$final_url, bytes_raw = r$bytes, sha256_raw = r$sha256, charset = dec$charset,
                extractor = "html_to_text+strip_govdelivery_boilerplate", headings = headings_for_sidecar(text), flags = flags)

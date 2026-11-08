@@ -109,6 +109,7 @@ sources_table <- function(reports) {
 notes_meta <- function(version, months, reports, copies, sources, parser_versions, repo = "WFS-FEM/WFS-Portal", path = "datasets/redtide_reports/data") {
   list(schema_version = "1.0", notes_id = "redtide_reports",
        title = "Florida red tide status reports: a monthly record from FWC and NOAA bulletins",
+       title_short = "FWC red tide reports",   # the heading of the viewer's box
        version = version, built_at = now_iso(),
        months = list(first = months$yrmo[1], last = months$yrmo[nrow(months)], n = nrow(months)),
        sources = lapply(seq_len(nrow(sources)), function(i) as.list(sources[i, c("id", "label", "kind", "home_url", "n_reports", "date_from", "date_to")])),

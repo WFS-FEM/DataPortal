@@ -21,7 +21,7 @@ coverage_by_year <- function(months) {
 second_extraction <- function(section_text) {
   s <- split_sentences(gsub("\n", " ", section_text))
   s <- s[!grepl("\\b(forecast|predict|possible|may |could |expected|next [0-9.]+ days)", s, ignore.case = TRUE)]
-  conc <- s[grepl("concentration|cells/l|cells per liter|cells/liter", s, ignore.case = TRUE) & !grepl("fish kill|respiratory", s, ignore.case = TRUE)]
+  conc <- s[grepl("concentration|cells/l|cells per liter|cells/liter|\\blevels?\\b", s, ignore.case = TRUE) & !grepl("fish kill|respiratory", s, ignore.case = TRUE)]
   words <- c("very low" = "very_low", "background" = "background", "medium" = "medium", "high" = "high", "low" = "low")
   found <- character(0); cts <- character(0)
   for (x in conc) {
@@ -35,7 +35,8 @@ second_extraction <- function(section_text) {
   bloom_phrase <- any(grepl("bloom (concentrations?|levels?)[^.]*(were|was) (present|observed|detected|found) in", s, ignore.case = TRUE))
   if (bloom_phrase) found <- c(found, "medium")
   statewide_none <- any(grepl("not observed in samples collected statewide|was not observed statewide|not detected (statewide|in any samples)", s, ignore.case = TRUE))
-  if (!length(found) && statewide_none) found <- "not_detected"
+  negated_any <- any(grepl("\\bnot (detected|observed|found|present)\\b|did not contain|contained no\\b|^no (karenia|k\\. brevis)|was absent|were absent", s, ignore.case = TRUE))
+  if (!length(found) && (statewide_none || negated_any)) found <- "not_detected"
   imp <- function(pattern) {
     h <- s[grepl(pattern, s, ignore.case = TRUE)]
     if (!length(h)) return("not_stated")
@@ -187,13 +188,15 @@ liveness_check <- function(urls, hoard = "hoard") {
 
 # The audit sample ----------------------------------------------------------------------------------
 
-#' A stratified sample of reports for the manual audit: strata are era x bloom reported (FWC) and
-#' NOAA as one stratum; n per stratum; the seed fixed so the sample is reproducible.
-audit_sample <- function(reports, per_stratum = 5, seed = 20261106) {
+#' A stratified sample of reports for the manual audit (decision D7, 40 reports): the FWC eras grouped
+#' three ways (current; status with summary and report; regional with midweek) by bloom reported or
+#' not, six per stratum, and four NOAA bulletins; the seed fixed so the sample is reproducible.
+audit_sample <- function(reports, per_stratum = 6, noaa_n = 4, seed = 20261106) {
   set.seed(seed)
   r <- reports
-  r$stratum <- ifelse(r$publisher == "NOAA NOS", "noaa", paste(r$era, ifelse(r$bloom_reported %in% "yes", "bloom", "no_bloom"), sep = "_"))
-  picks <- do.call(rbind, lapply(split(r, r$stratum), function(g) g[sample(nrow(g), min(per_stratum, nrow(g))), ]))
+  grp <- c(current = "current", status = "status", summary = "status", report = "status", regional = "regional", regional2 = "regional", midweek = "regional", habofs = "noaa")
+  r$stratum <- ifelse(r$publisher == "NOAA NOS", "noaa", paste(grp[r$era], ifelse(r$bloom_reported %in% "yes", "bloom", "no_bloom"), sep = "_"))
+  picks <- do.call(rbind, lapply(split(r, r$stratum), function(g) g[sample(nrow(g), min(if (g$stratum[1] == "noaa") noaa_n else per_stratum, nrow(g))), ]))
   picks <- picks[order(picks$stratum, picks$report_date), c("stratum", "report_id", "report_date", "source", "era", "text_path", "section", "url", "archive_url",
                                                            "max_category", "county_categories", "bloom_statement", "fish_kills", "fish_kill_counties", "respiratory", "respiratory_counties", "key_sentence", "parse_flags")]
   picks$holden_ok <- ""; picks$holden_note <- ""

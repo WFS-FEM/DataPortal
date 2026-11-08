@@ -112,15 +112,21 @@ bulletin_head <- function(html) {
 #' the archived copy when the live page is gone) and a classification of the title.
 #' @param titles  FALSE lists the URLs only (seconds); TRUE fetches one page per bulletin (about 1.2 s each).
 #' @param ids     restrict the title fetch to these ids (a resumable run can be split).
-candidates_govdelivery <- function(hoard = "hoard", titles = TRUE, ids = NULL, force = FALSE, progress = TRUE) {
+#' @param seed_ids bulletin ids known from elsewhere (the hand-made evidence table, a search): the
+#'   archive's index lists few of the status bulletins, and a known id is a live page to read.
+candidates_govdelivery <- function(hoard = "hoard", titles = TRUE, ids = NULL, seed_ids = character(0), force = FALSE, progress = TRUE) {
   caps <- cdx_captures("content.govdelivery.com/accounts/FLFFWCC/bulletins/*", fields = c("timestamp", "original", "digest", "statuscode"),
                        filters = "statuscode:200", collapse = "urlkey", hoard = hoard, force = force)
   caps$id <- govdelivery_id(caps$original)
   caps <- caps[!is.na(caps$id), ]
   first <- tapply(caps$timestamp, caps$id, min)
-  cand <- data.frame(source = "fwc_govdelivery", id = names(first), key = paste0("gd_", names(first)),
-                     url = paste0(GOVDELIVERY_BASE, names(first)), first_capture = unname(first),
-                     archive_url = wayback_raw_url(unname(first), paste0(GOVDELIVERY_BASE, names(first))),
+  seed_ids <- setdiff(tolower(seed_ids[!is.na(seed_ids) & nzchar(seed_ids)]), names(first))
+  all_ids <- c(names(first), seed_ids)
+  first_all <- c(unname(first), rep(NA_character_, length(seed_ids)))
+  cand <- data.frame(source = "fwc_govdelivery", id = all_ids, key = paste0("gd_", all_ids),
+                     url = paste0(GOVDELIVERY_BASE, all_ids), first_capture = first_all,
+                     archive_url = ifelse(is.na(first_all), NA_character_, wayback_raw_url(first_all, paste0(GOVDELIVERY_BASE, all_ids))),
+                     seeded = c(rep(FALSE, length(first)), rep(TRUE, length(seed_ids))),
                      stringsAsFactors = FALSE)
   cand <- cand[order(cand$first_capture), ]
   rownames(cand) <- NULL
@@ -132,7 +138,7 @@ candidates_govdelivery <- function(hoard = "hoard", titles = TRUE, ids = NULL, f
     i <- todo[k]
     r <- polite_get(cand$url[i], hoard, ext = "html")
     from <- "live"
-    if (is.na(r$status) || r$status != 200L) {
+    if ((is.na(r$status) || r$status != 200L) && !is.na(cand$archive_url[i])) {
       r2 <- polite_get(cand$archive_url[i], hoard, ext = "html")
       if (!is.na(r2$status) && r2$status == 200L) { r <- r2; from <- "wayback" }
     }
@@ -285,12 +291,12 @@ census_figure <- function(tab, file, title = "Candidate reports per month by sou
   yrs <- which(tab$month == 1 & tab$year %% 5 == 0)
   axis(1, at = bp[yrs], labels = tab$year[yrs], tick = TRUE, cex.axis = 0.9)
   legend("topleft", bty = "n", fill = cols, border = NA, legend = c("FWC status page captures (distinct days)", "FWC GovDelivery bulletins (red tide)", "NOAA HAB-OFS bulletins (Florida regions)"))
-  par(mar = c(3, 4.2, 0.5, 1))
+  par(mar = c(3, 4.2, 1.6, 1))
   any_fwc <- (tab$fwc_web_days + tab$fwc_govdelivery) > 0
   plot(NA, xlim = range(bp) + c(-0.5, 0.5), ylim = c(0, 1), axes = FALSE, xlab = "", ylab = "")
   rect(bp - 0.5, 0.15, bp + 0.5, 0.85, col = ifelse(any_fwc, "#1f5fa8", ifelse(tab$noaa_habofs > 0, "#e08b2b", "gray85")), border = NA)
   axis(1, at = bp[yrs], labels = tab$year[yrs], cex.axis = 0.9)
-  mtext("months with an FWC candidate (blue), NOAA only (orange), none (gray)", side = 2, line = 0.3, cex = 0.75, las = 0)
+  mtext("Months with an FWC candidate (blue), with NOAA bulletins only (orange), with neither (gray)", side = 3, line = 0.2, cex = 0.8, adj = 0)
   invisible(file)
 }
 

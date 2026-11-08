@@ -29,7 +29,13 @@ web <- load_or(file.path(hoard, "candidates_fwc_web.csv"))
 
 if ("fwc_govdelivery" %in% sources) tryCatch({
   say("fwc_govdelivery: the CDX list of FLFFWCC bulletins%s", if (flag("--no-titles")) "" else " and their titles from the live pages")
-  gd <- candidates_govdelivery(hoard, titles = !flag("--no-titles"), force = flag("--force-cdx"))
+  # bulletin ids known from elsewhere: the hand-made 17-month table and seeds/govdelivery_ids.txt (one id per line)
+  seeds <- character(0)
+  if (file.exists("checks/regression_17month_source.md")) seeds <- c(seeds, read_17month_table("checks/regression_17month_source.md")$gd_id)
+  if (file.exists("seeds/govdelivery_ids.txt")) seeds <- c(seeds, trimws(readLines("seeds/govdelivery_ids.txt", warn = FALSE)))
+  seeds <- unique(seeds[!is.na(seeds) & nzchar(seeds) & !grepl("^#", seeds)])
+  say("  seeded ids from the hand table and seeds/: %d", length(seeds))
+  gd <- candidates_govdelivery(hoard, titles = !flag("--no-titles"), seed_ids = seeds, force = flag("--force-cdx"))
   write_csv_lf(gd, file.path(hoard, "candidates_fwc_govdelivery.csv"))
   say("fwc_govdelivery: %d bulletins in the index", nrow(gd))
   if (!flag("--no-titles")) {

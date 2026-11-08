@@ -19,6 +19,10 @@ FIXTURES <- c(
   "fwc_web/2016/20160413_wb20160413021127",        # status format, a bloom with counts, fish kills and respiratory irritation
   "fwc_web/2024/20240916_wb20240916130731",        # current format, not observed statewide
   "fwc_web/2014/20140605_wb20140605210355",        # an empty page shell: no report
+  "fwc_web/2001/20010409_wb20010409084331",        # the undated 2001 page ("Northwest status-No event."), dated by the capture
+  "fwc_web/2003/20030210_wb20030210221038",        # "RED TIDE STATUS AS OF FEBRUARY 6, 2003" with region paragraphs, impacts stated
+  "fwc_web/2009/20091022_wb20091022090143",        # a table of contents above two sections; a category after its county
+  "fwc_web/2021/20210127_wb20210127234543",        # the 2021 page dated only by its map caption
   "fwc_govdelivery/2017/20170120_gd181cb1c",       # a bulletin with number words
   "fwc_govdelivery/2021/20211229_gd303278d",       # a current-format bulletin, one county, nothing else
   "noaa_habofs/2004/HAB20040112_200401_SFL",       # the experimental template

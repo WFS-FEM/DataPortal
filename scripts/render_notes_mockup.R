@@ -31,8 +31,9 @@ extra_css <- c(
           .dash-notes { display: block; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.75rem, 1.3vh, 1rem); line-height: 1.3; overflow: hidden; }
           .notes-title { font-weight: 700; margin-bottom: .15rem; }
           .notes-line { margin: 0; } .notes-links a { margin-right: .1rem; }",
-  a1 = ".dash-side .dash-notes { flex: 0 0 auto; }
-        .dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; }",
+  a1 = ".dash-side .dash-notes { flex: 0 1 auto; max-height: 46%; overflow-y: auto; }
+        .dash-side .dash-thumbs { min-height: 28%; }
+        .dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; overflow-y: auto; max-height: none; }",
   row = ".dash.portrait { grid-template-rows: 6.6fr 4.2fr 2.7fr auto; aspect-ratio: auto; height: calc(100vh - 150px); }
          .dash.portrait .dash-notes { grid-column: 1 / 6; grid-row: 4; }
          .dash.landscape { grid-template-rows: auto 1fr 1fr 0.8fr auto; }

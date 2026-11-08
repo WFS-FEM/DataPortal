@@ -7,7 +7,7 @@
 # otherwise ("background to high concentrations in 18 samples collected from Pinellas County").
 # Anything the tokenizer cannot place is flagged, never guessed.
 
-PARSER_VERSION_FWC <- "1"
+PARSER_VERSION_FWC <- "2"
 
 #' Lines that end a report's section (links, maps, phone line, footers) when they open a line.
 FOOTER_MARKERS <- c("^The FWRI Red Tide Status Line", "^Reports are (generally )?updated on Friday", "^Latest Red Tide Status Report",
@@ -26,10 +26,37 @@ HEADING_LINES <- "^(Current Conditions|Fish Kills|Respiratory Irritation|Forecas
 SPECULATIVE <- "\\b(forecasts?|predicts?|predicted|are possible|is possible|may (be|occur|cause)|could cause|potential|expected|next [0-9.]+ days|movement of (surface|subsurface|bottom))\\b"
 
 #' Split a page's text into its dated report sections.
-#' @return a list of list(format, date, heading, lines) in page order; empty when no heading dates the page.
-split_report_sections <- function(text, year_hint = NA, month_hint = NA) {
+#' Three page forms have no report heading of their own and are covered by fallbacks: the 2020-2021
+#' page dated only by its map caption ("Red Tide Status Map (January 27, 2021)") with the body under
+#' "Current Conditions"; the 2001 page with undated "Northwest status-No event." lines, dated by the
+#' capture (flag date_from_capture_bound); the 2002-2003 "RED TIDE STATUS AS OF" heading, a regional format.
+#' @param capture_date the capture's date (the fallback date of an undated page), or NA.
+#' @return a list of list(format, date, heading, lines, flags) in page order; empty when nothing dates the page.
+split_report_sections <- function(text, year_hint = NA, month_hint = NA, capture_date = NA) {
   h <- find_report_headings(text, year_hint, month_hint)
-  if (!nrow(h)) return(list())
+  lines_all <- strsplit(text, "\n", fixed = TRUE)[[1]]
+  if (!nrow(h)) {
+    # the map-dated page with a "Current Conditions" body
+    mp <- regexpr(REPORT_DATE_PATTERNS[["map"]], text, ignore.case = TRUE, perl = TRUE)
+    cc <- grep("^Current Conditions", lines_all)
+    if (mp > 0 && length(cc)) {
+      d <- parse_date_any(sub("^[^(]*\\(", "", regmatches(text, mp)))
+      line_start <- cumsum(c(1L, nchar(lines_all, type = "chars")[-length(lines_all)] + 1L))
+      map_line <- findInterval(as.integer(mp), line_start)
+      if (!is.na(d) && map_line > cc[1]) {
+        body <- lines_all[(cc[1] + 1L):(map_line - 1L)]
+        body <- body[nzchar(trimws(body))]
+        if (length(body)) return(list(list(format = "current", date = d, heading = trimws(regmatches(text, mp)), lines = body, flags = "date_from_map_caption")))
+      }
+    }
+    # the undated 2001 page: region status lines, dated by the capture
+    st <- grep("^(Northwest|Southwest|East) (status|region)\\s*[-:]", lines_all, ignore.case = TRUE)
+    if (length(st) && !is.na(capture_date)) {
+      body <- lines_all[st[1]:min(length(lines_all), st[length(st)] + 1L)]
+      return(list(list(format = "regional", date = as.Date(capture_date), heading = "Red Tide Current Status (undated page; the capture's date)", lines = body[nzchar(trimws(body))], flags = "date_from_capture_bound")))
+    }
+    return(list())
+  }
   key <- paste(h$format, h$date)
   h <- h[!duplicated(key, fromLast = TRUE), , drop = FALSE]     # a table of contents repeats the headings above the sections: keep the last
   h <- h[order(h$start), , drop = FALSE]
@@ -46,7 +73,7 @@ split_report_sections <- function(text, year_hint = NA, month_hint = NA) {
       foot <- which(Reduce(`|`, lapply(FOOTER_MARKERS, function(p) grepl(p, body, ignore.case = TRUE))))
       if (length(foot)) body <- body[seq_len(min(foot) - 1L)]
     }
-    out[[i]] <- list(format = h$format[i], date = h$date[i], heading = trimws(h$heading[i]), lines = body)
+    out[[i]] <- list(format = if (h$format[i] == "asof") "regional" else h$format[i], date = h$date[i], heading = trimws(h$heading[i]), lines = body, flags = character(0))
   }
   out[vapply(out, function(s) length(s$lines) > 0, logical(1))]
 }
@@ -126,10 +153,13 @@ county_clauses <- function(sentence) {
     }
     cats_k <- cats_k[cats_k %in% CATEGORIES]
     if (!length(cats_k)) next
-    # the sample count: between the category run and the group when the run precedes it, else before the group
+    # the sample count: in parentheses right after the county ("Pinellas County (in 15 samples)", 2021), else
+    # between the previous group and this one ("in 18 samples collected from Pinellas County")
     first <- members$pos[1]
     prev_end <- if (k > 1) max(tok$end[tok$group == k - 1]) else 0L
-    n <- count_in(substr(sentence, prev_end + 1L, first - 1L))
+    after <- substr(sentence, max(members$end) + 1L, max(members$end) + 40L)
+    pm <- regmatches(after, regexec("^\\s*(County|counties)?\\s*\\((in )?([A-Za-z-]+|[0-9,]+) (total )?samples?\\)", after, ignore.case = TRUE))[[1]]
+    n <- if (length(pm)) parse_count(pm[4]) else count_in(substr(sentence, prev_end + 1L, first - 1L))
     for (cty in members$val)
       rows[[length(rows) + 1]] <- data.frame(county = cty, cat_min = CATEGORIES[min(CATEGORY_RANK[cats_k])], cat_max = CATEGORIES[max(CATEGORY_RANK[cats_k])],
                                              n_samples = n, qualifier = qualifier_before(sentence, first), stringsAsFactors = FALSE)
@@ -154,9 +184,10 @@ impact_of <- function(sentences, pattern) {
 
 #' The bloom statement of a set of sentences: yes / no / not_stated and the sentence.
 bloom_statement_of <- function(sentences) {
+  if (any(grepl("^No event\\b", sentences)) && !any(grepl("\\bbloom", sentences, ignore.case = TRUE))) return(list(value = "no", sentence = sentences[grepl("^No event\\b", sentences)][1]))
   s <- sentences[grepl("\\bbloom", sentences, ignore.case = TRUE) & !grepl(SPECULATIVE, sentences, ignore.case = TRUE)]
   if (!length(s)) return(list(value = "not_stated", sentence = NA_character_))
-  no <- grepl("no bloom|not at bloom|bloom (concentrations?|levels?)[^.]*(were|was|have been|has been) not (observed|present|detected)|no (evidence of a )?bloom|bloom[^.]*(has|have) (ended|dissipated|subsided)|not (a |at )?bloom", s, ignore.case = TRUE)
+  no <- grepl("\\bno( [a-z]+){0,4} bloom|not at bloom|bloom (concentrations?|levels?)[^.]*(were|was|have been|has been) not (observed|present|detected)|bloom[^.]*(has|have) (ended|dissipated|subsided)|not (a |at )?bloom", s, ignore.case = TRUE)
   yes <- grepl("bloom[^.]*(persists?|continues?|is present|was present|remains?|ongoing|was observed|were observed|were present|was detected|has been identified|patch)|^A bloom|bloom of (the )?(florida )?red tide|bloom (concentrations?|levels?)[^.]*(were|was|have been|has been) (observed|present|detected|found)", s, ignore.case = TRUE) & !no
   if (any(yes)) return(list(value = "yes", sentence = s[yes][1]))
   if (any(no)) return(list(value = "no", sentence = s[no][1]))
@@ -177,18 +208,18 @@ bloom_phrase_counties <- function(sentences) {
 parse_fwc_section <- function(section, page_text = NULL) {
   lines <- section$lines
   lines <- lines[!grepl(HEADING_LINES, trimws(lines), ignore.case = TRUE) | grepl("Region:", lines)]
-  flags <- character(0)
+  flags <- if (is.null(section$flags)) character(0) else section$flags
   fmt <- section$format
   # region blocks
   blocks <- list()
   if (fmt %in% c("regional", "regional2")) {
-    idx <- grep("^(East|Northwest|Southwest|Northeast|Southeast)( Coast| Region)?\\s*:", lines, ignore.case = TRUE)
+    idx <- grep("^(East|Northwest|Southwest|Northeast|Southeast)( Coast| Region| status)?\\s*[-:]", lines, ignore.case = TRUE)
     for (k in seq_along(idx)) {
-      reg <- tolower(sub("\\s*:.*$", "", sub("( Coast| Region)", "", lines[idx[k]], ignore.case = TRUE)))
+      reg <- tolower(sub("\\s*[-:].*$", "", sub("( Coast| Region| status)", "", lines[idx[k]], ignore.case = TRUE)))
       reg <- c(east = "ec", northeast = "ec", southeast = "ec", northwest = "nw", southwest = "sw")[[reg]]
       to <- if (k < length(idx)) idx[k + 1] - 1L else length(lines)
-      body <- c(sub("^[^:]*:\\s*", "", lines[idx[k]]), if (to > idx[k]) lines[(idx[k] + 1L):to])
-      body <- body[!grepl("coast (current status report|regional map)", body, ignore.case = TRUE)]
+      body <- c(sub("^[^-:]*[-:]\\s*", "", lines[idx[k]]), if (to > idx[k]) lines[(idx[k] + 1L):to])
+      body <- body[!grepl("coast (current status report|regional map)|^(East|Northwest|Southwest) coast (report|map)", body, ignore.case = TRUE)]
       blocks[[reg]] <- paste(c(blocks[[reg]], body), collapse = " ")
     }
     if (!length(idx)) blocks[["all"]] <- paste(lines, collapse = " ")
@@ -205,6 +236,7 @@ parse_fwc_section <- function(section, page_text = NULL) {
     blocks[["all"]] <- paste(lines, collapse = " ")
   }
   blocks <- blocks[nzchar(trimws(unlist(blocks)))]
+  if (!length(blocks)) return(NULL)   # a section of headings and links only: no report
   all_sentences <- unlist(lapply(blocks, split_sentences), use.names = FALSE)
   # county clauses, per block
   county_rows <- list()

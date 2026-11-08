@@ -101,14 +101,16 @@ polite_get <- function(url, hoard = "hoard", ext = NULL, force = FALSE, tries = 
   host <- url_host(url)
   backoff <- c(10, 30, 90, 180)
   status <- NA_integer_; final_url <- NA_character_; content_type <- ""; body <- NULL; msg <- ""
+  plain <- FALSE   # after a decoding failure ("Memory allocation failed" on a few archived pages) the retry asks for no compression
   for (i in seq_len(tries)) {
     wait_for_host(host)
     h <- curl::new_handle(useragent = USER_AGENT, followlocation = TRUE, timeout = timeout, failonerror = FALSE,
-                          accept_encoding = "gzip", maxredirs = 10)
+                          accept_encoding = if (plain) "identity" else "gzip", maxredirs = 10)
     r <- tryCatch(curl::curl_fetch_memory(url, handle = h), error = function(e) e)
     .fetch_state$last[[host]] <- Sys.time()
     if (inherits(r, "error")) {
       status <- NA_integer_; msg <- conditionMessage(r)
+      if (grepl("Memory allocation|decod|encoding", msg, ignore.case = TRUE)) plain <- TRUE
     } else {
       status <- as.integer(r$status_code); final_url <- r$url
       hdr <- tryCatch(curl::parse_headers_list(r$headers), error = function(e) list())
