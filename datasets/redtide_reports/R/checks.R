@@ -176,7 +176,7 @@ liveness_check <- function(urls, hoard = "hoard") {
     r <- tryCatch(curl::curl_fetch_memory(u, handle = h), error = function(e) NULL)
     .fetch_state$last[[url_host(u)]] <- Sys.time()
     if (is.null(r)) return(NA_integer_)
-    if (r$status_code %in% c(405L, 403L, 501L)) {
+    if (!(r$status_code %in% c(200L, 404L, 410L))) {   # a server that refuses HEAD (405, 403, Cloudflare's 522) gets a ranged GET
       h2 <- curl::new_handle(useragent = USER_AGENT, followlocation = TRUE, timeout = 60, failonerror = FALSE, range = "0-2047")
       r2 <- tryCatch(curl::curl_fetch_memory(u, handle = h2), error = function(e) NULL)
       if (!is.null(r2)) return(as.integer(r2$status_code))
