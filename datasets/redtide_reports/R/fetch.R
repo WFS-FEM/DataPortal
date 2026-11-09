@@ -25,8 +25,11 @@ wait_for_host <- function(host) {
   invisible(NULL)
 }
 
-#' The hoard index as a data frame (read once per session, then kept in memory).
+#' The hoard index as a data frame (read once per session, then kept in memory). The folder is
+#' created first so that its normalized path, the cache key, is the same before and after the first
+#' write (on Linux a missing relative folder normalizes to itself, an existing one to its absolute path).
 hoard_index <- function(hoard = "hoard") {
+  dir.create(hoard, showWarnings = FALSE, recursive = TRUE)
   key <- normalizePath(hoard, winslash = "/", mustWork = FALSE)
   idx <- .fetch_state$index[[key]]
   if (is.null(idx)) {
@@ -42,14 +45,14 @@ hoard_index <- function(hoard = "hoard") {
 
 #' Append one row to the hoard index, on disk and in memory.
 hoard_record <- function(row, hoard = "hoard") {
-  key <- normalizePath(hoard, winslash = "/", mustWork = FALSE)
-  f <- file.path(hoard, "index.csv")
   dir.create(hoard, showWarnings = FALSE, recursive = TRUE)
+  key <- normalizePath(hoard, winslash = "/", mustWork = FALSE)
+  idx <- hoard_index(hoard)   # before the write: a fresh index must not be read back from a file still open
+  f <- file.path(hoard, "index.csv")
   new <- !file.exists(f)
   con <- file(f, open = "ab")
-  on.exit(close(con))
   utils::write.table(row, con, sep = ",", row.names = FALSE, col.names = new, qmethod = "double", eol = "\n")
-  idx <- hoard_index(hoard)
+  close(con)
   .fetch_state$index[[key]] <- rbind(idx, row[names(idx)])
   invisible(row)
 }

@@ -35,9 +35,12 @@ jobs:
           dependencies: '"hard"'
       - name: Snapshot the live pages
         id: snap
+        shell: bash
         run: |
+          set -o pipefail   # the script's failure must fail the step, not vanish behind tee
           Rscript scripts/snapshot_live.R --tables --noaa | tee snapshot.log
           line=$(grep '^REPORT_DATE=' snapshot.log || true)
+          if [ -z "$line" ]; then echo "the snapshot printed no REPORT_DATE line"; exit 1; fi
           echo "report_date=$(echo "$line" | sed -E 's/^REPORT_DATE=([0-9-]+).*/\1/')" >> "$GITHUB_OUTPUT"
           echo "new=$(echo "$line" | sed -E 's/.*NEW=([0-9]+).*/\1/')" >> "$GITHUB_OUTPUT"
       - name: Commit what changed
