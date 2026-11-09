@@ -1,0 +1,4 @@
+# The dataset is LF text in every checkout so its manifest md5s hold.
+* text eol=lf
+*.png binary
+*.pdf binary

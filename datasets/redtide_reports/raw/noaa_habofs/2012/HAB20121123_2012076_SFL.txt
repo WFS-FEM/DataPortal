@@ -1,0 +1,112 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s). Cell concentration
+sampling data from November 13 to 21 shown as red (high), orange (medium), yellow (low b), brown (low a), were reported in the Marco Island region (CCPCPD; 11/19-20).
+blue(very low b), purple (very low a), pink (present), and green (not present). Cell count data are provided by
+Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentra- Recent MODIS Aqua imagery (11/22; shown left) is partially obscured by clouds off-
+tion categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/research/redtide/events/status/statewide/
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Very low to high concentrations of Karenia brevis (commonly known as Florida Red
+Region: Southwest Florida
+Friday, 23 November 2012
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, November 19, 2012
+
+Conditions Report
+Tide) are present along- and offshore from southern Pinellas to northern Monroe coun-
+ties. Patchy high respiratory impacts are possible today through Monday in the bay
+regions of southern Pinellas/northern Manatee counties and southern Charlotte/Lee coun-
+ties. Patchy moderate respiratory impacts are possible today through Monday in the bay
+regions of southern Manatee and northern Sarasota counties. Patchy very low respiratory
+impacts are possible today through Monday alongshore Sarasota and northern Charlotte
+counties. No respiratory impacts are expected alongshore southern Lee and northern Col-
+lier counties today, Sunday and Monday, with patchy very low impacts possible on Satur-
+day. Patchy low respiratory impacts are possible today through Monday in the bay
+regions of central Collier County. Patchy very low respiratory impacts are possible today,
+Sunday and Monday in northern Monroe County, with patchy moderate respiratory
+impacts possible on Saturday. No impacts are expected elsewhere alongshore southwest
+Florida today through Monday, November 26. Over the past few days, reports of dead fish
+have been received from central Collier County.
+Analysis
+A harmful algal bloom of Karenia brevis is present along- and offshore southwest Florida
+from southern Pinellas to northern Monroe counties, with concentrations ranging from
+very low to high. Recent samples from southern Pinellas County indicate that K. brevis
+concentrations range from not present to ’medium’ offshore, but are not present along-
+shore (FWRI; 11/15-19). Within the bay regions of southern Pinellas and northern Mana-
+tee recent samples indicate K. brevis concentrations have increased to a range between
+’low a’ to ’high’ (FWRI; 11/15-21), while samples collected from the bay regions of
+southern Manatee and northern Sarasota counties indicate a decrease in concentrations to
+a range between ’background’ to ’low a’ (FWRI; 11/20). Alongshore Sarasota and north-
+ern Charlotte counties recent samples indicate K. brevis concentrations have decreased to
+a range between not present and ’very low a’ (FWRI, SCHD; 11/19-20). Recent samples
+collected within the bay regions of Charlotte and Lee counties and alongshore central Lee
+County indicate K. brevis concentrations ranging from not present to ’medium’ (FWRI;
+11/19-20). K. brevis was not present in samples collected alongshore northern and central
+Collier County (FWRI, CCPCPD; 11/19-21). Along- and offshore northern Monroe
+County, ’medium’ concentrations of K. brevis were identified from samples collected
+0.7-9.2 miles southwest of Pavilion Key (MML; 11/20). Over the past few days, dead fish
+shore the Florida Keys, limiting analysis. Chlorophyll remains elevated to high (2 to >10
+µ g/L) along- and offshore from Pinellas to Monroe counties, and MODIS imagery indi-
+cates that patches of the bloom may have transported south over the past few days (11/22,
+shown left; 11/19-21, not shown). Patches of elevated to high chlorophyll (3 to >10 µ g/L)
+remain visible stretching along- and offshore Pinellas County and now extend to southern
+Sarasota County, 26°56’6’’N 82°29’54’’W. Chlorophyll remains elevated (2 to 6 µ g/L)
+along- and offshore Charlotte and central Lee counties and has intensified along- and off-
+shore southern Lee and Collier counties with a patch of elevated to very high chlorophyll
+(3 to >20 µ g/L) stretching approximately 60 miles from 26°27’29’’N 81°59’29’’W to
+25°37’17’’N 81°49’26’’W. A patch of elevated to very high chlorophyll (3 to >20 µ g/L)
+
+
+is also visible along- and offshore Monroe County and the Florida Keys, with the highest Wind Analysis
+chlorophyll levels found stretching from 25°41’45’’N 81°22’24’’W to 25°24’48’’N
+81°18’37’’W, which corresponds with the ’medium’ K. brevis concentrations identified kn, 3-8 m/s) Sunday becoming east winds (5-10 kn, 3-5 m/s) Sunday night through Mon-
+from offshore Pavilion Key (MML; 11/20).
+Forecasted offshore winds today through Monday may minimize the potential for onshore Naples: North winds (5-13 kn, 3-7 m/s) today. North northwest winds (8-13 kn, 4-7 m/s)
+transport of the bloom and decrease respiratory impacts along the coast from southern Saturday becoming north winds (8-13 kn) Saturday night. Northeast winds (7-12 kn, 4-6
+Pinellas to Monroe counties, except in the bay regions. North to northeast winds fore- m/s) Sunday becoming east winds (9-14 kn, 5-7 m/s) Sunday night through Monday.
+casted through Sunday may promote the potential for continued southerly transport of the
+bloom. Due to upwelling favorable winds, intensification of the bloom may also be possi-
+ble in southern Lee and Collier counties.
+Kavanaugh, Yang
+Wind conditions from Venice Pier, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 05 Nov 10 Nov 15 Nov 20 Nov 25
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 05 Nov 10 Nov 15 Nov 20 Nov 25
+
+-2-
+Venice: North winds (10-15 kn, 5-8 m/s) today through Saturday. Northeast winds (5-15
+day.
+
+
+Satellite chlorophyll image and forecast winds for November 24, 2012 12Z with cell concentration sampling data from November 13 to 21 shown
+as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). Cell
+count data are provided by Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentration
+categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

@@ -1,0 +1,66 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data Wind Analysis
+from November 29 to December 1 shown as red (high), orange (medium), yellow (low b), brown (low a),
+blue(very low b), purple (very low a), pink (present), and green (not present). For a list of cell count data
+providers and key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin There is currently no indication of a harmful algal bloom at the coast in southwest
+Region: Southwest Florida
+6 December 2010
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: November 29, 2010
+
+Conditions Report
+Florida, including the Florida Keys. No impacts are expected alongshore southwest
+Florida today through Sunday, Dec. 12.
+Analysis
+There is currently no indication of a harmful algal bloom alongshore southwest Florida,
+including the Florida Keys. Karenia brevis was not present in samples collected last week
+alongshore Pinellas, Manatee, Sarasota, Charlotte, Lee, and Collier counties or offshore
+Monroe County (FWRI, MML, SCHD; 11/29 to 12/1).
+Satellite imagery indicates only elevated levels of chlorophyll (typically ranging from 2-4
+µ g/L) along much of the southwest Florida coast including the Florida Keys, with the
+highest levels of chlorophyll (ranging from approximately 6-7 µ g/L) located in southern
+Lee County, south of Fort Myers Beach. Much of the elevated chlorophyll found along-
+shore southwest Florida is likely the result of non-toxic mixed diatom blooms that con-
+tinue to be confirmed by samples.
+Forecast winds are not favorable for bloom formation today through Friday.
+Urízar, Burrows, Kavanaugh
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Nov 16 Nov 21 Nov 26 Dec 01 Dec 06 Dec 11
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+SW Florida: Northwesterly to northerly winds (15-20 kn, 8-10 m/s) today and tomorrow.
+Northerly winds Wednesday (10 kn, 5 m/s) and northeasterly winds Wednesday night.
+Northeasterly winds Thursday and Friday (10-15 kn, 5-8 m/s).
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA Harmful Algal Bloom Operational Forecast System bulletin archive:
+http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+
+Satellite chlorophyll image and forecast winds for December 7, 2010 06Z with Cell concentration sampling data from November 29 to December
+shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not
+present). For list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

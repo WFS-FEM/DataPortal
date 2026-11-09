@@ -1,0 +1,54 @@
+Analysis
+NW Florida. Elevated chlorophyll through region. East end of St.
+George Island (84.5W) is typical. Area of concern offshore of St. Joe
+Bay (85d30’W, 29d45’N)and from Cape San Blas (85d25’W, 29d36’N)
+north to 30N has elevated chlorophll and mild bloom. The bloom area
+is constrained, mostly inshore of 7 n.miles. Chlorophyll along Cape St.
+Joe is 2-3 ug/L, over ug/L at Mexico Beach (84d28’W; 29d51’N);
+higher in St. Joe Bay. Karenia has not been confirmed (pending by
+Monday) This ev ent is well out-of-season for Karenia at Panhandle.
+Current wind conditions should not cause a change in any bloom.
+Front late Sunday may introduce changes.
+Disregard any features off Alabama, these are a normal (and harmless
+result) of Mobile Bay plume.
+--Stumpf
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+18 March 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: March 17, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from March 11, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 04 Feb 09 Feb 14 Feb 19 Feb 24 Feb 29 Mar 05 Mar 10 Mar 15
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Winds have been variable and are expected to continue so through Saturday. Sunday, strong northerlies
+should develop. Only local transport expected through weekend.
+
+Wind conditions from Tyndall AFB Tower C
+
+
+-2-

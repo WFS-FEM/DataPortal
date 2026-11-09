@@ -32,6 +32,20 @@ fetch_args <- c(file.path("scripts", "fetch_bundle.R"), bundle_id, if (flag("--g
                 if (flag("--commit")) c("--commit", args[which(args == "--commit") + 1]), if (flag("--allow-dirty")) "--allow-dirty")
 run("fetch", fetch_args)
 fetched <- jsonlite::fromJSON(file.path("data", bundle_id, "FETCH.json"))
+# 1b. the notes dataset, when asked (--notes): parse the copies that arrived since the last build (the
+#     weekly snapshots), recompile the notes folder and run its quick checks; the dataset's own
+#     scripts/rebuild.R, run from the dataset's folder (datasets/<id>/, the parent of the notes folder)
+if (flag("--notes")) {
+  if (is.null(def$notes)) stop("--notes: the product ", def$id, " names no notes folder", call. = FALSE)
+  ds <- file.path(.root, dirname(def$notes))
+  cat(sprintf("\n== notes (%s)\n", ds))
+  t0 <- Sys.time()
+  owd <- setwd(ds)
+  status <- system2(rscript, c(file.path("scripts", "rebuild.R"), "--incremental"), stdout = "", stderr = "")
+  setwd(owd)
+  cat(sprintf("   notes: %s in %.0f s\n", if (status == 0) "done" else paste("FAILED with status", status), as.numeric(difftime(Sys.time(), t0, units = "secs"))))
+  if (status != 0) stop("the notes rebuild failed; the update stops here", call. = FALSE)
+}
 # 2. the cache (the years whose content changed; the stale key folders removed)
 run("prerender", c(file.path("scripts", "prerender.R"), def$id, "--prune"))
 # 3. the tests
@@ -39,6 +53,7 @@ if (!flag("--no-tests")) run("tests", c("-e", shQuote('res <- as.data.frame(test
 # 4. what to commit, and the deploy when configured
 cat(sprintf("\n== commit\n   git add data/%s\n   git commit -m \"data: %s at %s@%s (fetched %s)\"\n   git push\n",
             bundle_id, bundle_id, fetched$source_repo, substr(fetched$commit, 1, 7), substr(fetched$fetched_at, 1, 10)))
+if (flag("--notes")) cat(sprintf("   (and the notes rebuild printed its own data: commit for %s)\n", dirname(def$notes)))
 if (flag("--deploy")) {
   local_file <- file.path(.root, "config", "local.R")
   deploy_cmd <- NULL

@@ -1,0 +1,77 @@
+Conditions: harmful algal bloom has been identified from southern
+Pinellas to northern Lee counties. Low impacts are possible at southern
+Pinellas and northern Lee counties through Wednesday. Within Mana-
+tee and Sarasota counties, patchy moderate to high impacts are
+expected Tuesday and Wednesday, and low impacts on Thursday.
+Analysis: harmful algal bloom persists from southern Pinellas to Lee
+Counties. Between March 14-18th, high concentrations of Karenia bre-
+vis were reported offshore of New Pass and medium concentrations
+were found at the mouth of Tampa Bay and onshore at New Pass. Many
+samples nearshore of Captiva and Sanibel showed very low or not pre-
+sent concentrations. As of March 17th, K. brevis was not present Col-
+lier County. Continued southerly winds will likely slow the southern
+transport. Southerlies to westerlies Tuesday and Wednesday may cause
+moderate to high beach impacts.
+Ke ys: Present imagery does not indicate a bloom in the vicinity of the Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+March 14 medium concentration.
+-Fenstermacher Fisher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+22 March 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: March 17, 2005
+
+tion sampling data from March 15, 2005 shown as red squares (high), red triangles (medium), red diamonds
+(low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 04 Feb 09 Feb 14 Feb 19 Feb 24 Mar 01 Mar 06 Mar 11 Mar 16 Mar 20 Mar 25
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Southeast winds today followed by southerlies Tuesday and southwesterlies to westerlies
+Wednesday (10-15 knots; 5-8 m/s). Light, variable and onshore winds on Thursday.
+Ke ys: South to southeast winds through Thursday (10-15 knots; 5-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for March 23, 2005 06Z with cell concentration sam-
+pling data from March 15, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+-1
+(ms 10
+Speed
+Wind
+-10
+Feb 04 Feb 09 Feb 14 Feb 19 Feb 24 Mar 01 Mar 06 Mar 11 Mar 16 Mar 20 Mar 25
+
+Wind conditions from Sand Key, FL
+
+-3-

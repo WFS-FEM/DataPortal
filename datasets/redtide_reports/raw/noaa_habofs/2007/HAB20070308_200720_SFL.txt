@@ -1,0 +1,62 @@
+Conditions Report
+harmful algal bloom has been identified in southern Lee County and south of the
+Lower and Middle Keys in Monroe County. In southern Lee County, patchy very low
+impacts are possible today and tomorrow and patchy moderate impacts are possible Sat-
+urday and Sunday. While no impacts are expected today through Saturday in the ocean-
+side Lower Keys region, patchy high impacts are possible on Sunday.
+Analysis
+** This bulletin is being issued as an addendum to the previous bulletin #19 sent on
+March 8th
+The harmful algal bloom is again present onshore in southern Lee County. Samples indi-
+cate medium and very low concentrations of K. brevis (FWRI; 3/7) in southern Lee
+County. As stated in the previous bulletin, satellite imagery from 3/6 indicates a feature
+with elevated (up to 15 g/L) chlorophyll levels located south of Sanibel Island in Lee
+County at 26°25N, 82°0W. This feature is likely presently located in the same general
+region. Continued sampling is recommended.
+Offshore winds today and tomorrow will decrease impacts, while onshore winds on Sat- Satellite chlorophyll image with possible HAB areas shown by red polygon(s).Cell concentration sampling data
+urday and Sunday will increase the potential for impacts in southern Lee County.
+Upwelling favorable conditions continue today and tomorrow in the southern Sanibel
+Island region.
+Urizar, Fisher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+8 March 2007
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: March 8, 2007
+
+from February 26-March 7 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present). For a list of cell count data providers and a key to the cell concentration categories, please see the the
+HABFS bulletin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+-1 )
+Wind conditions from Venice Pier, FL
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 19 Feb 24 Mar 01 Mar 06 Mar 11
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indi-
+cates speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the
+coast. Values to the left of the dotted vertical line are measured values; values to the right are fore-
+casts.
+SW Florida: Winds will be north (10 kts, 5 m/s) today, east becoming northwest (10 kts, 5
+m/s) tomorrow, variable (10 kts, 5 m/s) Saturday, east becoming onshore (10 kts, 5 m/s)
+Sunday.
+
+
+Satellite chlorophyll image and forecast winds for March 9, 2007 12Z with cell concentration sampling data from February 26-March 7 shown
+as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a),
+green circles (present), and black "X" (not present). For a list of cell count data providers and a key to the cell concentration categories, please see
+the the HABFS bulletin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_34df5fd",
+  "id": "34df5fd",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/34df5fd",
+  "archive_url": "http://web.archive.org/web/20230410184957/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/34df5fd",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/34df5fd",
+  "archive_timestamp": "20230410184957",
+  "title": "Red Tide Status Update for March 10, 2023",
+  "sent_at": "03/10/2023 04:20 PM EST",
+  "title_date": "2023-03-10",
+  "sent_date": "2023-03-10",
+  "report_date": "2023-03-10",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:14Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/34df5fd",
+  "bytes_raw": 26577,
+  "sha256_raw": "b13e99b4f2b106496803fe557e18336b395ae9c9a0d238895f08ea45d4ebebb9",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2023-03-10",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2023/20230310_gd34df5fd.txt",
+  "sha256_text": "b59c55d0ab64bfe3adc359e12c772199909bf4cdc8297aaac862fbbe65ef84b5",
+  "n_chars": 3639,
+  "extractor_version": "1"
+}

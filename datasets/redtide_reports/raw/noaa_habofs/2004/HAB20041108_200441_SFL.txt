@@ -1,0 +1,62 @@
+Conditions: Analysis indicates there are no known harmful algal
+blooms in any Florida counties.
+Analysis: Sampling reports provided by FWRI indicated medium con-
+centrations of K. brevis located approximately 40 miles west of Doctors
+Pass near Naples on Nov. 1-4. A high chlorophyll feature persists near
+Naples, extending from 26d10’N, 81d59’W to 25d46’N, 81d50’W and
+offshore to 25d57’N, 82d13’W. This feature has intensified over the
+past several days; however it is not located within the sampling area
+where medium K. brevis concentrations were identified last week. No
+K. brevis was found inshore along the Collier Co. shoreline on the
+aforementioned sampling dates. Conditions favorable for upwelling and
+offshore transport over the next few days. No impacts at the beach are
+expected through Thursday.
+˜Fisher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+8 November 2004
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: November 3, 2004
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from October 31, 2004 shown as red squares (high), red triangles (medium), red dia-
+monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 26 Oct 01 Oct 06 Oct 11 Oct 16 Oct 21 Oct 26 Oct 31 Nov 05 Nov 11
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Prominent northeasterly winds beginning on Nov. 5 will continue and strengthen through Wednesday.
+Winds are expected to shift to easterly on Thursday for a brief period, returning to northerly on Friday.
+
+Wind conditions from Egmont Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for November 9, 2004 12Z with cell concentration sam-
+pling data from October 31, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

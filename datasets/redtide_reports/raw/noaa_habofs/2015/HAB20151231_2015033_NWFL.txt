@@ -1,0 +1,99 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable. Gulf County, east bay regions-Indian Lagoon area: Very Low (Th-M)
+Points represent cell concentration sampling data from December 21 to 30: red (high), orange (medium), yellow
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). For a list
+of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide: SWFL County Regions: Visit http://tidesandcurrents.noaa.gov/hab/#swfl
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information for Florida can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Not present to medium concentrations of Karenia brevis (commonly known as Florida
+Region: AL/MS/FL
+Thursday, 31 December 2015
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, December 28, 2015
+
+Conditions Report
+red tide) are present along- and offshore St. Bernard Parish in Louisiana; Harrison and
+Jackson counties in Mississippi; Mobile and Baldwin counties in Alabama; and portions
+of northwest Florida from Escambia to Franklin counties. K. brevis concentrations are
+patchy in nature and levels of respiratory irritation will vary locally based upon nearby
+bloom concentrations, ocean currents, and wind speed and direction. The highest level of
+potential respiratory irritation forecast for alongshore Louisiana, Mississippi, Alabama,
+and northwest Florida Thursday, December 31 to Monday, January 4 is listed below:
+County Region: Forecast (Duration)
+St. Bernard Parish: Very Low (Th-Su), Moderate (M)
+Harrison County: Low (Th-M)
+Jackson County: High (Th-Sa), Moderate (Su-M)
+Mobile County: Very Low (Th-M)
+Baldwin County: Very Low (Th-M)
+Baldwin County, east bay regions: Very Low (Th-M)
+Escambia County: Low (Th-M)
+Escambia County, bay regions: Low (Th-M)
+Santa Rosa County: Low (Th-M)
+Santa Rosa County, bay regions: Low (Th-M)
+Okaloosa County: Low (Th-M)
+Okaloosa County, bay regions: Low (Th-M)
+Walton County: Very Low (Th-M)
+Bay County: Moderate (Th), Very Low (F-M)
+Bay County, bay regions: Moderate (Th-M)
+Gulf County: Very Low (Th-M)
+Gulf County, west bay regions-St. Joseph Bay area: Moderate (Th-M)
+All Other NWFL County Regions: None expected (Th-M)
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html. Respiratory irrita-
+tion was reported in Escambia and Okaloosa counties, FL. Dead fish were reported in
+Hancock County, MS, and Okaloosa and Gulf counties, FL.
+Analysis
+Samples collected along- and offshore Louisiana, Mississippi, Alabama, and northwest
+Florida indicate not present to ’medium’ Karenia brevis concentrations from St. Bernard
+Parish, LA to Franklin County, FL. In Mississippi, recent sampling detected up to
+’medium’ concentrations along- and offshore Harrison and Jackson counties (MDMR;
+12/21-29). In northwest Florida from Escambia to Franklin counties, recent sampling
+indicated K. brevis ranges from not present to ’low a’ (FWRI; 12/23-12/29). Respiratory
+irritation was reported in Escambia and Okaloosa counties, FL. Dead fish were reported
+in Hancock County, MS, and Okaloosa and Gulf counties, FL (MML; 12/28-31). Detailed
+sample information and a summary of impacts can be obtained through FWC Fish and
+
+
+Wildlife Research Institute at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 12/29), has been obscured by clouds along the Monday.
+coast from St. Bernard Parish, Louisiana, to Franklin County, Florida, preventing analy-
+sis.
+North to northeast winds forecasted winds today through Monday may promote the
+potential for westerly transport of surface K. brevis concentrations and may minimize the
+potential for respiratory irritation along the coasts of Louisiana, Mississippi, Alabama,
+and northwest Florida.
+Davis, Yang
+Wind conditions from Panama City Beach, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Dec 10 Dec 15 Dec 20 Dec 25 Dec 30 Jan 04
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+
+-2-
+Wind Analysis
+Escambia to Gulf counties: North to northeast winds (10-20kn, 5-10m/s) today through
+
+
+Satellite chlorophyll image and forecast winds for January 1, 2016 12Z with points representing cell concentration sampling data from December
+21 to 30: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not
+present). For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

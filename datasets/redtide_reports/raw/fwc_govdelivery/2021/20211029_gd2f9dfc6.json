@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_2f9dfc6",
+  "id": "2f9dfc6",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2f9dfc6",
+  "archive_url": "http://web.archive.org/web/20211029211019/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2f9dfc6",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2f9dfc6",
+  "archive_timestamp": "20211029211019",
+  "title": "Red Tide Status Update for October 29, 2021",
+  "sent_at": "10/29/2021 04:45 PM EDT",
+  "title_date": "2021-10-29",
+  "sent_date": "2021-10-29",
+  "report_date": "2021-10-29",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:12Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2f9dfc6",
+  "bytes_raw": 26506,
+  "sha256_raw": "7417fa2f23280e098dfbcf98cd411bed3b818b3708f6dc4bfdc2c007d8d71463",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2021-10-29",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2021/20211029_gd2f9dfc6.txt",
+  "sha256_text": "3516a7ba42fd0dda3044b48f716abbae0b4e39f6e9e41a21a4c95dea92300e3f",
+  "n_chars": 4415,
+  "extractor_version": "1"
+}

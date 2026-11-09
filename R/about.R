@@ -12,6 +12,10 @@ about_ui <- function(site, products) {
     htmltools::p("In situ ", htmltools::em("Karenia brevis"), " cell counts: Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute, Harmful Algal Bloom (HAB) Events layers of the FWC GIS Open Data (ArcGIS REST services). ",
       "Satellite bloom detection: University of South Florida Optical Oceanography Laboratory (PI Chuanmin Hu), monthly VIIRS red tide probability maps (Hu et al. 2015; Yao et al. 2023) and MODIS nFLH served by NOAA CoastWatch ERDDAP (Hu et al. 2005). Model: sdmTMB."),
     htmltools::p("The maps are model products, not observations, and not an FWC or USF product; the RedTideMaps README describes the method and its limits. The application's own code is MIT licensed."),
+    if (any(vapply(products, function(p) !is.null(p$notes), logical(1))))
+      htmltools::p("Red tide status reports (the \"Red tide reports\" box): Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute, weekly red tide status reports (2001 to present), retrieved from myfwc.com, FWC's GovDelivery bulletins and the Internet Archive's Wayback Machine; second source: NOAA National Ocean Service, Harmful Algal Bloom Operational Forecast System bulletins (2004 to 2021), NCEI accessions. ",
+        "Compiled by rule, every quote verbatim and every report linked, in the dataset ", a("https://github.com/WFS-FEM/WFS-Portal/tree/main/datasets/redtide_reports", "redtide_reports"),
+        " (its SCHEMA.md and CITATION.cff describe and cite it); months before 2001 have no FWC status report. Not an FWC or NOAA product."),
     htmltools::h4("Data"),
     htmltools::tags$ul(lapply(unname(products), function(p) {
       s <- p$source
@@ -23,7 +27,9 @@ about_ui <- function(site, products) {
         sprintf("; the maps last changed at %s; built %s", sha(s$ascii_commit), if (is.null(s$built_at)) "unknown" else substr(s$built_at, 1, 10)),
         if (!is.null(s$samples_to)) sprintf("; FWC samples through %s", s$samples_to) else "",
         sprintf("; %d months shown (%s to %s)", length(p$viewer_months), month_short(p$viewer_months[1]), month_short(p$viewer_months[length(p$viewer_months)])),
-        sprintf("; render key %s.", p$key))
+        sprintf("; render key %s.", p$key),
+        if (!is.null(p$notes)) sprintf(" Reports: %s %s, %s reports, built %s, through %s.", p$notes$meta$notes_id, p$notes$meta$version,
+                                       format(p$notes$meta$counts$n_reports, big.mark = ","), substr(p$notes$meta$built_at, 1, 10), month_short(p$notes$meta$months$last)) else "")
     })),
     htmltools::p(class = "about-note", "The month control offers the months with data; months after the last FWC sample date are not shown. ",
       "Keys: the left and right arrows step a month, Home and End jump to the ends, Space plays and pauses."))

@@ -1,0 +1,77 @@
+Conditions Report
+harmful algal bloom has been identified in patches in southern Lee County and the
+Lower Florida Keys in Monroe County. In east-facing coastal areas of southern Lee
+County, patchy moderate impacts are possible today through Wednesday. In west-facing
+coastal areas of southern Lee County, patchy very low impacts are possible today and
+patchy moderate impacts are possible tomorrow and Wednesday. In the Lower Florida
+Ke ys, patchy very low impacts are possible today through Wednesday.
+Analysis
+The harmful algal bloom persists in patches in southern Lee County and southwest of the
+Lower Florida Keys. Satellite imagery (3/11) is obscured alongshore from Sarasota to
+Collier County; however a portion is visible south of Sanibel Island in Lee County. Ele-
+vated chlorophyll levels (>10 µ g/L) are present in this region centered about 26°26.3’N
+81°58’W. Comparisons with previous imagery indicate that the high chlorophyll region
+has moved slightly eastward (˜8 km). A report of respiratory irritation in Sanibel Island
+has been received. Continued sampling is recommended. Forecasted winds are not favor-
+able for alongshore movement of the bloom.
+The harmful algal bloom persists in the Lower Florida Keys in Monroe County. Satellite
+imagery is obscured by clouds in this region. Continued sampling in the western end of
+the Lower Keys is recommended. Continued westward transport of the bloom is possible
+through Thursday as persistent easterly and northeasterly winds have been forecasted.
+Urizar, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+12 March 2007
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: March 8, 2007
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).Cell concentration sampling data
+from March 2- 8 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a),
+orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present). For
+a list of cell count data providers and a key to the cell concentration categories, please see the the HABFS bul-
+letin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+-1 )
+Wind conditions from Fort Meyers, FL
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 19 Feb 24 Mar 01 Mar 06 Mar 11 Mar 16
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indi-
+cates speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the
+coast. Values to the left of the dotted vertical line are measured values; values to the right are fore-
+casts.
+SW Florida: Easterly to northeasterly winds today at 5-10 knots (3-5 m/s). Onshore winds
+Tuesday and Wednesday at 5-10 knots (3-5 m/s).
+Lower Keys: Northeasterly to easterly winds today at 15-20 knots (8-10 m/s). Easterly
+winds tonight through Wednesday at 15-20 knots (8-10 m/s).
+
+
+Satellite chlorophyll image and forecast winds for March 13, 2007 12Z with cell concentration sampling data from March 2- 8 shown as red
+squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green
+circles (present), and black "X" (not present). For a list of cell count data providers and a key to the cell concentration categories, please see the
+the HABFS bulletin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+-1
+(ms 10
+Speed
+Wind
+-10
+Feb 19 Feb 24 Mar 01 Mar 06 Mar 11 Mar 16
+
+Wind conditions from Sand Key, FL
+
+-3-

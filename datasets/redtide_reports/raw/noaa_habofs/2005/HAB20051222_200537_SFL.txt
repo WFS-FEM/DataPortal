@@ -1,0 +1,88 @@
+Conditions Report
+Harmful algal blooms have been identified in patches in Dixie, Levy,
+from southern Pinellas to northern Sarasota, and in Monroe Counties.
+The following patchy impacts are possible through Monday: none to
+very low in Dixie, Levy, southern Pinellas and Manatee Counties. In
+northern Sarasota County, patchy none to very low impacts are
+expected today and Monday with patchy very low to moderate impacts
+possible Friday through Sunday. In Monroe County, patchy very low to
+low impacts are possible today through Monday for gulfside Lower
+Ke ys and none to very low impacts possible for the oceanside Lower
+Ke ys. Discolored water may be present.
+Analysis
+Blooms persist in Dixie, Levy and from southern Pinellas to northern
+Sarasota Counties. Recent samples in Dixie and Levy show the bloom
+continues to dissipate (FWRI, 12/19). While cloudy imagery limits
+time series analysis, the persistence of elevated chlorophyll (generally
+5-10 /g), now visisble as an offshore band, is located approximately
+11 offshore from Pinellas to northern Sarasota. The northern extent is -1 )
+located at 27°44’N, 83°4’W and the southern extent is at 27°24’N,
+82°55’W. Recommend sampling. Consistent upwelling favorable
+winds may have increased likihood of intensification of an offshore
+bloom. Strengthening onshore winds on Saturday night through Sun-
+day may increase onshore impacts. Cloudy imagery limits the analysis
+of the blooms in northern Sarasota and offshore of Lee and Collier
+Counties. Variable winds will likely maintain bloom locations through Wind
+Monday.
+Florida Keys: Cloudiness limits the analysis of the bloom around the
+Ke ys. The most recent samples range from none to low, and confirm
+patchy bloom locations on the gulfside and the oceanside (MML;
+12/19). Continued sampling is recommended. North to northeasterlies
+winds today, tomorrow, and Monday may continue southwesterly
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+22 December 2005
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: December 19, 2005
+
+transport and increase impacts on the gulfside shorelines. Southeaster-
+lies to southerlies on Saturday and Sunday may cause onshore tranport and increase impacts on the ocean-
+side shorelines.
+˜Fenstermacher & Stolz
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+(ms 10
+Speed
+0
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21 Dec 26
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: North to northeasterlies today and Friday (10 knots; 5 m/s) followed by
+southeast to south- westerlies Friday night through Saturday (5-15 knots; 3-8 m/s).
+Strong westerlies on Sunday (10-20 knots; 5-10 m/s) followed by northwesterlies on
+Monday (15 knots; 8 m/s).
+FL Keys: Strong northerlies today (15-20 knots; 8-10 m/s) followed by north to north-
+easterlies on Friday becoming southeasterlies on Saturday (10-15 knots; 5-8 m/s).
+Southerlies shifting to northwesterlies on Sunday followed by north to northwesterlies
+on Monday (10-15 knots; 5-8 m/s).
+
+Wind conditions from Vaca Key, FL
+
+
+Satellite chlorophyll image and forecast winds for December 23, 2005 12Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+-1
+(ms 10
+Speed
+Wind
+-10
+Dec 01 Dec 06 Dec 11 Dec 16 Dec 21 Dec 26
+
+Wind conditions from Venice Pier, FL
+
+-3-

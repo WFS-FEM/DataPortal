@@ -1,0 +1,80 @@
+Conditions Report
+Patchy high impacts are possible today through Thursday for Manatee,
+southern Sarasota, and northern Charlotte Counties. Patchy moderate
+impacts are possible for northern Sarasota, southern Charlotte, and
+northern Collier Counties today, Wednesday, and Thursday, with patchy
+very low impacts expected on Tuesday. Patchy low impacts are possible
+today, Wednesday, and Thursday for southern Lee County, with patchy
+very low impacts possible on Tuesday.
+Analysis
+The harmful algal bloom has been confirmed in Manatee County and
+continues to persist through northern Collier County. Medium to high
+concentrations were found in Manatee County alongshore at Anna
+Maria Island and Cortez (FWRI; 8/22) and are located in patches
+through Englewood Beach, Stump Pass, and Gasparilla Pass in Char-
+lotte County. Present to low concentrations extend in patches from Lee
+to Collier County. Medium concentrations were found at Naples Pier, -1 )
+Collier County early last week (8/21); however, more recent sampling (ms 10
+results confirmed very low concentrations on 8/24 (Collier County Dept
+of Health). Imagery remains cloudy for most of southwest Florida, with Speed
+the exception of notable high chlorophyll patch offshore of Collier
+County (8/25). Chlorophyll concentrations are >10 µ g/L with a northern
+extent of 26° 13’34"N, 81° 54’26"W and a southern extent of 26°
+1’20"N, 81°49’40"W on the eastern most edge of the feature, extending Wind
+approximately 16 miles offshore. This indicates that higher concentra-
+tions of K. brevis might be present offshore Collier County. Continued
+sampling is recommended.
+Tropical Storm conditions later this week may cause resuspension in
+coastal waters and potentially bring higher concentrations onshore.
+Keller, Fisher
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+28 August 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: August 24, 2006
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+0
+-10
+Aug 08 Aug 13 Aug 18 Aug 23 Aug 28 Sep 02
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+Manatee and Sarasota County: Variable winds today, becoming onshore in the afternoon
+(5-10 knots; 3-5 m/s). Northeasterly winds on Tuesday (10-15 knots; 5-8 m/s). Northerly
+to northwesterly winds on Wednesday, with westerly winds on Thursday ( 15-20 knots;
+8-10 m/s).
+Charlotte, Lee, and Collier Counties: Variable winds today, becoming northeasterly
+tonight (5-10 knots; 3-5 m/s). Northeasterly winds on Tuesday, with north winds Tues-
+day night (10-15 knots; 5-8 m/s). Northwest- erly winds on Wednesday, with westerly
+winds on Wednesday night (20 knots; 10 m/s). Southwesterly winds on Thursday (15-20
+knots; 8-10 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for August 29, 2006 12Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+Wind conditions from Naples, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Aug 08 Aug 13 Aug 18 Aug 23 Aug 28 Sep 02
+
+-3-

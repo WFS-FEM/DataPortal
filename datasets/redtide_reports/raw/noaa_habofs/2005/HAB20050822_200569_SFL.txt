@@ -1,0 +1,78 @@
+Conditions: harmful algal bloom has been identified from northern
+Pinellas County to northern Lee County. The following impacts are
+possible today through Wednesday, especially in the afternoon: patchy
+moderate impacts in northern Pinellas, Sarasota, and northern Lee
+Counties; low impacts in southern Pinellas, Manatee, and Charlotte
+Counties. Very low impacts are possible on Thursday from northern
+Pinellas to northern Lee Counties. Due to the low oxygen water off-
+shore, more dead fish may be found on the beach than normal. Dead
+fish smell, while unpleasant, does not produce the same respiratory irri-
+tation as red tide.
+Analysis: Recent samples confirm that the northern extent of the bloom
+reaches offshore of Pasco County. Imagery from 8/22 indicates a local
+high chlorophyll concentration of >20 µ g/L 32 km (20 miles) offshore
+of New Port Richey, near the northern boundary of the bloom. This
+imagery also indicates a chlorophyll concentration of >20 µ g/L 13 km
+(8 miles) south of Sanibel, near the southern boundary of the bloom.
+Recent imagery shows a high chlorophyll feature offshore of Sarasota
+County, with chlorophyll concentration of >19 µ g/L 25 km (16 miles) Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+west of Venice. This may be a non-harmful bloom. Sampling is recom- pling data from August 20, 2005 shown as red squares (high), red triangles (medium), red diamonds (low
+mended. Reports of discolored water are possible. Recent winds have b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+been weak and variable. This will continue for the next few days, with black "X" (not present).
+seabreezes in the afternoon which may bring dead fish onshore. Trans-
+port of the bloom is not expected through Thursday.
+Bronder, Fenstermacher, Keller
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+22 August 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: August 18, 2005
+
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Jul 09 Jul 14 Jul 19 Jul 24 Jul 29 Aug 03 Aug 08 Aug 13 Aug 18 Aug 22
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Winds will be variable (5 kts, 3 m/s) through Wednesday, with westerlies (10 kts, 5 m/s) in the afternoons.
+On Thursday, winds will be northeast (10 kts, 5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for August 23, 2005 12Z with cell concentration sam-
+pling data from August 20, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Egmont Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Jul 09 Jul 14 Jul 19 Jul 24 Jul 29 Aug 03 Aug 08 Aug 13 Aug 18 Aug 22
+
+-3-

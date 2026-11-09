@@ -1,0 +1,63 @@
+Conditions Report
+No impacts are expected in any southern Florida counties through Sun-
+day.
+Analysis
+Ke ys: patch of elevated chlorophyll remains detectable in satellite
+imagery just north of the Lower Keys. The feature has intensified and
+transported slightly southwest over the last few days with a current cen-
+tral location at approximately 24°55’N, 81°33’W according to satellite
+imagery on 2/1. (Note: Imagery shown in bulletin was taken on 1/30.)
+lingering patch of elevated chlorophyll northwest of the Keys contin-
+ues to dissipate and migrate slowly to the southwest. The central loca-
+tion is presently located at approximately 25°2’N, 82°20’W (2/1 satel-
+lite imagery). This feature has been tracked for several weeks now from
+region previously containing K. brevis and is expected to continue
+dissipating.
+Strong northerly and northwesterly winds on Saturday and Sunday will
+likely transport these two features further south and possibly westward
+by early next week.
+SW Florida: FWRI continues to report the absence of K. brevis along Speed
+the SW Florida coast. Varying concentrations of non harmful algal
+species continue to be found, accounting for elevated chlorophyll levels
+remaining along much of the shoreline from Pinellas to Collier County.
+Reports of discolored water are possible.
+˜Fisher, Keller
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+2 February 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: January 30, 2006
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+-1 )
+(ms 10
+0
+Wind
+-10
+Jan 15 Jan 20 Jan 25 Jan 30 Feb 04
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+Ke ys: Southeast winds today will shift southerly by Friday night (10-15kts; 5-8m/s).
+Stronger (15-20kts; 8-10m/s) southwesterlies on Saturday will strengthen to 20kts
+(10m/s) and shift northwesterly to northerly by nightfall, continuing through Sunday
+(15-20kts; 8-10m/s). Winds expected to continue to weaken and become northeasterly
+Monday.
+
+Wind conditions from Vaca Key, FL
+
+
+Satellite chlorophyll image and forecast winds for February 3, 2006 12Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

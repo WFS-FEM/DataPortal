@@ -1,0 +1,79 @@
+Conditions: harmful algal bloom has been identified offshore south-
+west of Cape Sable. Impacts on shore may be moderate through tomor-
+row at the Keys.
+Analysis: The previously identified bloom has moved south, the center
+point now looking to lie southwest of Cape Sable, in the vicinity of
+25°1’N 81°39’W. Cloudy imagery since Thursday makes determination
+of the current extent difficult. Chlorophyll concentrations up to about
+g/L are identifiable in areas not obscured by clouds. Low to medium
+concentrations of Karenia brevis were reported within this feature from
+December 13 to 18. This feature is the result of the union of the previ-
+ously identified Karenia bloom with the Rhizosolenia bloom located
+north of the Keys. Sampling indicates medium concentrations of Rhi-
+zosolenia along its southern extent, with Karenia occupying most of the
+northern reaches. Elevated chlorophyll levels (>7 µ g/L) also exist along-
+shore to the north of Cape Sable. Very low concentrations of Karenia
+were found in this location last week. Continued strong north to north-
+east winds are likely to bring this offshore feature further towards the Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+Ke ys. Moderate impacts on the coast can be expected through Tuesday tion sampling data from December 14, 2004 shown as red squares (high), red triangles (medium), red dia-
+night, including the transport of dead fish. Southerly winds later in the monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+week should diminish these impacts.
+-Stolz and Fenstermacher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+20 December 2004
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: December 16, 2004
+
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Nov 05 Nov 10 Nov 15 Nov 20 Nov 25 Nov 30 Dec 05 Dec 10 Dec 15 Dec 21
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Strong north to northeasterlies through tonight. Northeast clocking around to the east Tuesday, then around
+to southeast by Tuesday night, and easing slightly. Winds south to southwest into Thursday, back to the
+north by Friday. Winds above 10 knots (5 m/s) all week, up to 20 knots (10 m/s) at times.
+
+Wind conditions from Sand Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for December 21, 2004 00Z with cell concentration
+sampling data from December 14, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+-1
+(ms 10
+Speed
+Wind
+-10
+Nov 05 Nov 10 Nov 15 Nov 20 Nov 25 Nov 30 Dec 05 Dec 10 Dec 15 Dec 21
+
+Wind conditions from Venice Pier, FL
+
+-3-

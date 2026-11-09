@@ -1,0 +1,78 @@
+Conditions: Harmful algal blooms have been identified in Florida from
+Pinellas to Collier County, Dixie to Levy County, and in patches along
+Alabama and the Florida Panhandle. Patchy very low impacts are possi-
+ble from Pinellas to Sarasota County and from Dixie to Levy today
+through Thursday; with slight possibility for low impacts on Tuesday.
+Patchy low to moderate impacts are expected from Wakulla to
+Okaloosa County, FL and Baldwin to Mobile County, AL today
+through Thursday. Dead fish have been reported in Bay, Walton and
+Charlotte Counties over the last few days. Dead fish smell, while
+unpleasant, does not produce the same respiratory irritation as red tide.
+Analysis: The harmful algal bloom continues to dissipate along the SW
+Florida coastline, with Karenia concentrations still present in and
+around Tampa Bay, Venice Pier, Marco Island and offshore of Clearwa-
+ter (FWRI, Oct 17-19). The bloom is considerably mixed in the south-
+ernmost portions. Present satellite imagery is obscured by Hurricane
+Wilma. Results of wind transport model indicate possible bloom
+movement 35-55km southward since October 20. No recent samples Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+have been reported from Levy to Dixie Counties. Sampling is recom- pling data from October 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low
+mended. Resuspension and reports of discolored water along the coast b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+are likely due to Hurricane Rita. Persistent northerlies will minimize black "X" (not present).
+coastal impacts through Thursday, with a slightly greater possibility for
+respiratory irritation and/or dead fish appearance on Tuesday. Offshore -1
+and southward transport is possible.
+˜Fisher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+24 October 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 20, 2005
+
+)
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 26
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Strong (20-30kts, 10-15m/s) northerly to northwesterly winds through Tuesday night will shift
+northeasterly Wednesday into Thursday. Hurricane force variable winds expected today from Bonita Beach
+southward.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 25, 2005 06Z with cell concentration sam-
+pling data from October 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Cedar Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 26
+
+-3-

@@ -1,0 +1,249 @@
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Monday, July 2, 2018
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Instructions for viewing this geospatial pdf are available at: https://go.usa.gov/xn9g2.
+In the map above, the highest level of potential respiratory irritation forecast is displayed as a layer for each day from 07- Florida Fish and Wildlife Conservation Commission:
+02-18 to 07-05-18. See next page for a table of the respiratory irritation forecasts.
+
+Region: Southwest Florida
+Conditions Report
+Not present to high concentrations of Karenia brevis
+(commonly known as red tide) are present along- and
+offshore portions of southwest Florida, and not present in the
+Florida Keys. K. brevis concentrations are patchy in nature
+and levels of respiratory irritation will vary locally based upon
+nearby bloom concentrations, ocean currents, and wind
+speed and direction.
+Recently Reported Impacts (Listed by County):
+Respiratory irritation: Sarasota and Lee
+Dead fish: Sarasota and Lee
+Discolored water: None
+Definition of respiratory irritation levels.
+Additional Resources
+Health Information:
+Florida Department of Health:
+None
+http://www.floridahealth.gov/environmental-health/aquatic-
+Very low toxins/red-tide.html
+Other resources: https://go.usa.gov/xQNWp
+Low
+Moderate
+Recent, Local Observations and Data:
+High
+0 15 30 60 Miles Mote Marine Laboratory Daily Beach Conditions:
+http://visitbeaches.org
+http://myfwc.com/redtidestatus
+
+Esri, HERE, Garmin, ©
+
+
+State Name County Region
+Florida
+DIXIE County-Gulf Coast
+LEVY County-Gulf Coast
+CITRUS County-Gulf Coast
+HERNANDO County-Gulf Coast
+Northern PASCO County-Gulf Coast
+Southern PASCO County-Gulf Coast
+Northern PINELLAS County-Gulf Coast
+Northern PINELLAS County-Bay Regions
+Northern PINELLAS County, Upper Bay Area-Bay Regions
+Southern PINELLAS County-Gulf Coast
+Southern PINELLAS County-Bay Regions
+PINELLAS and Northern MANATEE County-Bay Regions
+South MANATEE County-Gulf Coast
+South MANATEE County-Bay Regions
+North SARASOTA County-Gulf Coast
+North SARASOTA County-Bay Regions
+Southern SARASOTA County-Gulf Coast
+Southern SARASOTA County-Bay Regions
+North CHARLOTTE County-Gulf Coast
+North CHARLOTTE County-Bay Regions
+Southern CHARLOTTE County-Gulf Coast
+Southern CHARLOTTE County-Bay Regions
+Upper CHARLOTTE Harbor-Bay Regions
+Northern LEE County-Gulf Coast
+Northern LEE County-Bay Regions
+Central LEE County-Gulf Coast
+The table lists the highest level of potential respiratory irritation forecast. K. brevis concentrations are patchy in nature and levels of respiratory irritation will vary
+locally based upon nearby bloom concentrations, ocean currents, and wind speed and direction.
+Cells are marked 'none' if K. brevis was detected, but no respiratory irritation is forecasted in the region. Cells are blank if no K. brevis has been detected in the region.
+
+Mon 07/02 Tue 07/03 Wed 07/04 Thu 07/05
+moderate moderate low low
+moderate moderate moderate moderate
+moderate moderate low low
+moderate moderate moderate moderate
+moderate moderate moderate moderate
+moderate moderate moderate moderate
+high high moderate moderate
+high high moderate moderate
+moderate moderate moderate moderate
+high high moderate moderate
+moderate moderate moderate moderate
+
+Southwest Florida p. 2-1
+
+
+State Name County Region
+Florida
+Central LEE County-Bay Regions
+Southern LEE County-Gulf Coast
+Southern LEE County-Bay Regions
+Northern COLLIER County-Gulf Coast
+Northern COLLIER County-Bay Regions
+Central COLLIER County-Gulf Coast
+Central COLLIER County-Bay Regions
+Southern COLLIER County-Gulf Coast
+Northern MONROE County-Gulf Coast
+Southern MONROE County-Gulf Coast
+UPPER KEYS-Oceanside
+UPPER KEYS and FLORIDA BAY-Gulfside
+MIDDLE KEYS-Oceanside
+MIDDLE KEYS-Gulfside
+LOWER KEYS-Oceanside
+LOWER KEYS-Gulfside
+The table lists the highest level of potential respiratory irritation forecast. K. brevis concentrations are patchy in nature and levels of respiratory irritation will vary
+locally based upon nearby bloom concentrations, ocean currents, and wind speed and direction.
+Cells are marked 'none' if K. brevis was detected, but no respiratory irritation is forecasted in the region. Cells are blank if no K. brevis has been detected in the region.
+
+Mon 07/02 Tue 07/03 Wed 07/04 Thu 07/05
+low low low low
+none none none none
+low low low low
+low low low low
+
+Southwest Florida p. 2-2
+
+
+Wi nd sp eed and di r ect i on ar e aver aged over 12 hour s f r om buoy measur ement s. Lengt h of l i ne i ndi cat es sp eed; angl e i ndi cat es
+di r ect i on. Red i ndi cat es t hat t he wi nd di r ect i on f avor s up wel l i ng near t he coas t . Val ues t o t he l ef t of t he dot t ed ver t i cal l i ne ar e
+measur ed v al ues; val ues t o t he r i ght ar e f or ecast s. Wi nd obser vat i on and f or ecast dat a p r ovi ded by NOAA’s Nat i onal Weat her
+Ser vi c e ( NWS) . A t ext summar y of t he mar i ne f or ecast by r egi on i s avai l abl e f r om NWS at ht t p s: / / go. us a. gov / xnx4y.
+
+Wind conditions from Naples, FL
+Wind conditions from Venice Pier, FL
+
+Southwest Florida p. 3
+
+
+- &
+- &
+-& & -
+- & - & & -
+- & - &
+-& -
+&
+- &
+- & - &
+- & - & - &
+- & - & - & - & - &
+- &
+- & & - - &
+- & - & - & - &
+- & - &
+- &
+& -
+- &
+& - - &
+- &
+- & & -
+- & - & -& & - - &
+- & & - - & - & - &
+& -
+! ( - & ( ! ( !
+! (
+( ! ( !
+- &
+- & ! ( ! ( ! ( ! ( - & ! ( ( ! ( ! ! ( ( ! ( ! - & ! ( - & - & ! ( ( ! -& & ( ! ( ! - & - & - & & - - - & - & & -& - & - & - & - & - - & & -
+( ! - & - & - &
+- &
+( ! ( ! - &
+- & - &
+-& & - & - - & - &
+Karenia brevis Cells/L
+No Presen 0
+- & - & & - & -
+Ba ckgro un d: 1- 1, 000
+- &
+- &
+ery ery 10,001-49,999 1001- 5000-10,000 4999
+- & - & -& & - & - - & - & & - - & - & - & - & - & - & -& & - & - - & - & - & - &
+50,000-100,000
+Medium 100,001-1,000,000
+0 15 30 60 Miles
+High: >1, 000, 000
+Karenia brevis cell co n cen t ra t io n s a m plin g da t a fro m : 06/ 22/ 18 t hro ugh 06/ 28/ 18. Cell co un t da t a a re pro vided b y
+Flo rida FWC Fis a n d Wildlife Resea rch I n st it ut e. Fo r a list o f s a m ple pro viders a n d a key t o t he cell co n cen t ra t io n
+ca ego ries plea see t he HAB- OFS b ullet in guide:
+ht ps ides dcurren t s . n o a a . go v/ ha b / ha b _ pub lica t io n / GOMX_ HAB_ Bullet in _ Guide. pdf. Det a iled s a m ple in fo rm a t io n
+ca in ed hro ugh t he Flo rida FWC Fis h a n d Wildlife Resea rch I n st it ut e: ht t p: / / m yfwc. co m / REDTI DESTATU S.
+MODI Aqua at ellit e chlo ro phyll im a ge ( 07/ 01/ 18) wit h po s sib le K. brevis HAB a rea s s ho wn b y red po lygo n ( s) .
+
+Analysis
+Sum m a ry o f Recen t Wa t er Sa m ples:
+K. brevis Cell Concentrations:
+Range: No t Presen t t hro ugh High
+Date: 06/ 22- 06/ 28
+Source: ( FWRI , MML , SCHD, CCPCD)
+I m a gery:
+Recen t en sem b le im a gery ( MODI S Aqua , 7/ 1) is pa rt ia lly
+o b scured b y clo uds a lo n gsho re po rt io n s o f Sa ra so t a ,
+Cha rlo t t e, a n d Co llier co un t ies; lim it in g a n a lysis . Pa t ches o f
+eleva t ed t o very high chlo ro phyll ( 2 t o >20 µg/ L ) wit h t he
+o pt ica l cha ra ct erist ics o fK. brevis a re presen t a lo n gsho re
+n o rt hern Sa ra so t a co un t y, a n d ext en din g up t o 10 m iles
+o ffsho re n o rt hern a n d cen t ra l L ee Co un t y.
+Fo reca st s:
+T irri o da t a t y’ io s n win a t t ds he m co a a y st in . crea Win ds se fo t he reca po st t en Tuesda t ia l respira y t hro t o ugh ry
+Thursda y ( 7/ 3- 5) will decrea se t he po t en t ia l fo r t ra n spo rt o f
+s urfa ce K.brevis co n cen t ra t io n s.
+Keen ey, Y a n g
+
+Southwest Florida p. 4
+
+
+Karenia brevis Cells/L
+Not Present: 0
+Background: 1-1,000
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+High: >1,000,000
+30 60 120 Miles
+Karenia brevis cell concentration sampling data from: 06/22/18 through 06/28/18. Cell count data are provided by Florida FWC Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information can be obtained through the Florida shown in red. Other areas with K. brevis
+FWC Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (07/01/18).
+
+- & - & - & - &
+
+Southwest Florida p. 5
+- & -
+- & - &
+-& & -
+- & - & - &
+-& & - - & & -
+- &
+- & - & & - - &
+- & - & - &
+& - - & - & - & - & - &
+- & - & - & - & - & - & & - & -
+- & - & - & - & - & - & - & - & - & ( ! - & ( !
+! (
+- &
+- & ( ( ! ! ( ! ! ( ! ( ! ! ( - & ( ( ! ! ! ( - & - & - & ! ( ! - & ( ! - & - & - & - & - & - & - & & - - & - & - & - & - &
+- & - &
+( ! ( ! - &
+- & & - & - - & - & & -
+- & & - & - & -
+- & - &
+- & - & - & - & - & - & & - & - - & - & - & & - - & - & - & - &
+Verified and suspected HAB areas
+optical characteristics shown in yellow
+(see p. 4 analysis for interpretation).

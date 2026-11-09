@@ -1,2 +1,4 @@
 # The fetched data bundles are LF text; keep them LF in every checkout so their manifest md5s hold.
 data/** text eol=lf
+# The notes fixture of the tests is a manifest-checked folder like the bundles: keep it LF too.
+tests/testthat/fixtures/mini_notes/** text eol=lf

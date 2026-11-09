@@ -1,0 +1,86 @@
+Conditions Report
+harmful algal bloom has been identified in patches from southern Sarasota to Collier
+Counties and in Monroe County, north and west of the Keys. From today through Sunday
+and on Tuesday, patchy very low impacts are possible in southern Collier County. On
+Monday, patchy low impacts are possible in southern Collier County, and patchy very low
+impacts are possible in southern Sarasota and southern Charlotte Counties. No other
+impacts are expected today through Tuesday throughout the identified bloom region.
+Analysis
+This bulletin is being issued as supplemental due to the upcoming federal holidays. Due
+to federal government closures for New Years Day and in remembrance for former Presi-
+dent Gerald R. Ford, the next bulletin will be issued on Wednesday, January 3, 2007.
+harmful algal bloom persists at the coast in patches from southern Sarasota to Collier
+Counties, and additionally in offshore portions of Charlotte County. Very low to back- Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration categories
+ground concentrations of K. brevis were reported by FWRI at Naples Pier and Marco
+Island, southern Collier County, and in southern Charlotte County at Gasparilla Fishing
+Pier on 12/28. Chlorophyll levels continue to appear elevated up to 16 µ g/L in a patch
+south of Sanibel Island from 26°25.4’N, 82°2.9’W to 26°21.4’N, 81°55.2’W and in a sec-
+ond patch southwest of Naples, centralized at 26°5.8’N, 81°50.6’W. In southern Collier -1 )
+County, chlorophyll levels are elevated from 9-20 µ g/L south of Cape Romano, central- (ms 10
+ized at 25°49.5’N, 81°43.1’W and in a band alongshore from 25°52’N, 81°37.5’W to
+25°43.7’N, 81°23.4’W. Slight intensification of K. brevis is possible through Sunday.
+Slight offshore southerly transport of K. brevis is possible through Tuesday.
+In the Florida Keys region, chlorophyll levels are elevated well offshore to the north in a
+patch centralized at 25°20.4’N, 82°28.7’W. Additionally, chlorophyll levels are elevated Wind
+just north of the Lower Keys from 25°0’N, 81°57.9’W to 24°44’N, 81°42.6’W, and con-
+tinuing west to 24°36’N, 81°58.6’W. Slight westward transport is possible through Tues-
+day.
+˜Fisher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+29 December 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: December 28, 2006
+
+and corresponding cell count values from Florida Fish and Wildlife Research Institute. For a key to the cell con-
+centration descriptions, visit http://research.myfwc.com.Cell concentration sampling data from December 19-28
+shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles
+(very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+Wind conditions from Naples, FL
+Speed
+0
+-10
+Dec 11 Dec 16 Dec 21 Dec 26 Dec 31
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indi-
+cates speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the
+coast. Values to the left of the dotted vertical line are measured values; values to the right are fore-
+casts.
+SW Florida: Winds will be east (15 kts, 8 m/s) today and tomorrow, southeast (15 kts, 8
+m/s) Sunday, southeast becoming southwest (15 kts, 8 m/s) Monday, north (10 kts, 5 m/s)
+Tuesday.
+FL Keys: Winds will be east (15 kts, 8 m/s) today, east (20 kts, 10 m/s) tomorrow, south-
+east (15 kts, 8 m/s) Sunday, east to southeast (15 kts, 8 m/s) Monday and Tuesday.
+
+
+Satellite chlorophyll image and forecast winds for December 30, 2006 12Z with cell concentration sampling data from December 19-28 shown
+as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a),
+green circles (present), and black "X" (not present).
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).
+
+
+Wind conditions from Sand Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Dec 11 Dec 16 Dec 21 Dec 26 Dec 31
+Wind conditions from Venice Pier, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Dec 11 Dec 16 Dec 21 Dec 26 Dec 31
+
+-3-

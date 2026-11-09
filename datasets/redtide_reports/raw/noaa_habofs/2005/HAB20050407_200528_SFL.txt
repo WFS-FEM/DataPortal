@@ -1,0 +1,62 @@
+Conditions: harmful algal bloom has been identified off of Manatee
+and Sarasota Counties. Impacts at Manatee County are expected to be
+very low through Saturday, with no impacts expected on Sunday and
+Monday. Impacts at Sarasota County are expected to be low through
+tomorrow, and very low Saturday through Monday.
+Analysis: The bloom continues to weaken. The only recent Karenia bre-
+vis samples above background levels were from Manatee and Sarasota
+Counties. Imagery indicates chlorophyll levels >5 µ g/L west of Char-
+lotte Harbor at 26°42’N, 82°20’W. Little movement of the bloom is
+expected, and intensification of the bloom is unlikely.
+Ke ys: Imagery indicates chlorophyll levels >4 µ g/L northeast of the
+Ke ys and southwest of Cape Sable at 24°48’N, 81°14’W. No recent
+samples from this area are available. Sampling is recommended.
+Bronder, Stolz, Keller
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+7 April 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: April 4, 2005
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from March 23, 2005 shown as red squares (high), red triangles (medium), red diamonds
+(low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Feb 24 Mar 01 Mar 06 Mar 11 Mar 16 Mar 21 Mar 26 Mar 31 Apr 05 Apr 09
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: Winds will be southeast (25 kts, 13 m/s) becoming southwest today, west (15 kts, 8 m/s)
+tomorrow, northwest (10 kts, 5 m/s) Saturday, east (10 kts, 5 m/s) Sunday, and southeast (10 kts, 5 m/s)
+Monday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for April 8, 2005 06Z with cell concentration sampling
+data from March 23, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles
+(low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "floridamarine_20030210221038",
+  "page": "floridamarine",
+  "url": "http://floridamarine.org/features/view_article.asp?id=9670",
+  "archive_url": "http://web.archive.org/web/20030210221038/http://floridamarine.org/features/view_article.asp?id=9670",
+  "fetch_url": "http://web.archive.org/web/20030210221038id_/http://floridamarine.org:80/features/view_article.asp?id=9670",
+  "archive_timestamp": "20030210221038",
+  "capture_date": "2003-02-10",
+  "era_guess": "fwri",
+  "fetched_at": "2026-11-07T16:13:50Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20030210221038id_/http://floridamarine.org:80/features/view_article.asp?id=9670",
+  "bytes_raw": 23132,
+  "sha256_raw": "cd0b8e5fe725f18c0f22cc2bf200d4e510fb458dd2307b9642496466adbe71ba",
+  "charset": "WINDOWS-1252 (fallback)",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "asof",
+      "date": "2003-02-06",
+      "start": 898
+    }
+  ],
+  "flags": [],
+  "text_path": "tests/testthat/fixtures/raw/fwc_web/2003/20030210_wb20030210221038.txt",
+  "sha256_text": "ead8c736573b4a61de3c8e5b74c34eecd6096f8fa98f5ca2fd7b5ab5e60688f5",
+  "n_chars": 5727,
+  "extractor_version": "1"
+}

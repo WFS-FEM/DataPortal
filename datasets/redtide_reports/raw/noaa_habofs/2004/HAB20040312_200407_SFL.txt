@@ -1,0 +1,56 @@
+Analysis
+SW Florida. The Karenia bloom appears to be highly localized, and
+extremely limited in extent. Florida reports from last week showed
+limited extent of bloom. (Sarasota Bay and off Clearwater). Current
+data indicate limited bloom should remain the case. While strong
+northerly winds favor intensification, chlorophyll has decreased since
+March image (and also Feb 28 image of previous bulletin). Chloro-
+phyll from Tampa to Gasparilla (26d45’N) have dropped from 2.5-3
+ug/L to 2. Pockets of local elevated chlorophyll appear off Cap-
+tiva/Sanibel, but these have been mostly persistent for two weeks. Fea-
+tures off 10,000 islands are common and unlikely to be Karenia. Only
+concern is that winds have strongly favored southward transport, which
+could allow pockets to move southward Any coastal Karenia blooms
+may have reported effects on Monday (3/15) with the expected wind
+shift.
+--Stumpf
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+12 March 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: March 1, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from March 4, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Jan 30 Feb 04 Feb 09 Feb 14 Feb 19 Feb 24 Feb 29 Mar 05 Mar 10
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Winds over the last week have been northerly. Forecast is for NEerly with a complete wind shift on Mon-
+day (E to SE to NW) as another system moves through Florida.
+
+Wind conditions from Dry Tortugas, FL
+
+
+-2-

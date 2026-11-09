@@ -1,0 +1,61 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from October 3 to 12: red (high), orange (medium), yellow
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). For a list
+of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+Detailed sample information for Florida can be obtained through FWC Fish and Wildlife Research Institute at: Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to very
+Region: AL/MS/FL
+Thursday, 13 October 2016
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Tuesday, October 11, 2016
+
+Conditions Report
+low concentrations along the coast of Baldwin County, Alabama. No respiratory irritation
+is expected alongshore Baldwin County, Alabama Thursday, October 13 through Mon-
+day, October 17.
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations.
+Analysis
+Recent samples from the Alabama Department of Health indicate up to ’very low a’ con-
+centrations of Karenia brevis from Bon Secour National Wildlife Refuge to Alabama
+Point (10/7). There are currently no reports of dead fish, discolored water, or respiratory
+irritation from this region.
+In recent ensemble imagery (MODIS Aqua, 10/12), patches of elevated chlorophyll (2 to
+10 µ g/L) with the optical characteristics of K. brevis are visible alongshore and up to 6
+miles offshore from Gulf Shores, Alabama to Pensacola Beach, Florida.
+Urízar, Keeney
+Wind conditions from Dauphin Island, AL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Sep 26 Oct 01 Oct 06 Oct 11 Oct 16
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind Analysis
+Gulf Shores - Alabama: Northeast winds (8-13 kn, 4-7 m/s) today. Northeast to south-
+east winds (3-18 kn, 2-9 m/s) tonight and Friday. East winds (13-20 kn, 7-10 m/s) Satur-
+day and Sunday. East to southeast winds (5-13 kn, 3-7 m/s) Sunday night and Monday.
+
+
+Satellite chlorophyll image and forecast winds for October 14, 2016 06Z with points representing cell concentration sampling data from October
+to 12: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not
+present). For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

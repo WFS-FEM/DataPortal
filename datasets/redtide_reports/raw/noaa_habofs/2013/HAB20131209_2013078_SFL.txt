@@ -1,0 +1,97 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from November 29 to December 5: red (high), orange
+(medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not Forecasted winds over the next several days are unlikely to favor intensification and
+present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and should minimize transport of K. brevis at the coast.
+Wildlife Research Institute. For a list of sample providers and a key to the cell concentration categories, please
+see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Not present to very low concentrations of Karenia brevis (commonly known as Florida
+Region: Southwest Florida
+Monday, 09 December 2013
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Thursday, December 5, 2013
+
+Conditions Report
+red tide) are present alongshore portions of southwest Florida, and not present in the
+Florida Keys. K. brevis concentrations are patchy in nature and levels of respiratory irrita-
+tion will vary locally based upon nearby bloom concentrations, ocean currents, and wind
+speed and direction. The highest level of potential respiratory irritation forecast for Mon-
+day, December 9 to Thursday, December 12 is listed below:
+County Region: Forecast (Duration)
+Central Collier, bay regions: Very Low (M-Th)
+All Other SWFL County Regions: None (M-Th)
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html. Over the past sev-
+eral days, no reports of respiratory irritation or fish kills associated with K. brevis have
+been received from alongshore southwest Florida.
+Analysis
+Samples collected over the past ten days alongshore southwest Florida indicate that Kare-
+nia brevis concentrations range from ’not present’ to ’very low b’, and are not present in
+the Florida Keys (FWRI, MML, SCHD, CCPCPD; 12/2-12/5). Alongshore central Lee
+County, recent sampling indicated K. brevis is ’not present’ where previous sampling
+indicated ’medium’ concentrations on November 26 (FWRI; 12/4). Alongshore Collier
+County, sampling continues to indicate K. brevis is not present from Barefoot Beach to
+Naples Pier, while samples from the Marco Island region contained ’background’ concen-
+trations of K. brevis (CCPCPD; 12/5).
+In MODIS Aqua imagery from 12/8 (shown left), elevated chlorophyll (2-10 µ g/L) is vis-
+ible alongshore southwest Florida with patches of high chlorophyll (11-14 µ g/L) visible
+along- and offshore from central Lee to approximately 30km south of the Marco Island
+region. A feature of anomalously high chlorophyll is visible approximately 10km off-
+shore the Marco Island region extending from 25°52’14’’N 81°46’35’’W to 25°22’35’’N
+81°42’8’’W. Additional sampling of this region is recommended.
+Davis, Fenstermacher
+
+
+Wind conditions from Fort Meyers, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 21 Nov 26 Dec 01 Dec 06 Dec 11
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates winds (6-11kn) Wednesday becoming east northeast winds (7-12kn) Wednesday night.
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 21 Nov 26 Dec 01 Dec 06 Dec 11
+
+-2-
+Wind Analysis
+Lee County: Southeast winds (10-15kn, 5-8m/s) today and Tuesday becoming west
+winds Tuesday afternoon. North winds (5-10kn, 3-5m/s) Tuesday night becoming north-
+east winds (15kn, 8m/s) after midnight. Northeast winds (10-15kn) Wednesday. North
+winds (10kn, 5m/s) Wednesday night becoming northeast winds (10-15kn) after mid-
+night. North winds (10-15kn) Thursday becoming northeast winds (15-20kn, 8-10m/s)
+Thursday night.
+Collier County: East southeast winds (10-18kn, 5-9m/s) today. East winds (7-12kn,
+4-6m/s) Tuesday becoming east northeast winds (6-11kn, 3-6m/s) Tuesday night. East
+North northeast winds (13-24kn, 7-12m/s) Thursday.
+
+
+Satellite chlorophyll image and forecast winds for December 10, 2013 12Z with points representing cell concentration sampling data from
+November 29 to December 5: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present),
+and green (not present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

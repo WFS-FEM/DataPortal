@@ -1,0 +1,56 @@
+Conditions Report
+There is no indication of harmful algal bloom presence alongshore Southwest Florida,
+including the Keys region, at the present time. No impacts are expected in any Florida
+counties through Sunday.
+Analysis
+Recent satellite imagery does not indicate the presence of Karenia brevis alongshore or
+offshore southwest Florida, including the Keys region, at the present time. Slightly ele-
+vated chlorophyll features are visible in patches along the coast and are attributed to vary-
+ing concentrations of non-harmful algal species, as confirmed by field sampling over the
+past several weeks (FWRI, MML, SCHD). Prevailing easterly winds expected through
+Friday may promote upwelling conditions, however K. brevis bloom formation is
+unlikely.
+˜Fenstermacher, Urizar
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+29 May 2007
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: May 21, 2007
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).Cell concentration sampling data
+from May 19-23 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low a),
+orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present). For
+a list of cell count data providers and a key to the cell concentration categories, please see the the HABFS bul-
+letin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+)
+-1
+Wind conditions from Venice Pier, FL
+(ms 10
+Speed
+0
+Wind
+-10
+May 10 May 15 May 20 May 25 May 30
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indi-
+cates speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the
+coast. Values to the left of the dotted vertical line are measured values; values to the right are fore-
+casts.
+SW Florida: Easterlies today through Friday (5-15 knts; 3-8 m/s). Southeasterlies on
+Saturday (5-10 knts; 3-5 m/s).
+
+
+Satellite chlorophyll image and forecast winds for May 30, 2007 06Z with cell concentration sampling data from May 19-23 shown as red
+squares (high), red triangles (medium), red diamonds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green
+circles (present), and black "X" (not present). For a list of cell count data providers and a key to the cell concentration categories, please see the
+the HABFS bulletin guide: http://www.csc.noaa/gov/crs/habf/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

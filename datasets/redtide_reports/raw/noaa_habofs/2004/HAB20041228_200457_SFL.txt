@@ -1,0 +1,62 @@
+This bulletin is supplemental to the bulletin sent out yesterday, Decem-
+ber 27.
+Analysis: This is the first image in many days where clouds do not
+obscure the harmful algal bloom located near the lower Keys. The
+main section extends from approximately 82°31’W, 25°6’N (western
+edge) to 81°37’W, 25°6’N (eastern edge) with a center point of
+82°4’W, 25°6’N. The southernmost extent, near the Key West shore-
+line, is estimated to be 81°47’W, 24°42’N. However, the area is
+obscured by clouds. Chlorophyll levels decrease from 3.6 µ g on the
+eastern edge to less than 2 µ g on the western edge. The highest chloro-
+phyll values (5.7 g) are located in the patchy southeastern tendril
+(center point- 81°21’W, 25°3’N). The increased extent may also be
+related to resuspension from high winds and choppy surf.
+˜Fenstermacher Fisher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+28 December 2004
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: December 27, 2004
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from December 14, 2004 shown as red squares (high), red triangles (medium), red dia-
+monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Nov 15 Nov 20 Nov 25 Nov 30 Dec 05 Dec 10 Dec 15 Dec 20 Dec 25 Dec 31
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+20 knot (10 m/s) northeasterlies expected through Wednesday. Varying northeasterly and easterly though
+Friday.
+
+Wind conditions from Sand Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for December 29, 2004 06Z with cell concentration
+sampling data from December 14, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X"
+(not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

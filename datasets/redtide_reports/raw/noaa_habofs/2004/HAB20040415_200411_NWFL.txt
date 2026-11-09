@@ -1,0 +1,42 @@
+Analysis
+Six additional dolphins have washed ashore in the St. Joe Bay area.
+One fish kill has been reported in the Bay on April 12 and a second kill
+has been reported 20 miles to the south of Cape San Blas.
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, international, or commercial purposes is NOT
+permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Experimental Gulf of Mexico
+Harmful Algal Bloom Bulletin
+15 April 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: March 23, 2004
+
+Chlorophyll concentration (above) and possible HAB areas shown in red (inset). Cell concentration sam-
+pling data from March 18, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+Wind conditions from Tyndall AFB Tower C
+(ms 10
+Speed
+0
+Wind
+-10
+Mar 05 Mar 10 Mar 15 Mar 20 Mar 25 Mar 30 Apr 04 Apr 09 Apr 14
+Wind speed and direction are averaged over 12 hours from measurements made on NOAA
+buoys. Length of line indicates speed; angle indicates direction. Red indicates that the wind
+direction favors upwelling near the coast.
+Winds have recently changed from southerly to northwesterly.
+
+
+-2-

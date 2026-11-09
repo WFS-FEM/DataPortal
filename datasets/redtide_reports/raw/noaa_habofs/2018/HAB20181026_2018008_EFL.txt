@@ -1,0 +1,201 @@
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Friday, October 26, 2018
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Instructions for viewing this geospatial pdf are available at: https://go.usa.gov/xn9g2.
+The image above is the top layer in a series of maps for 10-26-18 to 10-30-18 displaying the highest level of potential Florida Fish and Wildlife Conservation Commission:
+respiratory irritation forecasts in each region.
+
+Conditions Report
+Very low to high concentrations of Karenia brevis (commonly
+known as red tide) are present along- and offshore portions
+of east Florida. K. brevis concentrations are patchy in nature
+and levels of respiratory irritation will vary locally based upon
+nearby bloom concentrations, ocean currents, and wind
+speed and direction.
+Recently Reported Impacts (Listed by County):
+Respiratory irritation: Brevard
+Dead fish: Brevard, Indian River, St. Lucie
+Definition of respiratory irritation levels.
+Additional Resources
+Health Information:
+Florida Department of Health:
+None http://www.floridahealth.gov/environmental-health/aquatic-
+Very low toxins/red-tide.html
+Other resources: https://go.usa.gov/xQNWp
+Low
+Moderate
+Recent, Local Observations and Data:
+High
+0 5 10 20 Miles Mote Marine Laboratory Daily Beach Conditions:
+http://visitbeaches.org
+http://myfwc.com/redtidestatus
+
+Region: East Florida
+Esri, HERE, Garmin, ©
+
+
+State Name County Region
+Florida
+NASSAU County-Coast
+DUVAL County-Coast
+SAINT JOHNS County-Coast
+FLAGLER County-Coast
+Northern VOLUSIA County-Coast
+Northern VOLUSIA County-Bay Regions
+Southern VOLUSIA County-Coast
+Southern VOLUSIA County-Bay Regions
+Northern BREVARD County-Coast
+Northern BREVARD County-Bay Regions
+Central BREVARD County-Coast
+Central BREVARD County-Bay Regions
+Southern BREVARD County-Coast
+Southern BREVARD County-Bay Regions
+INDIAN RIVER County-Coast
+INDIAN RIVER County-Bay Regions
+SAINT LUCIE County-Coast
+SAINT LUCIE County-Bay Regions
+MARTIN County-Coast
+Northern PALM BEACH County-Coast
+Southern PALM BEACH County-Coast
+BROWARD County-Coast
+Northern MIAMI-DADE County-Coast
+Northern MIAMI-DADE County-Bay Regions
+Southern MIAMI-DADE County-Coast
+Southern MIAMI-DADE County-Bay Regions
+The table lists the highest level of potential respiratory irritation forecast. K. brevis concentrations are patchy in nature and levels of respiratory irritation will vary
+locally based upon nearby bloom concentrations, ocean currents, and wind speed and direction.
+Cells are marked 'none' if K. brevis was detected, but no respiratory irritation is forecasted in the region. Cells are blank if no K. brevis has been detected in the region.
+
+Fri 10/26 Sat 10/27 Sun 10/28 Mon 10/29 Tue 10/30
+none none none none none
+none none none none none
+low low moderate moderate low
+none none none none none
+low low moderate moderate moderate
+moderate moderate moderate moderate moderate
+low low moderate moderate moderate
+moderate moderate moderate moderate moderate
+low low moderate moderate moderate
+very low very low very low very low very low
+low low moderate moderate moderate
+none none very low very low very low
+none none very low very low very low
+none none none none none
+none none none none none
+
+Southwest Florida p. 2-1
+
+
+Wi nd speed and di r ect i o n ar e aver aged o ver 12 ho ur s f r o m buo y measur ement s. Lengt h o f l i ne i ndi c at es speed; angl e i ndi c at es
+di r ect i o n. Red i ndi cat es t hat t he wi nd di r ect i o n f avo r s upwel l i ng near t he co ast . Val ues t o t he l ef t o f t he do t t ed ver t i cal l i ne ar e
+measur ed val ues; val ues t o t he r i ght ar e f o r ecast s . Wi nd o bser vat i o n and f o r ecast dat a p r o vi ded by NOAA’ s Nat i o nal Weat her
+Ser vi c e ( NWS) . A t ex t summar y o f t he mar i ne f o r ecast by r eg i o n i s avai l abl e f r o m NWS at ht t ps: / / go . usa. go v / x nx 4B.
+
+Wind conditions from Lake Worth, FL
+Wind conditions from St Augustine, FL
+
+East Florida p. 3
+
+
+- &
+- &
+- &
+- &
+- &
+-& & - - & - & -& & -
+- & - & - &
+- &
+- & - &
+- &
+- &
+- & - & - & - & - &
+- & - & ( - & ! ( ( ! - & - &
+- & - & - & - & ( ! ( ! - & ( ! - & ( ! - &
+- & - & ! ( - & ! ( ! ( - &
+- & ! ( ( ! ( ! - & ( ! - & ( ! ! ( & ( ! - ! ( - & ( ! ! ( ( ! - & ( ! ! ( ! ( - & ( ! - & ( ! ( ! ( ! ! ( - & & - ( ! - & ( ! ( ! - & ( ! ( ! ( ! - & ( ! ( ! ( ! - & - & - & ( ! ( ! - & ( ! - & ( !
+- & - & - & - & ! ( ! ( ! ( ! ( ( ! ( ! ! ( - & ( ! ! ( - & ! ( ! ( ( ! - & - & ( ! & - - & & - ! ( & - -! & ! - & - & ( ( - & ( ( ! ( ! - & ( ! & - ( ! ( ! ! ( ! ( ! ( - & - & ( ! & - ( ! (! ! ( ! ( ! ( - & - & -& & - & - & - & - & - - & - & - & - & - & - & - & - & - & - & ( ! - & - & & - - & ( !
+- & ( ! - & - & - &
+- & - & - & - &
+- & - & - & - & - & & - - & - & & -
+- & - & - & - & - & ( ! - & - & - & - & - & - & - & ( !
+Karenia brevis Cells/L
+Not Present: 0
+- &
+Background: 1-1,000
+- &
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+- & & - - & - &
+Low b: 50,000-100,000
+( ! - & - & & - - & ! ( ( ! - & ( ! ( ! ( !
+Medium: 100,001-1,000,000
+0 15 30 60 Miles
+High: >1,000,000
+Karenia brevis cell concentration sampling data from: 10/16/18 through 10/24/18. Cell count data are provided by
+Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentration
+categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information
+can be obtained through the Florida FWC Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (10/24/18) with possible K. brevis HAB areas shown by red polygon(s).
+
+Analysis
+Summary of Recent Water Samples:
+K. brevis Cell Concentrations:
+Range: Not Present to High
+Date: 10/16-10/24
+Source:FWRI
+Imagery:
+Recent ensemble imagery (MODIS Aqua, 10/24) is mostly
+obscured by clouds caused by Hurricane Willa, limiting
+analysis. A patch of elevated to high chlorophyll (2-17 µg/L)
+with some of the optical characteristics of K. brevis is visible
+alongshore Indian River and Brevard counties.
+Forecasts: Forecast minimize Forecast Tuesday irritation concentrations. and (10/28-30) offshore the southerly minimize potential winds alongshore will for transport promote Friday respiratory winds and of the surface Saturday potential irritation Sunday K. (10/26-27) at brevis through for the respiratory coast. will
+Ludema, Yang
+
+East Florida p. 4
+
+
+Karenia brevis Cells/L
+Not Present: 0
+Background: 1-1,000
+Very Low a: 1001-4999
+Very Low b: 5000-10,000
+Low a: 10,001-49,999
+Low b: 50,000-100,000
+Medium: 100,001-1,000,000
+High: >1,000,000
+30 60 120 Miles
+Karenia brevis cell concentration sampling data from: 10/16/18 through 10/24/18. Cell count data are provided by Florida FWC Fish and Wildlife Research
+Institute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+https://tidesandcurrents.noaa.gov/hab/hab_publication/GOMX_HAB_Bulletin_Guide.pdf. Detailed sample information can be obtained through the Florida shown in red. Other areas with K. brevis
+FWC Fish and Wildlife Research Institute: http://myfwc.com/REDTIDESTATUS.
+MODIS Aqua satellite chlorophyll image (10/24/18).
+
+-& & - ( ! - & - & ! ( - & - & - & ! ( - & - & - & - & - &
+
+East Florida p. 5
+- &
+- &
+- &
+- &
+- & - & - & - & - &
+- &
+- &
+- &
+-& & - - & - & - & - &
+- & - & - & - & - &
+- & - & - &
+- &
+- & - & - & ! ( - & ! ( - & - & ( ! ! ( ( ! ( ! - & ( ! - & ( ! ( ! ! ( ! ( - & ( ! ! ( ! ( - & ( ! - & ! ( - & - & - & & - - & ! ( - & ( ! - & ( ! ( ! - & ( ! - & ( ! ( ! ! ( ! ( - & ( ! & ( ! - ! ( ! ( ( ! - & - & - & - & - & - & & - - & - & - & - & - & ( ! - & - & & - - & ( ! - & ( ! & - - & ! ( - & - & ! ( - & ! ( - & ( ! - & ! - & ( ( ! ( ! - & ( ! & ( ! - - & ( ! ( ! - & ! ( ( ! - & ( ! - & - & ( ! - & ( ! - & - & ( ! ( ! ( ! ( ! - & - & - & ( ! ( ! ( ! - & ( ! - & - &
+- & & - - & - & - & - & - & & -
+- & - & - & - & ( ! - & - & - & ( !
+- &
+- &
+( ! - & & - - & ( ! ( ! - & - & (! ! ( - & - & ( ! - &
+Verified and suspected HAB areas
+optical characteristics shown in yellow
+(see p. 4 analysis for interpretation).

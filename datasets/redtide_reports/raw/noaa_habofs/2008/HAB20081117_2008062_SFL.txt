@@ -1,0 +1,89 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from November 10 to 15 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key
+to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: South Florida
+17 November 2008
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: November 13, 2008
+
+Conditions Report
+There is currently no indication of a harmful algal bloom at the coast in southwest
+Florida. No impacts are expected alongshore southwest Florida today through Thursday,
+November 20.
+Analysis
+There is currently no indication of a harmful algal bloom at the coast in southwest
+Florida; however a bloom has been identified approximately 5 miles offshore northern
+Monroe County. Satellite imagery (11/16) does not indicate elevated levels of chloro-
+phyll in the region of the bloom making it difficult to determine the bloom’s extent. Con-
+tinued sampling is recommended.
+Samples from Lee and Collier Counties indicate that K. brevis is no longer present at the
+coast; however numerous species of non-harmful algae remain (FWRI 11/10,12). Satel-
+lite imagery indicates the presence of a feature located east of Sanibel Island alongshore
+southern Lee County that contains high levels of chlorophyll (>10 µ g/L). Additionally,
+the imagery indicates that the elevated chlorophyll feature previously seen offshore cen-
+tral to southern Collier County which may contain K. brevis remains and extends from
+25°53’39’’N, 82°13’7’’W southeastward to 24°46’2’’N, 81°39’28’’W (approximately 5
+miles north of the Florida Keys). Samples taken on 11/14 and 11/15 indicated that K.
+brevis was not present north of the Florida Keys; however the feature was located slightly
+northward of the sample locations at that time (MML). A third elevated chlorophyll fea-
+ture (>3 µ g/L) is located approximately 5 miles offshore Sarasota County and extends
+from 27° 17’26’’N, 82°44’6’’W southeastward to 26°56’54’’N, 82°36’34’’W. Samples
+taken alongshore Sarasota County indicate that K. brevis is either not present or at back-
+ground concentrations (MML 11/10-14). Sampling in all three regions is also recom-
+mended.
+Conditions are favorable for bloom formation in southern Lee County and southward
+transport of all features is possible today through Thursday, November 20.
+Urízar, Gan
+
+
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Oct 31 Nov 05 Nov 10 Nov 15 Nov 20
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Oct 31 Nov 05 Nov 10 Nov 15 Nov 20
+
+-2-
+Wind Analysis
+Southwest Florida: Northerly winds (10-20 kn, 5-10 m/s) today and Tuesday. Northeast-
+erly winds (10-15 kn, 5-8 m/s) Wednesday. Northerly winds (10-15 kn) Thursday. North-
+easterly winds (10-15 kn) Friday.
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for November 18, 2008 12Z with Cell concentration sampling data from November 10 to 15
+shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not
+present). For list of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

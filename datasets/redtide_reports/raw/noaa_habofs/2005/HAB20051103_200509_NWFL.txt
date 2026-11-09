@@ -1,0 +1,61 @@
+Conditions: Harmful algal blooms have been identified in patches in
+Levy, southern Pinellas, Sarasota and southern Collier counties. A sec-
+ond bloom has been identified in patches along the Florida panhandle
+and Alabama from Franklin County to Mobile County. None to very
+low impacts are expected in Franklin, Levy, Sarasota and Collier Coun-
+ties through Monday. Low to moderate impacts are possible in Bay
+County on Friday and Saturday followed by very low impacts on Sun-
+day and Monday. Dead fish have been reported in Okaloosa, Bay, and
+Hernando counties over the past few days. Dead fish smell, while
+unpleasant, doesn’t produce the same respiratory irritation as harmful
+algal blooms.
+Analysis: The bloom persists in patches along Florida’s panhandle.
+Chlorophyll concentrations have decreased overall offshore of Bay
+county (<3.5 g/L). The wind transport model indicates that 35-60 km
+of westward transport may have occurred since the last bulletin. Vari- Speed
+able winds through Monday will maintain bloom locations. Easterlies
+today may increase reports of dead fish. Onshore winds on Friday and
+Saturady may increase respiratory impacts. Impacts will decrease on
+Sunday and Monday.
+˜Fenstermacher, Bronder
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+3 November 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: November 3, 2005
+
+Chlorophyll concentration from satellite with HAB areas shown by red polygon(s).
+)
+Wind conditions from Tyndall AFB Tower C
+-1 (ms 10
+0
+Wind
+-10
+Sep 22 Sep 27 Oct 02 Oct 07 Oct 12 Oct 17 Oct 22 Oct 27 Nov 01 Nov 05
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+NW Florida: Easterlies today followed by southeasterlies Friday and Saturday (5-15 knots; 3-8 m/s).
+Northerlies on Sunday followed by northeasterlies on Monday (5-10 knots; 3-5 m/s).
+
+
+Chlorophyll concentration from satellite and forecast winds for November 4, 2005 12Z with cell concentration sam-
+pling data from October 19, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)

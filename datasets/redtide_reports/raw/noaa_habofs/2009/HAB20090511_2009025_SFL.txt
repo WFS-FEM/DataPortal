@@ -1,0 +1,91 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from May to shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), pur- -Fisher, Fenstermacher, Derner
+ple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to the
+cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: Southwest Florida
+11 May 2009
+NOAA Ocean Service
+NOAA Satellites and Information Service
+NOAA National Weather Service
+Last bulletin: May 4, 2009
+
+Conditions Report
+There is currently no indication of a harmful algal bloom at the coast in southwest
+Florida, including the Florida Keys. No impacts are expected alongshore southwest
+Florida today through Sunday, May 17.
+Analysis
+There is currently no indication of a harmful algal bloom at the coast in southwest
+Florida. Background concentrations of Karenia brevis were identified in samples col-
+lected last week alongshore Sarasota County (New Pass) and offshore southern Collier
+County in the Ten Thousand Islands region. No additional K. brevis was reported along-
+shore southwest Florida from Pinellas to Monroe Counties (5/4-5/8; FWRI, SCHD,
+MML).
+Patches of elevated to high chlorophyll continue to be visible in recent MODIS imagery
+(5/8) offshore southern Collier and Monroe Counties, and recently became visible along-
+shore from Naples Pier to just south of Pavilion Key (3 to >10 µ g/L). Two larger offshore
+patches within this feature were located at 25°42’28’’N 81°43’28’’W (˜5 µ g/L) and at
+25°24’11’’N 81°26’25’’W (˜3 µ g/L). Chlorophyll levels within these patches appeared to
+decrease slightly last week. Although background concentrations of K. brevis were
+reported last week in the Ten Thousand Islands region, elevated chlorophyll features in
+this region are common and are not necessarily indicative of a harmful algal bloom. Ele-
+vated concentrations of non-harmful algae continued to be reported last week in the
+Pavilion Key region and alongshore northern to central Collier County (FWRI, MML;
+5/4-5/6).
+Elevated to high chlorophyll (3 to >10 µ g/L) also remains visible alongshore Charlotte
+and northern Lee Counties and in a patch offshore Sanibel Island at approximately
+26°25’59’’N 82°15’38’’W. Chlorophyll levels offshore Sanibel Island intensified slightly
+last week.
+Harmful algal bloom formation alongshore southwest Florida is not expected today
+through Sunday, May 17.
+Due to technical difficulties SeaWiFs imagery is presently unavailable. MODIS imagery
+has been used for bloom analysis and display on this bulletin.
+
+
+Wind conditions from Naples, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Apr 20 Apr 25 Apr 30 May 05 May 10 May 15
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+-1
+(ms
+Speed
+Wind
+-10
+Apr 20 Apr 25 Apr 30 May 05 May 10 May 15
+
+-2-
+Wind Analysis
+North to west winds today, shifting east tonight (5-15kn, 3-8m/s). South winds Tuesday
+(5-10kn) in Collier and Monroe Counties. North to west winds Tuesday (5-10kn, 3-5m/s)
+from Pinellas to Lee County. East winds Tuesday night through Friday (5-15kn).
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for May 12, 2009 12Z with Cell concentration sampling data from May 1 to 7 shown as red
+(high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a list
+of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

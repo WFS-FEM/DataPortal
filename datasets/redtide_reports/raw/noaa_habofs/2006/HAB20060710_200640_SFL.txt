@@ -1,0 +1,61 @@
+Conditions Report
+harmful algal bloom has been identified in Lee and northern Collier
+Counties. Patchy low impacts are possible in Lee County today through
+Thursday. Patchy moderate to high impacts are possible for northern
+Collier County today, Tueday night, and Wednesday. Patchy low
+impacts are possible Tuesday and Thursday. Reports of dead fish and
+discolored water are possible.
+Analysis
+harmful algal bloom continues in Lee County and two new high con-
+centration samples have been found in northern Collier County (FWRI;
+7/7/06). Analysis is limited due to cloudy imagery since the last bul-
+letin. The July 6th image (shown) illustrates the continuance of a
+patchy band of elevated chlorophyll up to 18 km offshore from Char-
+lotte County to an unknown southern extent. Chlorophyll concentra-
+tions offshore of Charlotte and Lee Counties are generally 3 µ g/L with
+hot spots of up to g/L. Sampling has confirmed there are no Kare-
+nia brevis concentrations gulfside of Lee County (FWRI; 7/7). The
+feature offshore of Sanibel Island noted in the last bulletin has gener-
+ally increased in chlorophyll concentration (up to 11 µ g/L). Patches of
+high chlorophyll have been noted at 82°4’21"W, 26°21’7"N (10 µ g/L)
+and 82°11’34"W, 26°20’31"N (8 µ g/L). Recommend continued off-
+shore sampling. Overall, easterlies may reduce impacts alongshore and -1 )
+cause slight transport offshore. However, southeasterlies on Tuesday (ms 10
+night and Wednesday may increase impacts in Collier County.
+˜Fenstermacher, Keller & Urizar
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state,
+and local government use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+10 July 2006
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: July 6, 2006
+
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s).
+Speed
+0
+Wind
+-10
+Jun 19 Jun 24 Jun 29 Jul 04 Jul 09 Jul 14
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast. Values
+to the left of the dotted vertical line are measured values; values to the right are forecasts.
+SW Florida: Onshore winds this afternoon followed by easterlies tonight & Tuesday (10
+knots; 5 m/s). Southeasterlies Tuesday night and Wednesday followed by easterlies
+Wednesday night through Thursday (5-10 knots; 3-5 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Satellite chlorophyll image and forecast winds for July 11, 2006 12Z.
+
+-2-
+
+Verified HAB areas shown in red. Other bloom areas
+shown in yellow (see p. 1 analysis for interpretation).

@@ -1,0 +1,30 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_20221012103014",
+  "page": "statewide",
+  "url": "https://myfwc.com/research/redtide/statewide/?utm_content=&utm_medium=email&utm_name=&utm_source=govdelivery&utm_term=campaign",
+  "archive_url": "http://web.archive.org/web/20221012103014/https://myfwc.com/research/redtide/statewide/?utm_content=&utm_medium=email&utm_name=&utm_source=govdelivery&utm_term=campaign",
+  "fetch_url": "http://web.archive.org/web/20221012103014id_/https://myfwc.com/research/redtide/statewide/?utm_content=&utm_medium=email&utm_name=&utm_source=govdelivery&utm_term=campaign",
+  "archive_timestamp": "20221012103014",
+  "capture_date": "2022-10-12",
+  "era_guess": "current",
+  "fetched_at": "2026-11-07T04:31:10Z",
+  "http_status": 200,
+  "final_url": "http://web.archive.org/web/20221012103014id_/https://myfwc.com/research/redtide/statewide/?utm_content=&utm_medium=email&utm_name=&utm_source=govdelivery&utm_term=campaign",
+  "bytes_raw": 752036,
+  "sha256_raw": "7f7c1a69b3ff3b2412476b4de1658ef1853a2130e2899cac887db5560ad697f0",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2022-10-07",
+      "start": 312
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2022/20221012_wb20221012103014.txt",
+  "sha256_text": "3c105b9a8ff13f460504e5116579889618a7ac2e882478b562f49164d5a04687",
+  "n_chars": 5192,
+  "extractor_version": "1"
+}

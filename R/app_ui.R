@@ -6,6 +6,15 @@
 #' The months the month control offers: the ascending union of the products' viewer months.
 union_months <- function(products) sort(unique(unlist(lapply(products, function(p) p$viewer_months), use.names = FALSE)))
 
+#' A file of www/ with a version stamp (the first bytes of its md5) so that a changed stylesheet or
+#' script is never served from a browser's cache after a restart; the bare name when the file is not
+#' at hand (the tests render the page from another folder).
+www_href <- function(file) {
+  p <- file.path("www", file)
+  if (!file.exists(p)) return(file)
+  paste0(file, "?v=", substr(unname(tools::md5sum(p)), 1, 8))
+}
+
 app_ui <- function(site, products) {
   months <- union_months(products)
   one <- length(products) == 1
@@ -15,12 +24,12 @@ app_ui <- function(site, products) {
                  sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL, mod_month_ui("month", months, site),
                                           lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p))),
                  header = htmltools::tags$head(
-                   htmltools::tags$link(rel = "stylesheet", href = "portal.css"),
-                   htmltools::tags$script(src = "panels.js"),
-                   htmltools::tags$script(src = "keys.js"),
-                   htmltools::tags$script(src = "series.js"),
-                   htmltools::tags$script(src = "hover.js"),
-                   htmltools::tags$script(src = "preload.js")),
+                   htmltools::tags$link(rel = "stylesheet", href = www_href("portal.css")),
+                   htmltools::tags$script(src = www_href("panels.js")),
+                   htmltools::tags$script(src = www_href("keys.js")),
+                   htmltools::tags$script(src = www_href("series.js")),
+                   htmltools::tags$script(src = www_href("hover.js")),
+                   htmltools::tags$script(src = www_href("preload.js"))),
                  footer = footer_ui(products)),
             unname(panels))
   do.call(bslib::page_navbar, args)

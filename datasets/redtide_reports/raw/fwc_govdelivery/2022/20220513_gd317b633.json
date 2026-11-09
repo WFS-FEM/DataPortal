@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_317b633",
+  "id": "317b633",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/317b633",
+  "archive_url": "http://web.archive.org/web/20220513193028/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/317b633",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/317b633",
+  "archive_timestamp": "20220513193028",
+  "title": "Red Tide Status Update for May 13, 2022",
+  "sent_at": "05/13/2022 03:00 PM EDT",
+  "title_date": "2022-05-13",
+  "sent_date": "2022-05-13",
+  "report_date": "2022-05-13",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:13Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/317b633",
+  "bytes_raw": 26903,
+  "sha256_raw": "58626f25b5ac3c7450fe4fff30596609e34c7f95bd38eeb2c7e83faac86f364d",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2022-05-13",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2022/20220513_gd317b633.txt",
+  "sha256_text": "882fe5a2ef42f8b469154c0b00a555c84ad57b91f850a3a204da3ae72435926e",
+  "n_chars": 2581,
+  "extractor_version": "1"
+}

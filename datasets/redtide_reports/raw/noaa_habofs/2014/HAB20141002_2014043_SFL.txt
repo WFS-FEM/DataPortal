@@ -1,0 +1,120 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from September 22 to October 1: red (high), orange
+(medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not or completely obscured by clouds along- and offshore the coast from Dixie to Citrus
+present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and counties, limiting analysis. Patches of elevated chlorophyll (1-5 µ g/L) are visible along-
+Wildlife Research Institute. For a list of sample providers and a key to the cell concentration categories, please and offshore Dixie and Levy counties. Elevated chlorophyll in this region is not necessar-
+see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Not present to high concentrations of Karenia brevis (commonly known as Florida red
+Region: Southwest Florida
+Thursday, 02 October 2014
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, September 29, 2014
+
+Conditions Report
+tide) are present along- and offshore portions of northwest and southwest Florida from
+Taylor to Citrus counties. K. brevis concentrations are patchy in nature and levels of res-
+piratory irritation will vary locally based upon nearby bloom concentrations, ocean cur-
+rents, and wind speed and direction. The highest level of potential respiratory irritation
+forecast for alongshore southwest Florida Thursday, October 2 through Monday, October
+6 is listed below:
+County Region: Forecast (Duration)
+Dixie: Low (Th, Su-M), High (F-Sa)
+Levy: Low (Th), Moderate (F-Sa), Very Low (Su-M)
+All Other SWFL County Regions: None expected (Th-M)
+NWFL County Regions: Visit http://tidesandcurrents.noaa.gov/hab/#nwfl
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html.
+Analysis
+**As of today, October 2, bulletins will be issued twice weekly, on Mondays and Thurs-
+days, for both the northwest and southwest Florida regions due to the presence of Kare-
+nia brevis concentrations nearshore. Northwest Florida bulletins will report on condi-
+tions between Escambia and Taylor counties. Southwest Florida bulletins will report on
+conditions between Dixie and Monroe counties.**
+Dixie to Citrus counties: Recent samples collected along- and offshore southwest
+Florida over the past several days identified not present to ’high’ concentrations of Kare-
+nia brevis. In Dixie County, recent samples identified ’high’ concentrations of K. brevis
+1.72 miles west of Little Bradford Island, Dixie County (FWRI; 9/27). Along- and off-
+shore Levy County, recent samples continue to indicate not present to ’medium’ concen-
+trations of K. brevis, with the highest concentrations identified at Shark Hole, #4 Channel
+(FWRI; 9/29). Over the past several days, no reports of dead fish associated with K. bre-
+vis were received (FWRI; 9/29-10/01).
+Recent MODIS Aqua imagery (10/1, shown left; 9/29-30, not shown) has been partially
+ily indicative of the presence of K. brevis, and it could be an artifact of clouds in the
+imagery. Due to the optical characteristics that are typical in the area, elevated chloro-
+phyll may also be due to the resuspension of benthic chlorophyll and sediments along the
+coast.
+Observed winds over the past several days may have promoted northerly transport of K.
+brevis concentrations. Variable winds and surface currents forecasted over the next sev-
+eral days may maintain the location of surface K. brevis concentrations or promote slight
+southerly transport.
+
+
+Hernando to Monroe counties: Recent samples collected alongshore from Pinellas to Wind Analysis
+Collier counties and offshore the Florida Keys continue to indicate that K. brevis is not Suwannee River to Keaton Beach: East winds (5-10kn, 3-5m/s) today becoming south-
+present (FWRI, MML, SCHD; 9/27-30).
+Recent MODIS Aqua imagery (10/1, shown left) has been partially obscured by clouds (20kn, 10m/s) after midnight. North winds (20kn) Saturday becoming northwest
+along- and offshore the coast of west Florida from Pinellas to Monroe counties, limiting (10-15kn) Saturday afternoon. North winds (15kn) Saturday night. North winds (5-15kn,
+analysis. Patches of elevated to very high chlorophyll (2 to >20 µ g/L) are visible stretch- 3-8m/s) Sunday becoming northeast (10kn) Sunday night. Southeast winds (5kn, 3m/s)
+ing alongshore to approximately 5 miles offshore Pinellas to Collier counties. Elevated Monday.
+chlorophyll levels along the coast may be the result of various algal species that have
+been reported throughout the region and not due to K. brevis.
+Yang, Derner
+Wind conditions from Cedar Key, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Venice Pier, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07
+
+-2-
+east winds (10kn, 5m/s) tonight. Southwest winds (5-10kn) Friday increasing to 15kn
+(8m/s) Friday afternoon. West winds (10-15kn, 5-8m/s) Friday night becoming northwest
+Tarpon Springs to Suwannee River (Cedar Key Buoy): Northeast winds (5kn) today
+becoming northwest (5kn) this afternoon. North winds (5kn) tonight becoming east
+(10kn) after midnight. Southeast winds (10kn) Friday becoming southwest Friday after-
+noon. West winds (5-10kn) Friday night increasing to 15kn after midnight. Northwest
+winds (10-15kn) Saturday becoming north (10-15kn) Saturday night. North winds
+(10-15kn) Sunday diminishing to 5-10kn Sunday afternoon. North winds (10kn) Sunday
+night becoming northeast after midnight. East winds (10kn) Monday diminishing to 5kn
+Monday afternoon.
+Englewood to Tarpon Springs (Venice Buoy): Northwest winds (5kn) today becoming
+north winds (5kn) tonight and east after midnight. South winds (5kn) Friday becoming
+west (10kn) in the afternoon through Friday night. West winds (10kn) Saturday becoming
+north (10-15kn) Saturday night. Northeast winds (10-15kn) Sunday becoming north
+(5-10kn) Sunday afternoon. Northeast winds (10kn) Sunday night through Monday.
+
+
+Satellite chlorophyll image and forecast winds for October 3, 2014 12Z with points representing cell concentration sampling data from Septem-
+ber 22 to October 1: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green
+(not present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute.
+For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

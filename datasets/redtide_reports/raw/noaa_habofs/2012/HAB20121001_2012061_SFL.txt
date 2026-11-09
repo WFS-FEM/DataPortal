@@ -1,0 +1,88 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from September 21 to 28 shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low ˜Fenstermacher, Kavanaugh
+b), purple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key
+to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/research/redtide/events/status/statewide/
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Patchy bloom concentrations of Karenia brevis (commonly known as Florida Red Tide)
+Region: Southwest Florida
+Monday, 01 October 2012
+NOAA Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Thursday, September 27, 2012
+
+Conditions Report
+have been identified onshore southern Sarasota County and onshore and offshore Char-
+lotte County. The harmful algae Karenia brevis have been identified onshore southern
+Manatee, northern Sarasota, and northern Lee County, and in the Pine Island Sound
+region of northern Lee County. In southern Sarasota County, patchy moderate respiratory
+impacts are possible today through Wednesday. In Charlotte County, patchy very low res-
+piratory impacts are possible today through Wednesday. No impacts are expected else-
+where alongshore southwest Florida today through Wednesday, October 3.
+Analysis
+Patchy bloom concentrations of Karenia brevis (commonly known as Florida Red Tide)
+have been identified onshore southern Sarasota County and onshore and offshore Char-
+lotte County. The harmful algae K. brevis have been identified onshore southern Manatee,
+northern Sarasota, and northern Lee County, and in the Pine Island Sound region of
+northern Lee County.
+Samples taken from alongshore of southern Sarasota County, Charlotte County and in the
+Pine Island Sound region of northern Lee County ranged from background to low b
+(9/20-27, FWRI, SCHD, MML). Samples ranged from background to very low a onshore
+of southern Manatee and northern Sarasota. Background concentrations were found
+onshore and offshore of Pinellas, and onshore of northern Lee (9/21-27; FWRI). Samples
+collected from Collier and Monroe Counties did not contain K. brevis (9/18-25; MML,
+CCHD).
+Satellite imagery indicates several distinct areas of elevated to high levels of chlorophyll
+alongshore and out to 15 miles offshore of Pinellas and northern Sarasota Counties (˜6
+µ g/L), alongshore and up to 35 miles offshore of Charlotte and Lee Counties (>10 µ g/L)
+and offshore of Collier and Monroe Counties and north of the Keys (˜5-8 µ g/L), as high-
+lighted in the image on left and on the inset of page 3 of this bulletin.
+Onshore transport is possible today through Wednesday. Continued sampling is recom-
+mended.
+** Note: As of today, October 1, southwest Florida bulletins will be issued twice weekly
+on Mondays & Thursdays due to current harmful algal bloom conditions **
+
+
+Wind conditions from Venice Pier, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Sep 11 Sep 16 Sep 21 Sep 26 Oct 01 Oct 06
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Sep 11 Sep 16 Sep 21 Sep 26 Oct 01 Oct 06
+
+-2-
+Wind Analysis
+SWFL: South to southwesterlies today and tomorrow (15 kn; 8 m/s). Westerlies becom-
+ing easterlies Tuesday night through Wednesday, and southeasterlies on Wednesday after-
+noon (10 kn; 5 m/s).
+
+
+Satellite chlorophyll image and forecast winds for October 2, 2012 12Z with cell concentration sampling data from September 21 to 28 shown as
+red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a
+list of cell count data providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

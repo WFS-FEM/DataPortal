@@ -1,0 +1,111 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable. counties.
+Points represent cell concentration sampling data from February 1 to 10: red (high), orange (medium), yellow
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the **Due to the upcoming federal holiday, the next bulletin will be issued on Tuesday,
+HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to high
+Region: Southwest Florida
+Thursday, 11 February 2016
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, February 8, 2016
+
+Conditions Report
+concentrations along the coast of southwest Florida, and up to background concentrations
+offshore the Florida Keys. K. brevis concentrations are patchy in nature and levels of res-
+piratory irritation will vary locally based upon nearby bloom concentrations, ocean cur-
+rents, and wind speed and direction. The highest level of potential respiratory irritation
+forecast for Thursday, February 11 through Tuesday, February 16 is listed below:
+County Region: Forecast (Duration)
+Southern Pinellas: Moderate (Th-Sa, Tu), Very Low (Su-M)
+Southern Pinellas, bay regions: Moderate (Th-Tu)
+Northern Manatee, bay regions: Moderate (Th-Tu)
+Southern Manatee: Moderate (Th-F, Tu), Low (Sa-M)
+Southern Manatee, bay regions: High (Th-Tu)
+Northern Sarasota: Moderate (Th-Sa, M-Tu), Very Low(Su)
+Northern Sarasota, bay regions: High (Th-Tu)
+Southern Sarasota: Moderate (Th-Sa, M-Tu), Very Low(Su)
+Northern Charlotte: Moderate (Th-Sa, M-Tu), Very Low(Su)
+Northern Charlotte, bay regions: Moderate (Th, Sa-Tu), Low (F)
+Southern Charlotte: Very Low (Th, Su), Moderate (F-Sa, Tu), Low (M)
+Southern Charlotte, bay regions: High (Th-Tu)
+Northern Lee: Very Low (Th, Su), Moderate (F-Sa, Tu), Low (M)
+Northern Lee, bay regions: High (Th-Tu)
+Central Lee: Low (Th, Su), Moderate (F-Sa), High (M-Tu)
+Central Lee, bay regions: High (Th-Tu)
+Southern Lee: Very Low (Th, Su), Moderate (F-Sa, M-Tu)
+Southern Lee, bay regions: Moderate (Th-Tu)
+Northern Collier: Very Low (Th-F, Su), Moderate (Sa, M-Tu)
+Central Collier: Very Low (Th-Su), Moderate (M-Tu)
+All Other SWFL County Regions: None expected (Th-Tu)
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html. Respiratory irrita-
+tion and dead fish have been reported in Manatee, Sarasota, Charlotte, Lee, and Collier
+Analysis
+February 16.**
+Recent samples collected along-and offshore southwest Florida indicate background to
+’high’ Karenia brevis concentrations from Pinellas to central Collier counties (FWRI,
+MML, CCENRD; 2/4-2/10). ’High’ concentrations of K. brevis remain in portions of
+southwest Florida from Manatee to Lee counties (FWRI; 2/1-4). Up to ’medium’ K. bre-
+vis concentrations have been observed in central Collier County at South Marco Beach
+indicating the bloom is moving south (CCENRD; 2/8). Over the last few days respiratory
+irritation and dead fish have been reported at various locations in Manatee, Sarasota,
+
+
+Charlotte, Lee, and Collier counties (FWRI, MML, CCENRD; 2/8-11). Detailed sample Wind Analysis
+information and summary of impacts can be obtained through FWC Fish and Wildlife Englewood to Tarpon Springs (Venice): Variable winds (5-10kn, 3-5m/s) today through
+Research Institute at: http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 2/8) is almost totally obscured by clouds
+along- and offshore portions of southwest Florida, limiting analysis. Patches of elevated
+to high chlorophyll (2-12 µ g/L) are visible offshore Manatee to central Collier counties. Chokoloskee to Bonita Beach: Northeast to east winds (5-10kn) today through Friday.
+Variable winds forecast tonight through Monday may decrease the potential for transport (10-25kn, 5-13m/s) Saturday night through Sunday night.
+of surface K. brevis concentrations alongshore southwest Florida.
+Lalime, Davis
+Wind conditions from Venice Pier, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Jan 25 Jan 30 Feb 04 Feb 09 Feb 14
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Fort Myers, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Jan 25 Jan 30 Feb 04 Feb 09 Feb 14
+
+-2-
+Friday night. North winds (15kn, 8m/s) Saturday. Northeast winds (15kn) Saturday night
+through Sunday becoming east winds (15kn) Sunday night. Southeast winds (15kn) Mon-
+day.
+North winds (10-15kn, 5-8m/s) Friday night through Saturday. Northeast to east winds
+
+
+Satellite chlorophyll image and forecast winds for February 12, 2016 12Z with points representing cell concentration sampling data from Febru-
+ary to 10: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not
+present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a
+list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/hab_publication/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

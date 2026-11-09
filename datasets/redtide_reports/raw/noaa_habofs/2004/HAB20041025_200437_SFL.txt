@@ -1,0 +1,61 @@
+Conditions: Patchy areas of very low harmful algae concentrations
+identified near Sarasota during October 18-20. Impacts at the beach are
+not likely. Analysis does not indicate harmful algae presence elsewhere
+in Florida.
+Analysis: Samples from October 18-20 show a very low concentration
+of Karenia brevis near Sarasota. Several days of upwelling favorable
+winds, in addition to northeasterly and easterly winds forecasted winds
+through Friday, are favorable for feature intensification of Karenia con-
+centrations. The elevated chlorophyll feature offshore from Boca
+Grande to Captiva should be monitored. Beach impacts unlikely from
+Clearwater to Sarasota through Friday. Features off 10,000 islands are
+common and unlikely to be Karenia.
+Stolz, Fenstermacher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+25 October 2004
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 21, 2004
+
+Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+tion sampling data from October 21, 2004 shown as red squares (high), red triangles (medium), red dia-
+monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+(present), and black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Sep 11 Sep 16 Sep 21 Sep 26 Oct 01 Oct 06 Oct 11 Oct 16 Oct 21 Oct 27
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Northwest winds through tonight replaced by steady northeasterly winds through Wednesday. Strong east-
+erly winds Thursday and Friday.
+
+Wind conditions from Egmont Key, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 26, 2004 12Z with cell concentration sam-
+pling data from October 21, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)

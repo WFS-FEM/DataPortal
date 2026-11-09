@@ -1,0 +1,64 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from April 24 to 30: red (high), orange (medium), yellow (low
+b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell count data Wind Analysis
+are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Insti-
+tute. For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bul- Englewood to Tarpon Springs (Venice): East winds (10-20kn, 5-10m/s) today. North-
+letin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin There is currently no indication of Karenia brevis (commonly known as Florida red tide)
+Region: Southwest Florida
+Monday, 04 May 2015
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, April 27, 2015
+
+Conditions Report
+along the coast of southwest Florida, including the Florida Keys. No respiratory irritation
+is expected alongshore southwest Florida Monday, May 4 through Monday, May 11.
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations.
+Analysis
+Recent samples received from along- and offshore southwest Florida, from Pinellas to
+Monroe counties, all indicate that Karenia brevis is not present (FWRI, SCHD, MML,
+CCPCPD; 4/24-4/30).
+In recent MODIS Aqua imagery (5/3, shown left), elevated chlorophyll (1-10 µ g/L) is
+visible along- and offshore southwest Florida from Pinellas to Collier counties. The ele-
+vated chlorophyll is likely associated with blooms of various algal species that continue
+to be detected alongshore southwest Florida.
+Harmful algal bloom formation at the coast of southwest Florida is not expected today
+through Monday, May 11.
+Yang, Davis
+Wind conditions from Venice Pier, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Apr 15 Apr 20 Apr 25 Apr 30 May 05
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+east to north winds (5-20kn, 3-10m/s) Tuesday through Friday becoming northwest
+(10kn, 5m/s) Friday afternoon.
+
+
+Satellite chlorophyll image and forecast winds for May 5, 2015 06Z with points representing cell concentration sampling data from April 24 to
+30: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present).
+Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute. For a list of
+sample providers and key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

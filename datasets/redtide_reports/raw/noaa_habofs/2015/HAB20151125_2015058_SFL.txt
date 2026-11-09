@@ -1,0 +1,97 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from November 15 to 24: red (high), orange (medium), yellow Recent samples collected along- and offshore southwest Florida from Pinellas County to
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell the Florida Keys indicate background to ’high’ Karenia brevis concentrations from north-
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the northern Lee County and alongshore central Lee County, recent sampling indicates K.
+HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Karenia brevis (commonly known as Florida red tide) ranges from not present to high
+Region: Southwest Florida
+Wednesday, 25 November 2015
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Monday, November 23, 2015
+
+Conditions Report
+concentrations along the coast of southwest Florida, and is not present in the Florida
+Ke ys. K. brevis concentrations are patchy in nature and levels of respiratory irritation will
+vary locally based upon nearby bloom concentrations, ocean currents, and wind speed
+and direction. The highest level of potential respiratory irritation forecast for Wednesday,
+November 25 through Monday, November 30 is listed below:
+County Region: Forecast (Duration)
+Northern Pinellas: Very Low (W-M)
+Northern Pinellas, bay regions: Very Low (W-M)
+Southern Pinellas: Very Low (W-M)
+Southern Pinellas, bay regions: Moderate (W-M)
+Pinellas-Northern Manatee, bay regions: High (W-F), Moderate (Sa-M)
+Southern Manatee: Very Low (W-M)
+Southern Manatee, bay regions: High (W-F), Moderate (Sa-M)
+Northern Sarasota: Low (W-M)
+Northern Sarasota, bay regions: High (W-M)
+Southern Sarasota: Low (W-M)
+Northern Charlotte: Very Low (W-M)
+Northern Charlotte, bay regions: Very Low (W-M)
+Southern Charlotte: Very Low (W-M)
+Southern Charlotte, bay regions: High (W-F), Moderate (Sa-M)
+Northern Lee: Very Low (W-M)
+Northern Lee, bay regions: Moderate (W-M)
+Central Lee: Very Low (W-M)
+All Other SWFL County Regions: None expected (W-M)
+All Other NWFL County Regions: Visit http://tidesandcurrents.noaa.gov/hab/#nwfl
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html. Dead fish have
+been reported from Sarasota and Charlotte counties over the past several days.
+Analysis
+ern Pinellas to northern Collier County (FWRI, MML; 11/16-23). In the bay regions of
+brevis concentrations have increased to ’low b’ from ’low a’ (FWRI; 11/16-23). Reports
+of dead fish have been received from Sarasota and Charlotte counties this week (FWRI,
+MML; 11/23-26). Detailed sample information and a summary of impacts can be
+obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus.
+Recent ensemble imagery (MODIS Aqua, 11/24) is obscured by clouds alongshore south-
+ern Sarasota and Charlotte counties, limiting analysis. In recent ensemble imagery,
+patches of elevated to very high chlorophyll (2 to >20 µ g/L) with the optical
+
+
+characteristics of K. brevis are visible along- and up to 15 miles offshore Manatee to
+northern Sarasota counties and along- and up to 20 miles offshore Lee County.
+Northeast to east winds forecast today through Wednesday will minimize the potential for
+respiratory irritation at the coast of southwest Florida.
+Davis, Urízar
+Wind conditions from Venice Pier, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 06 Nov 11 Nov 16 Nov 21 Nov 26
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+
+-2-
+Wind Analysis
+Englewood to Tarpon Springs (Venice): Northeast to east winds (5-20kn, 3-10m/s)
+today through through Monday.
+
+
+Satellite chlorophyll image and forecast winds for November 26, 2015 12Z with points representing cell concentration sampling data from
+November 15 to 24: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green
+(not present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute.
+For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas with K. brevis optical characteristics shown in
+yellow (see p. 1 analysis for interpretation).

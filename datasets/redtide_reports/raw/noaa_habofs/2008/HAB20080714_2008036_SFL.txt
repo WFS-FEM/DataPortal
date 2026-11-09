@@ -1,0 +1,67 @@
+Satellite chlorophyll image with possible HAB areas shown by red polygon(s). Cell concentration sampling data
+from July to shown as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), pur-
+ple (very low a), pink (present), and green (not present). For a list of cell count data providers and a key to the
+cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+Please note the following restrictions on all SeaWiFS imagery derived from CoastWatch.
+1. Data are restricted to civil marine applications only; i.e. federal, state, and local govern-
+ment use/distribution is permitted.
+2. Image products may be published in newspapers. Any other publishing arrangements must
+receive GeoEye approval via the CoastWatch Program.
+
+Gulf of Mexico Harmful Algal Bloom Bulletin
+Region: South Florida
+14 July 2008
+NOAA Ocean Service
+NOAA Satellites and Information Service
+Last bulletin: July 7, 2008
+
+Conditions Report
+There is no indication of a harmful algal bloom at the coast in southwest Florida. No
+impacts are expected alongshore southwest Florida today through Sunday July 20.
+Analysis
+There is currently no indication of a harmful algal bloom at the coast in southwest
+Florida. Samples collected at the coast from Manatee to Collier Counties and in the
+Florida Keys indicate that Karenia brevis is not present (FWRI 7/7-9; SCHD 7/7; MML
+7/4). Samples alongshore Manatee to Collier County continue to indicate the presence of
+various species of non-harmful algae (FWRI 7/7-9). Cloudy imagery over the past few
+days limits the analysis of chlorophyll levels offshore Collier County; however the
+MODIS satellite imagery from 7/11 indicates the presence of an elevated to high (5-20
+µ g/L) chlorophyll patch located approximately 9 NM southwest of Marco Island in Col-
+lier County and centered at 25°46’31’’N, 81°48’5’’W. Continued sampling is recom-
+mended.
+Please note that due to past technical difficulties, SeaWiFS imagery is temporarily
+unavailable for display on this bulletin; MODIS imagery is shown on pages 1 and 2 of
+this bulletin.
+Lindley, Urizar
+Wind conditions from Venice Pier, FL
+10
+)
+-1
+(ms
+Speed
+0
+Wind
+-10
+Jun 23 Jun 28 Jul 03 Jul 08 Jul 13 Jul 18
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts.
+Wind Analysis
+SW Florida: Southwesterly winds today through Thursday (10 - 15 kn; 5 - 8 m/s).
+Southerly winds Thursday night (5 - 10 kn; 3 - 5 m/s). Southeasterly winds Friday (10
+kn).
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+the NOAA CoastWatch bulletin archive: http://coastwatch.noaa.gov/hab/bulletins_ns.htm
+
+
+Satellite chlorophyll image and forecast winds for July 15, 2008 12Z with Cell concentration sampling data from July 4 to 9 shown as red
+(high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). For a list
+of cell count data providers and a key to the cell concentration categories, please see the HABFS bulletin guide:
+http://www.csc.noaa.gov/crs/habf/habfs_bulletin_guide.pdf
+
+-2-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

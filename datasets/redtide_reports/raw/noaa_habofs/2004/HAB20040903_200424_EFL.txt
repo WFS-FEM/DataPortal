@@ -1,0 +1,79 @@
+Analysis
+SW Florida: The previously reported (non-harmful) bloom persists
+from Tampa to Naples, and appears to have intensified. Chlorophyll
+values are high (> 10 ug/L), and in some cases extremely high (up to 30
+ug/L) offshore of Charlotte Beach (around 26d40’N), potentially lead-
+ing to reports of discolored water. Chlorophyll levels are consistently
+over µg/L throughout the rest of the bloom. Cell counts Monday and
+Tuesday at Clearwater and Naples revealed no Karenia, consistent with
+previous analyses. Passage of Hurricane Frances to the north of Tampa
+Bay will lead to strong northerlies and likelihood for new resuspension
+that may further intensify the coastal non-HAB bloom.
+The probable diatom bloom offshore of Cape Romano has intensified.
+Cell counts Monday and Tuesday indicated Karenia is not present in
+this bloom.
+E. Florida: Patchy regions of elevated chlorophyll in the Melbourne/Ft.
+Pierce area. Except for plume that has been present around Ft. Pierce Chlorophyll concentration from satellite with possible HAB areas shown by red polygon(s). Cell concentra-
+Inlet, no association of high chl with the coastal fish kill has been evi- tion sampling data from August 22, 2004 shown as red squares (high), red triangles (medium), red dia-
+dent. (State reported Pyrodinium along the coast, but it has not previ- monds (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles
+ously caused fish kills.) State field samples have associated the fish kill (present), and black "X" (not present).
+in Indian River lagoon with Takayama sp., a toxic dinoflagellate.
+Hurricane impact on HAB initiation is mostly guesswork. The guess is
+that insufficient upwelling will occur to promote development of Kare-
+nia blooms.
+-- Stumpf, Stolz, Fenstermacher
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+3 September 2004
+National Ocean Service/NCCOS and CSC
+NESDIS/CoastWatch and NDBC
+Last bulletin: August 30, 2004
+
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Jul 23 Jul 28 Aug 02 Aug 07 Aug 12 Aug 17 Aug 22 Aug 27 Sep 01 Sep 07
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW coast: Strong northerly winds through Saturday shifting to west and southwesterly Sunday. Hurricane
+conditions possible Friday night on east coast.
+
+Wind conditions from Station 42036, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for September 4, 2004 00Z with cell concentration sam-
+pling data from August 22, 2004 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis and
+image for interpretation)
+
+
+Wind conditions from Lake Worth, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Jul 23 Jul 28 Aug 02 Aug 07 Aug 12 Aug 17 Aug 22 Aug 27 Sep 01 Sep 07
+
+-3-

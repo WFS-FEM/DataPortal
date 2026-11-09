@@ -1,0 +1,34 @@
+{
+  "source": "fwc_govdelivery",
+  "key": "gd_2b0bdb6",
+  "id": "2b0bdb6",
+  "url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2b0bdb6",
+  "archive_url": "http://web.archive.org/web/20201212123544/https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2b0bdb6",
+  "fetch_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2b0bdb6",
+  "archive_timestamp": "20201212123544",
+  "title": "Red Tide Status Update for December 11, 2020",
+  "sent_at": "12/11/2020 04:45 PM EST",
+  "title_date": "2020-12-11",
+  "sent_date": "2020-12-11",
+  "report_date": "2020-12-11",
+  "kind": "report",
+  "fetched_at": "2026-11-07T04:51:09Z",
+  "http_status": 200,
+  "final_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/2b0bdb6",
+  "bytes_raw": 26668,
+  "sha256_raw": "a4fb42fe4656d6c846bf99163427ba81e3228caa427064778d1e954cdf92c6dc",
+  "charset": "UTF-8",
+  "extractor": "html_to_text+strip_govdelivery_boilerplate",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2020-12-11",
+      "start": 1
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_govdelivery/2020/20201211_gd2b0bdb6.txt",
+  "sha256_text": "a24054cf3ed2f62ee177716b075c8cd31b1c21ea42b7889625f2486a4c64b67b",
+  "n_chars": 3205,
+  "extractor_version": "1"
+}

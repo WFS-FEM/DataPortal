@@ -1,0 +1,126 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s). Cell concentration
+sampling data from November 24 to 29 shown as red (high), orange (medium), yellow (low b), brown (low a), offshore north of Cape Sable in Monroe County.
+blue(very low b), purple (very low a), pink (present), and green (not present). Cell count data are provided by
+Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentra- Forecasted offshore winds today through Thursday may minimize the potential for
+tion categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through the Florida FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/research/redtide/events/status/statewide/
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Very low to medium concentrations of Karenia brevis (commonly known as Florida Red
+Region: Southwest Florida
+Monday, 03 December 2012
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Thursday, November 29, 2012
+
+Conditions Report
+Tide) are present along- and offshore from southern Pinellas to Monroe counties as well
+as offshore the gulf side of the lower Florida Keys. Patchy moderate respiratory irritation
+is possible today through Thursday in the bay regions of southern Pinellas/northern Man-
+atee counties, southern Manatee/northern Sarasota counties, and southern Charlotte/Lee
+counties. Patchy very low respiratory irritation is possible today through Thursday along-
+shore southern Sarasota and northern Charlotte counties. In southern Monroe County,
+patchy very low respiratory irritation is possible today, Tuesday, and Thursday, with mod-
+erate respiratory irritation possible on Wednesday. No respiratory impacts are expected
+elsewhere alongshore southwest Florida, including the Florida Keys, today through
+Thursday, December 6.
+Analysis
+Southwest Florida: A harmful algal bloom of Karenia brevis is present along- and off-
+shore southwest Florida from southern Pinellas to Monroe counties, with K. brevis con-
+centrations ranging from ’very low’ to ’medium’. Several recent samples collected along-
+shore southern Monroe County north of Cape Sable indicate that the bloom has expanded
+southward alongshore Monroe County, with ’very low a’ to ’low a’ K. brevis concentra-
+tions identified in an area from the mouth of Broad River to Ponce de Leon Bay (FWRI;
+11/27). This area will continue to be monitored as samples are received. Recent samples
+indicate that K. brevis is not present in Old Tampa Bay, while concentrations within
+Tampa Bay continue to range from ’very low a’ to ’medium’ (FWRI; 11/26-29). Samples
+from the Pine Island Sound and Sanibel Island regions of Lee County also continue to
+indicate background to ’medium’ K. brevis concentrations, including two ’medium’ sam-
+ples collected at the S. Seas Plantation Entrance (Captiva Island) and Lighthouse Beach
+(FWRI; 11/28). No K. brevis was identified in the most recent samples collected along-
+shore Collier County from Seagate to South Marco Beach on 11/29 (FWRI).
+Recent MODIS Aqua imagery from 12/1 (shown left) is patchy along the coast of south-
+west Florida, including along- and offshore southern Monroe County, limiting analysis.
+Elevated to high chlorophyll (3-20 µ g/L) is visible stretching along- and offshore the
+coast of southwest Florida from Pinellas to Monroe counties, with patches of very high
+chlorophyll (>20 µ g/L) visible inshore the bay regions of southern Pinellas/northern
+Manatee counties, alongshore southern Lee to northern Collier counties, and along- and
+onshore transport of the bloom and decrease respiratory impacts along the coast from
+southern Manatee to Monroe counties, except in the bay regions.
+Florida Keys: A harmful algal bloom of Karenia brevis is present offshore the gulf side
+of the lower Florida Keys, with K. brevis concentrations ranging from ’not present’ to
+’medium’ extending from approximately 12.6 miles northwest of Key West to 5-8 miles
+northeast of Harbor Key (MML; 11/26-29). No new samples have been received for this
+region since the last bulletin; however, this region will continue to be monitored as infor-
+mation is received.
+
+
+MODIS Aqua imagery (12/1; shown page 1) is patchy throughout the Florida Keys, limit-
+ing analysis of the region. Elevated chlorophyll concentrations (2-6 µ g/L) are visible off- −1 )
+shore the lower Keys, with elevated to high concentrations (5-18 µ g/L) visible in the
+region northeast of Big Pine Key. Northeast to east winds forecasted today through
+Thursday may promote the potential for western transport of the bloom.
+Derner, Burrows
+
+-2-
+Wind conditions from Venice Pier, FL
+10
+(ms
+Speed
+0
+Wind
+−10
+Nov 15 Nov 20 Nov 25 Nov 30 Dec 05
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+Wind conditions from Naples, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Nov 15 Nov 20 Nov 25 Nov 30 Dec 05
+Wind conditions from Vaca Key, FL
+10
+−1 )
+(ms
+Speed
+0
+Wind
+−10
+Nov 15 Nov 20 Nov 25 Nov 30 Dec 05
+
+
+Wind Analysis
+Pinellas to Lee counties: East to northeast winds (10-15kn, 5-8m/s) today through Tues-
+day. East winds (10kn, 5m/s) Tuesday night. Northeast winds (10kn) Wednesday, becom-
+ing north in the afternoon. Northeast winds (10kn) Wednesday night through Thursday.
+Collier and Monroe counties: East northeast winds (12-19kn, 6-10m/s) today through
+Tuesday. North northeast winds (7-12kn, 4-6m/s) Wednesday. East northeast winds
+(9-14kn, 5-7m/s) Wednesday night through Thursday.
+Gulf side of Lower Florida Keys: Northeast to east winds (15-20kn, 8-10m/s) today
+through Tuesday. Northeast winds (10-15kn) Wednesday. Northeast to east winds
+(10-15kn) Wednesday night through Thursday.
+
+-3-
+
+
+Satellite chlorophyll image and forecast winds for December 4, 2012 12Z with cell concentration sampling data from November 24 to 29 shown
+as red (high), orange (medium), yellow (low b), brown (low a), blue(very low b), purple (very low a), pink (present), and green (not present). Cell
+count data are provided by Florida FWC Fish and Wildlife Research Institute. For a list of sample providers and a key to the cell concentration
+categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-4-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).

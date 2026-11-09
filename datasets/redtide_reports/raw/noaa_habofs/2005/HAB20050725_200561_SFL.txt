@@ -1,0 +1,77 @@
+Analysis: harmful algal bloom has been identified from northern
+Pinellas to northern Sarasota County. In northern Pinellas County,
+patchy low impacts are possible today and Thursday, with patchy mod-
+erate impacts possible tomorrow and Wednesday. In southern Pinellas
+and northern Satasota Counties, patchy moderate impacts are possible
+today and Thursday, with patchy high impacts possible tomorrow and
+Wednesday. In Manatee County, patchy very low impacts are possible
+today and Thursday, with patchy low impacts possible tomorrow and
+Wednesday.
+Analysis: Recent imagery has been partially obscured by clouds. Sam-
+ples from last week had high concentrations of K. brevis off of Pinellas
+County and Sarasota Counties. Imagery from July 24 indicates a
+chlorophyll concentration >15 µ g/L west of Tampa Bay at 27°36’N,
+82°49’W. Fish kills were reported last week off of Sarasota and Pinel-
+las, as well as in Tampa Bay. There was a report of dead fish offshore of
+Citrus County last week. There is no sampling data available for Citrus
+County, but K. brevis was not present in samples from Hudson and New
+Port Richey in Pasco County. Sampling is recommended. Reports of Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+discolored water and onshore transport of dead fish are possible
+through Thursday.
+Bronder, Stolz
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+25 July 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: July 21, 2005
+
+pling data from July 22, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b),
+red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+black "X" (not present).
+)
+-1
+(ms 10
+Speed
+0
+Wind
+-10
+Jun 14 Jun 19 Jun 24 Jun 29 Jul 04 Jul 09 Jul 14 Jul 19 Jul 24 Jul 28
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Winds will be north (10 kts, 5 m/s) today, west (5-10 kts, 3-5 m/s) this afternoon through Wednesday, and
+southwest (5 kts, 3 m/s) Thursday.
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for July 26, 2005 12Z with cell concentration sampling
+data from July 22, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red circles (low
+a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Egmont Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+May 30 Jun 09 Jun 19 Jun 29 Jul 09 Jul 19 Jul 28
+
+-3-

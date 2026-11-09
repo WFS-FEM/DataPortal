@@ -1,0 +1,84 @@
+Conditions: harmful algal bloom has been identified from Northern
+Pinellas to Lee County. From northern Pinellas to Lee County the fol-
+lowing conditions are possible: patchy very low to low impacts today
+and tonight, patchy low to moderate impacts on Friday, and patchy very
+low to low impacts Saturday through Sunday. A harmful algal bloom
+has been idenfified in the Florida Panhandle. Patchy very low to low
+impacts are possible today through Sunday in Southern Franklin, Tay-
+lor, and Dixie Counties. There have been reports of dead fish in the past
+few days. Dead fish smell, while unpleasant, does not produce the same
+respiratory irritation as red tide.
+Analysis: Bloom persists from Northern Pinellas to Lee County.
+Imagery from September 6 indicates high chlorophyll concentra-
+tions(>15 g/L) as far north as 83° 17’ W 28° 45’N, offshore of north-
+ern Hernando and Citrus County. Sampling is recommended. The
+southern most extent of the bloom was found at 26° 29’N. Recent sam- Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+pling indicates high concentrations of K. Brevis at Anna Maria Island pling data from August 25, 2005 shown as red squares (high), red triangles (medium), red diamonds (low
+(FWRI, 9/6), Bunces Pass (FWRI 9/8), Tarpon Bay Beach (FWRI 9/7), b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and
+and Venice Fishing Pier (9/7). North winds today and this weekend black "X" (not present).
+may cause southern transport of the southern extent. There are still no
+reports of K. Brevis in Collier County (9/6).
+Imagery illustrates (9/6) high chlorophyll concentrations (>20 µ g/L)
+extending offshore from Dixie to Gulf County. There have been reports Speed
+of fish kills and respiratory irritation in the past few days. Sampling is
+recommended as far west as 85° 12’W 29 ° 33’N. Chlorophyll concen-
+trations greater than 20 µ g/L were found onshore Franklin County at
+84° 59’W 29° 38’N. North and northeasterly winds will minimize
+beach impacts throughout the weekend and cause slight offshore
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+8 September 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: September 6, 2005
+
+movement.
+˜ Keller, Stolz
+)
+-1
+(ms 10
+0
+Wind
+-10
+Jul 29 Aug 03 Aug 08 Aug 13 Aug 18 Aug 23 Aug 28 Sep 02 Sep 07 Sep 11
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+SW Florida: North winds this afternoon through tonight at 15-20 knots (8-10 m/s), turning northwest on
+Friday at 15 knots (8 m/s). North winds on Saturday at 10-15 knots (5-8 m/s), shifting to northeast winds on
+Sunday at 10-15 knots (5-8 m/s).
+FL Panhandle: North to northeasterly winds today through Sunday at 5-15 knots (3-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for September 9, 2005 06Z with cell concentration sam-
+pling data from August 25, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red cir-
+cles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not pre-
+sent).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Tyndall AFB Tower C
+-1
+(ms 10
+Speed
+Wind
+-10
+Jul 29 Aug 03 Aug 08 Aug 13 Aug 18 Aug 23 Aug 28 Sep 02 Sep 07 Sep 11
+
+-3-

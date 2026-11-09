@@ -5,5 +5,5 @@ site <- list(
   play_interval_ms = 200,
   speeds_ms        = c(500, 200, 100),
   preload_all      = FALSE,
-  layout           = "auto"
+  layout           = "landscape"
 )

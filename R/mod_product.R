@@ -16,7 +16,8 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-map", if (has("map")) mod_map_ui(ns("map"))),
     htmltools::div(class = "dash-side",
       if (has("info")) mod_info_ui(ns("info")),
-      if (has("thumbs")) mod_thumbs_ui(ns("thumbs"))),
+      if (has("thumbs")) mod_thumbs_ui(ns("thumbs")),
+      if (has("notes")) mod_notes_ui(ns("notes"))),
     htmltools::div(class = "dash-hist", if (has("bands")) mod_image_ui(ns("bands"), "hist")),
     htmltools::div(class = "dash-dist", if (has("dist")) mod_image_ui(ns("dist"), "dist")),
     htmltools::div(class = "dash-samples", if (has("samples")) mod_image_ui(ns("samples"), "samples")),
@@ -35,6 +36,7 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
     if (has("map")) mod_map_server("map", product, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
+    if (has("notes")) mod_notes_server("notes", product, shown)
     if (has("thumbs")) mod_thumbs_server("thumbs", product, shown, jump, root)
     if (has("bands")) mod_image_server("bands", product, shown, "hist", root)
     if (has("dist")) mod_image_server("dist", product, shown, "dist", root)

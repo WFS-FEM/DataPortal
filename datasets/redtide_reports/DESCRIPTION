@@ -1,0 +1,26 @@
+Package: redtidereports
+Title: Florida red tide status reports, a monthly record from FWC and NOAA bulletins
+Version: 0.1.0
+Authors@R: c(
+    person("Holden", "Harris", role = c("aut", "cre")))
+Description: Scripts that build and check the redtide_reports dataset: the
+    weekly red tide status reports of the Florida Fish and Wildlife
+    Conservation Commission (2001 to present) and the NOAA Harmful Algal
+    Bloom Operational Forecast System bulletins (2004 to present), retrieved
+    from the public record, parsed by rule into one row per report and one
+    row per month, with every quote verbatim and every source linked. Not an
+    R package: this file names the dependencies for the weekly GitHub Actions
+    snapshot and for anyone rebuilding the dataset. The author list and the
+    data license are settled at version 1.0 (see CITATION.cff).
+License: MIT + file LICENSE
+Depends: R (>= 4.2)
+Imports:
+    curl,
+    xml2,
+    jsonlite,
+    digest,
+    pdftools
+Suggests:
+    sf,
+    testthat (>= 3.0)
+Encoding: UTF-8

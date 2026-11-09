@@ -1,0 +1,84 @@
+Conditions: Harmful algal blooms have been identified from Pinellas to
+Collier County, Dixie to Levy County, and in patches from Escambia to
+Franklin County. Patchy low impacts are expected through Thursday
+from Pinellas to northern Sarasota County, and southern Lee to Collier
+County, with very low impacts expected from southern Sarasota to
+northern Lee County. Patchy very low impacts expected through Thurs-
+day from Dixie to Levy County, and from Escambia to Walton Coun-
+ties. Patchy low impacts are possible in Santa Rosa, Bay, Gulf, and
+Franklin Counties through Thursday. Dead fish have been reported over
+the last few days in Okaloosa, Bay, Franklin, Taylor, and Lee Counties.
+Dead fish smell, while unpleasant, does not produce the same respira-
+tory irritation as red tide.
+Analysis: The bloom persists along southwest Florida from Pinellas to
+Collier County. High chlorophyll levels persist in patches along the
+coast, with high chlorophyll band (over 25 µ g/L) along Collier and
+Monroe Counties from 26°2’N to 25°23’N. The bloom is mixed in this
+southern extent, but K. brevis concentrations have increased to a
+medium concentration in Collier County. Sampling recommended in
+Monroe County. Medium to high concentrations of K. brevis were
+found in Pinellas, Manatee, Lee, and Collier Counties, as well as high pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds
+concentrations in Sarasota County (FWRI, Oct. 6-10). A patch of ele- (low b), red circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present),
+vated chlorophyll (>20 µ g/L) is detectable via satellite imagery from and black "X" (not present).
+approximately 26°29’N 82°31’W to 26°20’N 82°17’W. Sampling is
+recommended.
+High chlorophyll levels (patches >30 µ g/L) persist offshore Dixie and
+Levy Counties. No recent samples have confirmed K. brevis onshore Speed
+but reports of respiratory irritation offshore, last week indicate its
+Please note the following restrictions on all SeaWiFS imagery derived
+from CoastWatch.
+1. These data are restricted to civil marine applications only; i.e. federal,
+state, and local government use/distribution is permitted .
+2. Distribution for military, or commercial purposes is NOT permitted.
+3. There are restrictions on Internet/Web/public posting of these data.
+4. Image products may be published in newspapers. Any other publishing
+arrangements must receive OrbImage approval via the CoastWatch Pro-
+gram.
+
+Gulf of Mexico Harmful Algal
+Bloom Bulletin
+11 October 2005
+National Ocean Service
+National Environmental Satellite, Data, and Information Service
+Last bulletin: October 6, 2005
+
+presence offshore. Offshore sampling recommended. Northeasterly
+winds will minimize impacts through Thursday, howev er may promote upwelling conditions and bloom
+intensification.
+-Stolz, Fisher
+Chlorophyll concentration from satellite with HAB areas shown by red polygon(s). Cell concentration sam-
+)
+-1
+(ms 10
+0
+Wind
+-10
+Aug 28 Sep 02 Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 11
+Wind speed and direction are averaged over 12 hours from measurements made on buoys.
+Length of line indicates speed; angle indicates direction. Red indicates that the wind direc-
+tion favors upwelling near the coast. Values to the left of the dotted vertical line are mea-
+sured values; values to the right are forecasts.
+Northeasterly winds today through Saturday at 10-15 knots (5-8 m/s).
+
+Wind conditions from Venice Pier, FL
+
+
+Chlorophyll concentration from satellite and forecast winds for October 12, 2005 12Z with cell concentration sam-
+pling data from September 30, 2005 shown as red squares (high), red triangles (medium), red diamonds (low b), red
+circles (low a), orange circles (very low b), yellow circles (very low a), green circles (present), and black "X" (not
+present).
+
+-2-
+
+Blooms shown in red (see p. 1 analysis)
+
+
+Wind conditions from Cedar Key, FL
+-1
+(ms 10
+Speed
+Wind
+-10
+Aug 28 Sep 02 Sep 07 Sep 12 Sep 17 Sep 22 Sep 27 Oct 02 Oct 07 Oct 11
+
+-3-

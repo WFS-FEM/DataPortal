@@ -1,0 +1,51 @@
+# The weekly snapshot of FWC's red tide status page into datasets/redtide_reports/raw/ (issue #5,
+# decision D5). FWC posts the report on Friday afternoon and an update on Wednesday afternoon
+# (US Eastern); the job runs the following night, UTC 04:00 on Thursday and Saturday, and commits
+# only when the report date or its text changed. The monthly rebuild (scripts/rebuild.R) parses
+# whatever arrived.
+name: redtide_reports snapshot
+
+on:
+  schedule:
+    - cron: "0 4 * * 4,6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redtide-reports-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: datasets/redtide_reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: datasets/redtide_reports
+          dependencies: '"hard"'
+      - name: Snapshot the live pages
+        id: snap
+        run: |
+          Rscript scripts/snapshot_live.R --tables --noaa | tee snapshot.log
+          line=$(grep '^REPORT_DATE=' snapshot.log || true)
+          echo "report_date=$(echo "$line" | sed -E 's/^REPORT_DATE=([0-9-]+).*/\1/')" >> "$GITHUB_OUTPUT"
+          echo "new=$(echo "$line" | sed -E 's/.*NEW=([0-9]+).*/\1/')" >> "$GITHUB_OUTPUT"
+      - name: Commit what changed
+        if: steps.snap.outputs.new != '0'
+        run: |
+          git config user.name "redtide-reports snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add raw
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "data: FWC status page snapshot $(date -u +%Y-%m-%d) (report of ${{ steps.snap.outputs.report_date }}) [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}   # the scheduled runs live on main; a manual run commits to the branch it was started from

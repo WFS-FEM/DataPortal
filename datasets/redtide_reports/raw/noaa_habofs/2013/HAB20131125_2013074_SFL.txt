@@ -1,0 +1,95 @@
+Satellite chlorophyll image with possible K. brevis HAB areas shown by red polygon(s), when applicable.
+Points represent cell concentration sampling data from November 15 to 22: red (high), orange (medium), yellow ’v ery low a’ to ’low a’ concentrations were identified 6-20 miles offshore northern Collier
+(low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green (not present). Cell County. One sample collected alongshore central Lee County (Lighthouse Beach, south-
+count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife
+Research Institute. For list of sample providers and a key to the cell concentration categories, please see the shore southern Lee and Collier counties currently indicate that K. brevis is not present
+HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+Detailed sample information can be obtained through FWC Fish and Wildlife Research Institute at:
+http://myfwc.com/redtidestatus
+To see previous bulletins and forecasts for other Harmful Algal Bloom Bulletin regions, visit
+at: http://tidesandcurrents.noaa.gov/hab/bulletins.html
+
+Gulf of Mexico Harmful Algal Bloom Bulletin Not present to high concentrations of Karenia brevis (commonly known as Florida red
+Region: Southwest Florida
+Monday, 25 November 2013
+NOAA National Ocean Service
+NOAA Satellite and Information Service
+NOAA National Weather Service
+Last bulletin: Thursday, November 21, 2013
+
+Conditions Report
+tide) are present along- and offshore portions of southwest Florida, and not present in the
+Florida Keys. K. brevis concentrations are patchy in nature and levels of respiratory irrita-
+tion will vary locally based upon nearby bloom concentrations, ocean currents, and wind
+speed and direction. The highest level of potential respiratory irritation forecast for Mon-
+day, November 25 to Wednesday, November 27 is listed below:
+County Region: Forecast (Duration)
+Southern Charlotte, bay regions: Low (M-W)
+Northern Lee, bay regions: Low (M-W)
+Central Lee, bay regions: Low (M-W)
+Central Lee: Very Low (M), Low (T-W)
+All Other SWFL County Regions: None (M-W)
+Check http://tidesandcurrents.noaa.gov/hab/beach_conditions.html for recent, local obser-
+vations. Health information, from the Florida Department of Health and other agencies, is
+available at http://tidesandcurrents.noaa.gov/hab/hab_health_info.html. Over the past sev-
+eral days, reports of respiratory irritation and dead fish associated with K. brevis have
+been received from Charlotte and Lee counties.
+Analysis
+**Due to the upcoming federal holiday, the next bulletin will be issued on Wednesday,
+November 27.**
+Recent samples collected along- and offshore southwest Florida indicate that Karenia
+brevis concentrations range from ’not present’ to ’high’ (FWRI, MML; 11/18-22). Sev-
+eral samples collected early last week identified ’not present’ to ’very low a’ K. brevis
+concentrations along- and offshore northern Sarasota County, ’not present’ to ’very low
+b’ concentrations in the Gasparilla Sound and Bull Bay region of Charlotte County, and
+’low a’ concentrations alongshore Boca Grande Pass and within the northern Pine Island
+Sound region of Charlotte and northern Lee counties. ’Very low a’ to ’low a’ concentra-
+tions were also identified offshore and within the Pine Island Sound region of northern to
+central Lee County. Sev eral ’low a’ to ’high’ K. brevis concentrations were identified
+4-10 miles offshore Sanibel and Estero Islands in central and southern Lee County, while
+ern Sanibel Island) indicated background concentrations; all samples collected along-
+(FWRI, MML; 11/18-21). Samples collected offshore the lower Florida Keys also con-
+tinue to indicate that K. brevis is not present in this region (MML; 11/22). Reports of res-
+piratory irritation and dead fish have been received from Charlotte (Gasparilla Island
+State Park, South Lighthouse) and Lee counties (Captiva and Sanibel Islands) over the
+past several days (MML, FDOH; 11/22-24).
+In MODIS Aqua imagery from 11/23 (shown left), elevated to very high chlorophyll (2 to
+>20 µ g/L) is visible stretching along- and offshore from Pinellas to Lee counties, and in
+patches offshore southern Lee and Collier Counties. Imagery is obscured by clouds
+
+
+alongshore southern Lee and Collier Counties, however; this area will continue to be Wind Analysis
+monitored as imagery becomes available.
+Variable winds forecasted for today through Wednesday may minimize the potential for day.
+intensification and transport of K. brevis concentrations.
+Derner, Fenstermacher
+Wind conditions from Fort Meyers, FL
+10
+−1
+(ms
+Speed
+Wind
+−10
+Nov 06 Nov 11 Nov 16 Nov 21 Nov 26
+Wind speed and direction are averaged over 12 hours from buoy measurements. Length of line indicates
+speed; angle indicates direction. Red indicates that the wind direction favors upwelling near the coast.
+Values to the left of the dotted vertical line are measured values; values to the right are forecasts. Wind
+observation and forecast data provided by NOAA’s National Weather Service (NWS).
+
+-2-
+Southwest Florida: East winds (20kn, 10m/s) today. South winds (15-20kn, 8-10m/s)
+Tuesday, becoming southwest after midnight. Northwest to north winds (20kn) Wednes-
+
+
+Satellite chlorophyll image and forecast winds for November 26, 2013 12Z with points representing cell concentration sampling data from
+November 15 to 22: red (high), orange (medium), yellow (low b), brown (low a), blue (very low b), purple (very low a), pink (present), and green
+(not present). Cell count data are provided by Florida Fish and Wildlife Conservation Commission (FWC) Fish and Wildlife Research Institute.
+For list of sample providers and a key to the cell concentration categories, please see the HAB-OFS bulletin guide:
+http://tidesandcurrents.noaa.gov/hab/habfs_bulletin_guide.pdf
+
+-3-
+
+Verified and suspected HAB areas shown in red. Other
+areas of high chlorophyll concentration shown in yel-
+low (see p. 1 analysis for interpretation).
