@@ -1,0 +1,38 @@
+Florida - Current Conditions
+
+Panhandle: Over the next 36 hours, some beaches may experience a MODERATE to HIGH risk of respiratory irritation from red tide (caused by Karenia brevis) in BAY and GULF counties (Issued: 11-12 06AM). Conditions may vary.
+Red tide (caused by Karenia brevis) is also present along the coast at concentrations that may cause respiratory irritation with onshore winds in WALTON county.
+Southwest: There is no risk of respiratory irritation from red tide (caused by Karenia brevis) at this time.
+Florida Keys: There is no risk of respiratory irritation from red tide (caused by Karenia brevis) at this time.
+Atlantic: There is no risk of respiratory irritation from red tide (caused by Karenia brevis) at this time.
+A MODERATE to HIGH risk of respiratory irritation is most likely when winds are blowing onshore (from water to land) or alongshore, and less likely when winds are blowing offshore (from land to water). Check links below for detailed forecasts at individual beaches.
+
+Respiratory Forecast
+
+Modeled forecast of respiratory irritation at individual beach locations, based on field samples of Karenia brevis concentration, wind speed, and direction.
+
+View Product
+
+Intensification Forecast
+
+Model results estimating the likelihood of bloom initiation or intensification along the coast of Southwest Florida, due to an accumulation of cells at the coast.
+
+View Product
+
+Satellite Imagery
+
+Current imagery from the Ocean Land Color Imager (OLCI) showing bloom location and extent.
+
+View Product
+
+Beach Conditions Reporting System
+
+Provides today’s conditions at multiple beaches along the west coast of Florida, this includes respiratory irritation, rip currents, wind, and others.
+
+View Product
+
+State of Florida Observations
+
+Concentration of K. brevis cells provided by Florida state monitoring programs, from water samples over the last 8 days.
+
+View Product
