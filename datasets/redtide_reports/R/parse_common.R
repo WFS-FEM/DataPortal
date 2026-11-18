@@ -47,13 +47,40 @@ norm_county <- function(x) {
 #' The region of a county, NA when unknown.
 county_region <- function(county) FL_COUNTIES$region[match(county, FL_COUNTIES$county)]
 
-#' All county names found in a string, in order of appearance, normalized, duplicates kept.
-find_counties <- function(s) {
-  m <- regmatches(s, gregexpr(COUNTY_REGEX, s, ignore.case = TRUE))[[1]]
-  if (!length(m)) return(character(0))
+#' The county-name matches of a string that are the county and not another place carrying the name:
+#' "Gulf" in Gulf Coast, Gulf of Mexico, Gulf Breeze or "the (eastern) Gulf"; "Bay" after another
+#' capitalized word or "the" (Tampa Bay, Sarasota Bay, St. Joseph Bay, East Bay, the bay); "Indian
+#' River" in Indian River Lagoon or "the Indian River" (the river, "in the Indian River (Brevard
+#' County)"); "Walton" in Fort Walton Beach; "manatee" the animal, in lower case.
+#' Every exclusion is lifted when "County" or "counties" follows the name, and a comma before "Bay"
+#' or "Gulf" keeps a list ("Walton, Bay, Gulf, and Franklin counties") whole. The parsers and the
+#' second extraction all read counties through this one function (positions and names together).
+#' @return data frame start, end, county (the table's spelling), in order of appearance; zero rows when none.
+county_matches <- function(s) {
+  empty <- data.frame(start = integer(0), end = integer(0), county = character(0), stringsAsFactors = FALSE)
+  pos <- gregexpr(COUNTY_REGEX, s, ignore.case = TRUE)[[1]]
+  if (pos[1] < 0) return(empty)
+  start <- as.integer(pos); end <- start + attr(pos, "match.length") - 1L
+  word <- substring(s, start, end)
   # title case the match to the table's spelling (the text may say "pinellas county" in lower case)
-  norm_county(vapply(m, function(w) FL_COUNTIES$county[match(tolower(norm_county(w)), tolower(FL_COUNTIES$county))], character(1), USE.NAMES = FALSE))
+  county <- norm_county(vapply(word, function(w) FL_COUNTIES$county[match(tolower(norm_county(w)), tolower(FL_COUNTIES$county))], character(1), USE.NAMES = FALSE))
+  before <- substring(s, pmax(1L, start - 40L), start - 1L)
+  after <- substring(s, end + 1L, end + 40L)
+  county_follows <- grepl("^\\s+count(y|ies)\\b", after, ignore.case = TRUE)
+  excluded <- !county_follows & (
+    (county == "Gulf" & (grepl("^\\s+(coast|of mexico|waters|side|stream|shores?|beaches|breeze|islands|state)\\b", after, ignore.case = TRUE) |
+                         grepl("\\bthe\\s+([a-z]+\\s+)?$", before, ignore.case = TRUE))) |
+    (county == "Bay" & grepl("(\\b[A-Z][A-Za-z.]*|\\bthe)\\s+$", before)) |
+    (county == "Indian River" & (grepl("^\\s+lagoon\\b", after, ignore.case = TRUE) | grepl("\\bthe\\s+$", before, ignore.case = TRUE))) |
+    (county == "Walton" & grepl("\\bFort\\s+$", before, ignore.case = TRUE)) |
+    (county == "Manatee" & word == "manatee"))
+  out <- data.frame(start = start, end = end, county = county, stringsAsFactors = FALSE)[!excluded, , drop = FALSE]
+  rownames(out) <- NULL
+  out
 }
+
+#' All county names found in a string, in order of appearance, normalized, duplicates kept.
+find_counties <- function(s) county_matches(s)$county
 
 #' Number words the reports use for sample counts ("in nine samples", "in a sample", "twenty-two samples").
 NUMBER_WORDS <- c(a = 1, an = 1, one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8, nine = 9, ten = 10,

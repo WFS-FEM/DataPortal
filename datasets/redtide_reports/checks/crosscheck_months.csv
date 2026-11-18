@@ -107,7 +107,7 @@
 "201405","background","B","5","very_low","within_one"
 "201406","very_low","A","8","very_low","exact"
 "201407","high","A","6","high","exact"
-"201408","medium","A","6","high","within_one"
+"201408","medium","B","6","high","within_one"
 "201409","high","A","11","high","exact"
 "201410","very_low","B","19","high","disagree"
 "201411","high","B","12","high","exact"
@@ -248,3 +248,4 @@
 "202607","low","A","5","background","disagree"
 "202608","medium","A","4","background","disagree"
 "202610","medium","A","3","very_low","disagree"
+"202611","high","B","1",NA,"no_samples"

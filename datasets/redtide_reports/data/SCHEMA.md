@@ -59,20 +59,22 @@ Conventions: UTF-8 without BOM, LF line ends; CSV with a header row, `NA` for mi
 | `archive_url`, `archive_timestamp` | the archived page a reader opens (the Wayback Machine, with its banner) and the capture timestamp; `NA` for a NOAA PDF or a live snapshot |
 | `text_path`, `section`, `text_sha256`, `n_chars` | the stored text of the preferred copy (a whole page, under `raw/`, relative to the dataset root), which dated section of it this report is (1 unless the page holds a midweek update beside the Friday report), the copy's digest and length |
 | `bloom_statement`, `bloom_reported`, `max_category` | the report's own bloom wording (`yes`, `no`, `not_stated`); `yes` when any county category is medium or high; the highest category named |
-| `county_categories` | `County:min-max:n;...` as parsed, e.g. `Pinellas:background-low:9` |
+| `county_categories` | `County:min-max:n;...`, one entry per county clause in the report's order, e.g. `Pinellas:background-low:9`; a county named only in the bloom sentence of the current format ("Bloom concentrations (>100,000 cells/liter) were observed in N samples from X County") appears once as `medium-medium`, the floor of FWC's bloom criterion (its row in `report_counties.csv` carries the qualifier `bloom_statement`); a county the sentence restates keeps its clause entry alone |
 | `counties_detected` | list |
 | `fish_kills`, `fish_kill_counties`, `respiratory`, `respiratory_counties` | `yes`, `no`, `not_stated`; the counties named |
 | `key_sentence` | verbatim: the sentence that states the bloom, else the first sentence of the Southwest Florida or Current Conditions paragraph |
 | `parser`, `parser_version` | the parser function and its version constant |
 | `parse_quality` | `full` (date, region, max category and key sentence set), `partial` (date and key sentence), `text_only` |
-| `parse_flags` | list of flags: `no_date`, `date_from_capture_bound`, `no_region`, `county_unparsed:<clause>`, `number_word_unknown:<w>`, `category_unparsed`, `period_derived`, `title_sent_mismatch`, `wb_rewritten`, `stale_page`, `text_short`, `noaa_scanned_empty` |
+| `parse_flags` | list of flags: `no_date`, `date_from_capture_bound`, `date_from_map_caption`, `no_region`, `county_unparsed:<clause>`, `number_word_unknown:<w>`, `category_unparsed`, `category_without_county` (a category named with no county to carry it, an offshore patch), `bloom_phrase_as_medium` (a county named only in the bloom sentence, recorded as medium), `period_derived`, `title_sent_mismatch`, `wb_rewritten`, `stale_page`, `text_short`, `noaa_scanned_empty` |
 | `n_copies`, `copy_ids`, `copies_disagree` | how many copies were retrieved and which (`<copy key>#<section>`); `yes` when a copy's parse differs from the preferred copy's on the maximum category, the bloom statement or an impact (listed in `checks/dedupe_groups.csv`) |
 
 Categories, ordered: `not_detected` < `background` < `very_low` < `low` < `medium` < `high` (FWC's key: background at or below 1,000 cells/L; very low above 1,000 to 10,000; low above 10,000 to 100,000; medium above 100,000 to 1,000,000; high above 1,000,000).
 
 ## report_counties.csv
 
-`report_id, region, county, cat_min, cat_max, n_samples, qualifier, verbatim`: one row per county clause, `qualifier` among `alongshore`, `offshore`, `inshore`, `NA`, and the clause verbatim.
+`report_id, region, county, cat_min, cat_max, n_samples, qualifier, verbatim`: one row per county clause, `qualifier` among `alongshore`, `offshore`, `inshore`, `bloom_statement` (a county named only in the bloom sentence, as medium), `NA`, and the clause verbatim.
+
+A county name counts as the county only when it names the county: "Gulf" in Gulf Coast, Gulf of Mexico or "the Gulf", "Bay" after another capitalized word (Tampa Bay, Sarasota Bay, St. Joseph Bay), "Indian River" in Indian River Lagoon, "Walton" in Fort Walton Beach and "manatee" the animal are not; "County" or "counties" after the name always is. The same reading serves the county clauses, the fish kill and respiratory irritation lists and the second extraction.
 
 ## copies.csv
 
@@ -95,4 +97,5 @@ Categories, ordered: `not_detected` < `background` < `very_low` < `low` < `mediu
 ## Changelog
 
 - 1.0 (draft, 6 Nov 2026): first definition.
+- 18 Nov 2026 (parser version 3, dataset 0.9.1), after the reviewer's audit: the bloom sentence of the current format no longer repeats a county that has a clause row (487 restated rows in 125 reports, every one `medium-medium` beside the clause's range), and a county named only there carries the qualifier `bloom_statement`; the place names that carry a county's name (Gulf Coast, Tampa Bay, the Indian River Lagoon, Fort Walton Beach, the manatee) are no longer read as the county, in the clauses and in the impact lists alike.
 - 7 Nov 2026 (parser version 2): the formats of 2001 to 2003 ("RED TIDE STATUS AS OF" headings, region paragraphs with "status-" or "region:", an undated page dated by its capture with the flag `date_from_capture_bound`), the 2020-2021 page dated by its map caption (flag `date_from_map_caption`), sample counts in parentheses after the county (2021), sections of headings and links only yield no report; `reports.csv` gains `regions_none` and `copies_disagree`, `copies.csv` carries `agrees_with_preferred` instead of a digest comparison.

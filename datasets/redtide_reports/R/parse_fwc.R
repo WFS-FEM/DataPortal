@@ -7,7 +7,7 @@
 # otherwise ("background to high concentrations in 18 samples collected from Pinellas County").
 # Anything the tokenizer cannot place is flagged, never guessed.
 
-PARSER_VERSION_FWC <- "2"
+PARSER_VERSION_FWC <- "3"
 
 #' Lines that end a report's section (links, maps, phone line, footers) when they open a line.
 FOOTER_MARKERS <- c("^The FWRI Red Tide Status Line", "^Reports are (generally )?updated on Friday", "^Latest Red Tide Status Report",
@@ -113,13 +113,12 @@ NEGATED <- "\\bnot (detected|observed|present|found)\\b|did not contain|containe
 county_clauses <- function(sentence) {
   empty <- data.frame(county = character(0), cat_min = character(0), cat_max = character(0), n_samples = integer(0), qualifier = character(0), stringsAsFactors = FALSE)
   if (grepl("fish kill|respiratory|dead fish|bloom concentrations|bloom levels", sentence, ignore.case = TRUE) || grepl(SPECULATIVE, sentence, ignore.case = TRUE)) return(empty)
-  cpos <- gregexpr(COUNTY_REGEX, sentence, ignore.case = TRUE)[[1]]
-  if (cpos[1] < 0) return(empty)
+  cm <- county_matches(sentence)
+  if (!nrow(cm)) return(empty)
   cats <- find_categories(sentence)
-  counties <- find_counties(sentence)
   tok <- rbind(
     if (nrow(cats)) data.frame(pos = cats$start, end = cats$end, type = "cat", val = cats$cat, stringsAsFactors = FALSE),
-    data.frame(pos = as.integer(cpos), end = as.integer(cpos) + attr(cpos, "match.length") - 1L, type = "county", val = counties, stringsAsFactors = FALSE))
+    data.frame(pos = cm$start, end = cm$end, type = "county", val = cm$county, stringsAsFactors = FALSE))
   tok <- tok[order(tok$pos), ]
   # county groups: runs of counties with no category between them
   g <- integer(nrow(tok)); gid <- 0L; prev <- "cat"
@@ -194,10 +193,15 @@ bloom_statement_of <- function(sentences) {
   list(value = "not_stated", sentence = NA_character_)
 }
 
-#' Counties named in "Bloom concentrations (>100,000 cells/liter) were present in six samples from Gulf County":
-#' FWC's bloom criterion is medium or high, so these counties are at least medium (flagged).
+#' The bloom sentence of the current format: "Bloom concentrations (>100,000 cells/liter) were present in six samples from Gulf County".
+BLOOM_PHRASE <- "bloom (concentrations?|levels?)[^.]*(were|was|have been|has been) (observed|present|detected|found) in"
+
+#' Counties named in the bloom sentence: FWC's bloom criterion is medium or high, so these counties
+#' are at least medium. The sentence restates counties the region paragraphs already carry with
+#' their ranges; parse_fwc_section() adds a row only for a county named nowhere else (as medium, with
+#' the qualifier bloom_statement and the flag bloom_phrase_as_medium).
 bloom_phrase_counties <- function(sentences) {
-  s <- sentences[grepl("bloom (concentrations?|levels?)[^.]*(were|was|have been|has been) (observed|present|detected|found) in", sentences, ignore.case = TRUE)]
+  s <- sentences[grepl(BLOOM_PHRASE, sentences, ignore.case = TRUE)]
   unique(unlist(lapply(s, find_counties)))
 }
 
@@ -250,13 +254,18 @@ parse_fwc_section <- function(section, page_text = NULL) {
       }
     }
   }
-  bpc <- bloom_phrase_counties(all_sentences)
-  if (length(bpc)) {
-    flags <- c(flags, "bloom_phrase_as_medium")
-    county_rows[[length(county_rows) + 1]] <- data.frame(county = bpc, cat_min = "medium", cat_max = "medium", n_samples = NA_integer_, qualifier = NA_character_,
-                                                         region = county_region(bpc), verbatim = all_sentences[grepl("bloom (concentrations?|levels?)", all_sentences, ignore.case = TRUE)][1], stringsAsFactors = FALSE)
-  }
   counties <- if (length(county_rows)) do.call(rbind, county_rows) else data.frame(county = character(0), cat_min = character(0), cat_max = character(0), n_samples = integer(0), qualifier = character(0), region = character(0), verbatim = character(0), stringsAsFactors = FALSE)
+  # the bloom sentence: a county it names that has a clause row keeps that row (the clause carries the
+  # range); a county named only there gets one row as medium, the floor FWC's criterion sets
+  bps <- all_sentences[grepl(BLOOM_PHRASE, all_sentences, ignore.case = TRUE)]
+  bpc <- unique(unlist(lapply(bps, find_counties)))
+  bp_only <- setdiff(bpc, counties$county)
+  if (length(bp_only)) {
+    flags <- c(flags, "bloom_phrase_as_medium")
+    verb <- vapply(bp_only, function(cty) bps[vapply(bps, function(x) cty %in% find_counties(x), logical(1))][1], character(1), USE.NAMES = FALSE)
+    counties <- rbind(counties, data.frame(county = bp_only, cat_min = "medium", cat_max = "medium", n_samples = NA_integer_, qualifier = "bloom_statement",
+                                           region = county_region(bp_only), verbatim = verb, stringsAsFactors = FALSE))
+  }
   # regions whose block says the organism was not found and names no county clause
   regions_none <- character(0)
   for (reg in intersect(names(blocks), c("sw", "nw", "ec"))) {
@@ -270,7 +279,7 @@ parse_fwc_section <- function(section, page_text = NULL) {
     if (nrow(cats) && !length(find_counties(s)) && grepl("concentration|cells", s, ignore.case = TRUE)) loose <- c(loose, cats$cat)
   }
   if (length(loose)) flags <- c(flags, "category_without_county")
-  mx <- max_category(c(counties$cat_max, loose))
+  mx <- max_category(c(counties$cat_max, loose, if (length(bpc)) "medium"))   # the bloom sentence sets a floor of medium
   statewide_none <- any(grepl("(not observed|not detected) in (any )?(water )?samples collected (statewide|throughout florida|in florida)|was not (observed|detected) (statewide|anywhere|in florida)", all_sentences, ignore.case = TRUE))
   if (is.na(mx) && (statewide_none || any(grepl(NEGATED, all_sentences, ignore.case = TRUE)))) mx <- "not_detected"
   bloom <- bloom_statement_of(all_sentences)

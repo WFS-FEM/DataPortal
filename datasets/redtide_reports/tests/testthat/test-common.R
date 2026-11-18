@@ -57,6 +57,52 @@ test_that("county clauses follow the grammar of each era", {
   expect_equal(e$cat_max, c("background", "low", "high"))
   # a forecast names counties but states nothing
   expect_equal(nrow(county_clauses("Forecasts predict southern movement of surface waters between southern Pinellas and northern Monroe counties over the next 3 days.")), 0)
+  # a place name that is not the county takes no clause; the county after it does
+  f <- county_clauses("Most samples from Tampa Bay to Sarasota County contained medium concentrations of Karenia brevis, the Florida red tide organism.")
+  expect_equal(f$county, "Sarasota")
+  expect_equal(f$cat_max, "medium")
+})
+
+test_that("place names that carry a county's name are not the county", {
+  expect_equal(find_counties("Fish kills suspected to be related to red tide were reported on the Florida Gulf Coast in or offshore of Walton, Dixie, Levy, Hernando, Pinellas, Manatee, Sarasota, Charlotte, and Lee counties over the past week."),
+               c("Walton", "Dixie", "Levy", "Hernando", "Pinellas", "Manatee", "Sarasota", "Charlotte", "Lee"))
+  expect_equal(find_counties("Respiratory irritation was reported over the past week on Florida's Gulf coast in Hernando and Pinellas counties."), c("Hernando", "Pinellas"))
+  expect_equal(find_counties("K. brevis was observed at background concentrations in Walton, Bay, Gulf, and Franklin counties."), c("Walton", "Bay", "Gulf", "Franklin"))
+  expect_equal(find_counties("This bloom has caused an ongoing fish kill in the northeast Gulf of Mexico and discolored water in the eastern Gulf."), character(0))
+  expect_equal(find_counties("Counts were within normal background levels, except for two samples from the mouth of Tampa Bay."), character(0))
+  expect_equal(find_counties("Offshore samples collected 1.5 to 30 miles west of Sarasota Bay contained very low to medium concentrations."), "Sarasota")
+  expect_equal(find_counties("Water samples from eastern Choctawhatchee Bay (Walton County) and St. Joseph Bay (Gulf County) contained no Karenia brevis."), c("Walton", "Gulf"))
+  expect_equal(find_counties("Bloom concentrations were observed in three samples from Northwest Florida (Bay County)."), "Bay")
+  expect_equal(find_counties("K. brevis was not detected in samples collected inside of the Indian River Lagoon (Brevard County)."), "Brevard")
+  expect_equal(find_counties("K. brevis was not detected in water samples collected this week in the Indian River (Brevard County) or inshore of St. Johns County."), c("Brevard", "St. Johns"))
+  expect_equal(find_counties("Background concentrations were found offshore of Fort Walton Beach and in Indian River County."), "Indian River")
+  expect_equal(find_counties("Fish kills and manatee mortalities were reported in Lee County."), "Lee")
+  expect_equal(find_counties("samples collected alongshore of manatee county"), "Manatee")
+  # names and positions come from the same matches
+  m <- county_matches("Fish kills were reported from Tampa Bay near Weedon Island and in Bay County.")
+  expect_equal(m$county, "Bay")
+  expect_equal(substring("Fish kills were reported from Tampa Bay near Weedon Island and in Bay County.", m$start, m$end), "Bay")
+})
+
+test_that("the bloom sentence adds no county row beside a clause, and one row for a county named only there", {
+  sec <- function(lines) parse_fwc_section(list(format = "current", date = as.Date("2025-12-23"), heading = "Red Tide Status Update for December 23, 2025", lines = lines))
+  a <- sec(c("In Northwest Florida over the past week, K. brevis was observed at background to low concentrations in Walton County and medium concentrations in Gulf County.",
+             "Bloom concentrations (>100,000 cells/liter) were observed in three samples from Gulf County."))
+  expect_equal(a$counties$county, c("Walton", "Gulf"))
+  expect_equal(a$counties$cat_max, c("low", "medium"))
+  expect_false("bloom_phrase_as_medium" %in% a$flags)
+  expect_equal(a$report$max_category, "medium")
+  expect_equal(a$report$county_categories, "Walton:background-low:;Gulf:medium-medium:")
+  b <- sec(c("In Northwest Florida over the past week, K. brevis was observed at background to low concentrations in Walton County.",
+             "Bloom concentrations (>100,000 cells/liter) were observed in three samples from Northwest Florida (Bay County)."))
+  expect_equal(b$counties$county, c("Walton", "Bay"))
+  expect_equal(b$counties$cat_max, c("low", "medium"))
+  expect_equal(b$counties$qualifier[2], "bloom_statement")
+  expect_true("bloom_phrase_as_medium" %in% b$flags)
+  expect_equal(b$report$max_category, "medium")
+  expect_equal(b$report$bloom_reported, "yes")
+  expect_equal(b$report$counties_bloom, "Bay")
+  expect_equal(b$report$county_categories, "Walton:background-low:;Bay:medium-medium:")
 })
 
 test_that("impacts and bloom statements read yes, no and not stated", {

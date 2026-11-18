@@ -2,19 +2,23 @@
 # (R/fetch.R: md5_lf, write_json_lf) so that this folder stands alone; keep them in step by hand.
 
 #' Write a data frame as CSV through a binary connection: UTF-8, LF line ends, a header row, NA
-#' written as NA, no row names, character fields quoted.
-write_csv_lf <- function(x, file) {
+#' written as NA, no row names, character fields quoted. With bom, a UTF-8 byte-order mark opens the
+#' file: only for the review tables read in Excel (which takes a file without one for Windows-1252);
+#' the data folder never carries one (the notes contract).
+write_csv_lf <- function(x, file, bom = FALSE) {
   dir.create(dirname(file), showWarnings = FALSE, recursive = TRUE)
   con <- file(file, open = "wb", encoding = "UTF-8")
   on.exit(close(con))
+  if (bom) writeBin(as.raw(c(0xef, 0xbb, 0xbf)), con)
   utils::write.csv(x, con, row.names = FALSE, na = "NA", eol = "\n")
   invisible(file)
 }
 
-#' Read a CSV written by write_csv_lf: every column as character unless told otherwise.
+#' Read a CSV written by write_csv_lf: every column as character unless told otherwise (a byte-order
+#' mark, if any, stripped).
 read_csv_chr <- function(file, ...) {
   utils::read.csv(file, stringsAsFactors = FALSE, colClasses = "character", na.strings = "NA", encoding = "UTF-8",
-                  fileEncoding = "UTF-8", check.names = FALSE, ...)
+                  fileEncoding = "UTF-8-BOM", check.names = FALSE, ...)
 }
 
 #' Write a list as pretty JSON through a binary connection (LF line ends, UTF-8).
