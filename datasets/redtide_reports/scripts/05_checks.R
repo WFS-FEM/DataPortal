@@ -6,7 +6,8 @@
 # against the hand-made 17-month table (checks/regression_17month.csv; the third-party links it
 # names go to checks/third_party_links.csv for the next compile). --liveness checks every URL
 # (about an hour), --crosscheck runs R/crosscheck.R against the FWC sample database, --audit writes
-# the stratified audit sample (checks/audit_sample.csv) if it does not exist yet. --quick skips
+# the stratified audit sample (checks/audit_sample.csv), or refreshes its parsed fields with the
+# reviewer's notes carried when the file exists (read_audit_notes). --quick skips
 # nothing that is always run; it is the name the monthly rebuild uses.
 args <- commandArgs(TRUE)
 flag <- function(name) name %in% args
@@ -27,7 +28,7 @@ print(tby, row.names = FALSE)
 
 say("the second extraction over %d FWC reports", sum(reports$publisher == "FWC-FWRI"))
 se <- second_extraction_check(reports)
-write_csv_lf(se[se$any_disagree, ], "checks/disagreements.csv")
+write_csv_lf(se[se$any_disagree, ], "checks/disagreements.csv", bom = TRUE)   # read in Excel
 summ <- aggregate(cbind(n = 1, max_agree, fk_agree, ri_agree, counties_agree, any_disagree) ~ era, se, sum)
 summ$pct_all_agree <- round(100 * (summ$n - summ$any_disagree) / summ$n)
 write_csv_lf(summ, "checks/second_extraction_summary.csv")
@@ -56,11 +57,14 @@ if (flag("--crosscheck")) {
   if (file.exists("R/crosscheck.R")) { say("the cross-check against the FWC samples"); run_crosscheck(reports, counties) } else say("R/crosscheck.R not written yet")
 }
 if (flag("--audit")) {
-  if (!file.exists("checks/audit_sample.csv")) {
-    a <- audit_sample(reports)
-    write_csv_lf(a, "checks/audit_sample.csv")
+  f <- "checks/audit_sample.csv"
+  prev <- if (file.exists(f)) read_audit_notes(f) else NULL
+  a <- audit_sample(reports, previous = prev)
+  write_csv_lf(a, f, bom = TRUE)   # the byte-order mark so that Excel reads the quotes as UTF-8
+  if (is.null(prev)) {
     say("audit sample written: %d reports in %d strata", nrow(a), length(unique(a$stratum)))
     print(table(a$stratum))
-  } else say("checks/audit_sample.csv exists (Holden's copy): not overwritten")
+  } else say("audit sample rewritten: the same %d reports, the parsed fields refreshed, %d of Holden's entries carried",
+             nrow(a), sum(nzchar(a$holden_ok) | nzchar(a$holden_note)))
 }
 say("done")

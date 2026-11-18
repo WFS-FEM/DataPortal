@@ -188,18 +188,52 @@ liveness_check <- function(urls, hoard = "hoard") {
 
 # The audit sample ----------------------------------------------------------------------------------
 
+AUDIT_COLUMNS <- c("stratum", "report_id", "report_date", "source", "era", "text_path", "section", "url", "archive_url",
+                   "max_category", "county_categories", "bloom_statement", "fish_kills", "fish_kill_counties", "respiratory", "respiratory_counties", "key_sentence", "parse_flags")
+
 #' A stratified sample of reports for the manual audit (decision D7, 40 reports): the FWC eras grouped
 #' three ways (current; status with summary and report; regional with midweek) by bloom reported or
 #' not, six per stratum, and four NOAA bulletins; the seed fixed so the sample is reproducible.
-audit_sample <- function(reports, per_stratum = 6, noaa_n = 4, seed = 20261106) {
+#' With a previous sample (read_audit_notes), the same reports are kept in the same order, their
+#' parsed fields refreshed from `reports`, and Holden's columns carried by report id: the sample he
+#' read stays his after a parser change, with no resampling.
+audit_sample <- function(reports, per_stratum = 6, noaa_n = 4, seed = 20261106, previous = NULL) {
+  if (!is.null(previous)) {
+    r <- reports[match(previous$report_id, reports$report_id), , drop = FALSE]
+    gone <- previous$report_id[is.na(r$report_id)]
+    if (length(gone)) stop("audit sample: reports no longer in the dataset: ", paste(gone, collapse = ", "), call. = FALSE)
+    r$stratum <- previous$stratum
+    picks <- r[, AUDIT_COLUMNS]
+    picks$holden_ok <- previous$holden_ok; picks$holden_note <- previous$holden_note
+    rownames(picks) <- NULL
+    return(picks)
+  }
   set.seed(seed)
   r <- reports
   grp <- c(current = "current", status = "status", summary = "status", report = "status", regional = "regional", regional2 = "regional", midweek = "regional", habofs = "noaa")
   r$stratum <- ifelse(r$publisher == "NOAA NOS", "noaa", paste(grp[r$era], ifelse(r$bloom_reported %in% "yes", "bloom", "no_bloom"), sep = "_"))
   picks <- do.call(rbind, lapply(split(r, r$stratum), function(g) g[sample(nrow(g), min(if (g$stratum[1] == "noaa") noaa_n else per_stratum, nrow(g))), ]))
-  picks <- picks[order(picks$stratum, picks$report_date), c("stratum", "report_id", "report_date", "source", "era", "text_path", "section", "url", "archive_url",
-                                                           "max_category", "county_categories", "bloom_statement", "fish_kills", "fish_kill_counties", "respiratory", "respiratory_counties", "key_sentence", "parse_flags")]
+  picks <- picks[order(picks$stratum, picks$report_date), AUDIT_COLUMNS]
   picks$holden_ok <- ""; picks$holden_note <- ""
   rownames(picks) <- NULL
   picks
+}
+
+#' The audit sample as it comes back from Holden's spreadsheet: a byte-order mark stripped; the bytes
+#' decoded as UTF-8 when they are valid UTF-8, else as Windows-1252, which is what Excel on Windows
+#' writes when it saves the sheet (it also drops the quotes and reformats the dates, which does not
+#' matter: only stratum, report_id, holden_ok and holden_note are taken; the parsed fields are
+#' refreshed by audit_sample()). Every character typed in the sheet comes back as typed.
+read_audit_notes <- function(file) {
+  raw <- readBin(file, what = "raw", n = file.info(file)$size)
+  if (length(raw) >= 3 && identical(raw[1:3], as.raw(c(0xef, 0xbb, 0xbf)))) raw <- raw[-(1:3)]
+  txt <- rawToChar(raw[raw != as.raw(13L)])
+  if (validUTF8(txt)) Encoding(txt) <- "UTF-8" else txt <- iconv(txt, from = "CP1252", to = "UTF-8")
+  d <- utils::read.csv(text = txt, stringsAsFactors = FALSE, colClasses = "character", na.strings = character(0), check.names = FALSE, encoding = "UTF-8")
+  need <- c("stratum", "report_id", "holden_ok", "holden_note")
+  if (!all(need %in% names(d))) stop("the audit file lacks the columns ", paste(setdiff(need, names(d)), collapse = ", "), call. = FALSE)
+  d <- d[nzchar(trimws(d$report_id)), need]
+  d$holden_ok <- trimws(d$holden_ok); d$holden_note <- trimws(d$holden_note)
+  rownames(d) <- NULL
+  d
 }
