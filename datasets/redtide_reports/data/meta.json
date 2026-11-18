@@ -3,12 +3,12 @@
   "notes_id": "redtide_reports",
   "title": "Florida red tide status reports: a monthly record from FWC and NOAA bulletins",
   "title_short": "Red tide reports",
-  "version": "0.9.0",
-  "built_at": "2026-11-08T04:29:09Z",
+  "version": "0.9.1",
+  "built_at": "2026-11-18T21:03:54Z",
   "months": {
     "first": "198501",
-    "last": "202610",
-    "n": 502
+    "last": "202611",
+    "n": 503
   },
   "sources": [
     {
@@ -16,9 +16,9 @@
       "label": "FWC-FWRI Red Tide Current Status page (archived captures and weekly snapshots)",
       "kind": "primary",
       "home_url": "https://myfwc.com/research/redtide/statewide/",
-      "n_reports": 621,
+      "n_reports": 622,
       "date_from": "2001-04-09",
-      "date_to": "2026-10-23"
+      "date_to": "2026-11-06"
     },
     {
       "id": "fwc_govdelivery",
@@ -40,9 +40,9 @@
     }
   ],
   "counts": {
-    "n_reports": 2241,
-    "n_copies": 2729,
-    "n_months_with_fwc": 249,
+    "n_reports": 2242,
+    "n_copies": 2730,
+    "n_months_with_fwc": 250,
     "n_months_noaa_only": 37,
     "n_months_gap": 24,
     "n_months_pre2001": 192
@@ -56,7 +56,7 @@
     "repo": "WFS-FEM/WFS-Portal",
     "path": "datasets/redtide_reports/data",
     "parser_versions": {
-      "fwc": "2",
+      "fwc": "3",
       "noaa": "1",
       "extractor": "1"
     }
