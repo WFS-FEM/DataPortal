@@ -1,0 +1,271 @@
+# The exports (issue #2) on the fixture product: the footer lines and the attribution, the footer's
+# layout, the request specification and its limits, the three image formats, the map and the dashboard
+# with their footer strip, the dashboard's reports row, a range of months as a zip with its README.
+# The look is judged by eye (docs/issue2_part2-exports/figures); here the files, their sizes, their
+# names and their text.
+signature_of <- function(file, n = 4) as.integer(readBin(file, "raw", n))
+png_size <- function(file) dim(png::readPNG(file))[2:1]   # width, height
+export_tmp <- function(name) { d <- file.path(tempdir(), name); unlink(d, recursive = TRUE); dir.create(d); d }
+one_row <- FOOTER_PITCH * FOOTER_CEX   # the height of a footer row at the full text size, in inches
+
+# The fixture product with the fixture notes folder (the reports row of the dashboard) and a credit.
+mini_credit <- list(by = "Made by A and B.", samples = "Toy samples", sources = c("One", "Two"), funding = "Supported by C.")
+notes_product <- function(credit = NULL) {
+  def <- product_def(id = "mini", name = "Mini", bundle = "mini_toy", layer = "mini",
+                     source = list(repo = "none/none", path = "none", branch = "main"),
+                     panels = c("map", "series", "bands", "samples", "thumbs", "info", "notes"),
+                     style_file = "config/style/redtide.json", info = "info_lines_redtide",
+                     notes = "tests/testthat/fixtures/mini_notes", credit = credit)
+  make_product(def, read_bundle(fixture_dir), root = portal_root)
+}
+
+test_that("the data line carries the commit, the build date and the sample date, as the app's footer does, and the footer the credit's wording", {
+  p <- mini_product()
+  expect_equal(provenance_line(p), "Data: none/none @ local copy | maps built 2024-03-01 | samples through 2024-02-28")
+  expect_equal(bundle_line(p), sprintf("Bundle %s, schema 1.0.", p$bundle_id))
+  q <- p; q$source$fetched_commit <- "0123456789abcdef0123456789abcdef01234567"; q$origin$repo <- "WFS-FEM/RedTideMaps"
+  line <- provenance_line(q)
+  expect_match(line, "Data: WFS-FEM/RedTideMaps @ 0123456 | ", fixed = TRUE)
+  f <- provenance_fields(q)
+  html <- gsub("[[:space:]]+", " ", as.character(htmltools::renderTags(footer_ui(list(q)))$html))
+  for (fact in c(f$commit, f$built, f$samples_to)) {
+    expect_match(line, fact, fixed = TRUE)
+    expect_match(html, fact, fixed = TRUE)   # the app's footer shows the same facts
+  }
+  expect_match(html, sprintf("schema %s", f$schema), fixed = TRUE)   # the schema: the app's footer and the texts with room for it
+  expect_match(bundle_line(q), sprintf("schema %s", f$schema), fixed = TRUE)
+  q$source$samples_to <- NULL
+  expect_false(grepl("samples", provenance_line(q)))
+  expect_equal(export_footer(p), provenance_line(p))   # no credit: the data line alone
+  pc <- notes_product(credit = mini_credit)
+  expect_equal(provenance_line(pc), "Data: none/none @ local copy | maps built 2024-03-01 | Toy samples through 2024-02-28 | One | Two")
+  expect_equal(export_footer(pc), c("Made by A and B.", provenance_line(pc), "Supported by C."))
+})
+
+test_that("a product takes the wording of its footer as a credit, and the red tide product has the approved one", {
+  expect_null(mini_product()$credit)
+  expect_equal(notes_product(credit = mini_credit)$credit, mini_credit)
+  def <- function(credit) product_def(id = "x", name = "X", bundle = "b", layer = "l", source = list(repo = "r", path = "p", branch = "b"), panels = "map", style_file = "s", info = "i", credit = credit)
+  expect_error(def("A credit."), "credit must be a list with fields among by, samples, sources, funding")
+  expect_error(def(list(by = "A", thanks = "B")), "credit must be a list with fields among")
+  expect_error(def(list(by = "")), "credit\\$by must be one non-empty string")
+  expect_error(def(list(sources = c("a", ""))), "credit\\$sources must be non-empty strings")
+  expect_equal(def(list(funding = "F."))$credit, list(funding = "F."))
+  env <- new.env(); sys.source(file.path(portal_root, "config", "products.R"), envir = env)
+  cr <- env$products$redtide$credit
+  expect_equal(cr$by, "Chagaris, Harris, Vilas, Yao, Hu, et al., West Florida Shelf Fisheries Ecosystem Modeling (WFS-FEM) Project")
+  expect_equal(cr$samples, "FWC FWRI red tide samples")
+  expect_equal(cr$sources, c("NOAA satellite imagery", "USF Optical Oceanography satellite processing and analysis", "UF Fisheries Ecosystem Modeling Lab spatial analysis and map products"))
+  expect_match(cr$funding, "^Supported by the NOAA RESTORE Science Program, NA23NOS4510303, Operationalizing the West Florida Shelf ecosystem model .* reef fish$")
+})
+
+test_that("a long line breaks between its parts, else between words", {
+  width <- function(x) nchar(x)   # one unit per character
+  expect_equal(wrap_measured("a | bb | ccc", 20, width), "a | bb | ccc")
+  expect_equal(wrap_measured("aaaa | bbbb | cccc", 13, width), c("aaaa | bbbb |", "cccc"))
+  expect_equal(wrap_measured("aaaa | bbbb | cccc", 8, width), c("aaaa |", "bbbb |", "cccc"))
+  expect_equal(wrap_measured("one two three four", 9, width), c("one two", "three", "four"))
+  expect_equal(wrap_measured("part one is long | b", 10, width), c("part one", "is long |", "b"))   # a part too long by itself breaks between words
+  expect_equal(wrap_measured("unbreakable", 5, width), "unbreakable")
+})
+
+test_that("a footer is laid out for the width of its figure: one text size, shrunk to a floor, then wrapped", {
+  expect_null(footer_layout(NULL, 8))
+  short <- footer_layout(c("One line.", "Another."), 8)
+  expect_equal(short, list(rows = c("One line.", "Another."), cex = FOOTER_CEX, inches = 2 * one_row))
+  long <- paste(sprintf("part %02d of the data line", 1:14), collapse = " | ")
+  grDevices::pdf(NULL); plot.new()
+  natural <- strwidth(long, units = "inches", cex = 10) / 10 * FOOTER_CEX / (1 - 2 * FOOTER_SIDE)   # the figure width at which the line just fits at the full size
+  here <- grDevices::dev.cur()
+  wide <- footer_layout(c("Short.", long), natural * 1.01)
+  expect_equal(wide$rows, c("Short.", long)); expect_equal(wide$cex, FOOTER_CEX)
+  mid <- footer_layout(c("Short.", long), natural * 0.9)   # narrower: the text shrinks, nothing wraps
+  expect_equal(mid$rows, c("Short.", long)); expect_equal(mid$cex, 0.9 * FOOTER_CEX)
+  expect_equal(mid$inches, 2 * FOOTER_PITCH * mid$cex)     # the rows keep their proportion to the text
+  narrow <- footer_layout(c("Short.", long), natural * 0.4)   # under the floor: the long line wraps between its parts
+  expect_equal(narrow$cex, FOOTER_CEX_MIN)
+  expect_gt(length(narrow$rows), 2)
+  expect_equal(narrow$rows[1], "Short.")
+  expect_true(all(grepl(" \\|$", narrow$rows[2:(length(narrow$rows) - 1)])))
+  expect_equal(paste(narrow$rows[-1], collapse = " "), long)
+  expect_equal(narrow$inches, length(narrow$rows) * FOOTER_PITCH * FOOTER_CEX_MIN)
+  expect_equal(grDevices::dev.cur(), here)   # the measuring device is closed and the open device is current again
+  grDevices::dev.off()
+  # plain lines stand for a footer at the full size
+  expect_equal(as_footer(c("a", "b")), list(rows = c("a", "b"), cex = FOOTER_CEX, inches = 2 * one_row))
+  expect_null(as_footer(NULL)); expect_equal(footer_inches(NULL), 0); expect_equal(footer_inches(mid), mid$inches)
+})
+
+test_that("the attribution is the quoted text of ATTRIBUTION.md without its markdown", {
+  a <- attribution_text(portal_root)
+  expect_length(a, 2)
+  expect_match(a[1], "^The red tide maps are produced by the WFS-FEM/RedTideMaps pipeline")
+  expect_match(a[1], "Karenia brevis", fixed = TRUE)
+  expect_match(a[1], "not an FWC or USF product", fixed = TRUE)
+  expect_match(a[2], "^Red tide status reports")
+  for (mark in c("[", "](", "*", "> ")) expect_false(any(grepl(mark, a, fixed = TRUE)))
+  expect_equal(attribution_text(portal_root, reports = FALSE), a[1])
+  expect_match(attribution_text(portal_root, urls = TRUE)[1], "WFS-FEM/RedTideMaps (https://github.com/WFS-FEM/RedTideMaps)", fixed = TRUE)
+  expect_error(attribution_text(file.path(tempdir(), "no_such_root")), "No ATTRIBUTION.md")
+})
+
+test_that("the reports of a month read as plain text, the report dates in place of the links", {
+  n <- read_notes(file.path(portal_root, "tests", "testthat", "fixtures", "mini_notes"))
+  l <- notes_text_lines(n, "201604")   # a bloom month, one report
+  expect_length(l, 8)
+  expect_equal(l[1], "FWC reports: 1 report: Apr 8")
+  expect_match(l[2], "^Headline: “A bloom of the Florida red tide organism.*” \\(Apr 8, 2016\\)$")
+  expect_equal(l[3], "Highest concentration: high (bloom); East coast: background")
+  expect_equal(notes_text_lines(n, "201108")[1], "FWC reports: 2 reports: Aug 5, Aug 9")
+  expect_match(notes_text_lines(n, "200401")[7], "^NOAA HAB-OFS: 1 bulletin: “.*” \\(Jan 12\\)$")
+  expect_equal(notes_text_lines(n, "198501")[1], "FWC reports: none existed before 2001")
+  expect_equal(notes_text_lines(n, "202402")[8], "Other copies: none")
+  expect_length(notes_text_lines(n, "202402"), 8)   # the same lines in every month
+  expect_false(any(grepl("  ", unlist(lapply(c("201604", "201108", "200401"), function(m) notes_text_lines(n, m))), fixed = TRUE)))
+  expect_equal(notes_title(n), "Agency reports")
+  expect_equal(notes_title(list(meta = list(title_short = "Red tide reports"))), "Red tide reports")
+})
+
+test_that("export_spec names the download, says what it holds and refuses what cannot be made", {
+  p <- mini_product()
+  sz <- p$style$sizes$export
+  s <- export_spec(p, "map", "png", "202402")
+  expect_true(s$ok); expect_false(s$zip); expect_equal(s$months, "202402"); expect_equal(s$n, 1)
+  expect_equal(s$name, "mini_map_202402.png"); expect_equal(s$files, s$name)
+  expect_equal(s$footer$rows, provenance_line(p))
+  expect_equal(s$size, list(w = sz$w, h = sz$h + one_row * sz$res, res = 300))   # the main panel's shape and one footer row
+  expect_equal(s$label, sprintf("1 PNG file: the map of February 2024, %s x %s px at 300 dpi", fmt_n(s$size$w), fmt_n(s$size$h)))
+  r <- export_spec(p, "dashboard", "tif", "202401", "202402", dpi = 150)
+  expect_true(r$ok); expect_true(r$zip); expect_equal(r$n, 2)
+  expect_equal(r$files, c("mini_dashboard_202401.tif", "mini_dashboard_202402.tif"))
+  expect_equal(r$name, "mini_dashboard_202401-202402_tif.zip")
+  expect_match(r$label, "^2 TIFF files in one zip: the dashboards of Jan 2024 to Feb 2024, 1,800 x ")
+  bad <- export_spec(p, "dashboard", "png", "202402", "202401")
+  expect_false(bad$ok); expect_equal(bad$message, "The last month (Jan 2024) is before the first (Feb 2024)")
+  expect_equal(export_spec(p, "map", "png", "199001")$message, "No map for the first month (199001): the record runs from Jan 2024 to Feb 2024")
+  expect_match(export_spec(p, "map", "png", "202401", "202403")$message, "^No map for the last month \\(202403\\)")   # a placeholder month is not offered
+  expect_match(export_spec(p, "map", "gif", "202401")$message, "The format \"gif\" is not available here")
+  expect_match(export_spec(p, "series", "png", "202401")$message, "Unknown export: series")
+  expect_match(export_spec(p, "map", "png", "202401", dpi = 5000)$message, "between 72 and 600")
+  expect_match(export_spec(p, "map", "png", "202401", dpi = "x")$message, "between 72 and 600")
+})
+
+test_that("the limits come from the code or the preset, and a range over its limit is refused with the reason", {
+  p <- mini_product()
+  expect_equal(export_limits()$max_months, EXPORT_MAX_MONTHS)
+  expect_equal(export_limits(list(title = "t"))$max_months, EXPORT_MAX_MONTHS)
+  lim <- export_limits(list(export = list(max_months = c(map = 1))))
+  expect_equal(lim$max_months, c(map = 1, dashboard = EXPORT_MAX_MONTHS[["dashboard"]]))
+  expect_equal(export_limits(list(export = list(max_months = list(map = 600, dashboard = 60))))$max_months, c(map = 600, dashboard = 60))
+  over <- export_spec(p, "map", "png", "202401", "202402", limits = lim)
+  expect_false(over$ok); expect_equal(over$message, "2 months asked; a download of maps holds at most 1 months")
+  expect_true(export_spec(p, "dashboard", "png", "202401", "202402", limits = lim)$ok)
+  expect_true(export_spec(p, "map", "png", "202401", limits = lim)$ok)
+})
+
+test_that("render_image writes PNG, TIFF and JPG of the requested size and leaves nothing behind on failure", {
+  skip_if_not_installed("png")
+  d <- export_tmp("render_image_test")
+  draw <- function() { par(mar = c(0, 0, 0, 0)); plot.new(); text(0.5, 0.5, "x") }
+  fmts <- export_formats()
+  expect_true("png" %in% fmts); expect_equal(format_label("tif"), "TIFF")
+  f <- file.path(d, "a.png"); render_image(f, "png", 300, 200, 72, draw())
+  expect_equal(signature_of(f), c(0x89, 0x50, 0x4E, 0x47)); expect_equal(png_size(f), c(300, 200))
+  render_image(f, "png", 150, 100, 72, draw())   # an older file is replaced
+  expect_equal(png_size(f), c(150, 100))
+  made <- "a.png"
+  if ("tif" %in% fmts) {
+    f <- file.path(d, "a.tif"); render_image(f, "tif", 300, 200, 72, draw()); made <- c(made, "a.tif")
+    expect_true(identical(signature_of(f), c(0x49L, 0x49L, 0x2AL, 0x00L)) || identical(signature_of(f), c(0x4DL, 0x4DL, 0x00L, 0x2AL)))
+  }
+  if ("jpg" %in% fmts) {
+    f <- file.path(d, "a.jpg"); render_image(f, "jpg", 300, 200, 72, draw()); made <- c(made, "a.jpg")
+    expect_equal(signature_of(f, 3), c(0xFF, 0xD8, 0xFF))
+  }
+  expect_error(render_image(file.path(d, "b.png"), "png", 100, 100, 72, stop("boom")), "Rendering failed: b.png \\(boom\\)")
+  expect_error(render_image(file.path(d, "b.bmp"), "bmp", 100, 100, 72, draw()), "Unknown image format")
+  expect_setequal(list.files(d), made)   # no partial file, nothing for the failed drawings
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the map exports as the main panel, unchanged, above its footer strip", {
+  skip_if_not_installed("png")
+  p <- notes_product(credit = mini_credit)
+  d <- export_tmp("export_map_test")
+  sz <- p$style$sizes$export
+  s <- export_spec(p, "map", "png", "202402")
+  expect_equal(s$footer$rows, export_footer(p))   # three short lines: three rows at the full size
+  f <- export_run(p, s, file.path(d, s$name), root = portal_root)
+  strip <- 3 * one_row * sz$res
+  expect_equal(png_size(f), c(sz$w, sz$h + strip))
+  a <- png::readPNG(f)
+  plain <- file.path(d, "plain.png")
+  render_image(plain, "png", sz$w, sz$h, sz$res, draw_panel(p, "main", "202402"))
+  expect_identical(a[seq_len(sz$h), , ], png::readPNG(plain))   # the figure: the panel as it renders alone
+  foot <- a[sz$h + seq_len(strip), , 1:3]
+  expect_true(any(foot < 0.9))                                   # the strip: the footer text
+  expect_true(mean(foot > 0.99) > 0.8)                           # on white
+  # at another resolution the same shape, the strip on whole pixels
+  s150 <- export_spec(p, "map", "png", "202401", dpi = 150)
+  f150 <- export_run(p, s150, file.path(d, s150$name), root = portal_root)
+  expect_equal(png_size(f150)[1], sz$w / 2)
+  expect_lte(abs(png_size(f150)[2] - (sz$h + strip) / 2), 0.5)
+  expect_equal(s150$footer$inches * 150, round(s150$footer$inches * 150))
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the dashboard exports on its page, taller by the reports row and the footer strip", {
+  skip_if_not_installed("png")
+  st <- mini_product()$style
+  page <- st$sizes$dashboard
+  expect_equal(unname(dashboard_inches(st)), c(page$w, page$h))   # the approved page
+  expect_equal(dashboard_inches(st, footer_in = 0.3)[["h"]], page$h + 0.3)
+  row_in <- DASHBOARD_NOTES_H * (page$h - DASHBOARD_TOP_LINES * 0.2) / sum(DASHBOARD_HEIGHTS)
+  expect_equal(dashboard_inches(st, notes = TRUE, footer_in = 0.3)[["h"]], page$h + row_in + 0.3)
+  d <- export_tmp("export_dash_test")
+  # without notes: the approved page and the strip of the data line
+  p0 <- mini_product()
+  s0 <- export_spec(p0, "dashboard", "png", "202402", dpi = 100)
+  f0 <- export_run(p0, s0, file.path(d, "plain.png"), root = portal_root)
+  expect_equal(png_size(f0), c(page$w * 100, round((page$h + one_row) * 100)))
+  # with notes and a credit: the reports row and three footer rows
+  p <- notes_product(credit = mini_credit)
+  s <- export_spec(p, "dashboard", "png", "202402", dpi = 100)
+  f <- export_run(p, s, file.path(d, s$name), root = portal_root)
+  expect_equal(png_size(f), c(page$w * 100, round((page$h + row_in + 3 * one_row) * 100)))
+  expect_equal(unlist(s$size), c(w = page$w * 100, h = round((page$h + row_in + 3 * one_row) * 100), res = 100))
+  # draw_dashboard alone: the reports row is ignored for a product without notes; plain lines serve as a footer
+  g <- file.path(d, "g.png")
+  expect_silent(render_image(g, "png", 1200, 1350, 100, draw_dashboard(p0, "202402", notes = TRUE)))
+  expect_silent(render_image(g, "png", 1200, 1650, 100, draw_dashboard(p, "202401", notes = TRUE, footer = c("one", "two"))))
+  unlink(d, recursive = TRUE)
+})
+
+test_that("a range of months arrives as one zip with the images and a README", {
+  skip_if_not_installed("zip")
+  p <- notes_product(credit = mini_credit)
+  d <- export_tmp("export_zip_test")
+  fmt <- if ("jpg" %in% export_formats()) "jpg" else "png"
+  s <- export_spec(p, "map", fmt, "202401", "202402", dpi = 150)
+  seen <- integer(0)
+  f <- export_run(p, s, file.path(d, s$name), root = portal_root, progress = function(i, n) seen <<- c(seen, i, n))
+  expect_equal(seen, c(1, 2, 2, 2))   # one call per month
+  expect_equal(basename(f), sprintf("mini_map_202401-202402_%s.zip", fmt))
+  images <- sprintf("mini_map_%s.%s", c("202401", "202402"), fmt)
+  expect_setequal(zip::zip_list(f)$filename, c(images, "README.txt"))
+  ex <- file.path(d, "unzipped"); zip::unzip(f, exdir = ex)
+  expect_true(all(file.info(file.path(ex, images))$size > 1000))
+  readme <- readLines(file.path(ex, "README.txt"), encoding = "UTF-8")
+  expect_equal(readme[1], "Mini: exported figures")
+  expect_true(s$label %in% readme)
+  expect_true(all(c(export_footer(p), bundle_line(p)) %in% readme))   # the footer's three lines, then the bundle and its schema
+  expect_true(all(paste0("  ", images) %in% readme))
+  expect_true(any(grepl("Karenia brevis", readme, fixed = TRUE)))
+  expect_false(any(grepl("^Red tide status reports", readme)))   # maps alone show no reports
+  expect_false(any(readBin(file.path(ex, "README.txt"), "raw", 1e5) == as.raw(13)))   # LF endings
+  # a zip of dashboards names the reports in its attribution
+  expect_true(any(grepl("^Red tide status reports", export_readme(p, export_spec(p, "dashboard", "png", "202401", "202402"), portal_root))))
+  expect_error(export_run(p, export_spec(p, "map", "png", "199001"), file.path(d, "x.png")), "The export cannot be made: No map for the first month")
+  expect_false(file.exists(file.path(d, "x.png")))
+  unlink(d, recursive = TRUE)
+})
