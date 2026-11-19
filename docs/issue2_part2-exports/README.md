@@ -10,7 +10,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|---|---|
 | 0 | the branch (Holden's, created from the issue), this folder with the plan, the draft pull request | the folder; the pull request | f508c05 (docs) |
 | 1 | the images: the footer and the attribution, the map and the dashboard as PNG, TIFF or JPG, a range as a zip, the command-line script, the tests | A (approved 19 Nov 2026): the samples of four months under `figures/`, the wording of the footer, the times and sizes, the cache untouched | 5a67e90 (feat), 0793824 (test), docs |
-| 2 | the year pages: twelve maps a page, one page a year, as one PDF | B: the PDF of 2005, 2018 and 2026 and of the whole record | |
+| 2 | the year pages: twelve maps a page, one page a year, as one PDF | B (commit approved 19 Nov 2026; the attribution wording is with Holden): the PDF of 2005, 2018 and 2026 and of the whole record | 46498be (feat), cadca86 (test), docs |
 | 3 | the dialog: the Export button in the sidebar, the downloads, the keyboard guard | C: the dialog in headless Chrome, then Holden's click-through | |
 | 4 | the README, this folder's results, the checklist | D: Holden's review of (a) and (b) | |
 | 5 | the GIF: the encoder chosen from measurements, the animation, its option in the dialog | E: the measurements, then two sample animations | |
@@ -58,3 +58,23 @@ Times and sizes on this machine with ragg, as `scripts/export.R` prints them (th
 **Checks.** The test suite: 592 assertions, 0 failed (447 before this issue; 145 in `tests/testthat/test-export.R`). The cache is untouched: the key is still `cee56863`, `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date, and the 2,515 cached PNG files have the same md5 before and after the exports (`cache_info.json`, the pre-render's own record of its last run, is rewritten by that check run). Nothing changed in `R/plot_map.R`, `R/cache.R`, `R/style.R`, the style file or the plot version (E7).
 
 **Changes to the plan.** The footer is three lines in Holden's wording, not the two of E8, and the product's credit is a list of the fixed wording (`by`, `samples`, `sources`, `funding`), not one string (E12). The `zip` package joined the Imports in this step, not in step 3, because the range export already needs it.
+
+### Step 2: the year pages (19 Nov 2026)
+
+`Rscript scripts/export.R redtide pdf 2018` writes `redtide_maps_2018.pdf`; with two years (`pdf 2005 2018`) the file has one page per year, `redtide_maps_2005-2018.pdf`. The samples under `figures/` are the PDFs of 2005, 2018 and 2026.
+
+**The page.** US letter, portrait (E9), with a margin of 0.4 in. Twelve maps in calendar order, four rows of three, the layout of `fn.plot_redtide_stack()` in RedTideMaps. Each map sits under its month and the exposure line of the count box (E3). One color bar at the right serves the twelve maps. The product and the year are the page title, and the footer is at the foot, five rows at 6 pt. A month without a map says "no map" (November and December 2026). A closing page says what the pages show and prints the attribution of `ATTRIBUTION.md` (without the reports paragraph, since the pages show no reports), the bundle with its schema version and the export date.
+
+**The device.** The base PDF device, `grDevices::pdf()`: vector text in Helvetica and the maps as embedded bitmaps, as in the pipeline's PDFs. That device draws every "-" as a minus sign. On these pages the hyphens are sent as the font's hyphen glyph (`device_text()` in `R/plot_export.R`), so "WFS-FEM" and the dates read, and copy out of the file, with plain hyphens; a test reads the text back with pdftools. The cairo PDF device was tried: it also keeps the hyphens and embeds Arial (1.4 MB for the record), but the land bitmap gets a gray fringe along the coast when poppler renders the page, so it was not chosen.
+
+Times and sizes on this machine, as `scripts/export.R` prints them:
+
+| export | pages | time | size |
+|---|---|---|---|
+| one year (2005, 2018, 2026) | 2 | 0.3 s | 40 / 39 / 32 KB |
+| ten years (2010 to 2019) | 11 | 1.9 s | 303 KB |
+| the whole record (1985 to 2026) | 43 | 7.7 s | 1.25 MB |
+
+The year pages have no limit (E6). A year outside the record, or a month given where a year is expected, is refused with the reason ("No maps for the first year (1984): the record runs from 1985 to 2026").
+
+**Checks.** The test suite: 648 assertions, 0 failed (201 in `tests/testthat/test-export.R`): the names and the refusals, the page count, and the text of the pages read back (the twelve month titles, an exposure line for each month with a map, "no map" for the others, the footer, the closing page, plain hyphens). The cache is untouched as before (the key `cee56863`, 502 months up to date, the 2,515 cached PNG files md5-identical), and the eight image samples of step 1 still come out byte for byte.

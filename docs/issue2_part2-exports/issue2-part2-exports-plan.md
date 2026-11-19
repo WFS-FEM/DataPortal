@@ -127,7 +127,8 @@ Branch `2-export-visualizations` in `C:/Repos/WFS-FEM/WFS-Portal`. Each checkpoi
 - The data downloads of #3 as a second tab of the same dialog; its month-range inputs can become a small shared module then.
 - Sample points on an exported map; switches for the count box and the title; vector single maps; exports of the samples and series panels; a landscape dashboard page that mirrors the screen.
 - Folding `render_png()` into `render_image()` at the next `PLOT_VERSION` bump.
-- Still open from #1: the attribution wording to confirm with FWC-FWRI and USF, and the funding line, before a public deploy.
+- Still open from #1: the attribution wording to confirm with FWC-FWRI and USF, and the funding line, before a public deploy. (19 Nov 2026: Holden gave the funding line and the footer wording at checkpoint A, and is rewording the footer and the closing page of the PDF.)
+- The color scheme or schemes of the maps (Holden, 19 Nov 2026): he wants to return to adjusting them, after this issue or in another session. A palette is a fact of the bundle, changed at the source in RedTideMaps and fetched here (the pattern of RedTideMaps #25 and WFS-Portal #8); the cache re-keys and every export follows.
 
 ## 8. Working rules for this issue
 
