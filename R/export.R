@@ -1,12 +1,14 @@
 # The exports (issue #2): the figures of the viewer as files. A month or a range of months as PNG,
-# TIFF or JPG, the map alone or the one-page dashboard; a range arrives as one zip with a README.
-# export_spec() turns a request into a validated specification (what, which months, the format, the
-# download's name, a line that says what it holds or why it cannot be made); export_run() writes it.
+# TIFF or JPG, the map alone or the one-page dashboard; a range arrives as one zip with a README. A
+# range of years as one PDF, a page of twelve maps per year and a closing page with the attribution.
+# export_spec() turns a request into a validated specification (what, which months or years, the format,
+# the download's name, a line that says what it holds or why it cannot be made); export_run() writes it.
 # This file is the only code that opens an export device or writes an export file; the drawings are
 # R/plot_export.R and R/plot_dashboard.R. Nothing here reads or writes the pre-render cache, and the
 # writer of the cached panels, render_png() (R/plot_map.R), is left as it is.
 
-EXPORT_FORMATS <- c(PNG = "png", TIFF = "tif", JPG = "jpg")   # the label and the file extension
+EXPORT_WHAT <- c("map", "dashboard", "pdf")                    # the map alone, the one-page dashboard, the year pages
+EXPORT_FORMATS <- c(PNG = "png", TIFF = "tif", JPG = "jpg")   # the image formats: the label and the file extension
 EXPORT_DPI <- c(300, 150)                                      # the resolutions offered, the default first
 EXPORT_JPG_QUALITY <- 90
 EXPORT_MAX_MONTHS <- c(map = 120, dashboard = 24)              # the months of one download unless the preset says otherwise
@@ -47,8 +49,22 @@ render_image <- function(file, format, width, height, res, expr) {
   invisible(file)
 }
 
+#' Write a PDF of pages of one size (inches) with the base PDF device: vector text, the maps as
+#' embedded bitmaps, as the pipeline's PDFs. Written beside its final name and renamed into place; a
+#' failed drawing leaves nothing.
+render_pdf <- function(file, width, height, title, expr) {
+  tmp <- paste0(file, ".part")
+  grDevices::pdf(tmp, width = width, height = height, onefile = TRUE, title = title, paper = "special")
+  err <- tryCatch({ force(expr); NULL }, error = function(e) e, finally = invisible(grDevices::dev.off()))
+  if (!is.null(err)) { unlink(tmp); stop("Rendering failed: ", basename(file), " (", conditionMessage(err), ")", call. = FALSE) }
+  if (file.exists(file)) unlink(file)
+  if (!file.rename(tmp, file)) { unlink(tmp); stop("Could not write ", file, call. = FALSE) }
+  invisible(file)
+}
+
 #' The limits of one download: the months of a range of maps and of dashboards (EXPORT_MAX_MONTHS),
-#' or what the preset gives in site$export$max_months (a named vector or list: map, dashboard).
+#' or what the preset gives in site$export$max_months (a named vector or list: map, dashboard). The
+#' year pages have no limit: the whole record is 42 pages.
 export_limits <- function(site = NULL) {
   mm <- EXPORT_MAX_MONTHS
   given <- unlist(site$export$max_months)
@@ -90,19 +106,42 @@ export_size <- function(product, what, dpi = EXPORT_DPI[1], notes = FALSE, foote
 #' Does the dashboard of this product carry the reports row (the product has notes)?
 export_has_notes <- function(product, what) identical(what, "dashboard") && !is.null(product$notes)
 
+#' The specification of the year pages: a PDF of one page per year from `from` to `to`, and a closing page.
+#' @return as export_spec(), with `years` (one page each), `n` the number of year pages, `months` the
+#'   months with a map in those years, and `size` the page in inches.
+export_spec_pdf <- function(product, from, to = from) {
+  bad <- function(...) list(ok = FALSE, message = sprintf(...), what = "pdf")
+  vm <- product$viewer_months
+  yrs <- sort(unique(as.integer(substr(vm, 1, 4))))
+  record <- sprintf("the record runs from %d to %d", yrs[1], yrs[length(yrs)])
+  year_of <- function(x) if (length(x) == 1 && grepl("^[0-9]{4}$", x)) as.integer(x) else NA_integer_
+  y1 <- year_of(from); y2 <- year_of(to)
+  if (!(y1 %in% yrs)) return(bad("No maps for the first year (%s): %s", paste(from, collapse = " "), record))
+  if (!(y2 %in% yrs)) return(bad("No maps for the last year (%s): %s", paste(to, collapse = " "), record))
+  if (y2 < y1) return(bad("The last year (%d) is before the first (%d)", y2, y1))
+  years <- yrs[yrs >= y1 & yrs <= y2]; n <- length(years)
+  name <- if (n > 1) sprintf("%s_maps_%d-%d.pdf", product$id, y1, y2) else sprintf("%s_maps_%d.pdf", product$id, y1)
+  label <- sprintf("1 PDF file: the maps of %s, twelve months a page, %s and a closing page, US letter",
+                   if (n > 1) sprintf("%d to %d", y1, y2) else y1, if (n > 1) sprintf("%s year pages", fmt_n(n)) else "1 year page")
+  list(ok = TRUE, message = "", what = "pdf", format = "pdf", years = years, months = vm[as.integer(substr(vm, 1, 4)) %in% years], n = n,
+       zip = FALSE, files = name, name = name, size = list(w = YEAR_PAGE$w, h = YEAR_PAGE$h), footer = year_page_footer(product), label = label)
+}
+
 #' The specification of an export request, validated against the product and the limits. Nothing is
 #' drawn. A request that cannot be made comes back with ok = FALSE and the reason in `message`.
-#' @param what    "map" (the map alone) or "dashboard" (the one-page dashboard).
-#' @param format  "png", "tif" or "jpg".
-#' @param from,to the first and the last month (yrmo); one month when they are equal.
-#' @param dpi     the resolution, 72 to 600.
+#' @param what    "map" (the map alone), "dashboard" (the one-page dashboard) or "pdf" (the year pages).
+#' @param format  "png", "tif" or "jpg" (the images).
+#' @param from,to the first and the last month (yrmo); one month when they are equal. The year pages:
+#'   the first and the last year.
+#' @param dpi     the resolution of the images, 72 to 600.
 #' @param limits  export_limits(site).
 #' @return list(ok, message, what, format, dpi, months, n, zip, files, name, size, footer, label): the
 #'   months, whether the download is a zip, the image names, the download's name, the device size, the
-#'   footer as laid out for the image, and a line that says what the download holds.
+#'   footer as laid out for the figure, and a line that says what the download holds.
 export_spec <- function(product, what, format = "png", from, to = from, dpi = EXPORT_DPI[1], limits = export_limits()) {
   bad <- function(...) list(ok = FALSE, message = sprintf(...), what = what)
-  if (length(what) != 1 || !(what %in% c("map", "dashboard"))) return(bad("Unknown export: %s", paste(what, collapse = " ")))
+  if (length(what) != 1 || !(what %in% EXPORT_WHAT)) return(bad("Unknown export: %s", paste(what, collapse = " ")))
+  if (identical(what, "pdf")) return(export_spec_pdf(product, from, to))
   fmts <- export_formats()
   if (length(format) != 1 || !(format %in% fmts)) return(bad("The format \"%s\" is not available here (available: %s)", paste(format, collapse = " "), paste(names(fmts), collapse = ", ")))
   dpi <- suppressWarnings(as.numeric(dpi))
@@ -149,21 +188,31 @@ write_lines_lf <- function(lines, file) {
   writeLines(enc2utf8(lines), con, sep = "\n", useBytes = TRUE)
 }
 
-#' Write an export to `file`: one image, or a zip of the images of a range with README.txt. Every
-#' image carries the footer of the product (who made the maps, the data line, the funding) in a strip
-#' under the figure. The images of a range are drawn into a temporary folder that is removed afterwards.
+#' Write an export to `file`: one image, a zip of the images of a range with README.txt, or the PDF
+#' of the year pages with its closing page. Every figure and every page carries the footer of the
+#' product (who made the maps, the data line, the funding). The images of a range are drawn into a
+#' temporary folder that is removed afterwards.
 #' @param spec     an export_spec() with ok = TRUE.
 #' @param file     the file to write (the download handler's path, or the script's).
 #' @param root     the portal root (ATTRIBUTION.md).
-#' @param progress a function(i, n) called after each month, or NULL.
+#' @param progress a function(i, n) called after each month (each year of the year pages), or NULL.
 export_run <- function(product, spec, file, root = ".", progress = NULL) {
   if (!isTRUE(spec$ok)) stop("The export cannot be made: ", spec$message, call. = FALSE)
   footer <- spec$footer
   notes <- export_has_notes(product, spec$what)
   sz <- spec$size
+  tick <- function(i) if (is.function(progress)) progress(i, spec$n)
+  if (identical(spec$what, "pdf")) {
+    attribution <- attribution_text(root, reports = FALSE)   # read before the device opens: the pages show no reports
+    span <- if (spec$n > 1) sprintf("%d to %d", spec$years[1], spec$years[spec$n]) else spec$years
+    render_pdf(file, sz$w, sz$h, title = sprintf("%s, %s", product$name, span), {
+      for (i in seq_len(spec$n)) { draw_year_page(product, spec$years[i], footer); tick(i) }
+      draw_closing_page(product, attribution, footer)
+    })
+    return(invisible(file))
+  }
   one <- function(m, f) render_image(f, spec$format, sz$w, sz$h, sz$res,
     if (identical(spec$what, "map")) draw_export_map(product, m, footer) else draw_dashboard(product, m, notes = notes, footer = footer))
-  tick <- function(i) if (is.function(progress)) progress(i, spec$n)
   if (!spec$zip) { one(spec$months, file); tick(1); return(invisible(file)) }
   if (!requireNamespace("zip", quietly = TRUE)) stop("A range of months needs the zip package: install.packages(\"zip\")", call. = FALSE)
   dir <- tempfile("export_"); dir.create(dir)

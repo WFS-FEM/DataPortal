@@ -1,17 +1,19 @@
 # Export figures from the command line (issue #2): what the app's Export dialog downloads, without a
 # browser. Run from the repository root:
-#   Rscript scripts/export.R <product_id> map|dashboard <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--out <dir>] [--no-limit]
+#   Rscript scripts/export.R <product_id> map|dashboard|pdf <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--out <dir>] [--no-limit]
 # Months are written as yrmo (201809). One month writes one image; a range writes one zip of the
 # images and a README.txt. Every image carries the footer of the product (the makers, the data line, the funding) in
 # a strip under the figure. Default output folder: the working directory. --no-limit lifts the
 # months-per-download limits of the app (R/export.R: EXPORT_MAX_MONTHS).
+# pdf takes years (2018, or 2005 2018) and writes the year pages, twelve maps a page, as one PDF with a
+# closing page; it has no limit and ignores --format and --dpi.
 .root <- local({
   if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root", call. = FALSE)
 })
-usage <- "Usage: Rscript scripts/export.R <product_id> map|dashboard <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--out <dir>] [--no-limit]"
+usage <- "Usage: Rscript scripts/export.R <product_id> map|dashboard|pdf <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--out <dir>] [--no-limit]"
 args <- commandArgs(TRUE)
 valued <- c("--format", "--dpi", "--out")
 opt <- function(name, default) { i <- which(args == name); if (length(i) && i[1] < length(args)) args[i[1] + 1] else default }
