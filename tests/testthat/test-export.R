@@ -1,6 +1,7 @@
 # The exports (issue #2) on the fixture product: the footer lines and the attribution, the footer's
 # layout, the request specification and its limits, the three image formats, the map and the dashboard
-# with their footer strip, the dashboard's reports row, a range of months as a zip with its README.
+# with their footer strip, the dashboard's reports row, a range of months as a zip with its README,
+# the year pages as a PDF.
 # The look is judged by eye (docs/issue2_part2-exports/figures); here the files, their sizes, their
 # names and their text.
 signature_of <- function(file, n = 4) as.integer(readBin(file, "raw", n))
@@ -267,5 +268,75 @@ test_that("a range of months arrives as one zip with the images and a README", {
   expect_true(any(grepl("^Red tide status reports", export_readme(p, export_spec(p, "dashboard", "png", "202401", "202402"), portal_root))))
   expect_error(export_run(p, export_spec(p, "map", "png", "199001"), file.path(d, "x.png")), "The export cannot be made: No map for the first month")
   expect_false(file.exists(file.path(d, "x.png")))
+  unlink(d, recursive = TRUE)
+})
+
+# The pages of a PDF, counted from the page objects the base PDF device writes (no package needed).
+pdf_pages <- function(file) length(grepRaw("/Type /Page /Parent", readBin(file, "raw", file.info(file)$size), fixed = TRUE, all = TRUE))
+
+test_that("the year pages are asked for by years, named by them, and refused outside the record", {
+  p <- mini_product()
+  s <- export_spec(p, "pdf", from = "2024")
+  expect_true(s$ok); expect_equal(s$what, "pdf"); expect_equal(s$years, 2024L); expect_equal(s$n, 1); expect_false(s$zip)
+  expect_equal(s$name, "mini_maps_2024.pdf"); expect_equal(s$files, s$name)
+  expect_equal(s$months, c("202401", "202402"))   # the months with a map
+  expect_equal(s$size, list(w = 8.5, h = 11))      # US letter, portrait
+  expect_equal(s$footer$rows, provenance_line(p))
+  expect_equal(s$label, "1 PDF file: the maps of 2024, twelve months a page, 1 year page and a closing page, US letter")
+  expect_equal(export_spec(p, "pdf", from = 2024, to = 2024)$name, "mini_maps_2024.pdf")   # a number serves as a year
+  expect_equal(export_spec(p, "pdf", from = "1999")$message, "No maps for the first year (1999): the record runs from 2024 to 2024")
+  expect_match(export_spec(p, "pdf", from = "2024", to = "2030")$message, "^No maps for the last year \\(2030\\)")
+  expect_match(export_spec(p, "pdf", from = "202401")$message, "^No maps for the first year \\(202401\\)")   # a month is not a year
+  # a record of two years: a range, its name, the reversed range; the month limits do not apply
+  q <- p; q$viewer_months <- c("202312", p$viewer_months)
+  r <- export_spec(q, "pdf", from = "2023", to = "2024", limits = export_limits(list(export = list(max_months = c(map = 1, dashboard = 1)))))
+  expect_true(r$ok); expect_equal(r$years, 2023:2024); expect_equal(r$n, 2)
+  expect_equal(r$name, "mini_maps_2023-2024.pdf")
+  expect_equal(r$label, "1 PDF file: the maps of 2023 to 2024, twelve months a page, 2 year pages and a closing page, US letter")
+  expect_equal(export_spec(q, "pdf", from = "2024", to = "2023")$message, "The last year (2023) is before the first (2024)")
+})
+
+test_that("the year pages arrive as one PDF: a page per year and the closing page, the hyphens plain", {
+  p <- notes_product(credit = mini_credit)
+  d <- export_tmp("export_pdf_test")
+  s <- export_spec(p, "pdf", from = "2024")
+  expect_equal(s$footer$rows, export_footer(p))
+  seen <- integer(0)
+  f <- export_run(p, s, file.path(d, s$name), root = portal_root, progress = function(i, n) seen <<- c(seen, i, n))
+  expect_equal(seen, c(1, 1))   # one call per year
+  expect_equal(signature_of(f), utf8ToInt("%PDF"))
+  expect_equal(pdf_pages(f), 2)
+  # two years, the first without a map: a page for each and the closing page
+  r <- s; r$years <- 2023:2024; r$n <- 2
+  g <- export_run(p, r, file.path(d, "two.pdf"), root = portal_root)
+  expect_equal(pdf_pages(g), 3)
+  # a failure leaves nothing: the attribution is read before the device opens; a failed drawing removes its file
+  expect_error(export_run(p, s, file.path(d, "x.pdf"), root = file.path(tempdir(), "no_such_root")), "No ATTRIBUTION.md")
+  expect_error(render_pdf(file.path(d, "b.pdf"), 4, 4, "t", stop("boom")), "Rendering failed: b.pdf \\(boom\\)")
+  expect_setequal(list.files(d), c(s$name, "two.pdf"))
+  # on the PDF device the hyphens are sent as the hyphen glyph; elsewhere the text is left alone
+  expect_equal(device_text("a-b 2024-03-01"), "a-b 2024-03-01")
+  grDevices::pdf(NULL); on_pdf <- device_text("a-b"); grDevices::dev.off()
+  expect_equal(on_pdf, "a­b")
+  # the pages draw on an image device as well
+  skip_if_not_installed("png")
+  expect_silent(render_image(file.path(d, "page.png"), "png", 850, 1100, 100, draw_year_page(p, 2024, year_page_footer(p))))
+  expect_silent(render_image(file.path(d, "close.png"), "png", 850, 1100, 100, draw_closing_page(p, attribution_text(portal_root, reports = FALSE), year_page_footer(p))))
+  # the text of the pages, read back
+  skip_if_not_installed("pdftools")
+  txt <- pdftools::pdf_text(f)
+  count <- function(what, x) lengths(regmatches(x, gregexpr(what, x, fixed = TRUE)))
+  expect_match(txt[1], "Mini, 2024", fixed = TRUE)
+  expect_equal(count("exposure ", txt[1]), 2)    # January and February: the month and the exposure line
+  expect_equal(count("no map", txt[1]), 10)      # the placeholder of March and the months outside the record
+  for (m in sprintf("%s 2024", month.abb)) expect_match(txt[1], m, fixed = TRUE)
+  expect_match(txt[1], "maps built 2024-03-01", fixed = TRUE)   # plain hyphens, not minus signs
+  expect_match(txt[1], "Supported by C.", fixed = TRUE)
+  expect_false(any(grepl("−", txt)))
+  expect_match(txt[2], "Mini: about these pages", fixed = TRUE)
+  expect_match(txt[2], "Karenia brevis", fixed = TRUE)
+  expect_false(grepl("Red tide status reports", txt[2], fixed = TRUE))   # the pages show no reports
+  expect_match(txt[2], sub("\\.$", "", bundle_line(p)), fixed = TRUE)
+  expect_match(txt[2], "Made by A and B.", fixed = TRUE)                  # the footer on the closing page too
   unlink(d, recursive = TRUE)
 })
