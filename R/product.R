@@ -13,17 +13,26 @@
 #' @param style_file the JSON file of display settings laid over the bundle's style.json.
 #' @param info     the name of the function that writes the key-information lines of a month (R/summary.R).
 #' @param notes    a notes folder (R/notes_read.R; relative to the portal root) for the "notes" panel, or NULL.
-product_def <- function(id, name, short = name, bundle, layer, source, panels, style_file, info, notes = NULL) {
+#' @param credit   the fixed wording of the footer of an exported figure (R/provenance.R), or NULL: a list with any of
+#'                 `by` (who made the maps, the first line), `samples` (what the samples are called in the data line),
+#'                 `sources` (the further parts of the data line, one string each) and `funding` (the last line).
+product_def <- function(id, name, short = name, bundle, layer, source, panels, style_file, info, notes = NULL, credit = NULL) {
   chr1 <- function(x, what) if (!is.character(x) || length(x) != 1 || !nzchar(x)) stop("product_def: ", what, " must be one non-empty string", call. = FALSE)
   chr1(id, "id"); chr1(name, "name"); chr1(short, "short"); chr1(bundle, "bundle"); chr1(layer, "layer"); chr1(style_file, "style_file"); chr1(info, "info")
   if (!is.null(notes)) chr1(notes, "notes")
+  if (!is.null(credit)) {
+    fields <- c("by", "samples", "sources", "funding")
+    if (!is.list(credit) || is.null(names(credit)) || !all(names(credit) %in% fields)) stop("product_def: credit must be a list with fields among ", paste(fields, collapse = ", "), call. = FALSE)
+    for (k in setdiff(names(credit), "sources")) chr1(credit[[k]], paste0("credit$", k))
+    if (!is.null(credit$sources) && (!is.character(credit$sources) || !all(nzchar(credit$sources)))) stop("product_def: credit$sources must be non-empty strings", call. = FALSE)
+  }
   if (!grepl("^[a-z][a-z0-9_]*$", id)) stop("product_def: id must be lowercase letters, digits and underscores: ", id, call. = FALSE)
   for (k in c("repo", "path", "branch")) chr1(source[[k]], paste0("source$", k))
   known <- c("map", "series", "bands", "dist", "samples", "thumbs", "info", "notes")
   if (!is.character(panels) || !all(panels %in% known)) stop("product_def: panels must be among ", paste(known, collapse = ", "), call. = FALSE)
   if ("notes" %in% panels && is.null(notes)) stop("product_def: the notes panel needs a notes folder (notes = ...)", call. = FALSE)
   structure(list(id = id, name = name, short = short, bundle = bundle, layer = layer, source = source[c("repo", "path", "branch")],
-                 panels = panels, style_file = style_file, info = info, notes = notes), class = "product_def")
+                 panels = panels, style_file = style_file, info = info, notes = notes, credit = credit), class = "product_def")
 }
 
 #' The product definition whose bundle is bundle_id, from the registry (config/products.R).
@@ -81,7 +90,7 @@ make_product <- function(def, bundle, root = ".") {
             info = info_fn, geometry = geometry, palette = palette, key = key,
             cache = file.path("cache", def$bundle, key),
             origin = def$source[c("repo", "path", "branch")],
-            notes = notes,
+            notes = notes, credit = def$credit,
             source = list(bundle_id = bundle$id, schema_version = bundle$meta$schema_version,
                           ascii_commit = bundle$meta$source$ascii_commit, built_at = bundle$meta$build$built_at,
                           samples_to = if (is.null(bundle$meta$samples)) NULL else bundle$meta$samples$date_to,

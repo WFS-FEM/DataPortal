@@ -88,3 +88,24 @@ notes_lines <- function(notes, yrmo, show_regions = c("sw", "nw")) {
     list(key = "NOAA HAB-OFS", value = if (nrow(m$noaa) && !is.na(row$noaa_condition_quote)) paste0(noaa_val, ": “", row$noaa_condition_quote, "”") else noaa_val, links = noaa_links),
     list(key = "Other copies", value = if (is.null(third)) "none" else "reproductions", links = third))
 }
+
+#' The title of the notes box (the dataset's short title).
+notes_title <- function(notes) if (is.null(notes$meta$title_short)) "Agency reports" else notes$meta$title_short
+
+#' The display lines of a month as plain text, for a drawing that cannot carry links (the dashboard
+#' export of issue #2): "key: value" with the texts of the links, which are the report dates, in
+#' place of the links. The dates follow a value that ends with a colon; otherwise they stand in
+#' parentheses after it; the copies on other sites are named alone.
+notes_text_lines <- function(notes, yrmo, show_regions = c("sw", "nw")) {
+  one <- function(l) {
+    links <- if (!is.null(l$links) && nrow(l$links)) paste(l$links$text, collapse = ", ") else ""
+    v <- l$value
+    if (nzchar(links)) {
+      latest <- grepl(" (the latest four linked)", v, fixed = TRUE)
+      v <- sub(" (the latest four linked)", "", v, fixed = TRUE)
+      v <- if (grepl(":$", v)) paste(v, links) else if (identical(l$key, "Other copies")) links else sprintf("%s (%s%s)", v, if (latest) "latest: " else "", links)
+    }
+    gsub(" +", " ", paste0(l$key, ": ", v))
+  }
+  vapply(notes_lines(notes, yrmo, show_regions), one, character(1))
+}
