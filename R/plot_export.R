@@ -14,7 +14,7 @@ FOOTER_SIDE <- 0.012        # the side margin of the strip, as a fraction of the
 #' the file as a hyphen. On that device the hyphens are sent as the encodings' other hyphen (code 173),
 #' which viewers draw, and read back, as a plain hyphen. Every other device gets the text as it is.
 #' For the text of the export pages, which print no negative numbers.
-device_text <- function(x) if (identical(names(grDevices::dev.cur()), "pdf")) gsub("-", "­", x, fixed = TRUE) else x
+device_text <- function(x) if (identical(names(grDevices::dev.cur()), "pdf")) gsub("-", "\u00ad", x, fixed = TRUE) else x
 
 #' Break a line that is wider than the room into rows. A line of parts separated by " | " breaks
 #' between parts (the row ends with the separator); any other line, and a part too long by itself,
