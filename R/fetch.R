@@ -72,11 +72,11 @@ verify_bundle <- function(dir) {
 }
 
 #' The schema version of a bundle folder, checked against the major version this code reads.
-check_schema <- function(dir, major = 1L) {
+check_schema <- function(dir, major = 1L, minor = 1L) {
   meta <- jsonlite::fromJSON(file.path(dir, "meta.json"), simplifyVector = TRUE)
   v <- as.integer(strsplit(as.character(meta$schema_version), "[.]")[[1]])
   if (v[1] != major) stop("The bundle's schema is ", meta$schema_version, "; this code reads schema ", major, ".x", call. = FALSE)
-  if (length(v) > 1 && v[2] > 0) message("The bundle's schema ", meta$schema_version, " is newer than this code knows (1.0); unknown files and columns are ignored.")
+  if (length(v) > 1 && v[2] > minor) message("The bundle's schema ", meta$schema_version, " is newer than this code knows (", major, ".", minor, "); unknown files and columns are ignored.")
   meta
 }
 

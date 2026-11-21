@@ -18,6 +18,6 @@ enabled <- lapply(site$products, function(id) {
   make_product(def, read_bundle(file.path("data", def$bundle)), root = ".")
 })
 names(enabled) <- site$products
-for (p in enabled) ensure_cache(p, ".")
+for (p in enabled) for (nm in palette_names(p)) ensure_cache(with_palette(p, nm), ".")   # every palette's fixed images
 shiny::addResourcePath("cache", "cache")
 shiny::shinyApp(app_ui(site, enabled), app_server(site, enabled))

@@ -24,9 +24,35 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
 }
 
-#' The product's controls for the sidebar (the series metric).
+#' The product's controls for the sidebar, under the month control (the series metric).
 mod_product_sidebar_ui <- function(id, product) {
   if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product)
+}
+
+#' The palette control of a product with more than one palette (bundle schema 1.1), for the top of the
+#' sidebar: with two palettes a toggle on one row, a palette named on each side (the default on the
+#' left, where the toggle starts; "ROYGB | Red" for the red tide maps, the names from the style's
+#' palette_labels); a select when there are more; nothing for a product with one palette.
+mod_product_palette_ui <- function(id, product) {
+  ns <- shiny::NS(id)
+  alt <- setdiff(palette_names(product), product$palette_default)
+  if (length(alt) == 1) htmltools::div(class = "palette-switch",
+    htmltools::tags$label(class = "control-label", `for` = ns("palette_alt"), "Map palette"),
+    htmltools::div(class = "palette-sides",
+      htmltools::span(class = "palette-side palette-side-default", palette_label(product, product$palette_default)),
+      bslib::input_switch(ns("palette_alt"), htmltools::span(class = "visually-hidden", sprintf("%s palette", palette_label(product, alt))), value = FALSE),
+      htmltools::span(class = "palette-side palette-side-alt", palette_label(product, alt))))
+  else if (length(alt) > 1) shiny::selectInput(ns("palette"), "Map palette", selected = product$palette_default, width = "100%",
+                                               choices = stats::setNames(palette_names(product), vapply(palette_names(product), function(n) palette_label(product, n), character(1))))
+}
+
+#' The palette a session shows, from the product's palette control (mod_product_palette_ui): the other
+#' palette when the switch is on, the selected one of several, else the default.
+palette_shown <- function(product, input) {
+  alt <- setdiff(palette_names(product), product$palette_default)
+  if (length(alt) == 1 && isTRUE(input$palette_alt)) return(alt)
+  if (length(alt) > 1 && !is.null(input$palette) && input$palette %in% palette_names(product)) return(input$palette)
+  product$palette_default
 }
 
 #' @param root the folder the cache lives under (the app directory; a temp folder in the tests).
@@ -34,27 +60,27 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
   shiny::moduleServer(id, function(input, output, session) {
     has <- function(panel) panel %in% product$panels
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
-    if (has("map")) mod_map_server("map", product, shown, root)
+    # the palette variant shown: the map, the thumbnails and the value histogram follow it; the other panels do not change with the palette
+    current <- shiny::reactive(with_palette(product, palette_shown(product, input)))
+    if (has("map")) mod_map_server("map", current, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)
-    if (has("thumbs")) mod_thumbs_server("thumbs", product, shown, jump, root)
+    if (has("thumbs")) mod_thumbs_server("thumbs", current, shown, jump, root)
     if (has("bands")) mod_image_server("bands", product, shown, "hist", root)
-    if (has("dist")) mod_image_server("dist", product, shown, "dist", root)
+    if (has("dist")) mod_image_server("dist", current, shown, "dist", root)
     if (has("samples")) mod_image_server("samples", product, shown, "samples", root)
     if (has("series")) mod_series_server("series", product, shown, root, jump)
     # the preload window around the month shown, at most once a second
     vm <- product$viewer_months; n <- length(vm); kinds <- cache_kinds(product)
+    # the URLs of months in the palette shown: the palette kinds from its folder, the others from the default's
+    urls_of <- function(p, months) unlist(lapply(kinds, function(k) cache_url(if (k %in% PALETTE_KINDS) p else product, k, months)), use.names = FALSE)
     settled <- shiny::throttle(month$yrmo, 1000)
-    shiny::observeEvent(settled(), {
+    shiny::observeEvent(list(settled(), current()$key), {
       i <- match(settled(), vm)
       if (is.na(i)) return()
       around <- setdiff(seq(max(1L, i - 6L), min(n, i + 24L)), i)
-      urls <- unlist(lapply(kinds, function(k) cache_url(product, k, vm[around])), use.names = FALSE)
-      session$sendCustomMessage("preload", list(urls = urls))
+      session$sendCustomMessage("preload", list(urls = urls_of(current(), vm[around])))
     })
-    if (isTRUE(site$preload_all)) {
-      urls <- unlist(lapply(kinds, function(k) cache_url(product, k, vm)), use.names = FALSE)
-      session$sendCustomMessage("preload_all", list(urls = urls))
-    }
+    if (isTRUE(site$preload_all)) shiny::observeEvent(current()$key, session$sendCustomMessage("preload_all", list(urls = urls_of(current(), vm))))
   })
 }

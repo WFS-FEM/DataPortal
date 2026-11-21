@@ -4,19 +4,37 @@
 # style (colors, symbols, text sizes). Every function draws on the current device and reads nothing
 # from disk. PLOT_VERSION (R/style.R) is bumped on any visual change.
 
-#' The small cells/L color bar in the right margin of the current panel.
+#' The small cells/L color bar in the right margin of the current panel: the palette's colors from zero
+#' to its last finite break (4M), with the style's ticks (cb$at, cb$labels; 0 at the foot of the bar,
+#' whose whitish start stands for the white of exact zero on the map).
+#' cb$scale "sqrt" spaces the bar by the square root of the value, so the low values (10k, 100k) have
+#' room for their own ticks; the colors of the map are the same, only the bar's axis is stretched
+#' ("linear", the default, spaces it by the value). cb$above ("4M+") adds a block of the palette's
+#' top color above the bar, with that label.
 draw_colorbar <- function(palette, cb, xlim, ylim, cex = 0.55, units = "cells/L") {
   op <- par(xpd = NA); on.exit(par(op))
-  n <- 40; w <- diff(xlim)
-  x1 <- xlim[2] + 0.02 * w; x2 <- xlim[2] + 0.07 * w
-  yy <- seq(ylim[1], ylim[2], length.out = n + 1)
-  rect(x1, yy[-(n + 1)], x2, yy[-1], col = palette$colors[1 + 10 * seq_len(n) - 4], border = NA)
-  rect(x1, ylim[1], x2, ylim[2], border = "gray30", lwd = 0.5)
-  lo <- palette$breaks[2] + 1; hi <- palette$breaks[length(palette$breaks) - 1]
-  ya <- ylim[1] + (cb$at - lo) / (hi - lo) * diff(ylim)
+  w <- diff(xlim); h <- diff(ylim)
+  x1 <- xlim[2] + 0.02 * w; x2 <- xlim[2] + 0.07 * w; xt <- x2 + 0.018 * w
+  n <- length(palette$colors)
+  hi <- palette$breaks[n]                                   # the last finite break
+  root <- identical(cb$scale, "sqrt")
+  tr  <- function(v) { u <- pmin(pmax(v, 0) / hi, 1); if (root) sqrt(u) else u }
+  inv <- function(u) hi * (if (root) u^2 else u)
+  above_h <- if (is.null(cb$above)) 0 else 0.05 * h
+  y0 <- ylim[1]; y1 <- ylim[2] - above_h
+  rows <- 256
+  cols <- palette$colors[findInterval(inv((seq_len(rows) - 0.5) / rows), palette$breaks, left.open = TRUE)]
+  rasterImage(grDevices::as.raster(matrix(rev(cols), ncol = 1)), x1, y0, x2, y1, interpolate = FALSE)
+  if (above_h > 0) {
+    rect(x1, y1, x2, ylim[2], col = palette$colors[n], border = NA)
+    segments(x1, y1, x2, y1, col = "white", lwd = 0.5)
+    text(xt, (y1 + ylim[2]) / 2, cb$above, adj = 0, cex = cex)
+  }
+  rect(x1, y0, x2, ylim[2], border = "gray30", lwd = 0.5)
+  ya <- y0 + tr(cb$at) * (y1 - y0)
   segments(x2, ya, x2 + 0.012 * w, ya, lwd = 0.5)
-  text(x2 + 0.018 * w, ya, cb$labels, adj = 0, cex = cex)
-  text((x1 + x2) / 2, ylim[2] + 0.02 * diff(ylim), if (is.null(cb$title)) units else cb$title, adj = c(0.5, 0), cex = cex)
+  text(xt, ya, cb$labels, adj = 0, cex = cex)
+  text((x1 + x2) / 2, ylim[2] + 0.02 * h, if (is.null(cb$title)) units else cb$title, adj = c(0.5, 0), cex = cex)
 }
 
 #' The sample points of a month: zero counts as small dots, positives filled by class, translucent
