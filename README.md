@@ -11,7 +11,7 @@ git clone https://github.com/WFS-FEM/WFS-Portal.git
 cd WFS-Portal
 Rscript scripts/check_packages.R                 # shiny, bslib, jsonlite (+ ragg, testthat, png, rsconnect optional)
 Rscript scripts/fetch_bundle.R redtide_5min      # the red tide bundle from a local RedTideMaps clone (config/local.R) or from GitHub
-Rscript scripts/prerender.R redtide              # every panel of every month as PNG under cache/ (about 6 minutes, 60 MB)
+Rscript scripts/prerender.R redtide              # every panel of every month as PNG under cache/, in both palettes (about 2 minutes, 93 MB)
 Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
 ```
 
@@ -25,14 +25,14 @@ The "Red tide reports" box says what FWC's weekly status reports said about the 
 
 The month control sits in the sidebar: the slider over the months with data (placeholder months after the last FWC sample date are not offered), year marks every five years, a year back, a month back, play and pause, a month forward, a year forward, the play speed, a jump to a year. Keys: the left and right arrows step a month, the down and up arrows a year, Home and End jump to the ends, Space plays and pauses. The series plot is a slider too: press or drag on it to pick a month. Hover over the map to read the cell under the pointer ("Red tide: 584,321 cells/L"; "Land / NA" on land and in the Atlantic-side box) and over the series to read the month and its value ("2005-08 | 86,800,000 cells/L").
 
-Every panel is a pre-rendered PNG served from `cache/`; no R graphics run while you step or play. The browser preloads the months around the one shown. The footer and the About panel name the bundle commit, the build date, the FWC sample end date, the schema and the render key.
+Every panel is a pre-rendered PNG served from `cache/`; no R graphics run while you step or play. The maps come in two palettes, the rainbow (the default) and a monochrome red, both from the bundle (`style.json`, `palettes`; RedTideMaps issue #26): the "Map palette" toggle at the top of the sidebar (ROYGB on one side, Red on the other) changes the map, the four neighboring months and the value histogram at once, since both palettes are pre-rendered. The map's color bar is spaced by the square root of the value, so 0, 10k and 100k cells/L have their own ticks; the map's colors are linear in the value between the palette's stops, exact zero is white, and 4M and above is one dark red. The browser preloads the months around the one shown. The footer and the About panel name the bundle commit, the build date, the FWC sample end date, the schema and the render key.
 
 ## Products and configuration
 
 - `config/products.R` is the product registry: one `product_def()` per product (today `redtide`: the bundle `redtide_5min` of RedTideMaps, its one layer, its panels, its style file, and its notes folder `datasets/redtide_reports/data` for the reports box).
 - A preset chooses the site: `config/redtide.R` (the default: the standalone "Red Tide Maps" app, one product, no product tabs) or `config/portal.R` (the integrated portal, every enabled product). `app.R` takes the environment variable `WFS_PORTAL_CONFIG` if set, else `config/active.R` if present (gitignored; copy `config/active.example.R`), else `config/redtide.R`. Site options: `play_interval_ms` and `speeds_ms` (the play speeds), `preload_all` (TRUE lets the browser fetch the whole record after three seconds of quiet, for local use), `layout` ("landscape" in both presets; "portrait" or "auto").
 - `config/local.R` (gitignored; copy `config/local.example.R`) names the local RedTideMaps clone the fetch script copies from, and optionally `deploy_cmd` for `scripts/update.R --deploy`. Without it the fetch downloads from GitHub.
-- `config/style/redtide.json` is the one place where the look of the red tide product is adjusted (colors, sizes, labels, the bins of the value histogram, the legend positions); it is laid over the display facts the bundle carries. A change there (or of `PLOT_VERSION` in `R/style.R` after a change of the plot code) gives the cache a new key: run `scripts/prerender.R redtide --prune` to rebuild it and drop the old folder.
+- `config/style/redtide.json` is the one place where the look of the red tide product is adjusted (colors, sizes, labels, the bins of the value histogram, the legend positions); it is laid over the display facts the bundle carries. A change there (or of `PLOT_VERSION` in `R/style.R` after a change of the plot code) gives the cache a new key: run `scripts/prerender.R redtide --prune` to rebuild it and drop the old folder. Each palette of the bundle has its own key and folder (`R/product.R`, `with_palette()`); the folder of the red palette holds only the panels drawn in the map colors (the map, the thumbnails, the value histogram), the others are read from the default palette's folder. `palette_labels` in the style file names the two sides of the toggle.
 
 ## Data flow
 
@@ -78,7 +78,7 @@ A product is a bundle on the schema (one grid, one or more layers, a per-month s
 
 ## Tests
 
-`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the map region of the hover, the notes contract and the reports box, and the Shiny modules on a fixture bundle and a fixture notes folder (447 assertions in November 2026), plus the manual checklists of `docs/issue1_part1-visualization/checklist.md` and `docs/issue5_redtide-reports/checklist.md` for the app in a browser. The dataset has its own tests: `Rscript -e 'testthat::test_dir("tests/testthat")'` from `datasets/redtide_reports/` (290 assertions).
+`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the map region of the hover, the notes contract and the reports box, and the Shiny modules on a fixture bundle and a fixture notes folder (536 assertions in November 2026), plus the manual checklists of `docs/issue1_part1-visualization/checklist.md` and `docs/issue5_redtide-reports/checklist.md` for the app in a browser. The dataset has its own tests: `Rscript -e 'testthat::test_dir("tests/testthat")'` from `datasets/redtide_reports/` (290 assertions).
 
 ## Data sources and attribution
 
