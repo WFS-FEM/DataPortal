@@ -24,7 +24,8 @@ app_ui <- function(site, products) {
                  sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL,
                                           lapply(unname(products), function(p) mod_product_palette_ui(p$id, p)),   # the palette toggle, at the top
                                           mod_month_ui("month", months, site),
-                                          lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p))),
+                                          lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p)),
+                                          mod_month_help_ui()),                                                    # the keys hint, at the foot
                  header = htmltools::tags$head(
                    htmltools::tags$link(rel = "stylesheet", href = www_href("portal.css")),
                    htmltools::tags$script(src = www_href("panels.js")),
