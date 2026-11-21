@@ -28,6 +28,7 @@ test_that("the month control steps, clamps, follows the keys and the jumps, and 
     keys(list(key = "Home", t = 6)); session$flushReact(); expect_equal(index(), 1)
     keys(list(key = "End", t = 7)); session$flushReact(); expect_equal(index(), 24)
     expect_match(output$slider$html, "slider-year", fixed = TRUE)    # the year marks under the slider
+    expect_match(output$slider$html, "title=\"2023\">'23<", fixed = TRUE)   # written with two digits, the full year as the tooltip
     jump("202306"); session$flushReact(); expect_equal(yrmo(), "202306")
     jump("199001"); session$flushReact(); expect_equal(yrmo(), "202306")   # an unknown month is ignored
     # the browser echoes every slider and year update as an input; play them back as a browser would
@@ -193,6 +194,8 @@ test_that("the sidebar offers the palette toggle only to a product with a second
   page <- htmltools::renderTags(app_ui(list(title = "T", layout = "auto", speeds_ms = c(500, 200, 100), play_interval_ms = 200), list(mini = mini_product_palettes())))$html
   expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) > 0)
   expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) < as.integer(regexpr("month-label", page, fixed = TRUE)))   # the toggle first, then the month control
+  expect_true(as.integer(regexpr("month-help", page, fixed = TRUE)) > as.integer(regexpr("mini-series-metric", page, fixed = TRUE)))   # the keys hint last, under the time series control
+  expect_false(grepl("month-help", as.character(htmltools::tagList(mod_month_ui("month", c("202401", "202402"), list(speeds_ms = c(500, 200, 100), play_interval_ms = 200)))), fixed = TRUE))
   html2 <- as.character(mod_product_palette_ui("mini", mini_product_palettes()))
   expect_match(html2, "mini-palette_alt", fixed = TRUE)
   expect_match(html2, "palette-side-default\">ROYGB<", fixed = TRUE); expect_match(html2, "palette-side-alt\">Red<", fixed = TRUE)   # a palette named on each side of the toggle
