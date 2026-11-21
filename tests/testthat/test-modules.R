@@ -161,3 +161,44 @@ test_that("the page carries the title, the month control, the product panels and
   expect_match(r$html, sprintf("render key %s", p$key), fixed = TRUE)
   expect_equal(union_months(list(p, p)), p$viewer_months)
 })
+
+test_that("the palette switch moves the map, the thumbnails and the value histogram to the other palette's folder, and only those", {
+  skip_if_not_installed("png")
+  p <- mini_product_palettes(); r <- with_palette(p, "red")
+  root <- file.path(tempdir(), "cache_modules_palettes"); unlink(root, recursive = TRUE)
+  prerender_product(p, root = root, quiet = TRUE); prerender_product(r, root = root, quiet = TRUE)
+  month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2))
+  shiny::testServer(mod_product_server, args = list(product = p, month = month, site = list(preload_all = FALSE), jump = shiny::reactiveVal(NULL), root = root), {
+    session$flushReact()
+    by_suffix <- function(s) { m <- session$userData$panel_msgs; m[[grep(paste0(s, "$"), names(m))[1]]] }
+    src <- function(s) by_suffix(s)$src
+    expect_match(src("map-img"), sprintf("%s/main/202402.png", p$key), fixed = TRUE)
+    session$setInputs(palette_alt = TRUE); session$flushReact()
+    expect_match(src("map-img"), sprintf("%s/main/202402.png", r$key), fixed = TRUE)
+    expect_match(src("dist-img"), sprintf("%s/dist/202402.png", r$key), fixed = TRUE)
+    expect_match(src("thumbs-t2"), sprintf("%s/thumb/202401.png", r$key), fixed = TRUE)
+    expect_match(src("thumbs-t1"), sprintf("%s/thumb/none.png", r$key), fixed = TRUE)
+    expect_match(src("bands-img"), sprintf("%s/hist/202402.png", p$key), fixed = TRUE)       # the class histogram, the samples and the series stay
+    expect_match(src("samples-img"), sprintf("%s/samples/202402.png", p$key), fixed = TRUE)
+    expect_match(src("series-wrap"), sprintf("%s/series_exposure.png", p$key), fixed = TRUE)
+    expect_equal(as.numeric(by_suffix("map-img")$vals), c(500, 5000, 50000, 5e5, 5e6))        # the hover's values do not change
+    session$setInputs(palette_alt = FALSE); session$flushReact()
+    expect_match(src("map-img"), sprintf("%s/main/202402.png", p$key), fixed = TRUE)
+  })
+})
+
+test_that("the sidebar offers the palette toggle only to a product with a second palette, above the month control", {
+  expect_null(mod_product_palette_ui("mini", mini_product()))
+  expect_false(grepl("palette_alt", as.character(htmltools::tagList(mod_product_sidebar_ui("mini", mini_product_palettes()))), fixed = TRUE))
+  page <- htmltools::renderTags(app_ui(list(title = "T", layout = "auto", speeds_ms = c(500, 200, 100), play_interval_ms = 200), list(mini = mini_product_palettes())))$html
+  expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) > 0)
+  expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) < as.integer(regexpr("month-label", page, fixed = TRUE)))   # the toggle first, then the month control
+  html2 <- as.character(mod_product_palette_ui("mini", mini_product_palettes()))
+  expect_match(html2, "mini-palette_alt", fixed = TRUE)
+  expect_match(html2, "palette-side-default\">ROYGB<", fixed = TRUE); expect_match(html2, "palette-side-alt\">Red<", fixed = TRUE)   # a palette named on each side of the toggle
+  at <- function(s) as.integer(regexpr(s, html2, fixed = TRUE))
+  expect_true(at(">ROYGB<") < at("<input id=\"mini-palette_alt\"") && at("<input id=\"mini-palette_alt\"") < at(">Red<"))   # the default on the left, where the toggle starts
+  expect_equal(palette_shown(mini_product_palettes(), list(palette_alt = TRUE)), "red")
+  expect_equal(palette_shown(mini_product_palettes(), list(palette_alt = NULL)), "rainbow")
+  expect_equal(palette_shown(mini_product(), list(palette_alt = TRUE)), "default")
+})

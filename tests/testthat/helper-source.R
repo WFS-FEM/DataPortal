@@ -12,3 +12,22 @@ mini_product <- function() {
                      style_file = "config/style/redtide.json", info = "info_lines_redtide")
   make_product(def, read_bundle(fixture_dir), root = portal_root)
 }
+
+# The stops palettes of bundle schema 1.1 (the rainbow and the red of RedTideMaps issue #26), as style.json carries them
+# without colors_hex, so palette_of() expands them here.
+stops_palette <- function(name) {
+  stops <- list(rainbow = list(value = c(0, 1e4, 2.5e5, 1e6, 2e6, 3e6, 4e6), color = c("#FFFFFF", "#E6F4FB", "#7BD389", "#F4E01E", "#F5961E", "#D7261E", "#8B0000")),
+                red = list(value = c(0, 1e4, 1e6, 4e6), color = c("#FFFFFF", "#FDECEC", "#E8443C", "#8B0000")))[[name]]
+  list(type = "stops", name = name, stops = stops, breaks = list(zero = 0, eps = 1e-9, first_band_top = 10000, step = 10000, last = 4000000), above = "#8B0000")
+}
+
+# The fixture product on a schema 1.1 style: the palette is the rainbow, the palettes the rainbow and the red.
+mini_product_palettes <- function(panels = c("map", "series", "bands", "dist", "samples", "thumbs", "info")) {
+  def <- product_def(id = "mini", name = "Mini", bundle = "mini_toy", layer = "mini",
+                     source = list(repo = "none/none", path = "none", branch = "main"),
+                     panels = panels, style_file = "config/style/redtide.json", info = "info_lines_redtide")
+  b <- read_bundle(fixture_dir)
+  b$style$palette <- stops_palette("rainbow")
+  b$style$palettes <- list(rainbow = stops_palette("rainbow"), red = stops_palette("red"))
+  make_product(def, b, root = portal_root)
+}
