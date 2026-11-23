@@ -341,6 +341,79 @@ test_that("the year pages arrive as one PDF: a page per year and the closing pag
   unlink(d, recursive = TRUE)
 })
 
+# The palette of an export (a product with more than one palette, bundle schema 1.1): the fixture
+# product with the rainbow, its default, and the red.
+test_that("an export takes a palette by name: the default's names stay, another marks them and the line says so", {
+  p <- mini_product_palettes()
+  s0 <- export_spec(p, "map", from = "202402")
+  expect_equal(s0$palette, "rainbow"); expect_equal(s0$name, "mini_map_202402.png")
+  expect_false(grepl("palette", s0$label, fixed = TRUE))
+  same <- c("name", "files", "label", "palette")
+  expect_identical(export_spec(p, "map", from = "202402", palette = "rainbow")[same], s0[same])   # the default by name
+  s <- export_spec(p, "map", from = "202402", palette = "red")
+  expect_true(s$ok); expect_equal(s$palette, "red"); expect_equal(s$name, "mini_map_202402_red.png")
+  expect_match(s$label, "^1 PNG file: the map of February 2024, .* dpi, Red palette$")
+  expect_identical(export_spec(with_palette(p, "red"), "map", from = "202402")[same], s[same])     # the product already in that palette
+  expect_identical(export_spec(with_palette(p, "red"), "map", from = "202402", palette = "rainbow")[same], s0[same])
+  z <- export_spec(p, "map", from = "202401", to = "202402", palette = "red")
+  expect_equal(z$name, "mini_map_202401-202402_red_png.zip"); expect_equal(z$files, c("mini_map_202401_red.png", "mini_map_202402_red.png"))
+  expect_match(z$label, ", Red palette$")
+  expect_equal(export_spec(p, "dashboard", format = "tif", from = "202401", palette = "red")$name, "mini_dashboard_202401_red.tif")
+  y <- export_spec(p, "pdf", from = "2024", palette = "red")
+  expect_equal(y$palette, "red"); expect_equal(y$name, "mini_maps_2024_red.pdf"); expect_match(y$label, "US letter, Red palette$")
+  expect_equal(export_spec(p, "pdf", from = "2024")$name, "mini_maps_2024.pdf")
+  # a palette the product lacks is refused with the palettes it has; a product with one palette has only its own
+  b <- export_spec(p, "map", from = "202402", palette = "blue")
+  expect_false(b$ok); expect_equal(b$message, "No palette \"blue\" for Mini (available: rainbow, red)")
+  expect_false(export_spec(p, "pdf", from = "2024", palette = c("rainbow", "red"))$ok)
+  one <- mini_product()
+  expect_equal(export_spec(one, "map", from = "202402")$palette, "default")
+  expect_true(export_spec(one, "map", from = "202402", palette = "default")$ok)
+  expect_false(export_spec(one, "map", from = "202402", palette = "red")$ok)
+})
+
+test_that("an export is drawn in the palette of its request, whichever palette the product object is in", {
+  skip_if_not_installed("png")
+  p <- mini_product_palettes(); r <- with_palette(p, "red")
+  d <- export_tmp("export_palette_test")
+  s0 <- export_spec(p, "map", from = "202402"); s <- export_spec(p, "map", from = "202402", palette = "red")
+  f0 <- export_run(p, s0, file.path(d, s0$name), root = portal_root)
+  f1 <- export_run(p, s, file.path(d, s$name), root = portal_root)
+  a0 <- png::readPNG(f0); a1 <- png::readPNG(f1)
+  expect_equal(dim(a1), dim(a0)); expect_false(identical(a1, a0))
+  # the same file from the product in the red palette, and the rainbow from that product by its spec
+  expect_identical(png::readPNG(export_run(r, s, file.path(d, "from_red.png"), root = portal_root)), a1)
+  expect_identical(png::readPNG(export_run(r, s0, file.path(d, "back.png"), root = portal_root)), a0)
+  # the red map is the main panel of the product in the red palette, as it renders alone, above its strip
+  sz <- p$style$sizes$export
+  render_image(file.path(d, "panel.png"), "png", sz$w, sz$h, sz$res, draw_panel(r, "main", "202402"))
+  expect_identical(a1[seq_len(sz$h), , ], png::readPNG(file.path(d, "panel.png")))
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the README of a zip and the closing page of the PDF name the palette of a product with more than one", {
+  p <- mini_product_palettes(); one <- mini_product()
+  expect_null(palette_line(one))
+  expect_equal(palette_line(p), "Map palette: ROYGB."); expect_equal(palette_line(with_palette(p, "red")), "Map palette: Red.")
+  z <- export_spec(p, "map", from = "202401", to = "202402", palette = "red")
+  expect_true("Map palette: Red." %in% export_readme(with_palette(p, "red"), z, root = portal_root))
+  expect_true("Map palette: ROYGB." %in% export_readme(p, export_spec(p, "map", from = "202401", to = "202402"), root = portal_root))
+  expect_false(any(grepl("^Map palette", export_readme(one, export_spec(one, "map", from = "202401", to = "202402"), root = portal_root))))
+  skip_if_not_installed("zip"); skip_if_not_installed("png")
+  d <- export_tmp("export_palette_zip")
+  f <- export_run(p, z, file.path(d, z$name), root = portal_root)   # from the product in its default palette
+  expect_setequal(zip::zip_list(f)$filename, c("mini_map_202401_red.png", "mini_map_202402_red.png", "README.txt"))
+  zip::unzip(f, files = "README.txt", exdir = d)
+  expect_true("Map palette: Red." %in% readLines(file.path(d, "README.txt")))
+  skip_if_not_installed("pdftools")
+  y <- export_spec(p, "pdf", from = "2024", palette = "red")
+  txt <- pdftools::pdf_text(export_run(p, y, file.path(d, y$name), root = portal_root))
+  expect_match(txt[2], "Map palette: Red.", fixed = TRUE)
+  txt0 <- pdftools::pdf_text(export_run(one, export_spec(one, "pdf", from = "2024"), file.path(d, "one.pdf"), root = portal_root))
+  expect_false(grepl("Map palette", txt0[2], fixed = TRUE))
+  unlink(d, recursive = TRUE)
+})
+
 # The Export dialog (R/mod_export.R): its tags, the request its inputs make, and its server with the
 # downloads run. The inputs as the dialog reports them when it opens on February 2024.
 dialog_inputs <- function(...) utils::modifyList(
@@ -401,6 +474,30 @@ test_that("the dialog's inputs make the request: the month shown, a range, the y
   expect_null(export_request(p, dialog_inputs(what = "pdf", year_to = NULL), "202402"))
 })
 
+test_that("the dialog offers the palettes of a product with more than one, preset to the palette shown, and the request takes the choice", {
+  ns <- shiny::NS("mini-export")
+  html_of <- function(...) as.character(htmltools::renderTags(export_dialog(ns, ...))$html)
+  expect_false(grepl("mini-export-palette", html_of(mini_product(), "202402"), fixed = TRUE))   # one palette: no choice
+  p <- mini_product_palettes()
+  html <- html_of(p, "202402")
+  expect_match(html, "id=\"mini-export-palette\"", fixed = TRUE); expect_match(html, "Map palette", fixed = TRUE)
+  expect_match(html, "value=\"rainbow\" checked", fixed = TRUE); expect_false(grepl("value=\"red\" checked", html, fixed = TRUE))
+  expect_match(html, "<span>ROYGB</span>", fixed = TRUE); expect_match(html, "<span>Red</span>", fixed = TRUE)   # the names of the app's toggle
+  expect_lt(regexpr("mini-export-year_to", html, fixed = TRUE), regexpr("mini-export-palette", html, fixed = TRUE))   # under the images' and the year pages' inputs
+  expect_lt(regexpr("mini-export-palette", html, fixed = TRUE), regexpr("mini-export-summary", html, fixed = TRUE))
+  red <- html_of(p, "202402", palette = "red")
+  expect_match(red, "value=\"red\" checked", fixed = TRUE); expect_false(grepl("value=\"rainbow\" checked", red, fixed = TRUE))
+  expect_match(html_of(p, "202402", palette = "blue"), "value=\"rainbow\" checked", fixed = TRUE)   # an unknown palette: the default
+  # the requests
+  expect_null(export_request(p, dialog_inputs(), "202402"))   # the palette not yet reported
+  expect_equal(export_request(p, dialog_inputs(palette = "rainbow"), "202402")$name, "mini_map_202402.png")
+  expect_equal(export_request(p, dialog_inputs(palette = "red"), "202402")$name, "mini_map_202402_red.png")
+  expect_equal(export_request(p, dialog_inputs(palette = "red", span = "range"), "202402")$name, "mini_map_202401-202402_red_png.zip")
+  expect_equal(export_request(p, dialog_inputs(palette = "red", what = "pdf"), "202402")$name, "mini_maps_2024_red.pdf")
+  expect_false(export_request(p, dialog_inputs(palette = "blue"), "202402")$ok)
+  expect_equal(export_request(mini_product(), dialog_inputs(palette = "red"), "202402")$name, "mini_map_202402.png")   # one palette: the input is not read
+})
+
 test_that("the dialog's server says what a request holds, refuses with the reason, and downloads under the name", {
   skip_if_not_installed("shiny"); skip_if_not_installed("png"); skip_if_not_installed("zip")
   p <- notes_product(credit = mini_credit)
@@ -438,6 +535,42 @@ test_that("the dialog's server says what a request holds, refuses with the reaso
     expect_equal(session$returned$opened(), "202401")
     session$setInputs(what = "dashboard", span = "one", format = "jpg", dpi = "150")
     if ("jpg" %in% export_formats()) expect_equal(basename(output$download), "mini_dashboard_202401.jpg")
+  })
+})
+
+test_that("the dialog's server opens on the palette the screen shows and downloads in the palette chosen", {
+  skip_if_not_installed("shiny"); skip_if_not_installed("png")
+  p <- mini_product_palettes()
+  month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2))
+  shown <- shiny::reactiveVal("red")
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root, palette = shown), {
+    session$setInputs(open = 1)
+    expect_equal(session$returned$palette(), "red")   # the screen shows the red maps: the dialog opens on them
+    do.call(session$setInputs, dialog_inputs())
+    expect_null(session$returned$spec())              # the dialog has not reported its palette yet
+    session$setInputs(palette = "red")
+    expect_match(output$summary$html, "1 PNG file: the map of February 2024", fixed = TRUE)
+    expect_match(output$summary$html, "Red palette", fixed = TRUE)
+    f <- output$download
+    expect_equal(basename(f), "mini_map_202402_red.png"); expect_equal(signature_of(f), c(0x89, 0x50, 0x4E, 0x47))
+    red <- png::readPNG(f)
+    # the other palette, chosen in the dialog: the unmarked name, another image
+    session$setInputs(palette = "rainbow")
+    expect_false(grepl("palette", output$summary$html, fixed = TRUE))
+    g <- output$download
+    expect_equal(basename(g), "mini_map_202402.png"); expect_false(identical(png::readPNG(g), red))
+    # the screen goes back to the default palette; the dialog opens on it
+    shown("rainbow"); session$setInputs(open = 2)
+    expect_equal(session$returned$palette(), "rainbow")
+  })
+  # without a palette reactive, and for a product with one palette: the product's default
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root), {
+    session$setInputs(open = 1)
+    expect_equal(session$returned$palette(), "rainbow")
+  })
+  shiny::testServer(mod_export_server, args = list(product = mini_product(), month = month, root = portal_root), {
+    session$setInputs(open = 1)
+    expect_equal(session$returned$palette(), "default")
   })
 })
 
