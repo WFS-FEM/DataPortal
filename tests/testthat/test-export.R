@@ -317,7 +317,7 @@ test_that("the year pages arrive as one PDF: a page per year and the closing pag
   # on the PDF device the hyphens are sent as the hyphen glyph; elsewhere the text is left alone
   expect_equal(device_text("a-b 2024-03-01"), "a-b 2024-03-01")
   grDevices::pdf(NULL); on_pdf <- device_text("a-b"); grDevices::dev.off()
-  expect_equal(on_pdf, "a­b")
+  expect_equal(on_pdf, "a\u00adb")
   # the pages draw on an image device as well
   skip_if_not_installed("png")
   expect_silent(render_image(file.path(d, "page.png"), "png", 850, 1100, 100, draw_year_page(p, 2024, year_page_footer(p))))
@@ -332,11 +332,129 @@ test_that("the year pages arrive as one PDF: a page per year and the closing pag
   for (m in sprintf("%s 2024", month.abb)) expect_match(txt[1], m, fixed = TRUE)
   expect_match(txt[1], "maps built 2024-03-01", fixed = TRUE)   # plain hyphens, not minus signs
   expect_match(txt[1], "Supported by C.", fixed = TRUE)
-  expect_false(any(grepl("−", txt)))
+  expect_false(any(grepl("\u2212", txt)))
   expect_match(txt[2], "Mini: about these pages", fixed = TRUE)
   expect_match(txt[2], "Karenia brevis", fixed = TRUE)
   expect_false(grepl("Red tide status reports", txt[2], fixed = TRUE))   # the pages show no reports
   expect_match(txt[2], sub("\\.$", "", bundle_line(p)), fixed = TRUE)
   expect_match(txt[2], "Made by A and B.", fixed = TRUE)                  # the footer on the closing page too
   unlink(d, recursive = TRUE)
+})
+
+# The Export dialog (R/mod_export.R): its tags, the request its inputs make, and its server with the
+# downloads run. The inputs as the dialog reports them when it opens on February 2024.
+dialog_inputs <- function(...) utils::modifyList(
+  list(what = "map", span = "one", format = "png", dpi = "300", from_year = "2024", from_month = "01", to_year = "2024", to_month = "02",
+       year_from = "2024", year_to = "2024"), list(...))
+
+test_that("the sidebar carries the Export button under the series select", {
+  p <- mini_product()
+  site <- list(title = "Mini Portal", products = "mini", play_interval_ms = 200, speeds_ms = c(500, 200, 100), preload_all = FALSE)
+  html <- as.character(htmltools::renderTags(app_ui(site, list(mini = p)))$html)
+  expect_match(html, "id=\"mini-export-open\"", fixed = TRUE)
+  expect_match(html, "export-open", fixed = TRUE)   # the class www/keys.js pauses the play on
+  expect_lt(regexpr("mini-series-metric", html, fixed = TRUE), regexpr("mini-export-open", html, fixed = TRUE))
+})
+
+test_that("the dialog is preset to the month shown, carries the module's namespace and names the limits", {
+  p <- mini_product()
+  ns <- shiny::NS("mini-export")
+  html <- as.character(htmltools::renderTags(export_dialog(ns, p, "202402"))$html)
+  expect_match(html, "Export: Mini", fixed = TRUE)
+  expect_match(html, "The month shown (February 2024)", fixed = TRUE)
+  for (id in c("what", "span", "from_month", "from_year", "to_month", "to_year", "format", "dpi", "year_from", "year_to", "summary", "download"))
+    expect_match(html, sprintf("id=\"mini-export-%s\"", id), fixed = TRUE)
+  expect_match(html, "data-ns-prefix=\"mini-export-\"", fixed = TRUE)   # the conditions read the module's own inputs
+  expect_match(html, "One download holds at most 120 maps or 24 dashboards.", fixed = TRUE)
+  expect_match(html, "the record runs from 2024 to 2024", fixed = TRUE)
+  expect_match(html, "value=\"map\" checked", fixed = TRUE); expect_match(html, "value=\"one\" checked", fixed = TRUE)
+  for (label in names(export_formats())) expect_match(html, sprintf(">%s</option>", label), fixed = TRUE)
+  # a range opens on the year of the month shown: January to February 2024 here
+  sel <- function(id) sub("^.*<option value=\"([^\"]*)\" selected.*$", "\\1", regmatches(html, regexpr(sprintf("(?s)<select[^>]*id=\"mini-export-%s\".*?</select>", id), html, perl = TRUE)))
+  expect_equal(c(sel("from_month"), sel("from_year"), sel("to_month"), sel("to_year")), c("01", "2024", "02", "2024"))
+  expect_equal(c(sel("year_from"), sel("year_to"), sel("format"), sel("dpi")), c("2024", "2024", "png", "300"))
+  # a month the product lacks (a shared month control): the last month of the product
+  expect_match(as.character(htmltools::renderTags(export_dialog(ns, p, "199001"))$html), "The month shown (February 2024)", fixed = TRUE)
+  # the preset's limits, and the state the dialog opens on
+  other <- as.character(htmltools::renderTags(export_dialog(ns, p, "202401", export_limits(list(export = list(max_months = c(map = 6, dashboard = 2)))), what = "pdf", span = "range"))$html)
+  expect_match(other, "at most 6 maps or 2 dashboards", fixed = TRUE)
+  expect_match(other, "value=\"pdf\" checked", fixed = TRUE); expect_match(other, "value=\"range\" checked", fixed = TRUE)
+  expect_match(other, "The month shown (January 2024)", fixed = TRUE)
+})
+
+test_that("the dialog's inputs make the request: the month shown, a range, the year pages", {
+  p <- mini_product()
+  expect_null(export_request(p, list(), "202402"))                 # the dialog has not opened
+  expect_null(export_request(p, list(what = "map"), "202402"))     # nor reported its other inputs
+  s <- export_request(p, dialog_inputs(), "202402")
+  expect_true(s$ok); expect_equal(s$name, "mini_map_202402.png")
+  expect_equal(export_request(p, dialog_inputs(what = "dashboard", format = "tif", dpi = "150"), "202401")$name, "mini_dashboard_202401.tif")
+  r <- export_request(p, dialog_inputs(span = "range"), "202402")
+  expect_true(r$zip); expect_equal(r$name, "mini_map_202401-202402_png.zip")
+  expect_equal(export_request(p, dialog_inputs(span = "range", from_month = "02", to_month = "01"), "202402")$message, "The last month (Jan 2024) is before the first (Feb 2024)")
+  expect_match(export_request(p, dialog_inputs(span = "range", to_month = "05"), "202402")$message, "^No map for the last month \\(202405\\)")
+  expect_null(export_request(p, dialog_inputs(span = "range", to_month = NULL), "202402"))
+  over <- export_request(p, dialog_inputs(span = "range"), "202402", export_limits(list(export = list(max_months = c(map = 1)))))
+  expect_equal(over$message, "2 months asked; a download of maps holds at most 1 months")
+  y <- export_request(p, dialog_inputs(what = "pdf"), "202402")
+  expect_true(y$ok); expect_equal(y$name, "mini_maps_2024.pdf")
+  expect_null(export_request(p, dialog_inputs(what = "pdf", year_to = NULL), "202402"))
+})
+
+test_that("the dialog's server says what a request holds, refuses with the reason, and downloads under the name", {
+  skip_if_not_installed("shiny"); skip_if_not_installed("png"); skip_if_not_installed("zip")
+  p <- notes_product(credit = mini_credit)
+  month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2))
+  site <- list(export = list(max_months = c(map = 2, dashboard = 1)))
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, site = site, root = portal_root), {
+    expect_null(session$returned$spec())            # nothing asked before the dialog opens
+    session$setInputs(open = 1)
+    expect_equal(session$returned$opened(), "202402")
+    do.call(session$setInputs, dialog_inputs())
+    expect_match(output$summary$html, "1 PNG file: the map of February 2024", fixed = TRUE)
+    expect_false(grepl("export-refused", output$summary$html, fixed = TRUE))
+    expect_equal(output$ok, "yes")
+    f <- output$download
+    expect_equal(basename(f), "mini_map_202402.png"); expect_equal(signature_of(f), c(0x89, 0x50, 0x4E, 0x47))
+    # a range, as one zip with its README
+    session$setInputs(span = "range")
+    expect_match(output$summary$html, "2 PNG files in one zip", fixed = TRUE)
+    f <- output$download
+    expect_equal(basename(f), "mini_map_202401-202402_png.zip")
+    expect_setequal(zip::zip_list(f)$filename, c("mini_map_202401.png", "mini_map_202402.png", "README.txt"))
+    # over the preset's limit: the reason in place of the summary, the download button's panel hidden, no file
+    session$setInputs(what = "dashboard")
+    expect_match(output$summary$html, "export-refused", fixed = TRUE)
+    expect_match(output$summary$html, "2 months asked; a download of dashboards holds at most 1 months", fixed = TRUE)
+    expect_equal(output$ok, "no")
+    expect_error(output$download)
+    # the year pages
+    session$setInputs(what = "pdf")
+    expect_match(output$summary$html, "1 PDF file: the maps of 2024", fixed = TRUE)
+    f <- output$download
+    expect_equal(basename(f), "mini_maps_2024.pdf"); expect_equal(pdf_pages(f), 2)
+    # the month control moves on; the dialog opens on the new month
+    month$yrmo("202401"); session$setInputs(open = 2)
+    expect_equal(session$returned$opened(), "202401")
+    session$setInputs(what = "dashboard", span = "one", format = "jpg", dpi = "150")
+    if ("jpg" %in% export_formats()) expect_equal(basename(output$download), "mini_dashboard_202401.jpg")
+  })
+})
+
+test_that("WFS_PORTAL_OPEN=export opens the dialog when the session starts", {
+  skip_if_not_installed("shiny")
+  p <- mini_product()
+  month <- list(yrmo = shiny::reactiveVal("202401"), index = shiny::reactiveVal(1))
+  old <- Sys.getenv("WFS_PORTAL_OPEN", NA)
+  on.exit(if (is.na(old)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = old))
+  Sys.setenv(WFS_PORTAL_OPEN = "export:pdf")
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root), {
+    session$flushReact()
+    expect_equal(session$returned$opened(), "202401")
+  })
+  Sys.unsetenv("WFS_PORTAL_OPEN")
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root), {
+    session$flushReact()
+    expect_null(session$returned$opened())
+  })
 })
