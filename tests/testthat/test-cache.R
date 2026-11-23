@@ -180,3 +180,29 @@ test_that("the map region of the real product matches its cached main panel of 2
   box <- which(p$cells$water & !p$cells$domain)[1]   # the Atlantic-side box: no data, gray
   expect_equal(color_at(img, pixel_of(region, p$cells$lon[box], p$cells$lat[box])), unname(grDevices::col2rgb(p$style$map$nodata)[, 1] / 255), tolerance = 0.02)
 })
+
+test_that("a non-default palette caches only the panels drawn in the map palette, in its own folder", {
+  skip_if_not_installed("png")
+  p <- mini_product_palettes(); r <- with_palette(p, "red")
+  expect_equal(cache_kinds(p), c("main", "thumb", "hist", "dist", "samples"))
+  expect_equal(cache_kinds(r), c("main", "thumb", "dist"))
+  root <- file.path(tempdir(), "cache_palettes"); unlink(root, recursive = TRUE)
+  i1 <- prerender_product(p, root = root, quiet = TRUE)
+  i2 <- prerender_product(r, root = root, prune = TRUE, quiet = TRUE)      # pruning keeps the other palette's folder
+  expect_true(dir.exists(cache_dir(p, root))); expect_true(dir.exists(cache_dir(r, root)))
+  expect_equal(i2$kinds, c("main", "thumb", "dist")); expect_length(i2$metrics, 0)
+  expect_true(all(file.exists(cache_file(r, c("main", "thumb", "dist"), "202402", root))))
+  expect_false(dir.exists(file.path(cache_dir(r, root), "hist"))); expect_false(file.exists(series_file(r, "exposure", root)))
+  expect_false(ensure_cache(r, root)); expect_false(ensure_cache(p, root))   # both complete
+  # a stale folder of another key goes with --prune, the two palettes stay
+  dir.create(file.path(root, "cache", "mini_toy", "deadbeef"), recursive = TRUE)
+  prerender_product(p, root = root, prune = TRUE, quiet = TRUE)
+  expect_false(dir.exists(file.path(root, "cache", "mini_toy", "deadbeef"))); expect_true(dir.exists(cache_dir(r, root)))
+  # the cells of the map carry each palette's own colors
+  region <- map_region(p, root)
+  v <- p$values[, "202402"]
+  for (q in list(p, r)) {
+    img <- png::readPNG(cache_file(q, "main", "202402", root))
+    for (i in which(!is.na(v) & v > 0)) expect_equal(color_at(img, pixel_of(region, q$cells$lon[i], q$cells$lat[i])), palette_color(q, v[i]), tolerance = 0.02)
+  }
+})

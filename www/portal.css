@@ -131,3 +131,12 @@
 .about-note { color: #555; }
 .portal-footer { font-size: .8rem; color: #555; padding: .4rem 1rem; border-top: 1px solid #ddd; }
 .footer-line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The palette toggle of a product with two palettes: a palette named on each side of the switch. */
+.palette-switch { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.palette-switch .control-label { margin-bottom: 0; font-weight: 500; }
+.palette-sides { display: flex; align-items: center; gap: .5rem; }
+.palette-sides .shiny-input-container { width: auto !important; margin-bottom: 0; }
+.palette-sides .form-check.form-switch { margin-bottom: 0; padding-left: 2.5em; min-height: 0; }
+.palette-sides .form-check-label { display: none; }
+.palette-side { font-size: .95rem; }

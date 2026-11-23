@@ -33,8 +33,9 @@ thumb_messages <- function(product, m, ns, root = ".") {
 #' @param jump a reactiveVal the month control observes, or NULL.
 #' @param root the folder the cache lives under.
 mod_thumbs_server <- function(id, product, month, jump = NULL, root = ".") {
+  pr <- product_fn(product)   # the product, or a reactive that returns the palette variant shown
   shiny::moduleServer(id, function(input, output, session) {
-    shiny::observeEvent(month$yrmo(), for (msg in thumb_messages(product, month$yrmo(), session$ns, root)) send_panel(session, "portal-img", msg))
+    shiny::observeEvent(list(month$yrmo(), pr()$key), for (msg in thumb_messages(pr(), month$yrmo(), session$ns, root)) send_panel(session, "portal-img", msg))
     if (!is.null(jump)) shiny::observeEvent(input$click, jump(input$click))
   })
 }

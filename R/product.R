@@ -74,6 +74,16 @@ make_product <- function(def, bundle, root = ".") {
   geometry <- map_geometry(bundle$grid, bundle$cells, style)
   palette <- palette_of(style$palette)
   key <- style_hash(style)
+  # the palette variants: the default (style$palette) under its name, then the bundle's other named
+  # palettes (schema 1.1, style$palettes), each with its own render key and cache folder
+  default_name <- if (!is.null(style$palette$name)) style$palette$name else "default"
+  variants <- list()
+  variants[[default_name]] <- list(palette = palette, key = key, cache = file.path("cache", def$bundle, key), spec = style$palette)
+  for (nm in setdiff(names(style$palettes), default_name)) {
+    st_v <- style; st_v$palette <- style$palettes[[nm]]
+    key_v <- style_hash(st_v)
+    variants[[nm]] <- list(palette = palette_of(st_v$palette), key = key_v, cache = file.path("cache", def$bundle, key_v), spec = st_v$palette)
+  }
   info_fn <- get0(def$info, mode = "function")
   if (is.null(info_fn)) stop("The info function \"", def$info, "\" of product ", def$id, " is not defined", call. = FALSE)
   notes <- NULL
@@ -89,6 +99,7 @@ make_product <- function(def, bundle, root = ".") {
             style = style, panels = def$panels, units = lay$layer$units, total_column = lay$layer$total_column,
             info = info_fn, geometry = geometry, palette = palette, key = key,
             cache = file.path("cache", def$bundle, key),
+            palette_name = default_name, palette_default = default_name, variants = variants,
             origin = def$source[c("repo", "path", "branch")],
             notes = notes, credit = def$credit,
             source = list(bundle_id = bundle$id, schema_version = bundle$meta$schema_version,
@@ -105,6 +116,31 @@ make_product <- function(def, bundle, root = ".") {
   if (is.null(p$style$bands)) p$panels <- setdiff(p$panels, "bands")
   validate_product(p)
   p
+}
+
+#' The names of a product's palettes, the default first.
+palette_names <- function(product) names(product$variants)
+
+#' The display label of a palette: the style's palette_labels entry, else its name.
+palette_label <- function(product, name) {
+  v <- product$style$palette_labels[[name]]
+  if (is.null(v)) name else v
+}
+
+#' TRUE when the product object is a non-default palette variant (with_palette).
+is_alt_palette <- function(product) !identical(product$palette_name, product$palette_default)
+
+#' The product drawn in another of its palettes: the same object with that palette, its render key and
+#' its cache folder. Only the panels that carry the map colors differ between palettes (R/cache.R,
+#' PALETTE_KINDS); the others are read from the default palette's cache.
+with_palette <- function(product, name) {
+  if (is.null(name) || identical(name, product$palette_name)) return(product)
+  v <- product$variants[[name]]
+  if (is.null(v)) stop("The product ", product$id, " has no palette \"", name, "\" (", paste(palette_names(product), collapse = ", "), ")", call. = FALSE)
+  product$palette <- v$palette; product$key <- v$key; product$cache <- v$cache
+  product$style$palette <- v$spec
+  product$palette_name <- name
+  product
 }
 
 #' Checks of a product object; stops with the first problem.

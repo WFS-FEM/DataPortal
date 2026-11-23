@@ -3,14 +3,14 @@
   "source_repo": "WFS-FEM/RedTideMaps",
   "source_path": "out/5min/bundle",
   "source_branch": "main",
-  "commit": "537e38dd687aeff19184110cccf060439e1d76dd",
+  "commit": "9d1641192a15821c37164452cd5629420131a8a5",
   "mode": "local",
-  "fetched_at": "2026-11-18T21:53:59Z",
+  "fetched_at": "2026-11-21T04:48:32Z",
   "n_files": 94,
-  "bytes": 9936055,
+  "bytes": 9947396,
   "md5_ok": true,
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "ascii_commit": "543bc8ef17aee7f70cd5b9e4dc5f12a7ba1c9610",
   "ascii_md5_checked": true,
-  "previous_commit": "bbde22833c8d24789db420f36680abb702f6b663"
+  "previous_commit": "537e38dd687aeff19184110cccf060439e1d76dd"
 }

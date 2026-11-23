@@ -1,7 +1,8 @@
 # The month control (the sidebar): the month's name, a slider over the viewer months with year marks
 # under it, five buttons (a year back, a month back, play / pause, a month forward, a year forward),
 # the play speed, a jump to a year, and the keyboard (www/keys.js: left and right arrows step a
-# month, down and up arrows a year, Home and End jump, Space plays and pauses). The slider is built
+# month, down and up arrows a year, Home and End jump, Space plays and pauses; the hint that names
+# the keys is mod_month_help_ui, at the foot of the sidebar). The slider is built
 # by renderUI so that the play speed is a user setting: it is rebuilt at the current month when the
 # speed changes. Play is Shiny's own slider animation: its button is kept off screen and pressed by
 # the play button and by Space (keys.js), which mirror its state. Returns list(yrmo = reactive,
@@ -26,13 +27,17 @@ mod_month_ui <- function(id, months, site) {
       step("next", "forward-step", "1 month", "a month forward (right arrow)"),
       step("yearnext", "forward-fast", "1 year", "a year forward (up arrow)")),
     shiny::selectInput(ns("speed"), "Play speed", choices = speeds, selected = site$play_interval_ms, width = "100%"),
-    shiny::selectInput(ns("year"), "Jump to year", choices = years, selected = substr(months[length(months)], 1, 4), width = "100%"),
-    htmltools::div(class = "month-help", "Keys: left and right arrows step a month, down and up arrows a year, Home and End jump to the ends, Space plays and pauses.")
+    shiny::selectInput(ns("year"), "Jump to year", choices = years, selected = substr(months[length(months)], 1, 4), width = "100%")
   )
 }
 
+#' The keyboard hint of the month control, for the foot of the sidebar (under the products' controls).
+mod_month_help_ui <- function()
+  htmltools::div(class = "month-help", "Keys: left and right arrows step a month, down and up arrows a year, Home and End jump to the ends, Space plays and pauses.")
+
 #' The year marks under the slider: every fifth year (every year when the record is short), placed at
-#' the January of the year along the slider's range.
+#' the January of the year along the slider's range and written with the last two digits ('85 for
+#' 1985; the full year is the mark's tooltip).
 slider_year_marks <- function(months) {
   n <- length(months)
   years <- unique(substr(months, 1, 4))
@@ -40,7 +45,7 @@ slider_year_marks <- function(months) {
   years <- years[as.integer(years) %% every == 0]
   htmltools::div(class = "slider-years", lapply(years, function(y) {
     i <- match(TRUE, substr(months, 1, 4) == y)
-    htmltools::span(class = "slider-year", style = sprintf("left:%.3f%%;", if (n > 1) 100 * (i - 1) / (n - 1) else 0), y)
+    htmltools::span(class = "slider-year", style = sprintf("left:%.3f%%;", if (n > 1) 100 * (i - 1) / (n - 1) else 0), title = y, paste0("'", substr(y, 3, 4)))
   }))
 }
 

@@ -60,12 +60,20 @@ map_grid_message <- function(product, region, target) {
        label = product$short, units = product$units, na = "Land / NA")
 }
 
+#' A product argument as a function: a reactive (the palette variant shown, mod_product_server) as it
+#' is, a plain product object wrapped.
+product_fn <- function(product) if (is.function(product)) product else function() product
+
+#' @param product the product object, or a reactive that returns it (the palette variant shown): the image
+#'        follows the month and the product.
 #' @param root  the folder the cache lives under (the app directory; a temp folder in the tests).
 #' @param hover send the grid once and the values with every month (the main map).
 mod_image_server <- function(id, product, month, kind, root = ".", hover = FALSE) {
+  pr <- product_fn(product)
   shiny::moduleServer(id, function(input, output, session) {
-    if (hover) send_panel(session, "portal-map-grid", map_grid_message(product, map_region(product, root), session$ns("img")))
-    shiny::observeEvent(month$yrmo(), send_panel(session, "portal-img", image_message(product, kind, month$yrmo(), session$ns("img"), root, hover = hover)))
+    # the grid and the plot region are the same in every palette (the sizes and the margins do not change)
+    if (hover) { p0 <- shiny::isolate(pr()); send_panel(session, "portal-map-grid", map_grid_message(p0, map_region(p0, root), session$ns("img"))) }
+    shiny::observeEvent(list(month$yrmo(), pr()$key), send_panel(session, "portal-img", image_message(pr(), kind, month$yrmo(), session$ns("img"), root, hover = hover)))
   })
 }
 
