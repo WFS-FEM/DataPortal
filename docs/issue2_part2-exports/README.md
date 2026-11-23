@@ -12,7 +12,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 1 | the images: the footer and the attribution, the map and the dashboard as PNG, TIFF or JPG, a range as a zip, the command-line script, the tests | A (approved 19 Nov 2026): the samples of four months under `figures/`, the wording of the footer, the times and sizes, the cache untouched | 5a67e90 (feat), 0793824 (test), docs |
 | 2 | the year pages: twelve maps a page, one page a year, as one PDF | B (commit approved 19 Nov 2026; the attribution wording is with Holden): the PDF of 2005, 2018 and 2026 and of the whole record | 46498be (feat), cadca86 (test), docs |
 | 3 | the dialog: the Export button in the sidebar, the downloads, the keyboard guard | C: the dialog in headless Chrome (screenshots, the keys, the pause, the progress bar), then Holden's click-through | bfcf281 (feat), baa9f1c (build), c7c1f7c (test), dbd8b07 (docs) |
-| 3b | the two palettes of pull request #12 merged in; the palette of an export (RedTideMaps #26, item 4b) | C, with step 3: the red samples under `figures/`, the dialog in headless Chrome with its palette choice, then Holden's click-through in both palettes | 3d8d70b (merge), 1a751c8 (feat), 8e51dc6 (test), docs |
+| 3b | the two palettes of pull request #12 merged in; the palette of an export (RedTideMaps #26, item 4b) | C, with step 3: the red samples under `figures/`, the dialog in headless Chrome with its palette choice, then Holden's click-through in both palettes (done 23 Nov 2026: all downloads work in both palettes) | 3d8d70b (merge), 1a751c8 (feat), 8e51dc6 (test), docs |
 | 4 | the README, this folder's results, the checklist | D: Holden's review of (a) and (b) | docs |
 | 5 | the GIF: the encoder chosen from measurements, the animation, its option in the dialog | moved to issue #15 (Holden, 23 Nov 2026); the plan allowed merging before it (E10) | |
 
@@ -99,7 +99,7 @@ The code is `R/mod_export.R`: the button (`mod_export_ui()`), the dialog's tags 
 | a range of 120 months, Download clicked | the progress text from "1 of 120" to "120 of 120", the bar to 100%, closed at the end |
 | the browser console | no message |
 
-**Checks.** The test suite: 715 assertions, 0 failed (268 in `tests/testthat/test-export.R`): the button in the sidebar, the dialog's tags (the namespace on every input and on the download button, the presets, the limits), the requests the inputs make, and the server on `shiny::testServer` with the downloads run (a map, a zip, a refusal over the limit, the year pages, the dialog reopened on another month, the debug hook). What stays for a hand on the mouse: every download arriving under its name and opening (checklist item 12).
+**Checks.** The test suite: 715 assertions, 0 failed (268 in `tests/testthat/test-export.R`): the button in the sidebar, the dialog's tags (the namespace on every input and on the download button, the presets, the limits), the requests the inputs make, and the server on `shiny::testServer` with the downloads run (a map, a zip, a refusal over the limit, the year pages, the dialog reopened on another month, the debug hook). What stays for a hand on the mouse: every download arriving under its name and opening (checklist item 12; done by Holden on 23 Nov 2026, step 3b).
 
 ### Step 3b: the two palettes and the palette of an export (23 Nov 2026)
 
@@ -149,7 +149,7 @@ Times and sizes on this machine with ragg, as `scripts/export.R` prints them (si
 | the dialog closed, the toggle clicked off, Export clicked | the screen red until the toggle; then ROYGB selected in the dialog |
 | the browser console | no message |
 
-Headless Chrome saves no downloaded file, so the names above are what the server sends for the link; the files arriving in a browser and opening stay with Holden's click-through (checklist item 12).
+Headless Chrome saves no downloaded file, so the names above are what the server sends for the link; the files arriving in a browser and opening were left to Holden's click-through (checklist item 12), done on 23 Nov 2026: all downloads work in both palettes.
 
 **Checks.** The test suite: 877 assertions, 0 failed (338 in `tests/testthat/test-export.R`; 807 on the merged tree before the palette of an export, 539 of them from `main`). The cache is untouched by the exports: after them `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date for each palette (2,515 files and 61.6 MB for the rainbow, 1,507 files and 31.2 MB for the red).
 
