@@ -11,7 +11,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 0 | the branch (Holden's, created from the issue), this folder with the plan, the draft pull request | the folder; the pull request | f508c05 (docs) |
 | 1 | the images: the footer and the attribution, the map and the dashboard as PNG, TIFF or JPG, a range as a zip, the command-line script, the tests | A (approved 19 Nov 2026): the samples of four months under `figures/`, the wording of the footer, the times and sizes, the cache untouched | 5a67e90 (feat), 0793824 (test), docs |
 | 2 | the year pages: twelve maps a page, one page a year, as one PDF | B (commit approved 19 Nov 2026; the attribution wording is with Holden): the PDF of 2005, 2018 and 2026 and of the whole record | 46498be (feat), cadca86 (test), docs |
-| 3 | the dialog: the Export button in the sidebar, the downloads, the keyboard guard | C: the dialog in headless Chrome, then Holden's click-through | |
+| 3 | the dialog: the Export button in the sidebar, the downloads, the keyboard guard | C: the dialog in headless Chrome (screenshots, the keys, the pause, the progress bar), then Holden's click-through | |
 | 4 | the README, this folder's results, the checklist | D: Holden's review of (a) and (b) | |
 | 5 | the GIF: the encoder chosen from measurements, the animation, its option in the dialog | E: the measurements, then two sample animations | |
 
@@ -78,3 +78,24 @@ Times and sizes on this machine, as `scripts/export.R` prints them:
 The year pages have no limit (E6). A year outside the record, or a month given where a year is expected, is refused with the reason ("No maps for the first year (1984): the record runs from 1985 to 2026").
 
 **Checks.** The test suite: 648 assertions, 0 failed (201 in `tests/testthat/test-export.R`): the names and the refusals, the page count, and the text of the pages read back (the twelve month titles, an exposure line for each month with a map, "no map" for the others, the footer, the closing page, plain hyphens). The cache is untouched as before (the key `cee56863`, 502 months up to date, the 2,515 cached PNG files md5-identical), and the eight image samples of step 1 still come out byte for byte.
+
+### Step 3: the dialog (19 Nov 2026)
+
+The sidebar has an Export button under the series select. It opens a dialog preset to the month shown (E1). The dialog asks what to export (the map, the dashboard, the year pages); for the images the months (the month shown, or a range by month and year that opens on the year of the month shown), the format and the resolution; for the year pages a first and a last year. One line says what the download will hold, or, in red, why it cannot be made; the Download button shows only for a request that can be made. The download is rendered inside the request, under a progress bar (E6).
+
+The code is `R/mod_export.R`: the button (`mod_export_ui()`), the dialog's tags (`export_dialog()`, a pure function), the request the inputs make (`export_request()`, which calls `export_spec()`), and the server (`mod_export_server()`). `www/keys.js` ignores the keys while a dialog is open and pauses the play when one opens. The presets carry the limits of a range (`export = list(max_months = c(map = 120, dashboard = 24))`). `WFS_PORTAL_OPEN=export` (or `export:range`, `export:pdf`, `export:dashboard`) opens the dialog when a session starts, for a look in a headless browser; the screenshots `figures/dialog_month.png`, `figures/dialog_range.png` and `figures/dialog_year_pages.png` were taken that way.
+
+**Checked in a browser.** Headless Chrome 157, running in real time against the app with the real product, driven by a temporary page on the app's own origin that presses keys and clicks inside the app's page and reports what it sees (the page, its listener and its log are in the gitignored `hoard/browser_check/`; a one-off check, not a repository test):
+
+| what was done | what the page showed |
+|---|---|
+| ArrowLeft, no dialog | October 2026 became September 2026 |
+| Export clicked | the dialog, "The month shown (September 2026)", "1 PNG file: the map of September 2026, 2,400 x 2,275 px at 300 dpi", the download link with its session address, not disabled |
+| ArrowLeft, ArrowUp, Home with the dialog open | the month unchanged |
+| Space with the dialog open | the play did not start |
+| Export clicked while the months played | the play paused, the month held, the dialog named the month on screen |
+| a range of 132 months | "132 months asked; a download of maps holds at most 120 months", the Download button hidden |
+| a range of 120 months, Download clicked | the progress text from "1 of 120" to "120 of 120", the bar to 100%, closed at the end |
+| the browser console | no message |
+
+**Checks.** The test suite: 715 assertions, 0 failed (268 in `tests/testthat/test-export.R`): the button in the sidebar, the dialog's tags (the namespace on every input and on the download button, the presets, the limits), the requests the inputs make, and the server on `shiny::testServer` with the downloads run (a map, a zip, a refusal over the limit, the year pages, the dialog reopened on another month, the debug hook). What stays for a hand on the mouse: every download arriving under its name and opening (checklist item 12).

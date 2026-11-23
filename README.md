@@ -2,14 +2,14 @@
 
 Interactive tool for users to visualize outputs and download them: the monthly red tide maps of the West Florida Shelf first ([WFS-FEM/RedTideMaps](https://github.com/WFS-FEM/RedTideMaps)), and later the Ecospace model outputs (species and fleet distributions) beside them. A Shiny application that reads data bundles the producing pipelines publish, fetched here at pinned commits, and is built so that a product is a bundle plus a product definition: the same modules draw any monthly layer on the same grid under one shared month control.
 
-Status (November 2026): Part 1, the red tide visualization tool, is built ([#1](https://github.com/WFS-FEM/WFS-Portal/issues/1), pull request [#4](https://github.com/WFS-FEM/WFS-Portal/pull/4)); the red tide reports dataset and its box in the app ([#5](https://github.com/WFS-FEM/WFS-Portal/issues/5), pull request [#6](https://github.com/WFS-FEM/WFS-Portal/pull/6)) are in review; exports ([#2](https://github.com/WFS-FEM/WFS-Portal/issues/2)) and the data portal ([#3](https://github.com/WFS-FEM/WFS-Portal/issues/3)) follow. The plan and the design are in `docs/issue1_part1-visualization/` and `docs/issue5_redtide-reports/`; the decisions behind the two-repository layout are in the RedTideMaps issue [#23](https://github.com/WFS-FEM/RedTideMaps/issues/23) and its plan.
+Status (November 2026): Part 1, the red tide visualization tool, is built ([#1](https://github.com/WFS-FEM/WFS-Portal/issues/1), pull request [#4](https://github.com/WFS-FEM/WFS-Portal/pull/4)); the red tide reports dataset and its box in the app ([#5](https://github.com/WFS-FEM/WFS-Portal/issues/5), pull requests [#6](https://github.com/WFS-FEM/WFS-Portal/pull/6) and [#7](https://github.com/WFS-FEM/WFS-Portal/pull/7)) are built; the exports of Part 2 ([#2](https://github.com/WFS-FEM/WFS-Portal/issues/2), pull request [#9](https://github.com/WFS-FEM/WFS-Portal/pull/9)) are built as images and PDF, the GIF animation follows; the data portal ([#3](https://github.com/WFS-FEM/WFS-Portal/issues/3)) follows. The plans and the designs are in `docs/issue1_part1-visualization/`, `docs/issue5_redtide-reports/` and `docs/issue2_part2-exports/`; the decisions behind the two-repository layout are in the RedTideMaps issue [#23](https://github.com/WFS-FEM/RedTideMaps/issues/23) and its plan.
 
 ## Quick start
 
 ```
 git clone https://github.com/WFS-FEM/WFS-Portal.git
 cd WFS-Portal
-Rscript scripts/check_packages.R                 # shiny, bslib, jsonlite (+ ragg, testthat, png, rsconnect optional)
+Rscript scripts/check_packages.R                 # shiny, bslib, jsonlite, zip (+ ragg, testthat, png, pdftools, rsconnect optional)
 Rscript scripts/fetch_bundle.R redtide_5min      # the red tide bundle from a local RedTideMaps clone (config/local.R) or from GitHub
 Rscript scripts/prerender.R redtide              # every panel of every month as PNG under cache/ (about 6 minutes, 60 MB)
 Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
@@ -25,12 +25,14 @@ The "Red tide reports" box says what FWC's weekly status reports said about the 
 
 The month control sits in the sidebar: the slider over the months with data (placeholder months after the last FWC sample date are not offered), year marks every five years, a year back, a month back, play and pause, a month forward, a year forward, the play speed, a jump to a year. Keys: the left and right arrows step a month, the down and up arrows a year, Home and End jump to the ends, Space plays and pauses. The series plot is a slider too: press or drag on it to pick a month. Hover over the map to read the cell under the pointer ("Red tide: 584,321 cells/L"; "Land / NA" on land and in the Atlantic-side box) and over the series to read the month and its value ("2005-08 | 86,800,000 cells/L").
 
+The Export button in the sidebar opens a dialog preset to the month shown. It saves the map alone, or the one-page dashboard (the approved portrait page with the red tide reports of the month as text), for the month shown or for a range of months as one zip with a README, as PNG, TIFF or JPG at 300 or 150 dpi; or the year pages, one PDF with twelve maps a page and a closing page with the attribution, for a range of years. Every figure and every page carries a three-line footer: who made the maps, the data line (the repository and the commit of the bundle, the build date, the FWC sample end date, the sources) and the funding. A range holds at most 120 maps or 24 dashboards; the files are drawn when asked, under a progress bar, and nothing touches the pre-render cache. One line in the dialog says what the download will hold, or why it cannot be made. The same exports run without a browser: `Rscript scripts/export.R redtide map 201809`, `Rscript scripts/export.R redtide dashboard 201801 201812 --format tif --dpi 150 --out exports`, `Rscript scripts/export.R redtide pdf 1985 2026`. The keys are ignored while the dialog is open, and opening it pauses the play.
+
 Every panel is a pre-rendered PNG served from `cache/`; no R graphics run while you step or play. The browser preloads the months around the one shown. The footer and the About panel name the bundle commit, the build date, the FWC sample end date, the schema and the render key.
 
 ## Products and configuration
 
-- `config/products.R` is the product registry: one `product_def()` per product (today `redtide`: the bundle `redtide_5min` of RedTideMaps, its one layer, its panels, its style file, and its notes folder `datasets/redtide_reports/data` for the reports box).
-- A preset chooses the site: `config/redtide.R` (the default: the standalone "Red Tide Maps" app, one product, no product tabs) or `config/portal.R` (the integrated portal, every enabled product). `app.R` takes the environment variable `WFS_PORTAL_CONFIG` if set, else `config/active.R` if present (gitignored; copy `config/active.example.R`), else `config/redtide.R`. Site options: `play_interval_ms` and `speeds_ms` (the play speeds), `preload_all` (TRUE lets the browser fetch the whole record after three seconds of quiet, for local use), `layout` ("landscape" in both presets; "portrait" or "auto").
+- `config/products.R` is the product registry: one `product_def()` per product (today `redtide`: the bundle `redtide_5min` of RedTideMaps, its one layer, its panels, its style file, its notes folder `datasets/redtide_reports/data` for the reports box, and `credit`, the fixed wording of the footer on the exports).
+- A preset chooses the site: `config/redtide.R` (the default: the standalone "Red Tide Maps" app, one product, no product tabs) or `config/portal.R` (the integrated portal, every enabled product). `app.R` takes the environment variable `WFS_PORTAL_CONFIG` if set, else `config/active.R` if present (gitignored; copy `config/active.example.R`), else `config/redtide.R`. Site options: `play_interval_ms` and `speeds_ms` (the play speeds), `preload_all` (TRUE lets the browser fetch the whole record after three seconds of quiet, for local use), `layout` ("landscape" in both presets; "portrait" or "auto"), `export` (the months one download of a range may hold, `list(max_months = c(map = 120, dashboard = 24))`). Two environment variables help a check: `WFS_PORTAL_PROFILE=1` prints the time of every month change, and `WFS_PORTAL_OPEN=export` (or `export:range`, `export:pdf`, `export:dashboard`) opens the Export dialog when a session starts, for a look in a headless browser.
 - `config/local.R` (gitignored; copy `config/local.example.R`) names the local RedTideMaps clone the fetch script copies from, and optionally `deploy_cmd` for `scripts/update.R --deploy`. Without it the fetch downloads from GitHub.
 - `config/style/redtide.json` is the one place where the look of the red tide product is adjusted (colors, sizes, labels, the bins of the value histogram, the legend positions); it is laid over the display facts the bundle carries. A change there (or of `PLOT_VERSION` in `R/style.R` after a change of the plot code) gives the cache a new key: run `scripts/prerender.R redtide --prune` to rebuild it and drop the old folder.
 
@@ -58,8 +60,10 @@ DESCRIPTION               the dependencies, for installers and hosts
 config/                   products.R (the registry), redtide.R and portal.R (presets), *.example.R (local copies), style/
 R/                        the fetch, the bundle reader, the product contract, the style, the geometry, the summary lines,
                           the plot functions (plot_*.R), the cache (cache.R), the notes contract (notes_read.R),
+                          the exports (provenance.R, plot_export.R, export.R, mod_export.R),
                           the app (app_ui.R, app_server.R, mod_*.R incl. mod_notes.R, about.R)
-scripts/                  check_packages.R, fetch_bundle.R, prerender.R, render_dashboard.R, render_notes_mockup.R, update.R
+scripts/                  check_packages.R, fetch_bundle.R, prerender.R, render_dashboard.R, render_notes_mockup.R, update.R,
+                          export.R (the exports from the command line)
 data/<bundle_id>/         the fetched bundles (tracked) with FETCH.json
 datasets/redtide_reports/ the red tide reports dataset: its own README, SCHEMA.md, CITATION.cff, scripts, tests, the stored
                           texts (raw/), the notes folder the app reads (data/), the review checks (checks/); split into its
@@ -78,11 +82,11 @@ A product is a bundle on the schema (one grid, one or more layers, a per-month s
 
 ## Tests
 
-`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the map region of the hover, the notes contract and the reports box, and the Shiny modules on a fixture bundle and a fixture notes folder (447 assertions in November 2026), plus the manual checklists of `docs/issue1_part1-visualization/checklist.md` and `docs/issue5_redtide-reports/checklist.md` for the app in a browser. The dataset has its own tests: `Rscript -e 'testthat::test_dir("tests/testthat")'` from `datasets/redtide_reports/` (290 assertions).
+`Rscript -e 'testthat::test_dir("tests/testthat")'`: the bundle reader, the product contract, the style and the cache key, the summary lines, the plot functions, the pre-render cache and the map region of the hover, the notes contract and the reports box, the Shiny modules, and the exports with their dialog (the footer, the three image formats, the zip, the PDF pages read back with pdftools where it is installed, the downloads run on `shiny::testServer`), on a fixture bundle and a fixture notes folder (715 assertions in November 2026), plus the checklists of `docs/issue1_part1-visualization/checklist.md`, `docs/issue5_redtide-reports/checklist.md` and `docs/issue2_part2-exports/checklist.md` for the app in a browser. The dataset has its own tests: `Rscript -e 'testthat::test_dir("tests/testthat")'` from `datasets/redtide_reports/` (290 assertions).
 
 ## Data sources and attribution
 
-See `ATTRIBUTION.md` (shown in the app and on every export). The red tide reports are FWC's weekly status reports and NOAA's HAB-OFS bulletins, compiled by rule in `datasets/redtide_reports/` (its README names the sources, the coverage and the review checks); not an FWC or NOAA product.
+See `ATTRIBUTION.md`: shown in the app's About panel, printed in the README of an exported zip and on the closing page of the exported PDF. Every exported figure and page carries the three-line footer of the product (who made the maps, the data line, the funding; `credit` in `config/products.R`). The red tide reports are FWC's weekly status reports and NOAA's HAB-OFS bulletins, compiled by rule in `datasets/redtide_reports/` (its README names the sources, the coverage and the review checks); not an FWC or NOAA product.
 
 ## License and authors
 
