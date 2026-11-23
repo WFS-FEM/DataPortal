@@ -22,5 +22,6 @@ Suggests:
     ragg,
     testthat (>= 3.0),
     png,
+    pdftools,
     rsconnect
 Encoding: UTF-8
