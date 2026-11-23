@@ -24,9 +24,11 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
 }
 
-#' The product's controls for the sidebar, under the month control (the series metric).
+#' The product's controls for the sidebar, under the month control: the series metric, then the Export button (issue #2).
 mod_product_sidebar_ui <- function(id, product) {
-  if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product)
+  htmltools::tagList(
+    if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product),
+    mod_export_ui(shiny::NS(id, "export")))
 }
 
 #' The palette control of a product with more than one palette (bundle schema 1.1), for the top of the
@@ -55,13 +57,16 @@ palette_shown <- function(product, input) {
   product$palette_default
 }
 
-#' @param root the folder the cache lives under (the app directory; a temp folder in the tests).
+#' @param root the app directory: the folder the cache lives under and the one that holds
+#'   ATTRIBUTION.md for the exports (a temp folder in the tests).
 mod_product_server <- function(id, product, month, site, jump = NULL, root = ".") {
   shiny::moduleServer(id, function(input, output, session) {
     has <- function(panel) panel %in% product$panels
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
     # the palette variant shown: the map, the thumbnails and the value histogram follow it; the other panels do not change with the palette
     current <- shiny::reactive(with_palette(product, palette_shown(product, input)))
+    # the dialog opens on the month the control shows, not the throttled one, and on the palette shown
+    mod_export_server("export", product, month, site, root, palette = shiny::reactive(current()$palette_name))
     if (has("map")) mod_map_server("map", current, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)

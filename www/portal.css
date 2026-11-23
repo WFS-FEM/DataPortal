@@ -19,6 +19,17 @@
 .slider-year { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
 .slider-year::before { content: ""; position: absolute; left: 50%; top: -.35rem; width: 1px; height: .3rem; background: #999; }
 
+/* the Export button of the sidebar and its dialog (issue #2) */
+.export-open { margin-top: .2rem; }
+.export-range { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 0 0 .3rem 1.6rem; }
+.export-end { display: flex; align-items: center; gap: .35rem; }
+.export-end-label { min-width: 2.6rem; }
+.export-end .form-group, .export-end .shiny-input-container { margin-bottom: 0; width: auto; }
+.export-hint { font-size: .85rem; color: #666; margin: 0 0 .8rem 1.6rem; }
+.export-image { display: flex; gap: 1.4rem; }
+.export-summary { margin-top: .4rem; padding: .5rem .7rem; border-left: 3px solid #0d6efd; background: #f4f7fb; }
+.export-summary.export-refused { border-left-color: #b02a37; background: #fbf3f4; color: #842029; }
+
 /* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
    than the page; the arrangement of the approved PNGs */
 .dash {

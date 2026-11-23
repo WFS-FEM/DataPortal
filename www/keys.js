@@ -2,10 +2,14 @@
 // Home and End jump to the ends; the key goes to the server as input$keys (an event, so repeated
 // presses all count) and the month control acts on it. Space and the sidebar's play button press the
 // slider's own animate button (kept off screen by portal.css) and mirror its playing state on the
-// play button. Keys are ignored while a text or select input has the focus.
+// play button. Keys are ignored while a text or select input has the focus, and while a dialog is
+// open (the Export dialog): a dialog stops only Escape, and its own controls use the arrows and
+// Space. Opening a dialog pauses the play, so the months do not run on behind it.
 (function () {
   function animButton() { return document.querySelector(".slider-animate-button"); }
   function playButton() { return document.querySelector(".month-play"); }
+  function dialogOpen() { return !!document.querySelector(".modal.show, .modal-backdrop"); }
+  function isPlaying() { var a = animButton(); return !!(a && a.classList.contains("playing")); }
   function syncPlay() {
     var a = animButton(), p = playButton();
     if (!p) return;
@@ -19,10 +23,15 @@
     if (a) { a.click(); setTimeout(syncPlay, 50); }
   }
   document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".month-play")) togglePlay();
+    if (!e.target.closest) return;
+    if (e.target.closest(".month-play")) togglePlay();
+    else if (e.target.closest(".export-open") && isPlaying()) togglePlay();
   });
+  // any dialog, however it was opened
+  $(document).on("show.bs.modal", function () { if (isPlaying()) togglePlay(); });
   var lastKey = 0;
   document.addEventListener("keydown", function (e) {
+    if (dialogOpen()) return;
     var t = document.activeElement, tag = t && t.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (t && t.isContentEditable)) return;
     if (e.key === " ") { e.preventDefault(); if (!e.repeat) togglePlay(); return; }

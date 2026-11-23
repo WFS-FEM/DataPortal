@@ -16,10 +16,12 @@ Depends: R (>= 4.2)
 Imports:
     shiny (>= 1.8),
     bslib,
-    jsonlite
+    jsonlite,
+    zip
 Suggests:
     ragg,
     testthat (>= 3.0),
     png,
+    pdftools,
     rsconnect
 Encoding: UTF-8
