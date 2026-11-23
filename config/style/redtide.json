@@ -1,6 +1,7 @@
 {
   "_comment": "The look of the red tide product: every display setting of the portal, laid over the facts of the bundle's style.json (units, the palette recipe, the band definition). Change this file, then re-run scripts/prerender.R; the style hash gives the cache a new key.",
   "frame": false,
+  "palette_labels": {"rainbow": "ROYGB", "red": "Red"},
   "bands": {
     "colors": ["#FDE725", "#5DC863", "#21908C", "#3B528B", "#440154"]
   },
@@ -10,7 +11,7 @@
     "nodata": "gray88",
     "placeholder": "gray30",
     "asp_lat": 27.5,
-    "colorbar": {"at": [10000, 1000000, 2000000, 3000000, 4000000], "labels": ["10k", "1M", "2M", "3M", "4M"], "title": "cells/L"},
+    "colorbar": {"scale": "sqrt", "at": [0, 10000, 100000, 1000000, 2000000, 3000000], "labels": ["0", "10k", "100k", "1M", "2M", "3M"], "above": "4M+", "title": "cells/L"},
     "info": {"position": "bottomleft", "inset": [0.012, 0.03]}
   },
   "dist": {"bin": 100000},

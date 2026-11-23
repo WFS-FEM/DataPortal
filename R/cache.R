@@ -13,8 +13,14 @@
 #   map_geometry.json                                                                         the plot region of the main map (the hover)
 #   manifest.csv                                                                              kind, yrmo, year, file, bytes, digest
 #   cache_info.json                                                                           the build report
+#
+# A product with several palettes (bundle schema 1.1; R/product.R, with_palette) has one folder per
+# palette. The folder of a non-default palette holds only the kinds that carry the map colors
+# (PALETTE_KINDS: main, thumb, dist); the class histogram, the samples and the series do not change
+# with the palette and are read from the default palette's folder.
 
 CACHE_KINDS <- c("main", "thumb", "hist", "dist", "samples")
+PALETTE_KINDS <- c("main", "thumb", "dist")   # the kinds drawn in the map palette
 
 #' The cache folder of a product under a root.
 cache_dir <- function(product, root = ".") file.path(root, product$cache)
@@ -29,10 +35,12 @@ cache_url <- function(product, kind, yrmo) paste(product$cache, kind, paste0(yrm
 series_file <- function(product, metric, root = ".") file.path(cache_dir(product, root), sprintf("series_%s.png", metric))
 series_url <- function(product, metric) paste(product$cache, sprintf("series_%s.png", metric), sep = "/")
 
-#' The kinds a product needs: its panels ("map" -> main, "thumbs" -> thumb, "bands" -> hist, "dist", "samples").
+#' The kinds a product needs: its panels ("map" -> main, "thumbs" -> thumb, "bands" -> hist, "dist", "samples");
+#' for a non-default palette variant, those of them drawn in the map palette.
 cache_kinds <- function(product) {
   k <- c(map = "main", thumbs = "thumb", bands = "hist", dist = "dist", samples = "samples")
-  unname(k[intersect(names(k), product$panels)])
+  kinds <- unname(k[intersect(names(k), product$panels)])
+  if (is_alt_palette(product)) intersect(kinds, PALETTE_KINDS) else kinds
 }
 
 #' The md5 of a character vector (its lines joined by LF), through a temporary file (no digest package).
@@ -197,7 +205,8 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
   old <- read_cache_manifest(product, root)
   if (prune) {
     others <- list.dirs(dirname(dir), recursive = FALSE, full.names = TRUE)
-    others <- others[normalizePath(others, winslash = "/") != normalizePath(dir, winslash = "/")]
+    keep <- unique(c(basename(dir), vapply(product$variants, function(v) basename(v$cache), character(1))))   # every palette's folder stays
+    others <- others[!(basename(others) %in% keep)]
     for (d in others) { say("pruning %s", d); unlink(d, recursive = TRUE) }
   }
   # the placeholders and the series: cheap, always rebuilt
@@ -205,7 +214,7 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
   ph <- render_placeholders(product, root)
   geoms <- list()
   series_files <- character(0)
-  if (!is.null(product$style$series) && "series" %in% product$panels) {
+  if (!is.null(product$style$series) && "series" %in% product$panels && !is_alt_palette(product)) {
     for (metric in names(product$style$series$metrics)) {
       geoms[[metric]] <- render_series(product, metric, root)
       series_files[metric] <- series_file(product, metric, root)
@@ -269,7 +278,7 @@ ensure_cache <- function(product, root = ".", quiet = TRUE) {
   need <- c(file.path(dir, "manifest.csv"), file.path(dir, "cache_info.json"),
             if ("thumb" %in% cache_kinds(product)) cache_file(product, "thumb", "none", root),
             if ("main" %in% cache_kinds(product)) file.path(dir, "map_geometry.json"),
-            if (!is.null(product$style$series) && "series" %in% product$panels) file.path(dir, "series_geometry.json"))
+            if (!is.null(product$style$series) && "series" %in% product$panels && !is_alt_palette(product)) file.path(dir, "series_geometry.json"))
   if (all(file.exists(need))) return(FALSE)
   prerender_product(product, root, months = character(0), quiet = quiet)
   TRUE

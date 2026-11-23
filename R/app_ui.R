@@ -1,5 +1,5 @@
-# The page: a navbar with the site title, the month control in a sidebar on the left (shared by every
-# product), one panel per enabled product (no product tabs when there is one) and a footer that names
+# The page: a navbar with the site title, the palette toggle and the month control in a sidebar on the
+# left (the month control shared by every product), one panel per enabled product (no product tabs when there is one) and a footer that names
 # the data behind the maps. The panels are images from the pre-render cache and a few text outputs;
 # the layout is CSS grid (www/portal.css), not cards, so the maps carry no frames.
 
@@ -21,8 +21,11 @@ app_ui <- function(site, products) {
   panels <- c(lapply(products, function(p) bslib::nav_panel(title = if (one) "Maps" else p$short, value = p$id, mod_product_ui(p$id, p, site$layout))),
               list(bslib::nav_panel(title = "About", value = "about", about_ui(site, products))))
   args <- c(list(title = site$title, id = "nav", fillable = FALSE,
-                 sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL, mod_month_ui("month", months, site),
-                                          lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p))),
+                 sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL,
+                                          lapply(unname(products), function(p) mod_product_palette_ui(p$id, p)),   # the palette toggle, at the top
+                                          mod_month_ui("month", months, site),
+                                          lapply(unname(products), function(p) mod_product_sidebar_ui(p$id, p)),
+                                          mod_month_help_ui()),                                                    # the keys hint, at the foot
                  header = htmltools::tags$head(
                    htmltools::tags$link(rel = "stylesheet", href = www_href("portal.css")),
                    htmltools::tags$script(src = www_href("panels.js")),

@@ -51,3 +51,24 @@ test_that("products_from_bundle gives one product per layer", {
   expect_equal(names(defs), c("gag", "rec")); expect_equal(defs$rec$layer, "rec"); expect_equal(defs$gag$name, "Gag grouper")
   unlink(tmp, recursive = TRUE)
 })
+
+test_that("a product on a schema 1.0 bundle has one palette; with_palette returns it unchanged", {
+  p <- make_product(mini_def(), read_bundle(fixture_dir), root = portal_root)
+  expect_equal(palette_names(p), "default"); expect_false(is_alt_palette(p))
+  expect_identical(with_palette(p, "default"), p); expect_identical(with_palette(p, NULL), p)
+  expect_error(with_palette(p, "red"), "no palette")
+})
+
+test_that("with_palette swaps the palette, the key and the cache folder, and nothing else", {
+  p <- mini_product_palettes()
+  r <- with_palette(p, "red")
+  expect_true(is_alt_palette(r)); expect_false(is_alt_palette(p))
+  expect_equal(r$palette$colors[2], "#FDECEC"); expect_equal(p$palette$colors[2], "#E6F4FB")
+  expect_equal(r$key, p$variants$red$key); expect_equal(r$cache, file.path("cache", "mini_toy", r$key))
+  expect_equal(r$palette$breaks, p$palette$breaks)
+  same <- setdiff(names(p), c("palette", "key", "cache", "palette_name", "style"))
+  expect_identical(r[same], p[same])
+  expect_identical(with_palette(r, "rainbow")[c("palette", "key", "cache", "palette_name")], p[c("palette", "key", "cache", "palette_name")])
+  expect_true(validate_product(r))
+  expect_equal(palette_label(p, "red"), "Red"); expect_equal(palette_label(p, "rainbow"), "ROYGB"); expect_equal(palette_label(p, "other"), "other")
+})
