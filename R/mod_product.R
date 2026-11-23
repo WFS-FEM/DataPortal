@@ -24,16 +24,20 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
 }
 
-#' The product's controls for the sidebar (the series metric).
+#' The product's controls for the sidebar: the series metric, then the Export button (issue #2).
 mod_product_sidebar_ui <- function(id, product) {
-  if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product)
+  htmltools::tagList(
+    if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product),
+    mod_export_ui(shiny::NS(id, "export")))
 }
 
-#' @param root the folder the cache lives under (the app directory; a temp folder in the tests).
+#' @param root the app directory: the folder the cache lives under and the one that holds
+#'   ATTRIBUTION.md for the exports (a temp folder in the tests).
 mod_product_server <- function(id, product, month, site, jump = NULL, root = ".") {
   shiny::moduleServer(id, function(input, output, session) {
     has <- function(panel) panel %in% product$panels
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
+    mod_export_server("export", product, month, site, root)   # the dialog opens on the month the control shows, not the throttled one
     if (has("map")) mod_map_server("map", product, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)

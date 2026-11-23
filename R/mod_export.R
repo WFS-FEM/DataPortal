@@ -1,0 +1,132 @@
+# The Export dialog (issue #2). One button in the sidebar, under the series select, opens a dialog
+# preset to the month shown (E1). The dialog asks what to export (the map, the dashboard, the year
+# pages), which months or years, and for the images the format and the resolution; one line says
+# what the download will hold, or why it cannot be made; one button downloads it. The request is
+# export_spec() of the dialog's inputs (R/export.R), a pure reactive: nothing the server sends to an
+# input drives state, so no echo can replay. The download is export_run() under a progress bar,
+# inside the download itself (E6); the limits of a range come from the preset (export_limits(site)).
+# Three facts of Shiny shape the code: the download button of a dialog built on the server needs the
+# module's namespace; a download output is suspended while its button is not on the page, so it is
+# told not to be; and a dialog stops only Escape, so www/keys.js ignores the keys while one is open
+# (and pauses the play).
+
+#' The Export button of the sidebar.
+mod_export_ui <- function(id) {
+  ns <- shiny::NS(id)
+  htmltools::div(class = "export-open",
+    shiny::actionButton(ns("open"), "Export", icon = shiny::icon("download"), class = "btn-outline-primary", width = "100%",
+                        title = "save the map, the dashboard or the year pages as files"))
+}
+
+#' The dialog's tags, a pure function of the product and the month shown.
+#' @param ns     the namespace function of the module (session$ns).
+#' @param yrmo   the month shown when the dialog opens: what "the month shown" exports, and the year
+#'               the range and the year pages are preset to.
+#' @param limits export_limits(site): the months a range may hold.
+#' @param what,span what the dialog opens on: "map", "dashboard" or "pdf"; "one" month or a "range".
+export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "map", span = "one") {
+  vm <- product$viewer_months
+  if (!(yrmo %in% vm)) yrmo <- vm[length(vm)]   # a shared month control can show a month this product lacks
+  years <- unique(substr(vm, 1, 4))
+  year <- substr(yrmo, 1, 4)
+  in_year <- vm[substr(vm, 1, 4) == year]       # a range opens on the year of the month shown
+  months <- stats::setNames(sprintf("%02d", 1:12), month.abb)
+  fmts <- export_formats()
+  pick <- function(id, choices, selected) shiny::selectInput(ns(id), NULL, choices = choices, selected = selected, selectize = FALSE, width = "auto")
+  end <- function(label, id, m) htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", label),
+                                               pick(paste0(id, "_month"), months, substr(m, 5, 6)), pick(paste0(id, "_year"), years, substr(m, 1, 4)))
+  mm <- limits$max_months
+  shiny::modalDialog(
+    title = sprintf("Export: %s", product$name), easyClose = TRUE, size = "m",
+    shiny::radioButtons(ns("what"), "What", selected = what, width = "100%",
+                        choices = c("The map" = "map", "The dashboard (one page: map, charts, reports)" = "dashboard",
+                                    "Year pages (one PDF, twelve maps a page)" = "pdf")),
+    shiny::conditionalPanel("input.what != 'pdf'", ns = ns,
+      shiny::radioButtons(ns("span"), "Months", selected = span, width = "100%",
+                          choices = stats::setNames(c("one", "range"), c(sprintf("The month shown (%s)", month_name(yrmo)), "A range of months, as one zip"))),
+      shiny::conditionalPanel("input.span == 'range'", ns = ns,
+        htmltools::div(class = "export-range", end("From", "from", in_year[1]), end("To", "to", in_year[length(in_year)])),
+        htmltools::div(class = "export-hint", sprintf("One download holds at most %s maps or %s dashboards.", fmt_n(mm[["map"]]), fmt_n(mm[["dashboard"]])))),
+      htmltools::div(class = "export-image",
+        shiny::selectInput(ns("format"), "Format", choices = stats::setNames(unname(fmts), names(fmts)), selected = fmts[[1]], selectize = FALSE, width = "auto"),
+        shiny::selectInput(ns("dpi"), "Resolution", choices = stats::setNames(EXPORT_DPI, sprintf("%s dpi", EXPORT_DPI)), selected = EXPORT_DPI[1], selectize = FALSE, width = "auto"))),
+    shiny::conditionalPanel("input.what == 'pdf'", ns = ns,
+      htmltools::div(class = "export-range",
+        htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", "From"), pick("year_from", years, year)),
+        htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", "To"), pick("year_to", years, year))),
+      htmltools::div(class = "export-hint", sprintf("One page per year; the record runs from %s to %s.", years[1], years[length(years)]))),
+    shiny::uiOutput(ns("summary")),
+    footer = htmltools::tagList(
+      shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "export-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary")),
+      shiny::modalButton("Close"))
+  )
+}
+
+#' The request the dialog's inputs describe, as an export_spec(); NULL while the dialog has not
+#' reported its inputs.
+#' @param input a list of the dialog's inputs (what, span, the range's ends, format, dpi, the years).
+#' @param yrmo  the month shown when the dialog opened.
+export_request <- function(product, input, yrmo, limits = export_limits()) {
+  what <- input$what
+  if (is.null(what)) return(NULL)
+  if (identical(what, "pdf")) {
+    if (is.null(input$year_from) || is.null(input$year_to)) return(NULL)
+    return(export_spec(product, "pdf", from = input$year_from, to = input$year_to))
+  }
+  if (is.null(input$format) || is.null(input$dpi) || is.null(yrmo)) return(NULL)
+  range <- identical(input$span, "range")
+  if (range && (is.null(input$from_year) || is.null(input$from_month) || is.null(input$to_year) || is.null(input$to_month))) return(NULL)
+  from <- if (range) paste0(input$from_year, input$from_month) else yrmo
+  to <- if (range) paste0(input$to_year, input$to_month) else yrmo
+  export_spec(product, what, format = input$format, from = from, to = to, dpi = input$dpi, limits = limits)
+}
+
+#' @param month the month control (list(yrmo = reactive, ...)).
+#' @param site  the preset (export$max_months).
+#' @param root  the portal root (ATTRIBUTION.md), the app directory.
+mod_export_server <- function(id, product, month, site = NULL, root = ".") {
+  shiny::moduleServer(id, function(input, output, session) {
+    limits <- export_limits(site)
+    opened <- shiny::reactiveVal(NULL)   # the month shown when the dialog opened
+    open <- function(what = "map", span = "one") {
+      m <- shiny::isolate(month$yrmo())
+      if (!(m %in% product$viewer_months)) m <- product$viewer_months[length(product$viewer_months)]
+      opened(m)
+      shiny::showModal(export_dialog(session$ns, product, m, limits, what = what, span = span))
+    }
+    shiny::observeEvent(input$open, open())
+    # WFS_PORTAL_OPEN=export opens the dialog when a session starts (a check in a headless browser):
+    # export, export:dashboard, export:pdf, export:range
+    hook <- strsplit(Sys.getenv("WFS_PORTAL_OPEN", ""), ":", fixed = TRUE)[[1]]
+    if (length(hook) && identical(hook[1], "export")) {
+      state <- if (length(hook) > 1) hook[2] else "map"
+      shiny::observeEvent(TRUE, open(what = if (state %in% c("dashboard", "pdf")) state else "map", span = if (identical(state, "range")) "range" else "one"), once = TRUE)
+    }
+    spec <- shiny::reactive(export_request(product, shiny::reactiveValuesToList(input), opened(), limits))
+    output$summary <- shiny::renderUI({
+      s <- spec()
+      if (is.null(s)) return(NULL)
+      if (isTRUE(s$ok)) htmltools::div(class = "export-summary", s$label)
+      else htmltools::div(class = "export-summary export-refused", s$message)
+    })
+    output$ok <- shiny::renderText(if (isTRUE(spec()$ok)) "yes" else "no")
+    shiny::outputOptions(output, "ok", suspendWhenHidden = FALSE)   # no element shows it: the download button's panel reads it
+    output$download <- shiny::downloadHandler(
+      filename = function() spec()$name,
+      content = function(file) {
+        s <- spec()
+        if (!isTRUE(s$ok)) stop("The export cannot be made", call. = FALSE)
+        shiny::withProgress(message = "Preparing the export", value = 0, {
+          tryCatch(
+            export_run(product, s, file, root = root,
+                       progress = function(i, n) shiny::setProgress(i / n, detail = sprintf("%s of %s", fmt_n(i), fmt_n(n)))),
+            error = function(e) {   # the browser shows a failed download; the page says why
+              shiny::showNotification(conditionMessage(e), type = "error", duration = NULL)
+              stop(e)
+            })
+        })
+      })
+    shiny::outputOptions(output, "download", suspendWhenHidden = FALSE)   # the button lives in a dialog, off the page until opened
+    invisible(list(spec = spec, opened = opened))
+  })
+}

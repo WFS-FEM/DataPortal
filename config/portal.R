@@ -5,5 +5,6 @@ site <- list(
   play_interval_ms = 200,
   speeds_ms        = c(500, 200, 100),
   preload_all      = FALSE,
+  export           = list(max_months = c(map = 120, dashboard = 24)),   # the months one download of a range may hold
   layout           = "landscape"
 )
