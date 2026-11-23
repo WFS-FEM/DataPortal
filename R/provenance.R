@@ -35,6 +35,13 @@ bundle_line <- function(product) {
   sprintf("Bundle %s, schema %s.", f$bundle_id, f$schema)
 }
 
+#' The palette of an export, for the same texts: "Map palette: Red." for a product with more than one
+#' palette (the label of the app's toggle), nothing for a product with one.
+palette_line <- function(product) {
+  if (length(palette_names(product)) < 2) return(NULL)
+  sprintf("Map palette: %s.", palette_label(product, product$palette_name))
+}
+
 #' The footer of an export, one string per line: who made the maps (the credit's `by`), the data line,
 #' the funding (the credit's `funding`). A product without a credit has the data line alone.
 export_footer <- function(product) c(product$credit$by, provenance_line(product), product$credit$funding)

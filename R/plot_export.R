@@ -165,7 +165,7 @@ draw_closing_page <- function(product, attribution, footer = NULL, date = Sys.Da
   put("Attribution", 11 / 12, font = 2, after = 0.04)
   for (a in attribution) para(a)
   put("Data", 11 / 12, font = 2, after = 0.04)
-  para(sprintf("%s Exported %s.", bundle_line(p), format(date, "%Y-%m-%d")))
+  para(paste(c(bundle_line(p), palette_line(p), sprintf("Exported %s.", format(date, "%Y-%m-%d"))), collapse = " "))
   draw_footer(footer, margin = pg$margin)
   invisible(NULL)
 }

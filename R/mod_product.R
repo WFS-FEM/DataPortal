@@ -65,7 +65,8 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
     # the palette variant shown: the map, the thumbnails and the value histogram follow it; the other panels do not change with the palette
     current <- shiny::reactive(with_palette(product, palette_shown(product, input)))
-    mod_export_server("export", product, month, site, root)   # the dialog opens on the month the control shows, not the throttled one
+    # the dialog opens on the month the control shows, not the throttled one, and on the palette shown
+    mod_export_server("export", product, month, site, root, palette = shiny::reactive(current()$palette_name))
     if (has("map")) mod_map_server("map", current, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)
