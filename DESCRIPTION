@@ -20,6 +20,7 @@ Imports:
     zip
 Suggests:
     ragg,
+    gifski,
     testthat (>= 3.0),
     png,
     pdftools,
