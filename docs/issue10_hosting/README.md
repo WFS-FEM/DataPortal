@@ -14,7 +14,7 @@ The decision is made and documented. Nothing is built or deployed. The build and
 |---|---|---|---|
 | H0 | the decision: options compared (Posit Connect Cloud, UF PubApps, Jetstream2, a cloud VM, NOAA Fisheries Connect, shinyapps.io, Shinylive, others), staged plan agreed | `issue10-hosting-plan.md`; first written in RedTideMaps `docs/hosting/` (commit `4ab757b`) | this folder |
 | H1 | section A of the issue: plan terms, repository visibility, attribution, account ownership, the HiPerGator question | | |
-| H2 | the repository name (#11) | | |
+| H2 | the repository name (#11) | `DataPortal`, decided 23 Nov 2026 and renamed on GitHub 24 Nov 2026; the app's public name "WFS-FEM Data Portal" (`docs/issue11_repository-name/`) | the branch of #11 |
 | H3 | section C: the deploy workflow and the `deploy` branch, the Dockerfile with its CI smoke test, the data-root setting, the landing page | | |
 | H4 | section D: the first deploy, cold start and memory measured with the exports, one monthly update on the new path | | |
 

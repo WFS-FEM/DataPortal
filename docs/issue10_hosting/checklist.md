@@ -9,7 +9,7 @@ The verification of the plan (`issue10-hosting-plan.md`), filled in as the steps
 | 3 | The attribution wording and the funding acknowledgment line confirmed with FWC-FWRI and the USF Optical Oceanography Laboratory (`ATTRIBUTION.md`) | Holden's |
 | 4 | The Posit Connect Cloud GitHub App installed on WFS-FEM by an organization owner; the Connect Cloud account under a lab or project email; the holder named in the README | Holden's |
 | 5 | The HiPerGator question asked (the plan's section 3 has the message); the answer recorded here | Holden's |
-| 6 | The repository name decided (#11), and the rename done if that is the decision | |
+| 6 | The repository name decided (#11), and the rename done if that is the decision | decided by Holden, 23 Nov 2026: `DataPortal`, the app "WFS-FEM Data Portal"; renamed on GitHub by Holden, 24 Nov 2026, before any Pages site, deploy or DOI (`docs/issue11_repository-name/`). Open for this issue from that decision: the landing page's address and the preset of the first deploy (the plan of #11, section 5) |
 | 7 | The deploy workflow runs by hand and publishes one commit to `deploy`; `main` gains no cache and no manifest | |
 | 8 | The `deploy` branch holds only what the app reads; `datasets/redtide_reports/raw/`, `checks/`, `docs/` and `tests/` absent; its size recorded | |
 | 9 | `manifest.json` written in CI lists the cache and names `shiny`, `bslib`, `jsonlite` and what the exports need | |
