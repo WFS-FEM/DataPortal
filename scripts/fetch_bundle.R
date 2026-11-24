@@ -7,7 +7,7 @@
 #   Rscript scripts/fetch_bundle.R redtide_5min --allow-dirty        # local clone with uncommitted bundle changes
 # The commit, the mode and the verification go to data/<bundle_id>/FETCH.json; commit the folder as data:.
 .root <- local({
-  if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
+  if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root: Rscript scripts/fetch_bundle.R <bundle_id>", call. = FALSE)
