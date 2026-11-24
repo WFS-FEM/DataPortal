@@ -69,7 +69,7 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
       htmltools::div(class = "export-image",
         shiny::selectInput(ns("fps"), "Speed", choices = stats::setNames(speeds, speed_names), selected = EXPORT_GIF_FPS[1], selectize = FALSE, width = "auto")),
       # the closing frame is the user's choice, off when the dialog opens: without it the animation starts again at once
-      shiny::checkboxInput(ns("closing"), sprintf("End with a frame of the data provenance, held %s seconds", EXPORT_GIF_HOLD), value = FALSE, width = "100%")),
+      shiny::checkboxInput(ns("closing"), "Add a closing frame with the data provenance", value = FALSE, width = "100%")),   # a label that fits the dialog on one line
     shiny::conditionalPanel("input.what == 'pdf'", ns = ns,
       htmltools::div(class = "export-range",
         htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", "From"), pick("year_from", years, year)),

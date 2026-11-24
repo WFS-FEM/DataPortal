@@ -780,7 +780,7 @@ test_that("the dialog offers the animation where the encoder is installed, with 
   # the closing frame: a choice, not made when the dialog opens
   box <- regmatches(with, regexpr("<input[^>]*id=\"mini-export-closing\"[^>]*>", with))
   expect_length(box, 1); expect_match(box, "type=\"checkbox\"", fixed = TRUE); expect_false(grepl("checked", box, fixed = TRUE))
-  expect_match(with, "End with a frame of the data provenance, held 3 seconds", fixed = TRUE)
+  expect_match(with, "Add a closing frame with the data provenance", fixed = TRUE)
   expect_lt(regexpr("mini-export-fps", with, fixed = TRUE), regexpr("mini-export-closing", with, fixed = TRUE))
   expect_lt(regexpr("mini-export-closing", with, fixed = TRUE), regexpr("mini-export-summary", with, fixed = TRUE))
   expect_match(with, "value=\"map\" checked", fixed = TRUE)   # the dialog still opens on the map
