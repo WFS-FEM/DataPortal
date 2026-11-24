@@ -2,8 +2,9 @@
 # TIFF or JPG, the map alone or the one-page dashboard; a range arrives as one zip with a README. A
 # range of years as one PDF, a page of twelve maps per year and a closing page with the attribution.
 # A range of months as one GIF animation (issue #15): a frame a month, the map with the exposure
-# series as an inset, then a closing frame with the provenance; encoded by the gifski package, and
-# offered only where it is installed.
+# series as an inset, and, where the request asks for it, a closing frame with the provenance (off
+# unless asked, so the animation starts again at once); encoded by the gifski package, and offered
+# only where it is installed.
 # export_spec() turns a request into a validated specification (what, which months or years, the format,
 # the palette, the download's name, a line that says what it holds or why it cannot be made);
 # export_run() writes it. A product with more than one palette (bundle schema 1.1) exports in the one
@@ -190,13 +191,15 @@ export_months <- function(product, from, to) {
 }
 
 #' The specification of the animation (issue #15): one GIF of the maps from `from` to `to`, a frame a
-#' month, then a closing frame. It has no month limit (E6).
+#' month, and a closing frame with the provenance where `closing` asks for one. It has no month limit (E6).
 #' @param product the product in the palette of the frames (with_palette()).
 #' @param fps the speed in frames a second, one of EXPORT_GIF_FPS.
+#' @param closing end with the closing frame (the provenance, held EXPORT_GIF_HOLD seconds)? Without
+#'   it, the default, the animation starts again right after its last month (Holden, 23 Nov 2026).
 #' @param available can this R encode the animation (export_gif_available())?
-#' @return as export_spec(), with `n` the number of months (one frame each), `fps`, `hold` (the
-#'   seconds the closing frame is held) and `size`, the frame in pixels.
-export_spec_gif <- function(product, from, to = from, fps = EXPORT_GIF_FPS[1], available = export_gif_available()) {
+#' @return as export_spec(), with `n` the number of months (one frame each), `fps`, `closing`, `hold`
+#'   (the seconds the closing frame is held) and `size`, the frame in pixels.
+export_spec_gif <- function(product, from, to = from, fps = EXPORT_GIF_FPS[1], closing = FALSE, available = export_gif_available()) {
   bad <- function(...) list(ok = FALSE, message = sprintf(...), what = "gif")
   if (!isTRUE(available)) return(bad("The animation needs the gifski package, which is not installed here: install.packages(\"gifski\")"))
   speeds <- sort(EXPORT_GIF_FPS)
@@ -209,9 +212,10 @@ export_spec_gif <- function(product, from, to = from, fps = EXPORT_GIF_FPS[1], a
   if (n < 2) return(bad("An animation needs at least two months"))
   size <- export_gif_size(product)
   name <- sprintf("%s_%s-%s%s.gif", product$id, months[1], months[n], palette_suffix(product))
-  label <- sprintf("1 GIF file: the maps of %s to %s, %s frames and a closing frame, %s a second, %s x %s px%s",
-                   month_short(months[1]), month_short(months[n]), fmt_n(n), fps, fmt_n(size$w), fmt_n(size$h), palette_note(product))
-  list(ok = TRUE, message = "", what = "gif", format = "gif", palette = product$palette_name, months = months, n = n, fps = fps, hold = EXPORT_GIF_HOLD,
+  closing <- isTRUE(closing)
+  label <- sprintf("1 GIF file: the maps of %s to %s, %s frames%s, %s a second, %s x %s px%s",
+                   month_short(months[1]), month_short(months[n]), fmt_n(n), if (closing) " and a closing frame" else "", fps, fmt_n(size$w), fmt_n(size$h), palette_note(product))
+  list(ok = TRUE, message = "", what = "gif", format = "gif", palette = product$palette_name, months = months, n = n, fps = fps, closing = closing, hold = EXPORT_GIF_HOLD,
        zip = FALSE, files = name, name = name, size = size, footer = NULL, label = label)
 }
 
@@ -227,11 +231,12 @@ export_spec_gif <- function(product, from, to = from, fps = EXPORT_GIF_FPS[1], a
 #' @param palette the name of one of the product's palettes (palette_names()), or NULL: the palette the
 #'   product object carries, its default unless it came from with_palette().
 #' @param fps     the speed of the animation in frames a second (EXPORT_GIF_FPS).
+#' @param closing end the animation with its closing frame, the provenance (export_spec_gif()).
 #' @return list(ok, message, what, format, palette, dpi, months, n, zip, files, name, size, footer,
 #'   label): the palette's name, the months, whether the download is a zip, the image names, the
 #'   download's name, the device size, the footer as laid out for the figure, and a line that says what
 #'   the download holds.
-export_spec <- function(product, what, format = "png", from, to = from, dpi = EXPORT_DPI[1], limits = export_limits(), palette = NULL, fps = EXPORT_GIF_FPS[1]) {
+export_spec <- function(product, what, format = "png", from, to = from, dpi = EXPORT_DPI[1], limits = export_limits(), palette = NULL, fps = EXPORT_GIF_FPS[1], closing = FALSE) {
   bad <- function(...) list(ok = FALSE, message = sprintf(...), what = what)
   if (length(what) != 1 || !(what %in% EXPORT_WHAT)) return(bad("Unknown export: %s", paste(what, collapse = " ")))
   if (!is.null(palette)) {
@@ -240,7 +245,7 @@ export_spec <- function(product, what, format = "png", from, to = from, dpi = EX
     product <- with_palette(product, palette)
   }
   if (identical(what, "pdf")) return(export_spec_pdf(product, from, to))
-  if (identical(what, "gif")) return(export_spec_gif(product, from, to, fps))
+  if (identical(what, "gif")) return(export_spec_gif(product, from, to, fps, closing))
   fmts <- export_formats()
   if (length(format) != 1 || !(format %in% fmts)) return(bad("The format \"%s\" is not available here (available: %s)", paste(format, collapse = " "), paste(names(fmts), collapse = ", ")))
   dpi <- suppressWarnings(as.numeric(dpi))
@@ -287,9 +292,9 @@ write_lines_lf <- function(lines, file) {
 }
 
 #' Write an export to `file`: one image, a zip of the images of a range with README.txt, the PDF of
-#' the year pages with its closing page, or the GIF of the animation with its closing frame. Every
-#' figure and every page carries the footer of the product (who made the maps, the data line, the
-#' funding); the animation carries it on its closing frame. The images of a range and the frames of
+#' the year pages with its closing page, or the GIF of the animation. Every figure and every page
+#' carries the footer of the product (who made the maps, the data line, the funding); the animation
+#' carries it on its closing frame, where the request asks for one. The images of a range and the frames of
 #' an animation are drawn into a temporary folder that is removed afterwards.
 #' @param product  the product, in any of its palettes: the figures are drawn in the palette of the spec.
 #' @param spec     an export_spec() with ok = TRUE.
@@ -318,9 +323,12 @@ export_run <- function(product, spec, file, root = ".", progress = NULL) {
     on.exit(unlink(dir, recursive = TRUE), add = TRUE)
     frames <- file.path(dir, paste0(spec$months, ".png"))
     for (i in seq_len(spec$n)) { render_image(frames[i], "png", sz$w, sz$h, sz$res, draw_gif_frame(product, spec$months[i])); tick(i) }
-    closing <- file.path(dir, "closing.png")
-    render_image(closing, "png", sz$w, sz$h, sz$res, draw_gif_credits(product, spec$months))
-    render_gif(file, c(frames, rep(closing, round(spec$hold * spec$fps))), sz$w, sz$h, delay = 1 / spec$fps)   # the closing frame, held
+    if (isTRUE(spec$closing)) {   # the closing frame, held: passed for spec$hold seconds of repeats
+      closing <- file.path(dir, "closing.png")
+      render_image(closing, "png", sz$w, sz$h, sz$res, draw_gif_credits(product, spec$months))
+      frames <- c(frames, rep(closing, round(spec$hold * spec$fps)))
+    }
+    render_gif(file, frames, sz$w, sz$h, delay = 1 / spec$fps)
     return(invisible(file))
   }
   one <- function(m, f) render_image(f, spec$format, sz$w, sz$h, sz$res,

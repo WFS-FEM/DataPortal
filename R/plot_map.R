@@ -75,6 +75,14 @@ draw_sample_legend <- function(row, style, cex = style$samples$legend$cex) {
 #' (R/cache.R) opens the same frame to read the plot region the app's hover converts pointer positions with.
 map_frame <- function(g) plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab = "", asp = g$asp, main = "", xaxs = "i", yaxs = "i", axes = FALSE)
 
+#' The outline of a box laid over the map (the count box; the inset of an animation frame), from the
+#' style's map$info$border: a color, or false for no outline (Holden, 23 Nov 2026: none on the red
+#' tide maps); a style without the entry keeps the gray of the first design.
+box_border <- function(style) {
+  b <- style$map$info$border
+  if (is.null(b)) "gray60" else if (isFALSE(b)) NA else b
+}
+
 #' A map panel: the land (wheat), the no-data water (the Atlantic-side box), the values in the pipeline
 #' palette, optional sample points, the count box, the color bar.
 #' @param v          the cell-order values of the month (NA off the domain), or NULL for a placeholder.
@@ -83,10 +91,11 @@ map_frame <- function(g) plot(NA, xlim = g$xlim, ylim = g$ylim, xlab = "", ylab 
 #' @param placeholder text to print instead of a map ("no map", "none").
 #' @param info_pos, info_inset where the count box sits (a legend() keyword and inset): the middle of the left
 #'        side by default; the main map puts it near the bottom-left corner (style map$info).
+#' @param info_border the outline of the count box: a color, or NA for none (the style's map$info$border; box_border()).
 #' @param frame   draw the black frame around the map (the style's "frame", TRUE unless the style says false).
 draw_map <- function(v, geometry, palette, style, main = "", note = NULL, info = NULL, pts = NULL, cbar = TRUE, placeholder = NULL,
                      cex_main = style$text$cex_main, cex_info = style$text$cex_info, cex_pts = style$samples$cex, frame = !isFALSE(style$frame),
-                     info_pos = "left", info_inset = 0.01) {
+                     info_pos = "left", info_inset = 0.01, info_border = box_border(style)) {
   if (is.null(info_pos)) info_pos <- "left"
   if (is.null(info_inset)) info_inset <- 0.01
   g <- geometry
@@ -103,7 +112,7 @@ draw_map <- function(v, geometry, palette, style, main = "", note = NULL, info =
     text(mean(g$xlim), mean(g$ylim), placeholder, cex = cex_main, col = style$map$placeholder)
   }
   draw_sample_points(pts, style, cex_pts)
-  if (!is.null(info)) legend(info_pos, legend = info, bty = "o", bg = "white", box.col = "gray60", cex = cex_info, inset = info_inset, x.intersp = 0.3, y.intersp = 0.9)
+  if (!is.null(info)) legend(info_pos, legend = info, bty = "o", bg = "white", box.col = info_border, cex = cex_info, inset = info_inset, x.intersp = 0.3, y.intersp = 0.9)
   if (cbar) draw_colorbar(palette, style$map$colorbar, g$xlim, g$ylim, cex = 0.9 * cex_info, units = style$units)
   if (frame) box(col = "black", lwd = 1)
   invisible(NULL)

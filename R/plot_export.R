@@ -1,7 +1,7 @@
 # The drawings that exist only for the exports (issue #2): the footer strip every exported figure
 # carries, the map of a month as an export page, and the year pages of the PDF (twelve maps a page,
 # then a closing page with the attribution); and the frames of the animation (issue #15): the map of
-# a month with the exposure series as an inset, and a closing frame. They draw on the current device
+# a month with the exposure series as an inset, and an optional closing frame. They draw on the current device
 # and read nothing from disk; R/export.R opens the devices. No cached panel is drawn differently: the
 # map is draw_panel()'s main panel as the cache renders it, above the strip or under the inset.
 
@@ -157,7 +157,7 @@ gif_inset_box <- function(product, yrmo) {
 }
 
 #' The inset of an animation frame, drawn over the current device in the box `fig` (gif_inset_box()):
-#' a white box with the count box's gray border, and in it the series of the inset's metric over the
+#' a white box with the count box's outline (box_border(): none on the red tide maps), and in it the series of the inset's metric over the
 #' record without the eras (draw_series(eras = FALSE)), the month `yrmo` marked by the month line,
 #' under a short title (the metric's label up to its first comma: "Total exposure").
 #' @return invisibly the geometry of the series (draw_series()).
@@ -166,14 +166,15 @@ draw_gif_inset <- function(product, yrmo, fig) {
   metric <- gif_inset_metric(p)
   par(fig = fig, new = TRUE, mar = c(0, 0, 0, 0))
   plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
-  rect(0, 0, 1, 1, col = "white", border = "gray60")
+  rect(0, 0, 1, 1, col = "white", border = box_border(st))
   par(fig = fig, new = TRUE, cex = k$cex, mar = k$mar, mgp = c(2.3, 0.45, 0), tcl = -0.3)
   geom <- draw_series(p$summary, p$months, st, metric = metric, viewer_months = p$viewer_months, at = yrmo, title = FALSE, eras = FALSE, lwd_month = k$lwd_month)
   mtext(sub(",.*$", "", st$series$metrics[[metric]]$label), side = 3, line = 0.35, adj = 0, font = 2, cex = k$cex)
   invisible(geom)
 }
 
-#' The closing frame of an animation (issue #15), for a device of the frames' size: the product and
+#' The closing frame of an animation (issue #15), added where the request asks for it (off unless
+#' asked: Holden, 23 Nov 2026), for a device of the frames' size: the product and
 #' the span of the months, what the inset shows, the footer of the exports (who made the maps, the
 #' data line, the funding), the bundle with its schema, the palette and the export date, as text at a
 #' size that reads on a frame (9.6 pt), wrapped to the frame.

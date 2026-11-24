@@ -12,7 +12,7 @@
     "placeholder": "gray30",
     "asp_lat": 27.5,
     "colorbar": {"scale": "sqrt", "at": [0, 10000, 100000, 1000000, 2000000, 3000000], "labels": ["0", "10k", "100k", "1M", "2M", "3M"], "above": "4M+", "title": "cells/L"},
-    "info": {"position": "bottomleft", "inset": [0.012, 0.03]}
+    "info": {"position": "bottomleft", "inset": [0.012, 0.03], "border": false}
   },
   "dist": {"bin": 100000},
   "samples": {

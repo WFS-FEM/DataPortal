@@ -1,8 +1,8 @@
 # The Export dialog (issue #2). One button in the sidebar, under the series select, opens a dialog
 # preset to the month shown (E1). The dialog asks what to export (the map, the dashboard, the year
 # pages and, where the gifski package is installed, the animation of issue #15), which months or
-# years, for the images the format and the resolution, for the animation its speed, and, for a
-# product with more than one palette, the map palette, preset to the one the screen shows; one line
+# years, for the images the format and the resolution, for the animation its speed and whether it
+# ends with a frame of the data provenance (not unless asked), and, for a product with more than one palette, the map palette, preset to the one the screen shows; one line
 # says what the download will hold, or why it cannot be made; one button downloads it. The request is
 # export_spec() of the dialog's inputs (R/export.R), a pure reactive: nothing the server sends to an
 # input drives state, so no echo can replay. The download is export_run() under a progress bar,
@@ -67,7 +67,9 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
         shiny::selectInput(ns("dpi"), "Resolution", choices = stats::setNames(EXPORT_DPI, sprintf("%s dpi", EXPORT_DPI)), selected = EXPORT_DPI[1], selectize = FALSE, width = "auto"))),
     if (isTRUE(gif)) shiny::conditionalPanel("input.what == 'gif'", ns = ns,
       htmltools::div(class = "export-image",
-        shiny::selectInput(ns("fps"), "Speed", choices = stats::setNames(speeds, speed_names), selected = EXPORT_GIF_FPS[1], selectize = FALSE, width = "auto"))),
+        shiny::selectInput(ns("fps"), "Speed", choices = stats::setNames(speeds, speed_names), selected = EXPORT_GIF_FPS[1], selectize = FALSE, width = "auto")),
+      # the closing frame is the user's choice, off when the dialog opens: without it the animation starts again at once
+      shiny::checkboxInput(ns("closing"), sprintf("End with a frame of the data provenance, held %s seconds", EXPORT_GIF_HOLD), value = FALSE, width = "100%")),
     shiny::conditionalPanel("input.what == 'pdf'", ns = ns,
       htmltools::div(class = "export-range",
         htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", "From"), pick("year_from", years, year)),
@@ -85,7 +87,7 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
 #' The request the dialog's inputs describe, as an export_spec(); NULL while the dialog has not
 #' reported its inputs.
 #' @param input a list of the dialog's inputs (what, span, the range's ends, format, dpi, the years,
-#'              the speed of the animation, and the palette where the product has more than one).
+#'              the speed of the animation and its closing frame, and the palette where the product has more than one).
 #' @param yrmo  the month shown when the dialog opened.
 export_request <- function(product, input, yrmo, limits = export_limits()) {
   what <- input$what
@@ -99,7 +101,8 @@ export_request <- function(product, input, yrmo, limits = export_limits()) {
   no_ends <- is.null(input$from_year) || is.null(input$from_month) || is.null(input$to_year) || is.null(input$to_month)
   if (identical(what, "gif")) {   # always a range, whatever the Months choice of the images says
     if (no_ends || is.null(input$fps)) return(NULL)
-    return(export_spec(product, "gif", from = paste0(input$from_year, input$from_month), to = paste0(input$to_year, input$to_month), fps = input$fps, palette = palette))
+    return(export_spec(product, "gif", from = paste0(input$from_year, input$from_month), to = paste0(input$to_year, input$to_month), fps = input$fps,
+                       closing = isTRUE(input$closing), palette = palette))
   }
   if (is.null(input$format) || is.null(input$dpi) || is.null(yrmo)) return(NULL)
   range <- identical(input$span, "range")

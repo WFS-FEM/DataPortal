@@ -1,6 +1,6 @@
 # Export figures from the command line (issue #2): what the app's Export dialog downloads, without a
 # browser. Run from the repository root:
-#   Rscript scripts/export.R <product_id> map|dashboard|pdf|gif <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--fps 5] [--palette <name>] [--out <dir>] [--no-limit]
+#   Rscript scripts/export.R <product_id> map|dashboard|pdf|gif <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--fps 5] [--closing] [--palette <name>] [--out <dir>] [--no-limit]
 # Months are written as yrmo (201809). One month writes one image; a range writes one zip of the
 # images and a README.txt. Every image carries the footer of the product (the makers, the data line, the funding) in
 # a strip under the figure. Default output folder: the working directory. --no-limit lifts the
@@ -8,9 +8,10 @@
 # pdf takes years (2018, or 2005 2018) and writes the year pages, twelve maps a page, as one PDF with a
 # closing page; it has no limit and ignores --format and --dpi.
 # gif takes a first and a last month (201801 201812) and writes the animation (issue #15): a frame a
-# month, the map with the exposure series as an inset, then a closing frame with the provenance;
-# --fps 2, 5 or 10 is its speed in frames a second. It has no limit, ignores --format and --dpi, and
-# needs the gifski package.
+# month, the map with the exposure series as an inset; --fps 2, 5 or 10 is its speed in frames a
+# second, and --closing ends it with a frame of the provenance, held 3 seconds (without it the
+# animation starts again at once). It has no limit, ignores --format and --dpi, and needs the gifski
+# package.
 # --palette names one of the product's palettes (red for the red tide maps; without it the bundle's
 # default, the rainbow); a palette other than the default marks the file names (redtide_map_201809_red.png).
 .root <- local({
@@ -19,7 +20,7 @@
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root", call. = FALSE)
 })
-usage <- "Usage: Rscript scripts/export.R <product_id> map|dashboard|pdf|gif <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--fps 5] [--palette <name>] [--out <dir>] [--no-limit]"
+usage <- "Usage: Rscript scripts/export.R <product_id> map|dashboard|pdf|gif <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--fps 5] [--closing] [--palette <name>] [--out <dir>] [--no-limit]"
 args <- commandArgs(TRUE)
 valued <- c("--format", "--dpi", "--out", "--palette", "--fps")
 opt <- function(name, default) { i <- which(args == name); if (length(i) && i[1] < length(args)) args[i[1] + 1] else default }
@@ -34,7 +35,7 @@ product <- make_product(def, read_bundle(file.path(.root, "data", def$bundle)), 
 limits <- export_limits()
 if ("--no-limit" %in% args) limits$max_months[] <- Inf
 spec <- export_spec(product, what = pos[2], format = opt("--format", "png"), from = pos[3], to = if (length(pos) == 4) pos[4] else pos[3],
-                    dpi = opt("--dpi", EXPORT_DPI[1]), limits = limits, palette = opt("--palette", NULL), fps = opt("--fps", EXPORT_GIF_FPS[1]))
+                    dpi = opt("--dpi", EXPORT_DPI[1]), limits = limits, palette = opt("--palette", NULL), fps = opt("--fps", EXPORT_GIF_FPS[1]), closing = "--closing" %in% args)
 if (!spec$ok) stop(spec$message, call. = FALSE)
 out_dir <- opt("--out", getwd())
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
