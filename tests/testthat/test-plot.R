@@ -60,6 +60,23 @@ test_that("draw_samples renders with and without samples; draw_bands and draw_se
   unlink(f)
 })
 
+test_that("the count box has the outline the style gives it: none on the red tide maps, the first design's gray without the entry", {
+  p <- mini_product(); st <- p$style
+  expect_false(st$map$info$border)   # config/style/redtide.json (Holden, 23 Nov 2026)
+  expect_true(is.na(box_border(st)))
+  gray <- st; gray$map$info$border <- "gray60"; absent <- st; absent$map$info$border <- NULL
+  expect_equal(box_border(gray), "gray60"); expect_equal(box_border(absent), "gray60")
+  expect_equal(box_border(list(map = list(info = list(border = "black")))), "black")
+  f <- file.path(tempdir(), "box_border_test.png")
+  shot <- function(style) { q <- p; q$style <- style; render_png(f, 600, 535, 85, draw_panel(q, "main", "202402")); png::readPNG(f)[, , 1:3] }
+  none <- shot(st); outlined <- shot(gray)
+  expect_identical(shot(absent), outlined)
+  d <- rowSums(abs(none - outlined), dims = 2) > 0   # the pixels the outline changes: a thin line around the box, nothing else
+  expect_gt(sum(d), 100); expect_lt(mean(d), 0.02)
+  expect_true(all(none[d] > outlined[d] - 1e-9))     # white, or the map, where the gray line was
+  unlink(f)
+})
+
 test_that("draw_series shades the eras unless told not to, and takes the width of the month line", {
   p <- mini_product(); st <- p$style
   f <- file.path(tempdir(), "series_eras_test.png")

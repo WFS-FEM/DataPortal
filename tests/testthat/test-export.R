@@ -448,7 +448,12 @@ test_that("the animation is asked for by a range of months, named by it, and ref
   expect_equal(s$fps, 5); expect_equal(s$hold, 3)
   expect_equal(s$size[c("w", "h")], list(w = 800, h = 713))   # the main panel's shape, 800 px across
   expect_equal(s$size$res, p$style$sizes$main$res * 800 / p$style$sizes$main$w)
-  expect_equal(s$label, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames and a closing frame, 5 a second, 800 x 713 px")
+  expect_false(s$closing)   # no closing frame unless asked (Holden, 23 Nov 2026): the animation starts again at once
+  expect_equal(s$label, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames, 5 a second, 800 x 713 px")
+  cl <- export_spec_gif(p, "202401", "202402", closing = TRUE, available = TRUE)
+  expect_true(cl$closing); expect_equal(cl$name, s$name)
+  expect_equal(cl$label, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames and a closing frame, 5 a second, 800 x 713 px")
+  expect_false(export_spec_gif(p, "202401", "202402", closing = NULL, available = TRUE)$closing)
   expect_equal(export_spec_gif(p, "202401", "202402", fps = "10", available = TRUE)$fps, 10)   # the dialog's select reports text
   expect_match(export_spec_gif(p, "202401", "202402", fps = 2, available = TRUE)$label, ", 2 a second, ", fixed = TRUE)
   msg <- function(...) export_spec_gif(p, ..., available = TRUE)$message
@@ -469,9 +474,9 @@ test_that("the animation is asked for by a range of months, named by it, and ref
   # the palette: the default's name unmarked, another marked, the line saying so
   q <- mini_product_palettes()
   expect_equal(export_spec(q, "gif", from = "202401", to = "202402")$name, "mini_202401-202402.gif")
-  r <- export_spec(q, "gif", from = "202401", to = "202402", palette = "red", fps = 10)
-  expect_equal(r$name, "mini_202401-202402_red.gif"); expect_equal(r$palette, "red")
-  expect_match(r$label, "10 a second, 800 x 713 px, Red palette$")
+  r <- export_spec(q, "gif", from = "202401", to = "202402", palette = "red", fps = 10, closing = TRUE)
+  expect_equal(r$name, "mini_202401-202402_red.gif"); expect_equal(r$palette, "red"); expect_true(r$closing)
+  expect_match(r$label, "2 frames and a closing frame, 10 a second, 800 x 713 px, Red palette$")
   expect_equal(export_spec(q, "gif", from = "202401", to = "202402", palette = "blue")$message, "No palette \"blue\" for Mini (available: rainbow, red)")
 })
 
@@ -511,6 +516,12 @@ test_that("a frame of the animation is the main panel with the exposure series a
   # a white background: left of the first month, where the app's series is shaded by era
   bg <- px(s$x0 - 0.25 * (s$x1 - s$x0))
   expect_true(all(f1$a[mid, bg, ] == 1)); expect_true(all(f2$a[mid, bg, ] == 1))
+  # the inset's box has the count box's outline: none in the red tide style, a thin line where a style gives one
+  lined <- p; lined$style$map$info$border <- "gray60"
+  fl <- frame(lined, "202402")
+  expect_equal(fl$b$fig, fig)
+  changed <- rowSums(abs(fl$a - f2$a), dims = 2) > 0
+  expect_gt(sum(changed), 200); expect_lt(mean(changed), 0.02)
   # the red palette: another map under the same inset
   q <- mini_product_palettes()
   r0 <- frame(q, "202402"); r1 <- frame(with_palette(q, "red"), "202402")
@@ -539,7 +550,7 @@ test_that("the closing frame of the animation draws its text on white, and names
   unlink(d, recursive = TRUE)
 })
 
-test_that("the animation arrives as one GIF: a frame a month at the speed asked, the closing frame held, looping", {
+test_that("the animation arrives as one GIF: a frame a month at the speed asked, looping; the closing frame only when asked", {
   skip_if_not_installed("gifski"); skip_if_not_installed("png")
   p <- notes_product(credit = mini_credit)
   d <- export_tmp("gif_file_test")
@@ -551,11 +562,14 @@ test_that("the animation arrives as one GIF: a frame a month at the speed asked,
   g <- gif_info(f)
   expect_equal(g$signature, "GIF89a"); expect_equal(c(g$width, g$height), c(800, 713))
   expect_equal(g$loop, 0)                       # forever
-  expect_equal(g$delays[1:2], c(20, 20))        # the two maps, 5 a second
-  expect_gte(g$frames, 3)
-  expect_equal(sum(g$delays[-(1:2)]), 300)      # then the closing frame, 3 s (gifski merges its repeats)
+  expect_equal(g$delays, c(20, 20))             # the two maps, 5 a second, and nothing after them: the animation starts again at once
+  # with the closing frame: the same maps, then the frame held 3 s (gifski merges its repeats)
+  gc <- gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", closing = TRUE), file.path(d, "closing.gif"), root = portal_root))
+  expect_equal(gc$delays[1:2], c(20, 20)); expect_gte(gc$frames, 3)
+  expect_equal(sum(gc$delays[-(1:2)]), 300); expect_equal(gc$loop, 0)
   # at another speed: the maps slower, the closing frame held as long
-  g2 <- gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", fps = 2), file.path(d, "slow.gif"), root = portal_root))
+  expect_equal(gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", fps = 2), file.path(d, "slow.gif"), root = portal_root))$delays, c(50, 50))
+  g2 <- gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", fps = 2, closing = TRUE), file.path(d, "slow_closing.gif"), root = portal_root))
   expect_equal(g2$delays[1:2], c(50, 50)); expect_equal(sum(g2$delays[-(1:2)]), 300)
   # in the red palette: its name, another file
   q <- mini_product_palettes()
@@ -564,7 +578,7 @@ test_that("the animation arrives as one GIF: a frame a month at the speed asked,
   expect_equal(basename(fr), "mini_202401-202402_red.gif"); expect_equal(gif_info(fr)$delays[1:2], c(20, 20))
   f0 <- export_run(q, export_spec(q, "gif", from = "202401", to = "202402"), file.path(d, "rainbow.gif"), root = portal_root)
   expect_false(identical(readBin(fr, "raw", file.info(fr)$size), readBin(f0, "raw", file.info(f0)$size)))
-  made <- c(s$name, "slow.gif", r$name, "rainbow.gif")
+  made <- c(s$name, "closing.gif", "slow.gif", "slow_closing.gif", r$name, "rainbow.gif")
   expect_setequal(list.files(d), made)                                    # no partial file
   expect_length(list.files(tempdir(), pattern = "^export_gif_"), 0)       # and the frames' folder removed
   # what cannot be made leaves nothing
@@ -763,6 +777,12 @@ test_that("the dialog offers the animation where the encoder is installed, with 
   expect_match(with, "the animation may cover the whole record", fixed = TRUE)
   for (label in c("slow (2 frames a second)", "normal (5 frames a second)", "fast (10 frames a second)")) expect_match(with, sprintf(">%s</option>", label), fixed = TRUE)
   expect_match(with, "<option value=\"5\" selected>normal (5 frames a second)</option>", fixed = TRUE)   # the app's default play speed
+  # the closing frame: a choice, not made when the dialog opens
+  box <- regmatches(with, regexpr("<input[^>]*id=\"mini-export-closing\"[^>]*>", with))
+  expect_length(box, 1); expect_match(box, "type=\"checkbox\"", fixed = TRUE); expect_false(grepl("checked", box, fixed = TRUE))
+  expect_match(with, "End with a frame of the data provenance, held 3 seconds", fixed = TRUE)
+  expect_lt(regexpr("mini-export-fps", with, fixed = TRUE), regexpr("mini-export-closing", with, fixed = TRUE))
+  expect_lt(regexpr("mini-export-closing", with, fixed = TRUE), regexpr("mini-export-summary", with, fixed = TRUE))
   expect_match(with, "value=\"map\" checked", fixed = TRUE)   # the dialog still opens on the map
   for (id in c("what", "span", "from_month", "from_year", "to_month", "to_year", "format", "dpi", "year_from", "year_to", "summary", "download"))
     expect_match(with, sprintf("id=\"mini-export-%s\"", id), fixed = TRUE)
@@ -771,6 +791,7 @@ test_that("the dialog offers the animation where the encoder is installed, with 
   expect_equal(lengths(regmatches(with, gregexpr("id=\"mini-export-from_year\"", with, fixed = TRUE))), 1)          # one range, shared by the images and the animation
   # without the encoder: no choice and no speed, and the rest as it was
   expect_false(grepl("value=\"gif\"", without, fixed = TRUE)); expect_false(grepl("mini-export-fps", without, fixed = TRUE))
+  expect_false(grepl("mini-export-closing", without, fixed = TRUE))
   expect_match(without, "Year pages (one PDF, twelve maps a page)", fixed = TRUE)
   # the state the dialog opens on: the animation, or the map where it is not offered
   expect_match(html_of(what = "gif", gif = TRUE), "value=\"gif\" checked", fixed = TRUE)
@@ -781,6 +802,10 @@ test_that("the dialog offers the animation where the encoder is installed, with 
   expect_null(export_request(p, dialog_inputs(what = "gif", to_month = NULL), "202402"))   # nor the range
   s <- export_request(p, dialog_inputs(what = "gif"), "202402")
   expect_true(s$ok); expect_equal(s$name, "mini_202401-202402.gif"); expect_equal(s$fps, 5)
+  expect_false(s$closing)   # the box not ticked, or not yet reported
+  expect_false(export_request(p, dialog_inputs(what = "gif", closing = FALSE), "202402")$closing)
+  ticked <- export_request(p, dialog_inputs(what = "gif", closing = TRUE), "202402")
+  expect_true(ticked$closing); expect_match(ticked$label, "2 frames and a closing frame, 5 a second", fixed = TRUE)
   expect_equal(export_request(p, dialog_inputs(what = "gif", span = "range", fps = "10"), "202402")$fps, 10)
   expect_equal(export_request(p, dialog_inputs(what = "gif", to_month = "01"), "202402")$message, "An animation needs at least two months")
   expect_true(export_request(p, dialog_inputs(what = "gif"), "202402", export_limits(list(export = list(max_months = c(map = 1)))))$ok)   # no month limit
@@ -796,12 +821,18 @@ test_that("the dialog's server downloads the animation under its name, in the pa
   shiny::testServer(mod_export_server, args = list(product = p, month = month, site = site, root = portal_root, palette = shiny::reactiveVal("red")), {
     session$setInputs(open = 1)
     do.call(session$setInputs, dialog_inputs(what = "gif", palette = "red", fps = "10"))
-    expect_match(output$summary$html, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames and a closing frame, 10 a second, 800 x 713 px, Red palette", fixed = TRUE)
+    expect_match(output$summary$html, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames, 10 a second, 800 x 713 px, Red palette", fixed = TRUE)
     expect_equal(output$ok, "yes")   # two months, over the limit of the images: the animation has none
     f <- output$download
     expect_equal(basename(f), "mini_202401-202402_red.gif")
     g <- gif_info(f)
-    expect_equal(g$signature, "GIF89a"); expect_equal(g$delays[1:2], c(10, 10)); expect_equal(g$loop, 0)
+    expect_equal(g$signature, "GIF89a"); expect_equal(g$delays, c(10, 10)); expect_equal(g$loop, 0)   # the maps alone
+    # the closing frame ticked: the line says so, and the file ends with it
+    session$setInputs(closing = TRUE)
+    expect_match(output$summary$html, "2 frames and a closing frame, 10 a second", fixed = TRUE)
+    gc <- gif_info(output$download)
+    expect_equal(gc$delays[1:2], c(10, 10)); expect_equal(sum(gc$delays[-(1:2)]), 300)
+    session$setInputs(closing = FALSE)
     # one month: refused with the reason, no file
     session$setInputs(to_month = "01")
     expect_match(output$summary$html, "export-refused", fixed = TRUE)
