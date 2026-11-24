@@ -60,6 +60,47 @@ test_that("draw_samples renders with and without samples; draw_bands and draw_se
   unlink(f)
 })
 
+test_that("the count box has the outline the style gives it: none on the red tide maps, the first design's gray without the entry", {
+  p <- mini_product(); st <- p$style
+  expect_false(st$map$info$border)   # config/style/redtide.json (Holden, 23 Nov 2026)
+  expect_true(is.na(box_border(st)))
+  gray <- st; gray$map$info$border <- "gray60"; absent <- st; absent$map$info$border <- NULL
+  expect_equal(box_border(gray), "gray60"); expect_equal(box_border(absent), "gray60")
+  expect_equal(box_border(list(map = list(info = list(border = "black")))), "black")
+  f <- file.path(tempdir(), "box_border_test.png")
+  shot <- function(style) { q <- p; q$style <- style; render_png(f, 600, 535, 85, draw_panel(q, "main", "202402")); png::readPNG(f)[, , 1:3] }
+  none <- shot(st); outlined <- shot(gray)
+  expect_identical(shot(absent), outlined)
+  d <- rowSums(abs(none - outlined), dims = 2) > 0   # the pixels the outline changes: a thin line around the box, nothing else
+  expect_gt(sum(d), 100); expect_lt(mean(d), 0.02)
+  expect_true(all(none[d] > outlined[d] - 1e-9))     # white, or the map, where the gray line was
+  unlink(f)
+})
+
+test_that("draw_series shades the eras unless told not to, and takes the width of the month line", {
+  p <- mini_product(); st <- p$style
+  f <- file.path(tempdir(), "series_eras_test.png")
+  shot <- function(...) {
+    geom <- NULL
+    render_png(f, 900, 300, 72, { par(mar = c(2.5, 4.5, 1.5, 1)); geom <- draw_series(p$summary, p$months, st, metric = "exposure", viewer_months = p$viewer_months, at = "202402", ...) })
+    list(a = png::readPNG(f)[, , 1:3], g = geom)
+  }
+  d <- shot(); plain <- shot(eras = FALSE)
+  expect_identical(shot(eras = TRUE, lwd_month = 2)$a, d$a)   # the defaults: the series of the app and the cache
+  expect_equal(plain$g, d$g)                                  # the same plot region either way
+  expect_false(identical(plain$a, d$a))
+  # left of the first month, at mid height, under the era legend: the era's shade, or white without the eras
+  g <- d$g
+  col <- floor((g$x0 - 0.25 * (g$x1 - g$x0)) * 900) + 1; row <- floor((1 - (g$y0 + g$y1) / 2) * 300) + 1
+  expect_false(all(d$a[row, col, ] == 1)); expect_true(all(plain$a[row, col, ] == 1))
+  # the gold of the satellite-served month (February): there with the eras, nowhere without them
+  gold <- function(a) sum(a[, , 2] - a[, , 3] > 0.1)   # more green than blue: not a gray, not the line's purple, not the month line's red
+  expect_gt(gold(d$a), 100); expect_equal(gold(plain$a), 0)
+  red <- function(a) sum(a[, , 1] > 0.9 & a[, , 2] < 0.3 & a[, , 3] < 0.3)
+  expect_gt(red(shot(lwd_month = 6)$a), 1.5 * red(d$a))      # a wider month line
+  unlink(f)
+})
+
 test_that("draw_dashboard renders a month with data and the first month (no previous)", {
   p <- mini_product()
   f <- file.path(tempdir(), "dash_test.png")

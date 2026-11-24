@@ -8,6 +8,6 @@
 })
 source(file.path(.root, "R", "packages.R"))
 chk <- check_packages()
-for (p in c(chk$required, setdiff(c("ragg", "testthat", "png", "pdftools", "rsconnect"), chk$optional_absent)))
+for (p in c(chk$required, setdiff(c("ragg", "gifski", "testthat", "png", "pdftools", "rsconnect"), chk$optional_absent)))
   cat(sprintf("%-10s %s\n", p, as.character(utils::packageVersion(p))))
 cat("R", paste(R.version$major, R.version$minor, sep = "."), "\n")

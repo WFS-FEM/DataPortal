@@ -414,11 +414,185 @@ test_that("the README of a zip and the closing page of the PDF name the palette 
   unlink(d, recursive = TRUE)
 })
 
+# The animation (issue #15): a range of months as one GIF, a frame a month (the main panel with the
+# exposure series as an inset), then a closing frame, encoded by gifski where it is installed.
+# What a GIF file holds, read block by block (no package): the signature, the pixel size, the delay
+# of each frame in hundredths of a second, the loop count (0: forever).
+gif_info <- function(file) {
+  b <- readBin(file, "raw", file.info(file)$size)
+  v <- function(i) as.integer(b[i]); u16 <- function(i) v(i) + 256L * v(i + 1L)
+  table_bytes <- function(packed) if (bitwAnd(packed, 128L) > 0) 3L * 2L^(bitwAnd(packed, 7L) + 1L) else 0L
+  skip_sub <- function(i) { while (v(i) != 0L) i <- i + v(i) + 1L; i + 1L }
+  i <- 14L + table_bytes(v(11L))
+  delays <- integer(0); pending <- NA_integer_; loop <- NA_integer_
+  repeat {
+    id <- v(i)
+    if (id == 0x3B) break
+    if (id == 0x21 && v(i + 1L) == 0xF9) { pending <- u16(i + 4L); i <- i + 8L }
+    else if (id == 0x21 && v(i + 1L) == 0xFF) {
+      if (identical(rawToChar(b[(i + 3L):(i + 13L)]), "NETSCAPE2.0") && v(i + 14L) == 3L) loop <- u16(i + 16L)
+      i <- skip_sub(i + 14L)
+    } else if (id == 0x21) i <- skip_sub(i + 2L)
+    else if (id == 0x2C) { delays <- c(delays, pending); pending <- NA_integer_; i <- skip_sub(i + 11L + table_bytes(v(i + 9L))) }
+    else stop("Not a GIF block at byte ", i)
+  }
+  list(signature = rawToChar(b[1:6]), width = u16(7L), height = u16(9L), frames = length(delays), delays = delays, loop = loop)
+}
+is_red <- function(a) a[, , 1] > 0.9 & a[, , 2] < 0.3 & a[, , 3] < 0.3   # the pixels of the month line
+
+test_that("the animation is asked for by a range of months, named by it, and refused when it cannot be made", {
+  p <- mini_product()
+  s <- export_spec_gif(p, "202401", "202402", available = TRUE)
+  expect_true(s$ok); expect_equal(s$what, "gif"); expect_equal(s$months, c("202401", "202402")); expect_equal(s$n, 2); expect_false(s$zip)
+  expect_equal(s$name, "mini_202401-202402.gif"); expect_equal(s$files, s$name)
+  expect_equal(s$fps, 5); expect_equal(s$hold, 3)
+  expect_equal(s$size[c("w", "h")], list(w = 800, h = 713))   # the main panel's shape, 800 px across
+  expect_equal(s$size$res, p$style$sizes$main$res * 800 / p$style$sizes$main$w)
+  expect_false(s$closing)   # no closing frame unless asked (Holden, 23 Nov 2026): the animation starts again at once
+  expect_equal(s$label, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames, 5 a second, 800 x 713 px")
+  cl <- export_spec_gif(p, "202401", "202402", closing = TRUE, available = TRUE)
+  expect_true(cl$closing); expect_equal(cl$name, s$name)
+  expect_equal(cl$label, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames and a closing frame, 5 a second, 800 x 713 px")
+  expect_false(export_spec_gif(p, "202401", "202402", closing = NULL, available = TRUE)$closing)
+  expect_equal(export_spec_gif(p, "202401", "202402", fps = "10", available = TRUE)$fps, 10)   # the dialog's select reports text
+  expect_match(export_spec_gif(p, "202401", "202402", fps = 2, available = TRUE)$label, ", 2 a second, ", fixed = TRUE)
+  msg <- function(...) export_spec_gif(p, ..., available = TRUE)$message
+  expect_equal(msg("202402"), "An animation needs at least two months")
+  expect_equal(msg("202402", "202401"), "The last month (Jan 2024) is before the first (Feb 2024)")
+  expect_equal(msg("199001", "202402"), "No map for the first month (199001): the record runs from Jan 2024 to Feb 2024")
+  expect_match(msg("202401", "202403"), "^No map for the last month \\(202403\\)")
+  expect_equal(msg("202401", "202402", fps = 7), "The speed must be 2, 5 or 10 frames a second")
+  expect_equal(msg("202401", "202402", fps = "x"), "The speed must be 2, 5 or 10 frames a second")
+  none <- export_spec_gif(p, "202401", "202402", available = FALSE)   # where the encoder is not installed
+  expect_false(none$ok); expect_equal(none$what, "gif"); expect_match(none$message, "needs the gifski package", fixed = TRUE)
+  skip_if_not_installed("gifski")
+  expect_true(export_gif_available())
+  # no month limit (E6): the limits of the images do not apply
+  lim <- export_limits(list(export = list(max_months = c(map = 1, dashboard = 1))))
+  expect_true(export_spec(p, "gif", from = "202401", to = "202402", limits = lim)$ok)
+  expect_false(export_spec(p, "map", from = "202401", to = "202402", limits = lim)$ok)
+  # the palette: the default's name unmarked, another marked, the line saying so
+  q <- mini_product_palettes()
+  expect_equal(export_spec(q, "gif", from = "202401", to = "202402")$name, "mini_202401-202402.gif")
+  r <- export_spec(q, "gif", from = "202401", to = "202402", palette = "red", fps = 10, closing = TRUE)
+  expect_equal(r$name, "mini_202401-202402_red.gif"); expect_equal(r$palette, "red"); expect_true(r$closing)
+  expect_match(r$label, "2 frames and a closing frame, 10 a second, 800 x 713 px, Red palette$")
+  expect_equal(export_spec(q, "gif", from = "202401", to = "202402", palette = "blue")$message, "No palette \"blue\" for Mini (available: rainbow, red)")
+})
+
+test_that("a frame of the animation is the main panel with the exposure series as an inset: white, the month marked in red", {
+  skip_if_not_installed("png")
+  p <- mini_product()
+  d <- export_tmp("gif_frame_test")
+  sz <- export_gif_size(p)
+  expect_equal(gif_inset_metric(p), "exposure")   # the product's total
+  frame <- function(prod, m) {
+    b <- NULL; f <- file.path(d, "frame.png")
+    render_image(f, "png", sz$w, sz$h, sz$res, b <- draw_gif_frame(prod, m))
+    list(a = png::readPNG(f)[, , 1:3], b = b)
+  }
+  f1 <- frame(p, "202401"); f2 <- frame(p, "202402")
+  render_image(file.path(d, "panel.png"), "png", sz$w, sz$h, sz$res, draw_panel(p, "main", "202402"))
+  panel <- png::readPNG(file.path(d, "panel.png"))[, , 1:3]
+  # the inset's box in pixels, a little wider on every side for its border; the same place and size in every frame
+  fig <- f2$b$fig
+  expect_equal(f1$b$fig, fig)
+  cols <- seq(max(1, floor(fig[1] * sz$w) - 1), min(sz$w, ceiling(fig[2] * sz$w) + 2))
+  rows <- seq(max(1, floor((1 - fig[4]) * sz$h) - 1), min(sz$h, ceiling((1 - fig[3]) * sz$h) + 2))
+  expect_gt(length(cols), length(rows))                         # a box wider than tall,
+  expect_lt(length(cols) * length(rows), 0.15 * sz$w * sz$h)   # a small part of the frame
+  outside <- array(TRUE, dim(panel)); outside[rows, cols, ] <- FALSE
+  expect_identical(f2$a[outside], panel[outside])              # outside the box: the main panel as it renders alone
+  expect_false(identical(f2$a[rows, cols, ], panel[rows, cols, ]))
+  # the series in the box: the month line where the app's line would be, at the first month in January and the last in February
+  s <- f2$b$series
+  expect_equal(s$n, 2); expect_equal(f1$b$series, s)
+  px <- function(x) floor(x * sz$w) + 1; py <- function(y) floor((1 - y) * sz$h) + 1
+  mid <- py((s$y0 + s$y1) / 2); tall <- py(s$y0) - py(s$y1)
+  expect_true(is_red(f1$a)[mid, px(s$x0)]); expect_false(is_red(f1$a)[mid, px(s$x1)])
+  expect_true(is_red(f2$a)[mid, px(s$x1)]); expect_false(is_red(f2$a)[mid, px(s$x0)])
+  expect_gt(sum(is_red(f2$a)[rows, cols]), 1.5 * tall)        # a thick line: two pixels and more across, over the height of the plot
+  expect_equal(sum(is_red(f2$a)[rows, cols]), sum(is_red(f2$a)) - sum(is_red(panel)))   # and nowhere else
+  # a white background: left of the first month, where the app's series is shaded by era
+  bg <- px(s$x0 - 0.25 * (s$x1 - s$x0))
+  expect_true(all(f1$a[mid, bg, ] == 1)); expect_true(all(f2$a[mid, bg, ] == 1))
+  # the inset's box has the count box's outline: none in the red tide style, a thin line where a style gives one
+  lined <- p; lined$style$map$info$border <- "gray60"
+  fl <- frame(lined, "202402")
+  expect_equal(fl$b$fig, fig)
+  changed <- rowSums(abs(fl$a - f2$a), dims = 2) > 0
+  expect_gt(sum(changed), 200); expect_lt(mean(changed), 0.02)
+  # the red palette: another map under the same inset
+  q <- mini_product_palettes()
+  r0 <- frame(q, "202402"); r1 <- frame(with_palette(q, "red"), "202402")
+  expect_equal(r1$b$fig, r0$b$fig); expect_false(identical(r1$a, r0$a))
+  # a product without a series: the map alone
+  plain <- p; plain$style$series <- NULL
+  expect_null(gif_inset_metric(plain))
+  f0 <- frame(plain, "202402")
+  expect_null(f0$b); expect_identical(f0$a, panel)
+  # a month the product lacks: the drawing fails and leaves no file
+  expect_error(render_image(file.path(d, "none.png"), "png", sz$w, sz$h, sz$res, draw_gif_frame(p, "199001")), "Rendering failed: none.png \\(No summary row for 199001\\)")
+  expect_false(file.exists(file.path(d, "none.png")))
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the closing frame of the animation draws its text on white, and names the palette of a product with more than one", {
+  skip_if_not_installed("png")
+  p <- notes_product(credit = mini_credit); q <- mini_product_palettes()
+  d <- export_tmp("gif_closing_test")
+  sz <- export_gif_size(p)
+  shot <- function(prod, name) { f <- file.path(d, name); render_image(f, "png", sz$w, sz$h, sz$res, draw_gif_credits(prod, c("202401", "202402"), date = as.Date("2026-11-23"))); png::readPNG(f)[, , 1:3] }
+  a <- shot(p, "closing.png")
+  expect_true(any(a < 0.2)); expect_gt(mean(a > 0.99), 0.8)       # dark text on a white frame
+  expect_false(identical(shot(mini_product(), "plain.png"), a))    # the credit's lines are on it
+  expect_false(identical(shot(with_palette(q, "red"), "red.png"), shot(q, "rainbow.png")))   # "Map palette: Red." against "Map palette: ROYGB."
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the animation arrives as one GIF: a frame a month at the speed asked, looping; the closing frame only when asked", {
+  skip_if_not_installed("gifski"); skip_if_not_installed("png")
+  p <- notes_product(credit = mini_credit)
+  d <- export_tmp("gif_file_test")
+  s <- export_spec(p, "gif", from = "202401", to = "202402")
+  seen <- integer(0)
+  f <- export_run(p, s, file.path(d, s$name), root = portal_root, progress = function(i, n) seen <<- c(seen, i, n))
+  expect_equal(seen, c(1, 2, 2, 2))   # one call per frame
+  expect_equal(basename(f), "mini_202401-202402.gif")
+  g <- gif_info(f)
+  expect_equal(g$signature, "GIF89a"); expect_equal(c(g$width, g$height), c(800, 713))
+  expect_equal(g$loop, 0)                       # forever
+  expect_equal(g$delays, c(20, 20))             # the two maps, 5 a second, and nothing after them: the animation starts again at once
+  # with the closing frame: the same maps, then the frame held 3 s (gifski merges its repeats)
+  gc <- gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", closing = TRUE), file.path(d, "closing.gif"), root = portal_root))
+  expect_equal(gc$delays[1:2], c(20, 20)); expect_gte(gc$frames, 3)
+  expect_equal(sum(gc$delays[-(1:2)]), 300); expect_equal(gc$loop, 0)
+  # at another speed: the maps slower, the closing frame held as long
+  expect_equal(gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", fps = 2), file.path(d, "slow.gif"), root = portal_root))$delays, c(50, 50))
+  g2 <- gif_info(export_run(p, export_spec(p, "gif", from = "202401", to = "202402", fps = 2, closing = TRUE), file.path(d, "slow_closing.gif"), root = portal_root))
+  expect_equal(g2$delays[1:2], c(50, 50)); expect_equal(sum(g2$delays[-(1:2)]), 300)
+  # in the red palette: its name, another file
+  q <- mini_product_palettes()
+  r <- export_spec(q, "gif", from = "202401", to = "202402", palette = "red")
+  fr <- export_run(q, r, file.path(d, r$name), root = portal_root)   # from the product in its default palette
+  expect_equal(basename(fr), "mini_202401-202402_red.gif"); expect_equal(gif_info(fr)$delays[1:2], c(20, 20))
+  f0 <- export_run(q, export_spec(q, "gif", from = "202401", to = "202402"), file.path(d, "rainbow.gif"), root = portal_root)
+  expect_false(identical(readBin(fr, "raw", file.info(fr)$size), readBin(f0, "raw", file.info(f0)$size)))
+  made <- c(s$name, "closing.gif", "slow.gif", "slow_closing.gif", r$name, "rainbow.gif")
+  expect_setequal(list.files(d), made)                                    # no partial file
+  expect_length(list.files(tempdir(), pattern = "^export_gif_"), 0)       # and the frames' folder removed
+  # what cannot be made leaves nothing
+  expect_error(export_run(p, export_spec(p, "gif", from = "202402"), file.path(d, "x.gif")), "The export cannot be made: An animation needs at least two months")
+  expect_error(render_gif(file.path(d, "b.gif"), file.path(d, "no_such_frame.png"), 100, 100, 0.2), "Encoding failed: b.gif")
+  expect_setequal(list.files(d), made)
+  unlink(d, recursive = TRUE)
+})
+
 # The Export dialog (R/mod_export.R): its tags, the request its inputs make, and its server with the
 # downloads run. The inputs as the dialog reports them when it opens on February 2024.
 dialog_inputs <- function(...) utils::modifyList(
   list(what = "map", span = "one", format = "png", dpi = "300", from_year = "2024", from_month = "01", to_year = "2024", to_month = "02",
-       year_from = "2024", year_to = "2024"), list(...))
+       year_from = "2024", year_to = "2024", fps = "5"), list(...))
 
 test_that("the sidebar carries the Export button under the series select", {
   p <- mini_product()
@@ -589,5 +763,91 @@ test_that("WFS_PORTAL_OPEN=export opens the dialog when the session starts", {
   shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root), {
     session$flushReact()
     expect_null(session$returned$opened())
+  })
+})
+
+test_that("the dialog offers the animation where the encoder is installed, with its speed, and the request reads the range", {
+  p <- mini_product()
+  ns <- shiny::NS("mini-export")
+  html_of <- function(...) as.character(htmltools::renderTags(export_dialog(ns, p, "202402", ...))$html)
+  with <- html_of(gif = TRUE); without <- html_of(gif = FALSE)
+  expect_match(with, "value=\"gif\"", fixed = TRUE)
+  expect_match(with, "Animation (one GIF of the maps over a range of months)", fixed = TRUE)
+  expect_match(with, "id=\"mini-export-fps\"", fixed = TRUE)
+  expect_match(with, "the animation may cover the whole record", fixed = TRUE)
+  for (label in c("slow (2 frames a second)", "normal (5 frames a second)", "fast (10 frames a second)")) expect_match(with, sprintf(">%s</option>", label), fixed = TRUE)
+  expect_match(with, "<option value=\"5\" selected>normal (5 frames a second)</option>", fixed = TRUE)   # the app's default play speed
+  # the closing frame: a choice, not made when the dialog opens
+  box <- regmatches(with, regexpr("<input[^>]*id=\"mini-export-closing\"[^>]*>", with))
+  expect_length(box, 1); expect_match(box, "type=\"checkbox\"", fixed = TRUE); expect_false(grepl("checked", box, fixed = TRUE))
+  expect_match(with, "Add a closing frame with the data provenance", fixed = TRUE)
+  expect_lt(regexpr("mini-export-fps", with, fixed = TRUE), regexpr("mini-export-closing", with, fixed = TRUE))
+  expect_lt(regexpr("mini-export-closing", with, fixed = TRUE), regexpr("mini-export-summary", with, fixed = TRUE))
+  expect_match(with, "value=\"map\" checked", fixed = TRUE)   # the dialog still opens on the map
+  for (id in c("what", "span", "from_month", "from_year", "to_month", "to_year", "format", "dpi", "year_from", "year_to", "summary", "download"))
+    expect_match(with, sprintf("id=\"mini-export-%s\"", id), fixed = TRUE)
+  expect_lt(regexpr("mini-export-to_year", with, fixed = TRUE), regexpr("mini-export-fps", with, fixed = TRUE))    # the speed under the range,
+  expect_lt(regexpr("mini-export-fps", with, fixed = TRUE), regexpr("mini-export-summary", with, fixed = TRUE))    # above the summary
+  expect_equal(lengths(regmatches(with, gregexpr("id=\"mini-export-from_year\"", with, fixed = TRUE))), 1)          # one range, shared by the images and the animation
+  # without the encoder: no choice and no speed, and the rest as it was
+  expect_false(grepl("value=\"gif\"", without, fixed = TRUE)); expect_false(grepl("mini-export-fps", without, fixed = TRUE))
+  expect_false(grepl("mini-export-closing", without, fixed = TRUE))
+  expect_match(without, "Year pages (one PDF, twelve maps a page)", fixed = TRUE)
+  # the state the dialog opens on: the animation, or the map where it is not offered
+  expect_match(html_of(what = "gif", gif = TRUE), "value=\"gif\" checked", fixed = TRUE)
+  expect_match(html_of(what = "gif", gif = FALSE), "value=\"map\" checked", fixed = TRUE)
+  # the requests: the animation reads the range whatever the Months choice of the images says
+  skip_if_not_installed("gifski")
+  expect_null(export_request(p, dialog_inputs(what = "gif", fps = NULL), "202402"))        # the speed not yet reported
+  expect_null(export_request(p, dialog_inputs(what = "gif", to_month = NULL), "202402"))   # nor the range
+  s <- export_request(p, dialog_inputs(what = "gif"), "202402")
+  expect_true(s$ok); expect_equal(s$name, "mini_202401-202402.gif"); expect_equal(s$fps, 5)
+  expect_false(s$closing)   # the box not ticked, or not yet reported
+  expect_false(export_request(p, dialog_inputs(what = "gif", closing = FALSE), "202402")$closing)
+  ticked <- export_request(p, dialog_inputs(what = "gif", closing = TRUE), "202402")
+  expect_true(ticked$closing); expect_match(ticked$label, "2 frames and a closing frame, 5 a second", fixed = TRUE)
+  expect_equal(export_request(p, dialog_inputs(what = "gif", span = "range", fps = "10"), "202402")$fps, 10)
+  expect_equal(export_request(p, dialog_inputs(what = "gif", to_month = "01"), "202402")$message, "An animation needs at least two months")
+  expect_true(export_request(p, dialog_inputs(what = "gif"), "202402", export_limits(list(export = list(max_months = c(map = 1)))))$ok)   # no month limit
+  q <- mini_product_palettes()
+  expect_equal(export_request(q, dialog_inputs(what = "gif", palette = "red"), "202402")$name, "mini_202401-202402_red.gif")
+})
+
+test_that("the dialog's server downloads the animation under its name, in the palette and at the speed chosen", {
+  skip_if_not_installed("shiny"); skip_if_not_installed("gifski"); skip_if_not_installed("png")
+  p <- mini_product_palettes()
+  month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2))
+  site <- list(export = list(max_months = c(map = 1, dashboard = 1)))
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, site = site, root = portal_root, palette = shiny::reactiveVal("red")), {
+    session$setInputs(open = 1)
+    do.call(session$setInputs, dialog_inputs(what = "gif", palette = "red", fps = "10"))
+    expect_match(output$summary$html, "1 GIF file: the maps of Jan 2024 to Feb 2024, 2 frames, 10 a second, 800 x 713 px, Red palette", fixed = TRUE)
+    expect_equal(output$ok, "yes")   # two months, over the limit of the images: the animation has none
+    f <- output$download
+    expect_equal(basename(f), "mini_202401-202402_red.gif")
+    g <- gif_info(f)
+    expect_equal(g$signature, "GIF89a"); expect_equal(g$delays, c(10, 10)); expect_equal(g$loop, 0)   # the maps alone
+    # the closing frame ticked: the line says so, and the file ends with it
+    session$setInputs(closing = TRUE)
+    expect_match(output$summary$html, "2 frames and a closing frame, 10 a second", fixed = TRUE)
+    gc <- gif_info(output$download)
+    expect_equal(gc$delays[1:2], c(10, 10)); expect_equal(sum(gc$delays[-(1:2)]), 300)
+    session$setInputs(closing = FALSE)
+    # one month: refused with the reason, no file
+    session$setInputs(to_month = "01")
+    expect_match(output$summary$html, "export-refused", fixed = TRUE)
+    expect_match(output$summary$html, "An animation needs at least two months", fixed = TRUE)
+    expect_equal(output$ok, "no")
+    expect_error(output$download)
+    # back to the images: the range as a zip is over its limit
+    session$setInputs(what = "map", span = "range", to_month = "02")
+    expect_match(output$summary$html, "a download of maps holds at most 1 months", fixed = TRUE)
+  })
+  old <- Sys.getenv("WFS_PORTAL_OPEN", NA)
+  on.exit(if (is.na(old)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = old))
+  Sys.setenv(WFS_PORTAL_OPEN = "export:gif")   # the debug hook opens the dialog on the animation
+  shiny::testServer(mod_export_server, args = list(product = p, month = month, root = portal_root), {
+    session$flushReact()
+    expect_equal(session$returned$opened(), "202402")
   })
 })

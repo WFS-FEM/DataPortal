@@ -1,8 +1,9 @@
 # The drawings that exist only for the exports (issue #2): the footer strip every exported figure
 # carries, the map of a month as an export page, and the year pages of the PDF (twelve maps a page,
-# then a closing page with the attribution). They draw on the current device and read nothing from
-# disk; R/export.R opens the devices. No cached panel is drawn differently: the map is draw_panel()'s
-# main panel as the cache renders it, above the strip.
+# then a closing page with the attribution); and the frames of the animation (issue #15): the map of
+# a month with the exposure series as an inset, and an optional closing frame. They draw on the current device
+# and read nothing from disk; R/export.R opens the devices. No cached panel is drawn differently: the
+# map is draw_panel()'s main panel as the cache renders it, above the strip or under the inset.
 
 FOOTER_CEX <- 0.6           # the footer text relative to the 12 points of the devices: 7.2 pt
 FOOTER_CEX_MIN <- 0.45      # the smallest it shrinks to (5.4 pt); a line still too long then wraps
@@ -99,6 +100,108 @@ draw_export_map <- function(product, yrmo, footer = NULL) {
   op <- par(oma = c(footer_rows(footer), 0, 0, 0)); on.exit(par(op))
   draw_panel(product, "main", yrmo)
   draw_footer(footer)
+  invisible(NULL)
+}
+
+#' The inset of an animation frame (issue #15): its width and height as fractions of the map's plot
+#' region, the gap between it and the count box (a fraction of the region's height), its text relative
+#' to the 12 points of the devices (7.4 pt), its margins in lines of that text (bottom, left, top,
+#' right) and the width of its month line.
+GIF_INSET <- list(w = 0.40, h = 0.22, gap = 0.012, cex = 0.62, mar = c(1.7, 3.3, 1.5, 0.7), lwd_month = 2.5)
+
+#' The series metric of the inset: the product's total (the exposure) where the style has a series
+#' for it, else the style's default metric; NULL for a product without a series.
+gif_inset_metric <- function(product) {
+  s <- product$style$series
+  if (is.null(s)) return(NULL)
+  if (!is.null(product$total_column) && product$total_column %in% names(s$metrics)) product$total_column else s$default
+}
+
+#' The frame of an animation (issue #15): the map of a month as the cache draws its main panel (the
+#' month as the title, the count box, the color bar), with the record series of the product's total
+#' as an inset in the bottom-left of the map: a line over time on a white background, without the
+#' shading by era of the app's series, the month of the frame marked by a thick red line (Holden, 23
+#' Nov 2026). The inset sits in a box like the count box's, directly above it and aligned with its
+#' left edge, and has the same place and size in every frame; its time axis is the whole record. A
+#' product without a series gets the map alone. For a device of the main panel's shape with no outer
+#' margins (export_gif_size()).
+#' @return invisibly the inset, list(fig, usr, series): its box as fractions of the device (x1, x2,
+#'   y1, y2) and in the map's coordinates (longitude, latitude), and the geometry of its series (as
+#'   draw_series() returns it: the device fractions of the first and last month and of the plot
+#'   region); NULL without an inset.
+draw_gif_frame <- function(product, yrmo) {
+  op <- par(no.readonly = TRUE); on.exit(par(op))
+  draw_panel(product, "main", yrmo)
+  b <- gif_inset_box(product, yrmo)   # measured on the map just drawn
+  if (!is.null(b)) b$series <- draw_gif_inset(product, yrmo, b$fig)
+  invisible(b)
+}
+
+#' The box of the inset, measured on the current device, which holds the map of the main panel
+#' (draw_panel(product, "main", yrmo)). The count box is measured as draw_map() places it (the style's
+#' map$info): its left edge and its height are the same in every month, its width is not. The inset
+#' sits a small gap above it, from its left edge.
+#' @return list(fig, usr): the box (x1, x2, y1, y2) as par(fig = ) takes it (fractions of the device
+#'   inside its outer margins) and in the map's coordinates; NULL for a product without a series.
+gif_inset_box <- function(product, yrmo) {
+  st <- product$style; k <- GIF_INSET
+  if (is.null(gif_inset_metric(product))) return(NULL)
+  pos <- if (is.null(st$map$info$position)) "left" else st$map$info$position
+  inset <- if (is.null(st$map$info$inset)) 0.01 else st$map$info$inset
+  usr <- par("usr"); w <- usr[2] - usr[1]; h <- usr[4] - usr[3]
+  info <- map_info_lines(product$summary[product$summary$yrmo == yrmo, ], st)
+  box <- legend(pos, legend = info, cex = st$text$cex_info, inset = inset, x.intersp = 0.3, y.intersp = 0.9, plot = FALSE)$rect
+  y0 <- box$top + k$gap * h
+  at <- c(box$left, box$left + k$w * w, y0, y0 + k$h * h)
+  list(fig = c(grconvertX(at[1:2], "user", "nic"), grconvertY(at[3:4], "user", "nic")), usr = at)
+}
+
+#' The inset of an animation frame, drawn over the current device in the box `fig` (gif_inset_box()):
+#' a white box with the count box's outline (box_border(): none on the red tide maps), and in it the series of the inset's metric over the
+#' record without the eras (draw_series(eras = FALSE)), the month `yrmo` marked by the month line,
+#' under a short title (the metric's label up to its first comma: "Total exposure").
+#' @return invisibly the geometry of the series (draw_series()).
+draw_gif_inset <- function(product, yrmo, fig) {
+  p <- product; st <- p$style; k <- GIF_INSET
+  metric <- gif_inset_metric(p)
+  par(fig = fig, new = TRUE, mar = c(0, 0, 0, 0))
+  plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
+  rect(0, 0, 1, 1, col = "white", border = box_border(st))
+  par(fig = fig, new = TRUE, cex = k$cex, mar = k$mar, mgp = c(2.3, 0.45, 0), tcl = -0.3)
+  geom <- draw_series(p$summary, p$months, st, metric = metric, viewer_months = p$viewer_months, at = yrmo, title = FALSE, eras = FALSE, lwd_month = k$lwd_month)
+  mtext(sub(",.*$", "", st$series$metrics[[metric]]$label), side = 3, line = 0.35, adj = 0, font = 2, cex = k$cex)
+  invisible(geom)
+}
+
+#' The closing frame of an animation (issue #15), added where the request asks for it (off unless
+#' asked: Holden, 23 Nov 2026), for a device of the frames' size: the product and
+#' the span of the months, what the inset shows, the footer of the exports (who made the maps, the
+#' data line, the funding), the bundle with its schema, the palette and the export date, as text at a
+#' size that reads on a frame (9.6 pt), wrapped to the frame.
+#' @param months the months of the animation.
+draw_gif_credits <- function(product, months, date = Sys.Date()) {
+  p <- product; st <- p$style
+  op <- par(no.readonly = TRUE); on.exit(par(op))
+  par(omi = rep(0.5, 4), mai = c(0, 0, 0, 0), cex = 1)
+  plot.new()
+  pin <- par("pin")
+  plot.window(xlim = c(0, pin[1]), ylim = c(0, pin[2]), xaxs = "i", yaxs = "i")   # user units: inches from the bottom left of the text area
+  y <- pin[2] - 0.5
+  put <- function(lines, cex, font = 1, after = 0) {   # lines down the frame, then a space
+    for (l in lines) { y <<- y - 1.4 * cex * 12 / 72; text(0, y, l, adj = c(0, 0), cex = cex, font = font) }
+    y <<- y - after
+  }
+  para <- function(x, cex = 0.8) put(wrap_measured(x, pin[1], function(s) strwidth(s, cex = cex)), cex, after = 0.14)
+  put(p$name, 1.6, font = 2, after = 0.06)
+  put(sprintf("Monthly maps, %s to %s", month_name(months[1]), month_name(months[length(months)])), 1.1, after = 0.30)
+  metric <- gif_inset_metric(p)
+  if (!is.null(metric)) {
+    m <- st$series$metrics[[metric]]
+    para(sprintf("The inset on each map: %s, by month over the record%s. The red line marks the month of the map.",
+                 sub("^(.)", "\\L\\1", m$label, perl = TRUE), if (is.null(m$ylab)) "" else sprintf(" (%s)", m$ylab)))
+  }
+  for (l in export_footer(p)) para(l)
+  para(paste(c(bundle_line(p), palette_line(p), sprintf("Exported %s.", format(date, "%Y-%m-%d"))), collapse = " "))
   invisible(NULL)
 }
 
