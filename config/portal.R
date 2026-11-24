@@ -5,6 +5,7 @@ site <- list(
   play_interval_ms = 200,
   speeds_ms        = c(500, 200, 100),
   preload_all      = FALSE,
-  export           = list(max_months = c(map = 120, dashboard = 24)),   # the months one download of a range may hold
+  export           = list(max_months = c(map = 120, dashboard = 24),    # the months one download of a range may hold
+                          max_rows = 3e6),                               # the rows the cell values of one data download may hold
   layout           = "landscape"
 )
