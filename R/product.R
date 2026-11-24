@@ -66,7 +66,7 @@ union_months <- function(products) sort(unique(unlist(lapply(products, function(
 #' Build the product object every module consumes.
 #' @param def    a product_def.
 #' @param bundle the bundle read by read_bundle() (data/<def$bundle>/).
-#' @param root   the WFS-Portal root (the style file and the cache folder are relative to it).
+#' @param root   the portal root (the style file and the cache folder are relative to it).
 make_product <- function(def, bundle, root = ".") {
   if (!identical(bundle$id, def$bundle)) stop("The bundle ", bundle$id, " is not the product's (", def$bundle, ")", call. = FALSE)
   lay <- read_layer(bundle, def$layer)

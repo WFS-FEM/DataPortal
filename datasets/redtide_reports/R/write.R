@@ -1,4 +1,4 @@
-# Writers and digests of the redtide_reports dataset. These are copies of the WFS-Portal helpers
+# Writers and digests of the redtide_reports dataset. These are copies of the DataPortal helpers
 # (R/fetch.R: md5_lf, write_json_lf) so that this folder stands alone; keep them in step by hand.
 
 #' Write a data frame as CSV through a binary connection: UTF-8, LF line ends, a header row, NA

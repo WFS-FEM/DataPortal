@@ -87,7 +87,7 @@ check_schema <- function(dir, major = 1L, minor = 1L) {
 #' @param mode       "auto" (local when config/local.R names a clone that holds the bundle, else github), "local", "github".
 #' @param commit     a commit sha for github mode (the documented reproducible path); NULL resolves the branch head.
 #' @param allow_dirty local mode: accept a bundle folder with uncommitted changes in the clone (recorded as "<sha>-dirty").
-#' @param root       the WFS-Portal root.
+#' @param root       the portal root.
 #' @return invisible list: bundle_id, dir, commit, mode, n_files, bytes, previous_commit, changes (data.frame of file changes), report (character lines).
 fetch_bundle <- function(bundle_id, mode = c("auto", "local", "github"), commit = NULL, allow_dirty = FALSE, root = ".", quiet = FALSE) {
   mode <- match.arg(mode)
