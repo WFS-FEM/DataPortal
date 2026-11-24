@@ -15,7 +15,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 3 | the tests on the fixture product | the suite's count: 1,011 assertions, 0 failed | ac5676d (test) |
 | 4 | two sample animations; the dialog in headless Chrome | E: the animations under `figures/` with times and sizes, then Holden's click-through | 4c2b29c (docs) |
 | 5 | the root README, this folder's results, the checklist | Holden's review | 4c2b29c (docs) |
-| 6 | Holden's click-through (23 Nov 2026: the downloads work in both palettes and over different ranges) and his two changes: the closing frame a choice, not added unless asked; no gray outline around the count box and the exposure inset, in the animation and on the screen | the samples written again, the dialog in headless Chrome with the box, the cache rebuilt under its new keys | a49691a, 1c5a6e9 (feat), 2c80d56 (test), docs |
+| 6 | Holden's click-through (23 Nov 2026: the downloads work in both palettes and over different ranges) and his two changes: the closing frame a choice, not added unless asked; no gray outline around the count box and the exposure inset, in the animation and on the screen | the samples written again, the dialog in headless Chrome with the box, the cache rebuilt under its new keys | a49691a, 1c5a6e9 (feat), 2c80d56 (test), 00c9936 (docs) |
+| 7 | Holden's review ("Looks great") and his answers: merge, the outline off the still maps too, the image samples of #2 written again, no provenance embedded in the file | the ten samples under `docs/issue2_part2-exports/figures/`; the merge of pull request #16 | docs |
 
 ## Files
 
@@ -159,7 +160,7 @@ Headless Chrome saves no downloaded file, so the names above are what the server
 What follows from the style change:
 
 - The cache has new keys, `42c21f97` for the rainbow and `3d4bbc34` for the red (they were `cd591953` and `936fe899`). `Rscript scripts/prerender.R redtide --prune` rebuilt both and removed the old folders: 502 months each, in 73.4 s (2,515 files, 61.5 MB) and 45.5 s (1,507 files, 31.0 MB). The app shows the new panels after a restart.
-- The count box belongs to the main panel, which the screen, the animation, the map export and the dashboard export all draw. Its outline is gone in all four. The samples of #2 under `docs/issue2_part2-exports/figures/` were written before this and still show it.
+- The count box belongs to the main panel, which the screen, the animation, the map export and the dashboard export all draw. Its outline is gone in all four. The image samples of #2 under `docs/issue2_part2-exports/figures/` were written again for it (step 7).
 - The plan said the cache keys would not change; they did, by Holden's request.
 
 **The samples**, written again (the command, the frames, the time and the size as the script prints them):
@@ -184,3 +185,14 @@ Not kept in the repository: the whole record without the closing frame, 502 fram
 | the browser console | no message |
 
 **Checks.** The test suite: 1,046 assertions, 0 failed (1,011 before these changes; 490 in `tests/testthat/test-export.R`, 61 in `tests/testthat/test-plot.R`). New: a request without the closing frame and the file it makes (the months alone, nothing after them), the box in the dialog and the requests it makes, `box_border()`, and the main panel and the inset with and without an outline (they differ along a thin line and nowhere else).
+
+### Step 7: Holden's review and the merge (23 Nov 2026)
+
+Holden on the samples, the dialog and the map panel sent to him after step 6: "Looks great". His four answers:
+
+- Pull request #16 is merged by a merge commit and the branch deleted.
+- The outline stays off the still maps too: the map and the dashboard exports draw the count box as the screen does, as step 6 left them.
+- The image samples of #2 are written again: the four maps, the four dashboards at 150 dpi and the two red samples under `docs/issue2_part2-exports/figures/`, by the commands of #2 (129 to 136 KB and 314 to 401 KB). The year-page PDFs have no count box and were left.
+- The provenance is not embedded in the GIF file: an animation without the closing frame carries none.
+
+Still outlined in gray, because they were not part of the request: the key-information box and the reports box of the dashboard page, the legend of the samples panel and the era legend of the series.
