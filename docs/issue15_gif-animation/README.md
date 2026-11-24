@@ -1,6 +1,6 @@
 # Issue #15: the GIF animation over a range of months
 
-The maps of a range of months as one GIF, from the Export dialog and from `scripts/export.R`, in either map palette, with its provenance. Each frame is the map of a month with the total exposure series as an inset, the month of the frame marked by a red line (Holden, 23 Nov 2026). Part (c) of issue [#2](https://github.com/WFS-FEM/WFS-Portal/issues/2), split out on 23 Nov 2026. Issue [#15](https://github.com/WFS-FEM/WFS-Portal/issues/15), branch `15-exports-gif-animation`, November 2026. The plan, with the decisions kept from #2 (E4 to E6) and the questions Holden decides from the measurements (G1 to G8), is `issue15-gif-animation-plan.md`.
+The maps of a range of months as one GIF, from the Export dialog and from `scripts/export.R`, in either map palette, with its provenance. Each frame is the map of a month with the total exposure series as an inset, the month of the frame marked by a red line (Holden, 23 Nov 2026). The provenance is on a closing frame that the user adds by a box in the dialog; without it, the default, the animation starts again at once. Part (c) of issue [#2](https://github.com/WFS-FEM/WFS-Portal/issues/2), split out on 23 Nov 2026. Issue [#15](https://github.com/WFS-FEM/WFS-Portal/issues/15), branch `15-exports-gif-animation`, November 2026. The plan, with the decisions kept from #2 (E4 to E6) and the questions Holden decides from the measurements (G1 to G8), is `issue15-gif-animation-plan.md`.
 
 The conventions of the docs folders apply: one folder per issue with the plan, the figures approved at the checkpoints and the checklist; every number in this README comes from a table, a test or a script the repository runs. One difference from #2: this folder holds a script, `measure_gif.R`, because the encoder is chosen from measurements and the table must be reproducible.
 
@@ -13,8 +13,9 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 1 | Holden's decisions at checkpoint M (23 Nov 2026): gifski, a closing frame, the inset above the count box, the whole record as its time axis | | |
 | 2 | the code: a `gif` kind in `export_spec()` and `export_run()`, the option in the dialog, `scripts/export.R <product> gif <from> <to>`, the package among the Suggests | | dbd3869 (feat), 8ba25c5 (build) |
 | 3 | the tests on the fixture product | the suite's count: 1,011 assertions, 0 failed | ac5676d (test) |
-| 4 | two sample animations; the dialog in headless Chrome | E: the animations under `figures/` with times and sizes, then Holden's click-through | docs |
-| 5 | the root README, this folder's results, the checklist | Holden's review | docs |
+| 4 | two sample animations; the dialog in headless Chrome | E: the animations under `figures/` with times and sizes, then Holden's click-through | 4c2b29c (docs) |
+| 5 | the root README, this folder's results, the checklist | Holden's review | 4c2b29c (docs) |
+| 6 | Holden's click-through (23 Nov 2026: the downloads work in both palettes and over different ranges) and his two changes: the closing frame a choice, not added unless asked; no gray outline around the count box and the exposure inset, in the animation and on the screen | the samples written again, the dialog in headless Chrome with the box, the cache rebuilt under its new keys | a49691a, 1c5a6e9 (feat), 2c80d56 (test), docs |
 
 ## Files
 
@@ -30,6 +31,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | `hoard/` | the frames and animations of the measurements (gitignored) |
 
 ## Results
+
+The sections are in the order of the work. Step 6, at the end, changes two things that steps 1 to 4 describe: the closing frame is added only when asked, and the boxes on the map have no outline.
 
 ### Step 1: the frame and the measurements (23 Nov 2026)
 
@@ -144,3 +147,40 @@ The whole record from the command line, not kept in the repository: 502 frames i
 Headless Chrome saves no downloaded file, so the names above are what the server sends for the link. The GIF arriving in a browser and playing is Holden's check (checklist item 13).
 
 **For issue #10.** Each stage of the animation peaks near 0.2 GB in its own process (drawing the frames 190 MB with the product loaded, encoding 214 MB, or 264 MB on two cores), and the whole record is half a minute of work on this machine; with two cores the encoding alone took 28.4 s. Whether the host installs gifski depends on `rsconnect::writeManifest()` listing it (the code names it through `requireNamespace()` and `gifski::`); where it is absent the dialog does not offer the animation.
+
+### Step 6: after the click-through, the closing frame as a choice and no outlines (23 Nov 2026)
+
+**Holden's click-through** (checklist item 13, 23 Nov 2026): the GIF downloads work, in both colors and over different date ranges. He asked for two changes.
+
+**1. The closing frame is a choice, and is not added unless asked.** An animation now ends on its last month and starts again at once. The dialog has a box under the Speed select, "Add a closing frame with the data provenance", not ticked when it opens; from the command line it is `--closing`; in the code, `export_spec(..., closing = TRUE)`. The line that says what the download holds reads "12 frames, 5 a second" without the frame and "12 frames and a closing frame, 5 a second" with it. The file name is the same either way. An animation without the closing frame carries no provenance in the file; its name gives the product, the months and the palette.
+
+**2. No gray outline around the count box and the exposure inset.** The style has a new entry, `map.info.border` (a color, or `false` for none), and `config/style/redtide.json` sets it to `false`. `box_border()` (`R/plot_map.R`) reads it; `draw_map()` draws the count box with it and `draw_gif_inset()` the box of the inset. Both boxes keep their white ground. A style without the entry keeps the gray outline, so the plot functions draw as before for an unchanged style and `PLOT_VERSION` stays at 4.
+
+What follows from the style change:
+
+- The cache has new keys, `42c21f97` for the rainbow and `3d4bbc34` for the red (they were `cd591953` and `936fe899`). `Rscript scripts/prerender.R redtide --prune` rebuilt both and removed the old folders: 502 months each, in 73.4 s (2,515 files, 61.5 MB) and 45.5 s (1,507 files, 31.0 MB). The app shows the new panels after a restart.
+- The count box belongs to the main panel, which the screen, the animation, the map export and the dashboard export all draw. Its outline is gone in all four. The samples of #2 under `docs/issue2_part2-exports/figures/` were written before this and still show it.
+- The plan said the cache keys would not change; they did, by Holden's request.
+
+**The samples**, written again (the command, the frames, the time and the size as the script prints them):
+
+| file | command | frames | time | size |
+|---|---|---|---|---|
+| `redtide_201801-201812.gif` | `Rscript scripts/export.R redtide gif 201801 201812 --out docs/issue15_gif-animation/figures` | 12 | 1.5 s | 180 KB |
+| `redtide_201710-201902_red.gif` | `Rscript scripts/export.R redtide gif 201710 201902 --palette red --closing --out docs/issue15_gif-animation/figures` | 17 and the closing frame | 1.7 s | 273 KB |
+
+Not kept in the repository: the whole record without the closing frame, 502 frames, 34.1 s and 3,776 KB; 2018 with the closing frame, 1.4 s and 228 KB. After these exports the pre-render reports 0 months rendered and 502 up to date for each palette.
+
+**Checked in a browser** again, by the driver page of step 4 with the box added (headless Chrome 157, the real product; `figures/dialog_animation.png` taken again):
+
+| what was done | what the page showed |
+|---|---|
+| Animation chosen | "1 GIF file: the maps of Jan 2026 to Oct 2026, 10 frames, 5 a second, 800 x 713 px"; the box "Add a closing frame with the data provenance" shown, not ticked |
+| the range set to 2018; the download link fetched | `redtide_201801-201812.gif` (image/gif, 184,700 bytes, GIF89a) |
+| the box ticked; the link fetched | "12 frames and a closing frame, 5 a second"; the same name, 233,831 bytes |
+| the box unticked; Red chosen; the link fetched | "12 frames, 5 a second, 800 x 713 px, Red palette"; `redtide_201801-201812_red.gif` (181,993 bytes) |
+| To set to the month of From | "An animation needs at least two months", the Download button hidden |
+| the whole record, Download clicked | "502 frames, 5 a second"; the progress text ending "encoding the animation"; the notification closed after 32.6 s |
+| the browser console | no message |
+
+**Checks.** The test suite: 1,046 assertions, 0 failed (1,011 before these changes; 490 in `tests/testthat/test-export.R`, 61 in `tests/testthat/test-plot.R`). New: a request without the closing frame and the file it makes (the months alone, nothing after them), the box in the dialog and the requests it makes, `box_border()`, and the main panel and the inset with and without an outline (they differ along a thin line and nowhere else).
