@@ -7,7 +7,7 @@
 # the update and leaves the files as that step left them (a failed fetch leaves the previous bundle;
 # a failed prerender leaves a partial cache the next run completes).
 .root <- local({
-  if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
+  if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root: Rscript scripts/update.R <bundle_id>", call. = FALSE)

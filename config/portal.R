@@ -1,6 +1,6 @@
 # The integrated portal: every enabled product under one shared month control.
 site <- list(
-  title            = "WFS Portal",
+  title            = "WFS-FEM Data Portal",
   products         = c("redtide"),         # the Ecospace products join this vector when their bundles exist
   play_interval_ms = 200,
   speeds_ms        = c(500, 200, 100),

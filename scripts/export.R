@@ -15,7 +15,7 @@
 # --palette names one of the product's palettes (red for the red tide maps; without it the bundle's
 # default, the rainbow); a palette other than the default marks the file names (redtide_map_201809_red.png).
 .root <- local({
-  if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
+  if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root", call. = FALSE)

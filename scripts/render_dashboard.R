@@ -4,7 +4,7 @@
 #   Rscript scripts/render_dashboard.R <product_id> <yrmo> [<yrmo> ...] [--out <dir>]
 # Default output folder: docs/issue1_part1-visualization/figures/ (dashboard_<yrmo>.png).
 .root <- local({
-  if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
+  if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root", call. = FALSE)

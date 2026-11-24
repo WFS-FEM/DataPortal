@@ -8,7 +8,7 @@
 #   --prune   delete the cache folders of other keys under cache/<bundle_id>/
 #   --months  render these months only (a quick look)
 .root <- local({
-  if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
+  if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f) == 1) return(normalizePath(file.path(dirname(f), ".."), winslash = "/"))
   stop("Run from the repository root", call. = FALSE)

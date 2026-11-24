@@ -1,6 +1,6 @@
 # redtide_reports: Florida red tide status reports, a monthly record from FWC and NOAA bulletins
 
-Status: in construction (WFS-Portal issue #5, started 6 Nov 2026). This folder is a self-contained dataset inside the WFS-Portal repository; it is meant to be split into its own repository, with its history, at version 1.0 and cited through `CITATION.cff`. Nothing in it depends on the portal's code, and the portal reads it only through the folder contract described in `SCHEMA.md`.
+Status: in construction (DataPortal issue #5, started 6 Nov 2026). This folder is a self-contained dataset inside the DataPortal repository; it is meant to be split into its own repository, with its history, at version 1.0 and cited through `CITATION.cff`. Nothing in it depends on the portal's code, and the portal reads it only through the folder contract described in `SCHEMA.md`.
 
 ## What it is
 

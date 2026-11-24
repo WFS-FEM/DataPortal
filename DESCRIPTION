@@ -1,5 +1,5 @@
 Package: WFSPortal
-Title: WFS Portal, the interactive viewer and data portal of the West Florida Shelf red tide maps and, later, the Ecospace outputs
+Title: WFS-FEM Data Portal, the interactive viewer and data portal of the West Florida Shelf Fisheries Ecosystem Modeling project: the red tide maps and, later, the Ecospace outputs
 Version: 0.1.0
 Authors@R: c(
     person("Holden", "Harris", role = c("aut", "cre")),

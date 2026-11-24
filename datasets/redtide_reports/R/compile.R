@@ -106,7 +106,7 @@ sources_table <- function(reports) {
 }
 
 #' meta.json.
-notes_meta <- function(version, months, reports, copies, sources, parser_versions, repo = "WFS-FEM/WFS-Portal", path = "datasets/redtide_reports/data") {
+notes_meta <- function(version, months, reports, copies, sources, parser_versions, repo = "WFS-FEM/DataPortal", path = "datasets/redtide_reports/data") {
   list(schema_version = "1.0", notes_id = "redtide_reports",
        title = "Florida red tide status reports: a monthly record from FWC and NOAA bulletins",
        title_short = "Red tide reports",   # the heading of the viewer's box

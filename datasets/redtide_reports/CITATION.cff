@@ -1,4 +1,4 @@
-# Placeholders until version 1.0 (WFS-Portal issue #5, decision D6): the author list, the data license and the DOI are settled when the table is complete and reviewed.
+# Placeholders until version 1.0 (DataPortal issue #5, decision D6): the author list, the data license and the DOI are settled when the table is complete and reviewed.
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below (provisional until version 1.0)."
 type: dataset
@@ -8,8 +8,8 @@ date-released: 2026-11-06
 authors:
   - family-names: Harris
     given-names: Holden E.
-repository-code: "https://github.com/WFS-FEM/WFS-Portal"
-url: "https://github.com/WFS-FEM/WFS-Portal/tree/main/datasets/redtide_reports"
+repository-code: "https://github.com/WFS-FEM/DataPortal"
+url: "https://github.com/WFS-FEM/DataPortal/tree/main/datasets/redtide_reports"
 abstract: >-
   The weekly red tide status reports of the Florida Fish and Wildlife Conservation Commission
   (Fish and Wildlife Research Institute, 2001 to present) and the NOAA Harmful Algal Bloom

@@ -3,7 +3,7 @@
 # (url, file, fetched_at, status, bytes, sha256, final_url, content_type); a URL already fetched
 # with status 200 is served from the hoard, so every script that fetches is resumable.
 
-USER_AGENT <- "redtide_reports/0.1 (research dataset of WFS-FEM; https://github.com/WFS-FEM/WFS-Portal)"
+USER_AGENT <- "redtide_reports/0.1 (research dataset of WFS-FEM; https://github.com/WFS-FEM/DataPortal)"
 
 #' Minimum seconds between two requests to the same host (the archive asks for restraint).
 HOST_SPACING <- c("web.archive.org" = 3, "content.govdelivery.com" = 1, "myfwc.com" = 1, "www.myfwc.com" = 1,

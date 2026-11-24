@@ -14,7 +14,7 @@ about_ui <- function(site, products) {
     htmltools::p("The maps are model products, not observations, and not an FWC or USF product; the RedTideMaps README describes the method and its limits. The application's own code is MIT licensed."),
     if (any(vapply(products, function(p) !is.null(p$notes), logical(1))))
       htmltools::p("Red tide status reports (the \"Red tide reports\" box): Florida Fish and Wildlife Conservation Commission, Fish and Wildlife Research Institute, weekly red tide status reports (2001 to present), retrieved from myfwc.com, FWC's GovDelivery bulletins and the Internet Archive's Wayback Machine; second source: NOAA National Ocean Service, Harmful Algal Bloom Operational Forecast System bulletins (2004 to 2021), NCEI accessions. ",
-        "Compiled by rule, every quote verbatim and every report linked, in the dataset ", a("https://github.com/WFS-FEM/WFS-Portal/tree/main/datasets/redtide_reports", "redtide_reports"),
+        "Compiled by rule, every quote verbatim and every report linked, in the dataset ", a("https://github.com/WFS-FEM/DataPortal/tree/main/datasets/redtide_reports", "redtide_reports"),
         " (its SCHEMA.md and CITATION.cff describe and cite it); months before 2001 have no FWC status report. Not an FWC or NOAA product."),
     htmltools::h4("Data"),
     htmltools::tags$ul(lapply(unname(products), function(p) {

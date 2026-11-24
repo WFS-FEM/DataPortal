@@ -1,6 +1,6 @@
 # The redtide_reports dataset: schema `notes 1.0` (draft of 6 Nov 2026)
 
-The folder `data/` is the dataset proper. It follows a small contract, the *notes folder*, that the WFS-Portal viewer reads for any product: a folder of CSV and JSON files with a `manifest.csv`, one row per month in `months.csv`, the sources behind each month in further tables. The same reader serves this folder inside the portal today, a copy fetched from a standalone repository later, or a `notes/` subfolder of a data bundle.
+The folder `data/` is the dataset proper. It follows a small contract, the *notes folder*, that the DataPortal viewer reads for any product: a folder of CSV and JSON files with a `manifest.csv`, one row per month in `months.csv`, the sources behind each month in further tables. The same reader serves this folder inside the portal today, a copy fetched from a standalone repository later, or a `notes/` subfolder of a data bundle.
 
 Conventions: UTF-8 without BOM, LF line ends; CSV with a header row, `NA` for missing values, `yrmo` as the character `YYYYMM`, dates as ISO `YYYY-MM-DD`, list columns as semicolon-separated values with no spaces around the semicolons (`Pinellas;Lee`); deterministic row order (as stated per table) and column order (as listed); `manifest.csv` lists every other file with its byte count and the md5 of its LF bytes, in radix order of the paths.
 
