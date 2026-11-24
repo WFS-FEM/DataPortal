@@ -10,10 +10,11 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|---|---|
 | 0 | the branch (Holden's, created from the issue), this folder with the plan, the draft pull request [#16](https://github.com/WFS-FEM/WFS-Portal/pull/16) | the folder; the pull request | a46abeb (docs) |
 | 1 | the frame: the map of a month with the exposure series as an inset; the measurements of gifski and of magick (time, memory, size), of the frame sources and of the two ways to carry provenance | M: single frames showing the inset, the table, sample animations; Holden decides G1 to G8 | 4700568 (feat), docs |
-| 2 | the code: a `gif` kind in `export_spec()` and `export_run()`, the option in the dialog, `scripts/export.R <product> gif <from> <to>`, the package among the Suggests | | |
-| 3 | the tests on the fixture product | the suite's count | |
-| 4 | two sample animations; the dialog in headless Chrome | E: the animations under `figures/` with times and sizes, then Holden's click-through | |
-| 5 | the root README, this folder's results, the checklist | Holden's review | |
+| 1 | Holden's decisions at checkpoint M (23 Nov 2026): gifski, a closing frame, the inset above the count box, the whole record as its time axis | | |
+| 2 | the code: a `gif` kind in `export_spec()` and `export_run()`, the option in the dialog, `scripts/export.R <product> gif <from> <to>`, the package among the Suggests | | dbd3869 (feat), 8ba25c5 (build) |
+| 3 | the tests on the fixture product | the suite's count: 1,011 assertions, 0 failed | ac5676d (test) |
+| 4 | two sample animations; the dialog in headless Chrome | E: the animations under `figures/` with times and sizes, then Holden's click-through | docs |
+| 5 | the root README, this folder's results, the checklist | Holden's review | docs |
 
 ## Files
 
@@ -88,3 +89,58 @@ Drawing a frame is four times faster than reading a cached panel back and scalin
 **Checks.** The test suite is unchanged: 877 assertions, 0 failed (no test of the new functions yet; they come in step 3, after the decisions).
 
 **Changes to the plan.** The script also measures the encoder on two cores, which the plan did not list.
+
+**Holden's decisions (checkpoint M, 23 Nov 2026).** The encoder is gifski (G1, E4). The provenance is on a closing frame (G3). The inset sits above the count box (G7) and its time axis is the whole record (G8). The rest went ahead as recommended: every frame drawn at its size (G2), 800 x 713 px (G4), a Speed select with the app's three play speeds (G5), a loop without end with the closing frame held 3 s (G6), no month limit (E6).
+
+`measure_gif.R` compares variants that these decisions removed from `R/plot_export.R` (the inset in the corner, the strip under every frame, the inset over the animation's months), so it runs at commit 3ea34a5, where the table was made, and stops with that explanation at later commits.
+
+### Steps 2 and 3: the code and the tests (23 Nov 2026)
+
+**What a request is.** `export_spec(product, "gif", from = "201801", to = "201812", fps = 5, palette = NULL)` (`R/export.R`, through `export_spec_gif()`): a first and a last month, at least two months, a speed of 2, 5 or 10 frames a second, and the palette by name. There is no month limit. What cannot be made is refused with the reason: one month ("An animation needs at least two months"), a reversed range, a month outside the record, another speed ("The speed must be 2, 5 or 10 frames a second"), a palette the product lacks, and an R without gifski ("The animation needs the gifski package, which is not installed here: install.packages("gifski")").
+
+| request | default palette | red palette |
+|---|---|---|
+| 2018 | `redtide_201801-201812.gif` | `redtide_201801-201812_red.gif` |
+
+The line that says what the download holds: "1 GIF file: the maps of Jan 2018 to Dec 2018, 12 frames and a closing frame, 5 a second, 800 x 713 px", ending ", Red palette" for the red.
+
+**How it is made.** `export_run()` draws every frame into a temporary folder (`draw_gif_frame()`: `draw_panel()`'s main panel, then the inset), draws the closing frame (`draw_gif_credits()`), and `render_gif()` hands the files to `gifski::gifski()`. gifski takes one delay for every frame, so the closing frame is passed for three seconds of repeats, which gifski merges. The file is written beside its final name and renamed; the folder is removed. Nothing reads or writes the cache.
+
+**The dialog.** A fourth choice, "Animation (one GIF of the maps over a range of months)", where gifski is installed (`export_gif_available()`); without it the dialog is as it was. The animation shows the From and To of a range (the same inputs the images use, preset to the year of the month shown), a Speed select (slow, normal, fast: 2, 5, 10 frames a second, normal preset) and the line "One frame a month, each with the exposure series; the animation may cover the whole record." The Months choice, the format and the resolution are the images' and are hidden. The palette choice applies as to the other exports. During a download the progress bar fills its first half with the frames ("frame 7 of 12") and then says "encoding the animation", because gifski reports nothing while it works. `WFS_PORTAL_OPEN=export:gif` opens the dialog on the animation.
+
+**The command line.** `Rscript scripts/export.R redtide gif 201801 201812 [--fps 5] [--palette red] [--out <dir>]`.
+
+**The package.** gifski is among the Suggests of `DESCRIPTION` and the optional packages of `scripts/check_packages.R` (E5).
+
+**Checks.** The test suite: 1,011 assertions, 0 failed (877 before this issue; 464 in `tests/testthat/test-export.R`, 52 in `tests/testthat/test-plot.R`). The tests of the file read the GIF back block by block with a reader in the test file, so they need no package beyond gifski: the signature, 800 x 713 px, the maps at 20 hundredths of a second at 5 a second and 50 at 2, the closing frame held 300, the loop count 0. The frame is compared with the main panel rendered alone: the same pixels outside the inset's box, the red month line inside it at the month of the frame, a white background where the app's series is shaded.
+
+### Step 4: the samples and the dialog in a browser (23 Nov 2026)
+
+**The samples** under `figures/`, written by the command-line script (times and sizes as it prints them, sizes in KB of 1,024 bytes):
+
+| file | command | frames | time | size |
+|---|---|---|---|---|
+| `redtide_201801-201812.gif` | `Rscript scripts/export.R redtide gif 201801 201812 --out docs/issue15_gif-animation/figures` | 12 and the closing frame | 1.1 s | 233 KB |
+| `redtide_201710-201902_red.gif` | `Rscript scripts/export.R redtide gif 201710 201902 --palette red --out docs/issue15_gif-animation/figures` | 17 and the closing frame | 1.3 s | 281 KB |
+
+The whole record from the command line, not kept in the repository: 502 frames in the rainbow at 5 a second, 27.8 s and 4,021 KB; in the red at 10 a second, 37.9 s and 4,014 KB. A GIF carries its export date on the closing frame, so a sample written on another day differs.
+
+**The cache.** After the exports `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date for each palette (2,515 files and 61.6 MB for the rainbow, 1,507 files and 31.2 MB for the red). The pre-render draws the four series images again on every run; with the changed `draw_series()` they have the md5 they had before.
+
+**Checked in a browser.** Headless Chrome 157 in real time against the app with the real product, driven by a temporary page on the app's own origin, as in #2 (`hoard/browser_check/gif_check.html` and its log, gitignored; a one-off check). `figures/dialog_animation.png` is the dialog opened by `WFS_PORTAL_OPEN=export:gif`.
+
+| what was done | what the page showed |
+|---|---|
+| the app opened, Export clicked | four choices, the last "Animation (one GIF of the maps over a range of months)"; on the map the Months choice and the format show, the range and the Speed do not |
+| Animation chosen | "1 GIF file: the maps of Jan 2026 to Oct 2026, 10 frames and a closing frame, 5 a second, 800 x 713 px"; From Jan 2026, To Oct 2026; the Speed select with normal selected; the line that the animation may cover the whole record; the Months choice, the format, the resolution and the year pages' inputs hidden; the download link with its session address, not disabled |
+| ArrowLeft and ArrowUp with the dialog open | the month unchanged |
+| Speed set to fast | the summary says "10 a second" |
+| To set to the month of From | "An animation needs at least two months" in the refused style, the Download button hidden |
+| the range set to 2018; the download link fetched inside the app's page | `redtide_201801-201812.gif` (image/gif, 239,004 bytes, GIF89a) in 1.0 s; with Red chosen, the summary ending ", Red palette" and `redtide_201801-201812_red.gif` (236,692 bytes, GIF89a) in 0.9 s |
+| the range set to the whole record, Download clicked | "502 frames and a closing frame"; the progress text changing with every frame and ending "encoding the animation"; the notification closed after 37.7 s, the dialog still open |
+| back to the map | the summary of the map of the month shown; the Months choice and the format back, the Speed hidden |
+| the browser console | no message, in the driven run and in the screenshot run |
+
+Headless Chrome saves no downloaded file, so the names above are what the server sends for the link. The GIF arriving in a browser and playing is Holden's check (checklist item 13).
+
+**For issue #10.** Each stage of the animation peaks near 0.2 GB in its own process (drawing the frames 190 MB with the product loaded, encoding 214 MB, or 264 MB on two cores), and the whole record is half a minute of work on this machine; with two cores the encoding alone took 28.4 s. Whether the host installs gifski depends on `rsconnect::writeManifest()` listing it (the code names it through `requireNamespace()` and `gifski::`); where it is absent the dialog does not offer the animation.

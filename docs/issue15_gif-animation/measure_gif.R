@@ -12,7 +12,11 @@
 # as PNG files and each encoder runs on the same files, so the time to make the frames and the time
 # to encode them are separate columns. A stage that runs longer than TIMEOUT_S is stopped and its row
 # says so. The script reads cache/ (the "cached" frame sources) and writes nothing there.
-# Needs gifski, magick, ps, png and ragg; about ten minutes.
+# Needs gifski, magick, ps, png and ragg; about seven minutes.
+# The table in this folder is the run of 23 Nov 2026 at commit 3ea34a5. The variants it measures and
+# Holden decided against at checkpoint M (the inset in the corner, the strip under every frame, the
+# inset over the animation's months) were then removed from R/plot_export.R, so the script runs at
+# that commit and stops with this explanation at later ones.
 .root <- local({
   if (file.exists("WFS-Portal.Rproj")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
@@ -23,6 +27,13 @@ here <- file.path(.root, "docs", "issue15_gif-animation")
 hoard <- file.path(here, "hoard")
 args <- commandArgs(TRUE)
 opt <- function(name, default = NULL) { i <- which(args == name); if (length(i) && i[1] < length(args)) args[i[1] + 1] else default }
+
+# Before anything is written: the variants the measurements compare must be in the code.
+local({
+  code <- new.env(); sys.source(file.path(.root, "R", "plot_export.R"), envir = code)
+  if (!("place" %in% names(formals(code$draw_gif_frame))))
+    stop("These measurements ran at commit 3ea34a5; the variants they compare were removed from R/plot_export.R after checkpoint M. Check out that commit to run them again.", call. = FALSE)
+})
 
 FPS <- 5          # frames a second in every animation measured (the app's default play speed)
 HOLD_S <- 3       # the seconds the closing frame is held
