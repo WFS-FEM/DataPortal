@@ -15,7 +15,13 @@
 #' opens the app on the Data page.
 data_page_state <- function(hook = Sys.getenv("WFS_PORTAL_OPEN", "")) {
   parts <- strsplit(hook, ":", fixed = TRUE)[[1]]
-  list(open = length(parts) > 0 && identical(parts[1], "data"))
+  open <- length(parts) > 0 && identical(parts[1], "data")
+  box <- NULL   # data:box:<west>,<east>,<south>,<north> opens the page on a box
+  if (open && length(parts) == 3 && identical(parts[2], "box")) {
+    v <- suppressWarnings(as.numeric(strsplit(parts[3], ",", fixed = TRUE)[[1]]))
+    if (length(v) == 4 && !anyNA(v)) box <- v
+  }
+  list(open = open, region = if (is.null(box)) "domain" else "box", box = box)
 }
 
 #' What the page offers for a product, as the choices of its checkboxes (the label names the value
@@ -40,6 +46,9 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
   first_of_year <- vm[substr(vm, 1, 4) == substr(last, 1, 4)][1]
   # the map's wrapper has the shape of the main panel, so the image fills it edge to edge; its width is the
   # column's, or less where the window is short (the room kept for the rest of the page is the stylesheet's)
+  ext <- as.numeric(product$grid$extent)
+  open <- data_page_state()   # the region the page opens on: the whole domain, or the box of WFS_PORTAL_OPEN=data:box:...
+  if (is.null(open$box)) open$box <- ext[c(1, 2, 3, 4)]   # the fields open on the grid's own edges
   sz <- product$style$sizes$main
   map_shape <- sprintf("aspect-ratio: %s / %s; width: min(100%%, calc((100vh - var(--data-map-room, 420px)) * %s / %s));", sz$w, sz$h, sz$w, sz$h)
   htmltools::tagList(htmltools::div(class = "data-page",
@@ -55,11 +64,23 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
                              title = "set From and To to the first and the last month of the record",
                              sprintf("All months available (%s to %s)", month_short(vm[1]), month_short(last))),
       htmltools::div(class = "data-label", "Region"),
-      htmltools::div(class = "data-region", "The whole domain: every grid cell with data."),
+      shiny::radioButtons(ns("region"), NULL, selected = open$region, width = "100%",
+                          choices = c("The whole domain: every grid cell with data" = "domain", "A bounding box, by its coordinates" = "box")),
+      shiny::conditionalPanel("input.region == 'box'", ns = ns,
+        # the four edges commit on Enter or on leaving the field, so a half-typed number is not judged
+        htmltools::div(class = "data-box",
+          shiny::numericInput(ns("west"), "West", value = open$box[1], step = 0.1, width = "7rem", updateOn = "blur"),
+          shiny::numericInput(ns("east"), "East", value = open$box[2], step = 0.1, width = "7rem", updateOn = "blur"),
+          shiny::numericInput(ns("south"), "South", value = open$box[3], step = 0.1, width = "7rem", updateOn = "blur"),
+          shiny::numericInput(ns("north"), "North", value = open$box[4], step = 0.1, width = "7rem", updateOn = "blur")),
+        htmltools::div(class = "export-hint data-box-hint", sprintf("Decimal degrees; west of Greenwich is negative. The grid runs from %s to %s and from %s to %s. A cell is in the box when its center is; a sample by its own position.",
+                                                                    fmt_num(ext[1]), fmt_num(ext[2]), fmt_num(ext[3]), fmt_num(ext[4])))),
       shiny::uiOutput(ns("summary")),
       shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "data-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary"))),
     htmltools::div(class = "data-view",
-      htmltools::div(class = "data-map", style = map_shape, mod_map_ui(ns("base"))),
+      # the map with the region drawn over it (www/region.js): the overlay shares the image's box, in fractions of it
+      htmltools::div(class = "data-map", style = map_shape, mod_map_ui(ns("base")),
+                     htmltools::tags$svg(id = ns("overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true")),
       htmltools::div(class = "data-series", shiny::plotOutput(ns("series"), height = "100%")))),
     data_readme_ui(product, netcdf))
 }
@@ -102,8 +123,29 @@ data_readme_ui <- function(product, netcdf = netcdf_available()) {
 data_request <- function(product, input, limits = export_limits_data(), netcdf = netcdf_available()) {
   r <- month_range_of(input)
   if (is.null(r)) return(NULL)
-  export_spec_data(product, from = r$from, to = r$to, region = region_domain(), items = if (is.null(input$items)) character(0) else input$items,
+  region <- if (identical(input$region, "box")) region_box(input$west, input$east, input$south, input$north) else region_domain()
+  export_spec_data(product, from = r$from, to = r$to, region = region, items = if (is.null(input$items)) character(0) else input$items,
                    zeros = !isTRUE(input$positive), limits = limits, netcdf = netcdf)
+}
+
+#' The message that draws the region of the page's inputs over the map (www/region.js): for a box
+#' its four edges as typed, whether it can be used, and the cells it holds as a string of 0 and 1 in
+#' cell order (the data cells of the region; the script dims the others); nothing to draw for the
+#' whole domain. The grid and the plot region of the image travel with it, so the script needs no
+#' other message. The server decides which cells a region holds; the browser shades what it is told.
+#' @param region map_region(product, root): the plot region of the main panel (plt, usr).
+#' @param target the id of the overlay.
+region_message <- function(product, input, region, target) {
+  g <- product$grid
+  msg <- list(id = target, type = "domain", ncols = g$ncols, nrows = g$nrows, extent = I(as.numeric(g$extent)), plt = I(as.numeric(region$plt)), usr = I(as.numeric(region$usr)))
+  if (!identical(input$region, "box")) return(msg)
+  b <- region_box(input$west, input$east, input$south, input$north)
+  rr <- region_resolve(b, product)
+  edges <- c(b$west, b$east, b$south, b$north)
+  msg$type <- "box"; msg$ok <- isTRUE(rr$ok)
+  msg$box <- if (anyNA(edges)) NULL else I(edges)
+  if (isTRUE(rr$ok)) msg$mask <- paste(as.integer(seq_len(nrow(product$cells)) %in% rr$cells), collapse = "")
+  msg
 }
 
 #' The series of a region over the months of a request: the product's total over the region's data
@@ -160,6 +202,11 @@ mod_data_server <- function(id, product, month, site = NULL, root = ".", active 
     shown <- function() is.null(active) || isTRUE(active())
     here <- list(yrmo = shiny::reactive({ shiny::req(shown()); month$yrmo() }), index = month$index)
     mod_map_server("base", if (is.null(current)) product else current, here, root)
+    # the region on the map (www/region.js): the box as typed and the cells it holds, sent when the region changes
+    plot_region <- map_region(product, root)
+    shiny::observeEvent(list(input$region, input$west, input$east, input$south, input$north), {
+      send_panel(session, "portal-region", region_message(product, shiny::reactiveValuesToList(input), plot_region, session$ns("overlay")))
+    }, ignoreNULL = FALSE)
     # the series of the region over the months chosen: drawn when the request changes, not per month
     output$series <- shiny::renderPlot({
       s <- spec()

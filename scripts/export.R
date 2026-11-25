@@ -16,7 +16,7 @@
 # default, the rainbow); a palette other than the default marks the file names (redtide_map_201809_red.png).
 #
 # The data downloads (issue #3), what the app's Data page downloads:
-#   Rscript scripts/export.R <product_id> data <from>|all [<to>] [--region domain] [--items monthly,values,samples,ascii,netcdf] [--no-zeros] [--out <dir>] [--no-limit]
+#   Rscript scripts/export.R <product_id> data <from>|all [<to>] [--region domain|box:<west>,<east>,<south>,<north>] [--items monthly,values,samples,ascii,netcdf] [--no-zeros] [--out <dir>] [--no-limit]
 # data takes a first and a last month (201801 201812), one month, or `all` for the whole record, and
 # writes one zip: what --items names (monthly, the monthly table of the region, the default; values,
 # every data cell of the region in every month; samples, the samples of the region; ascii, the maps
@@ -24,6 +24,11 @@
 # package), the table of the region's grid cells and a README.txt. --no-zeros lists the cell values
 # above zero only. --no-limit lifts the row limit of the cell values (R/export_data.R:
 # DATA_MAX_ROWS). Every download is read back and checked against its region before it is zipped.
+# --region is the whole domain (the default) or a bounding box by its four edges in decimal degrees,
+# west of Greenwich negative: --region box:-83.5,-82,26.5,28 (Tampa Bay to Charlotte Harbor). A grid
+# cell belongs to the box when its center is inside, the edges included; a sample by its own
+# longitude and latitude. The grids are cropped to the whole cells around the box. A box that cannot
+# be used (edges in the wrong order, outside the grid, no cell with data) stops with its reason.
 .root <- local({
   if (file.exists("DESCRIPTION") && file.exists("app.R")) return(normalizePath(getwd(), winslash = "/"))
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
@@ -31,7 +36,7 @@
   stop("Run from the repository root", call. = FALSE)
 })
 usage <- paste("Usage: Rscript scripts/export.R <product_id> map|dashboard|pdf|gif <from> [<to>] [--format png|tif|jpg] [--dpi 300] [--fps 5] [--closing] [--palette <name>] [--out <dir>] [--no-limit]",
-               "       Rscript scripts/export.R <product_id> data <from>|all [<to>] [--region domain] [--items monthly,values,samples,ascii,netcdf] [--no-zeros] [--out <dir>] [--no-limit]", sep = "\n")
+               "       Rscript scripts/export.R <product_id> data <from>|all [<to>] [--region domain|box:<west>,<east>,<south>,<north>] [--items monthly,values,samples,ascii,netcdf] [--no-zeros] [--out <dir>] [--no-limit]", sep = "\n")
 args <- commandArgs(TRUE)
 valued <- c("--format", "--dpi", "--out", "--palette", "--fps", "--region", "--items")
 opt <- function(name, default) { i <- which(args == name); if (length(i) && i[1] < length(args)) args[i[1] + 1] else default }

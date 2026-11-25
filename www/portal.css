@@ -51,6 +51,15 @@
   .data-page { grid-template-columns: minmax(0, 1fr); --data-map-room: 200px; }
   .data-form { max-width: 34rem; }
 }
+/* the region on the map (www/region.js): an overlay over the image, a veil outside the region, the box as typed */
+.data-map { position: relative; }
+.region-overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.region-veil { fill: rgba(255, 255, 255, .62); stroke: none; }
+.region-box { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.region-box.region-refused { stroke: #b02a37; }
+.data-box { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-left: 1.5rem; }
+.data-box .shiny-input-container { margin-bottom: 0; width: 5.6rem !important; }   /* the four fields on one row */
+.data-box-hint { margin: .3rem 0 0 1.5rem; }
 /* the README on the page, under the form and the map: what each file is and a table of its columns */
 .data-readme { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #ddd; max-width: 70rem; }
 .data-file { font-size: 1.1rem; font-weight: 700; margin: 1.3rem 0 .4rem 0; }
