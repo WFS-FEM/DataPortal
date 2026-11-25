@@ -26,7 +26,7 @@ test_that("the page offers what the product can give, opens on the year of the l
   none <- p; none$samples <- NULL
   expect_equal(unname(data_page_items(none, netcdf = TRUE)), c("monthly", "values", "ascii", "netcdf"))
   html <- as.character(mod_data_ui("mini-data", p, netcdf = TRUE))
-  expect_match(html, "Data: Mini", fixed = TRUE)
+  expect_match(html, "Data Export: Mini", fixed = TRUE)
   expect_match(html, "<input[^>]*name=\"mini-data-items\"[^>]*value=\"monthly\"[^>]*checked")   # the monthly table ticked when the page opens
   expect_false(grepl("value=\"values\"[^>]*checked", html))
   expect_match(html, "id=\"mini-data-positive\"", fixed = TRUE)
@@ -36,6 +36,15 @@ test_that("the page offers what the product can give, opens on the year of the l
   expect_match(html, "The whole domain: every grid cell with data.", fixed = TRUE)
   expect_match(html, "id=\"mini-data-base-img\"", fixed = TRUE)      # the map: the image module under an id that does not end in "map"
   expect_match(html, "aspect-ratio: 1200 / 1070;", fixed = TRUE)     # the wrapper in the shape of the main panel
+  # the README on the page: a table of the columns of each of the four tables, the cautions, the provenance
+  expect_match(html, "About the files", fixed = TRUE)
+  expect_equal(lengths(regmatches(html, gregexpr("<table class=\"table table-sm data-columns\">", html, fixed = TRUE))), 4)
+  for (k in c("monthly", "values", "samples", "grid")) for (col in names(data_columns(p, k))) expect_true(grepl(sprintf("<code>%s</code>", col), html, fixed = TRUE), info = paste(k, col))
+  expect_match(html, "<th>Column</th>", fixed = TRUE); expect_match(html, "<th>Description</th>", fixed = TRUE)
+  expect_match(html, "the sum of cells/L over the region&#39;s cells, not weighted by area|the sum of cells/L over the region's cells, not weighted by area")
+  expect_match(html, "37 columns", fixed = TRUE); expect_match(html, "Before you use the data", fixed = TRUE); expect_match(html, "The maps are model products, not observations", fixed = TRUE)
+  expect_match(html, "Provenance", fixed = TRUE); expect_match(html, "Bundle mini_toy", fixed = TRUE)
+  expect_equal(lengths(regmatches(as.character(mod_data_ui("mini-data", none)), gregexpr("data-columns\">", as.character(mod_data_ui("mini-data", none)), fixed = TRUE))), 3)   # no samples: three tables
   expect_match(html, "id=\"mini-data-download\"", fixed = TRUE); expect_match(html, "id=\"mini-data-summary\"", fixed = TRUE); expect_match(html, "id=\"mini-data-series\"", fixed = TRUE)
 })
 
@@ -124,7 +133,7 @@ test_that("the app has the Data page in its navbar, with the script of its butto
   site <- list(title = "T", layout = "auto", speeds_ms = c(500, 200, 100), play_interval_ms = 200)
   page <- htmltools::renderTags(app_ui(site, list(mini = square_product())))$html
   expect_match(page, "data-value=\"mini-data\"", fixed = TRUE)      # the page's value in the navbar
-  expect_match(page, ">Data</a>", fixed = TRUE)
+  expect_match(page, ">Data Export</a>", fixed = TRUE); expect_match(page, ">Dashboard</a>", fixed = TRUE)
   expect_true(as.integer(regexpr("data-value=\"mini\"", page, fixed = TRUE)) < as.integer(regexpr("data-value=\"mini-data\"", page, fixed = TRUE)))    # Maps, then Data,
   expect_true(as.integer(regexpr("data-value=\"mini-data\"", page, fixed = TRUE)) < as.integer(regexpr("data-value=\"about\"", page, fixed = TRUE)))   # then About
   expect_match(page, "id=\"mini-data-items\"", fixed = TRUE); expect_match(page, "id=\"mini-data-base-img\"", fixed = TRUE)
