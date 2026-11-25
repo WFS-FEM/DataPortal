@@ -29,6 +29,8 @@ test_that("a free region is a set of cells: in order, each once, marked by the m
   writeLines(c("lon,lat", "1,2"), file.path(d, "other.csv"))
   expect_error(region_parse(paste0("cells:", file.path(d, "other.csv"))), "The file of cells has no column named cell: other.csv", fixed = TRUE)
   expect_error(region_parse(paste0("cells:", file.path(d, "none.csv"))), "No such file of cells: ", fixed = TRUE)
+  writeLines(character(0), file.path(d, "empty.txt")); writeLines("cell", file.path(d, "header.csv"))   # a file that lists no cell is refused by its name, not with the page's sentence on the map
+  for (f in c("empty.txt", "header.csv")) expect_equal(region_resolve(region_parse(paste0("cells:", file.path(d, f))), square_product())$message, sprintf("The file of cells lists no cell: %s", f))
   unlink(d, recursive = TRUE)
 })
 
@@ -116,9 +118,13 @@ test_that("a download of a free region carries its list of cells, is named for i
               "As resolved: 4 grid cells with data, 69 km2, within the rectangle of whole cells from longitude -83 to -82.625 and latitude 26.25 to 26.5 (3 columns by 2 rows of the grid).",
               sprintf("mini_region_%s.csv: a row per grid cell of the region as given, 6 rows", tag), sprintf("mini_grid_%s.csv: a row per grid cell of the region with data, 4 rows", tag),
               "The region's file lists its 6 cells, each with its center and its type; those of type water are the cells of the grid table.",
+              "The samples table holds 6 rows: the bundle's samples of the region in these months, each in the region by the grid cell it falls in.",   # the check names the rule of a free region
               "cell_type: water = a water cell of the grid with map values, a row of the grid table; land = a cell the grid treats as land: no map value, and a sample taken in it is a coastal station; no_data = a water cell of the grid without map values"))
     expect_true(grepl(x, txt, fixed = TRUE), info = x)
   expect_match(read_netcdf_grid(file.path(ex, s$grids$netcdf))$attributes$region, "^As given: a free region, a list of 6 grid cells")
+  bx <- export_spec_data(p, "202401", "202402", region = region_box(-82.9, -82.5, 26.25, 26.5), items = "samples")   # a box takes a sample by its own position, and its check says so
+  eb <- file.path(d, "xb"); zip::unzip(export_run_data(p, bx, file.path(d, bx$name), root = portal_root), exdir = eb)
+  expect_true(grepl("each in the region by its own coordinates.", paste(trimws(readLines(file.path(eb, "README.txt"), encoding = "UTF-8")), collapse = " "), fixed = TRUE))
   # the same region from its own region file, as the command line takes it: the same files, the README's line on the file aside
   again <- export_spec_data(p, "202401", "202402", region = region_parse(paste0("cells:", file.path(ex, s$files$region))), items = c("monthly", "values", "samples", "ascii", "netcdf"))
   expect_equal(again$name, s$name); g <- export_run_data(p, again, file.path(d, "again.zip"), root = portal_root)
