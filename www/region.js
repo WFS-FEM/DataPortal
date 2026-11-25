@@ -3,11 +3,13 @@
 // (R/mod_data.R, region_message()) carries the grid, the plot region of the image, and for a box
 // its edges as typed, whether it can be used, and the cells it holds as a string of 0 and 1 in cell
 // order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
-// (red when the box cannot be used). The server decides which cells a region holds; this script
-// only draws what it is told.
-// With a box come the lines of longitude and latitude at whole degrees, each with its number (the
-// graticule), so that the numbers of the four fields can be found on the map. Under the map one line
-// reads the longitude and latitude under the pointer (the readout), for any region.
+// (red when the box cannot be used). For a free region (step 6) the message carries the cells as
+// given, land cells among them, and the outline of that set is drawn, dashed, with the veil over
+// every cell without data. The server decides which cells a region holds; this script only draws
+// what it is told.
+// With a box or a free region come the lines of longitude and latitude at whole degrees, each with
+// its number (the graticule), so that the numbers of the four fields can be found on the map. Under
+// the map one line reads the longitude and latitude under the pointer (the readout), for any region.
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var HINT = "Point at the map to read a longitude and a latitude.";
@@ -31,8 +33,9 @@
     svg.dataset.cells = "";
     svg.dataset.box = "";
     svg.dataset.lines = "";
+    svg.dataset.listed = "";
     svg._geo = { plt: msg.plt, usr: msg.usr };   // the readout turns a place on the image into a longitude and a latitude with it
-    if (msg.type !== "box") return;
+    if (msg.type !== "box" && msg.type !== "cells") return;
     var plt = msg.plt, usr = msg.usr, ext = msg.extent;
     // longitude and latitude to fractions of the image: through the plot region, the y axis downward
     function fx(lon) { return plt[0] + (lon - usr[0]) / (usr[1] - usr[0]) * (plt[1] - plt[0]); }
@@ -75,6 +78,31 @@
       grat.setAttribute("d", g); grat.setAttribute("class", "region-graticule");
       svg.appendChild(grat);
       svg.dataset.lines = lines.join(",");
+    }
+    // a free region: the outline of the cells as given, the edges between a cell of the set and a cell outside it,
+    // each run of edges on one line as one stroke, so the dashes run on along it
+    if (msg.listed) {
+      var L = msg.listed, nc = msg.ncols, nw = msg.nrows, cw = (ext[1] - ext[0]) / nc, ch = (ext[3] - ext[2]) / nw, o = "", count = 0, k, i, start;
+      var has = function (row, col) { return row >= 0 && row < nw && col >= 0 && col < nc && L.charAt(row * nc + col) === "1"; };
+      for (i = 0; i < L.length; i++) if (L.charAt(i) === "1") count++;
+      for (k = 0; k <= nw; k++) {                       // the lines between two rows, and the grid's north and south edges
+        for (i = 0, start = -1; i <= nc; i++) {
+          var edge = i < nc && has(k - 1, i) !== has(k, i);
+          if (edge && start < 0) start = i;
+          if (!edge && start >= 0) { o += "M" + n(fx(ext[0] + start * cw)) + " " + n(fy(ext[3] - k * ch)) + "H" + n(fx(ext[0] + i * cw)); start = -1; }
+        }
+      }
+      for (k = 0; k <= nc; k++) {                       // the lines between two columns, and the grid's west and east edges
+        for (i = 0, start = -1; i <= nw; i++) {
+          var side = i < nw && has(i, k - 1) !== has(i, k);
+          if (side && start < 0) start = i;
+          if (!side && start >= 0) { o += "M" + n(fx(ext[0] + k * cw)) + " " + n(fy(ext[3] - start * ch)) + "V" + n(fy(ext[3] - i * ch)); start = -1; }
+        }
+      }
+      var outline = document.createElementNS(NS, "path");
+      outline.setAttribute("d", o); outline.setAttribute("class", "region-outline" + (msg.ok ? "" : " region-refused"));
+      svg.appendChild(outline);
+      svg.dataset.listed = String(count);
     }
     if (msg.box) {
       var b = [].concat(msg.box), x0 = fx(b[0]), x1 = fx(b[1]), ya = fy(b[3]), yb = fy(b[2]);

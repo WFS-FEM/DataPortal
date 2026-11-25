@@ -13,16 +13,16 @@
 # only while the Data page is shown, so the Maps page sends nothing more than before.
 
 #' The opening state of the Data page from WFS_PORTAL_OPEN (a check in a headless browser): `data`
-#' opens the app on the Data page.
+#' opens the app on the Data page; `data:box:<west>,<east>,<south>,<north>` on a box;
+#' `data:cells` on a free region with no cell yet, and `data:cells:<west>,<east>,<south>,<north>`
+#' on the free region of the grid cells whose centers lie in that box.
 data_page_state <- function(hook = Sys.getenv("WFS_PORTAL_OPEN", "")) {
   parts <- strsplit(hook, ":", fixed = TRUE)[[1]]
   open <- length(parts) > 0 && identical(parts[1], "data")
-  box <- NULL   # data:box:<west>,<east>,<south>,<north> opens the page on a box
-  if (open && length(parts) == 3 && identical(parts[2], "box")) {
-    v <- suppressWarnings(as.numeric(strsplit(parts[3], ",", fixed = TRUE)[[1]]))
-    if (length(v) == 4 && !anyNA(v)) box <- v
-  }
-  list(open = open, region = if (is.null(box)) "domain" else "box", box = box)
+  four <- function() { v <- suppressWarnings(as.numeric(strsplit(parts[3], ",", fixed = TRUE)[[1]])); if (length(v) == 4 && !anyNA(v)) v else NULL }
+  box <- if (open && length(parts) == 3 && identical(parts[2], "box")) four() else NULL
+  cells <- open && length(parts) >= 2 && identical(parts[2], "cells")
+  list(open = open, region = if (cells) "cells" else if (is.null(box)) "domain" else "box", box = box, cells_box = if (cells && length(parts) == 3) four() else NULL)
 }
 
 #' What the page offers for a product, as the choices of its checkboxes (the label names the value
@@ -48,8 +48,11 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
   # the map's wrapper has the shape of the main panel, so the image fills it edge to edge; its width is the
   # column's, or less where the window is short (the room kept for the rest of the page is the stylesheet's)
   ext <- as.numeric(product$grid$extent)
-  open <- data_page_state()   # the region the page opens on: the whole domain, or the box of WFS_PORTAL_OPEN=data:box:...
+  open <- data_page_state()   # the region the page opens on: the whole domain, or the box or the free region of WFS_PORTAL_OPEN=data:...
   if (is.null(open$box)) open$box <- ext[c(1, 2, 3, 4)]   # the fields open on the grid's own edges
+  # the free region as the page holds it: one character per cell, "1" for a cell of the region; empty until a stroke
+  C <- product$cells; cb <- open$cells_box
+  open$cells <- if (is.null(cb)) "" else paste(as.integer(C$lon >= cb[1] & C$lon <= cb[2] & C$lat >= cb[3] & C$lat <= cb[4]), collapse = "")
   sz <- product$style$sizes$main
   map_shape <- sprintf("aspect-ratio: %s / %s; width: min(100%%, calc((100vh - var(--data-map-room, 420px)) * %s / %s));", sz$w, sz$h, sz$w, sz$h)
   htmltools::tagList(htmltools::div(class = "data-page",
@@ -66,7 +69,8 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
                              sprintf("All months available (%s to %s)", month_short(vm[1]), month_short(last))),
       htmltools::div(class = "data-label", "Region"),
       shiny::radioButtons(ns("region"), NULL, selected = open$region, width = "100%",
-                          choices = c("The whole domain: every grid cell with data" = "domain", "A bounding box: typed, or drawn on the map" = "box")),
+                          choices = c("The whole domain: every grid cell with data" = "domain", "A bounding box: typed, or drawn on the map" = "box",
+                                      "A free region: outlined or shaded on the map" = "cells")),
       shiny::conditionalPanel("input.region == 'box'", ns = ns,
         # the four edges commit on Enter or on leaving the field, so a half-typed number is not judged
         htmltools::div(class = "data-box",
@@ -78,6 +82,20 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
                                                                     fmt_num(ext[1]), fmt_num(ext[2]), fmt_num(ext[3]), fmt_num(ext[4]))),
         # the drawn box (www/draw.js): a drag on the map writes the four fields in the browser, so drawing is another way of typing
         htmltools::div(class = "export-hint data-box-hint data-draw-hint", "Or draw it: drag across the map, and the box takes the whole grid cells under the drag.")),
+      # the free region (www/draw.js): a set of cells made on the map with a lasso or a brush, stroke by stroke. The tools and
+      # their settings are inputs of the browser; the region itself is the text of a field that is not shown, one character
+      # per grid cell, which the script writes at the end of every stroke and which reports as a typed text does
+      shiny::conditionalPanel("input.region == 'cells'", ns = ns,
+        htmltools::div(class = "data-free",
+          shiny::radioButtons(ns("tool"), NULL, inline = TRUE, selected = "lasso", width = "100%", choices = c("Lasso: outline an area" = "lasso", "Brush: shade cells" = "brush")),
+          shiny::conditionalPanel("input.tool == 'brush'", ns = ns,
+            shiny::radioButtons(ns("brush"), NULL, inline = TRUE, selected = "3", width = "100%", choices = c("1 cell wide" = "1", "3 cells" = "3", "5 cells" = "5"))),
+          shiny::radioButtons(ns("stroke"), NULL, inline = TRUE, selected = "add", width = "100%", choices = c("Add to the region" = "add", "Erase from it" = "erase")),
+          htmltools::div(class = "data-free-buttons",
+            htmltools::tags$button(type = "button", class = "btn btn-outline-secondary btn-sm region-undo", `data-prefix` = ns(""), title = "take back the last stroke", "Undo"),
+            htmltools::tags$button(type = "button", class = "btn btn-outline-secondary btn-sm region-clear", `data-prefix` = ns(""), title = "empty the region", "Clear")),
+          htmltools::div(class = "region-cells-field", shiny::textInput(ns("cells"), NULL, value = open$cells))),
+        htmltools::div(class = "export-hint data-box-hint", "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so a land cell brings its coastal stations.")),
       shiny::uiOutput(ns("summary")),
       shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "data-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary"))),
     htmltools::div(class = "data-view",
@@ -96,7 +114,8 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
 #' the checks) are in the README.txt of each download.
 data_readme_ui <- function(product, netcdf = netcdf_available()) {
   about <- data_descriptions(product)
-  tables <- c(monthly = "The monthly table", values = "The cell values", if (!is.null(product$samples)) c(samples = "The samples"), grid = "The grid cells")
+  tables <- c(monthly = "The monthly table", values = "The cell values", if (!is.null(product$samples)) c(samples = "The samples"), grid = "The grid cells",
+              region = "The region's cells, in the download of a free region")
   grids <- c(if (is.null(ascii_refusal(product))) "ascii", if (isTRUE(netcdf)) "netcdf")
   body <- function(x) sub("^[^:]*: ", "", x)   # the description without its leading name, which the heading gives
   columns <- function(k) {
@@ -127,21 +146,32 @@ data_readme_ui <- function(product, netcdf = netcdf_available()) {
 data_request <- function(product, input, limits = export_limits_data(), netcdf = netcdf_available()) {
   r <- month_range_of(input)
   if (is.null(r)) return(NULL)
-  region <- if (identical(input$region, "box")) region_box(input$west, input$east, input$south, input$north) else region_domain()
+  region <- if (identical(input$region, "box")) region_box(input$west, input$east, input$south, input$north)
+            else if (identical(input$region, "cells")) region_mask(input$cells, nrow(product$cells))   # the free region as the page holds it
+            else region_domain()
   export_spec_data(product, from = r$from, to = r$to, region = region, items = if (is.null(input$items)) character(0) else input$items,
                    zeros = !isTRUE(input$positive), limits = limits, netcdf = netcdf)
 }
 
 #' The message that draws the region of the page's inputs over the map (www/region.js): for a box
 #' its four edges as typed, whether it can be used, and the cells it holds as a string of 0 and 1 in
-#' cell order (the data cells of the region; the script dims the others); nothing to draw for the
-#' whole domain. The grid and the plot region of the image travel with it, so the script needs no
-#' other message. The server decides which cells a region holds; the browser shades what it is told.
+#' cell order (the data cells of the region; the script dims the others); for a free region the
+#' cells as given (`listed`, for its outline: land cells among them) and the data cells among them
+#' (`mask`), as the server read them from the page's field; nothing to draw for the whole domain.
+#' The grid and the plot region of the image travel with it, so the script needs no other message.
+#' The server decides which cells a region holds; the browser shades what it is told.
 #' @param region map_region(product, root): the plot region of the main panel (plt, usr).
 #' @param target the id of the overlay.
 region_message <- function(product, input, region, target) {
-  g <- product$grid
+  g <- product$grid; n <- nrow(product$cells)
   msg <- list(id = target, type = "domain", ncols = g$ncols, nrows = g$nrows, extent = I(as.numeric(g$extent)), plt = I(as.numeric(region$plt)), usr = I(as.numeric(region$usr)))
+  if (identical(input$region, "cells")) {
+    given <- region_mask(input$cells, n); rr <- region_resolve(given, product)
+    msg$type <- "cells"; msg$ok <- isTRUE(rr$ok)
+    if (is.null(given$problem) && length(given$cells)) msg$listed <- paste(as.integer(seq_len(n) %in% given$cells), collapse = "")   # drawn as given, also when it holds no data cell
+    if (isTRUE(rr$ok)) msg$mask <- paste(as.integer(seq_len(n) %in% rr$cells), collapse = "")
+    return(msg)
+  }
   if (!identical(input$region, "box")) return(msg)
   b <- region_box(input$west, input$east, input$south, input$north)
   rr <- region_resolve(b, product)
@@ -208,7 +238,7 @@ mod_data_server <- function(id, product, month, site = NULL, root = ".", active 
     mod_map_server("base", if (is.null(current)) product else current, here, root)
     # the region on the map (www/region.js): the box as typed and the cells it holds, sent when the region changes
     plot_region <- map_region(product, root)
-    shiny::observeEvent(list(input$region, input$west, input$east, input$south, input$north), {
+    shiny::observeEvent(list(input$region, input$west, input$east, input$south, input$north, input$cells), {
       send_panel(session, "portal-region", region_message(product, shiny::reactiveValuesToList(input), plot_region, session$ns("overlay")))
     }, ignoreNULL = FALSE)
     # the series of the region over the months chosen: drawn when the request changes, not per month

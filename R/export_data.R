@@ -66,6 +66,8 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   if ("values" %in% items) rows$values <- if (zeros) rr$n_cells * n else sum(product$values[rr$cells, months] > 0)
   if ("samples" %in% items) rows$samples <- length(region_samples(rr, product, months))
   rows$grid <- rr$n_cells
+  free <- identical(rr$region$type, "cells")   # a free region: its list of cells travels with the download
+  if (free) rows$region <- length(rr$inside)
   size <- if (zeros) sprintf(" (%s x %s)", count_of(rr$n_cells, "cell"), count_of(n, "month")) else " (the values above zero)"
   if (!is.null(rows$values) && rows$values > limits$max_rows)
     return(bad("The cell values would hold %s%s; a download holds at most %s: ask for fewer months%s", count_of(rows$values, "row"), size, fmt_n(limits$max_rows),
@@ -77,6 +79,7 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   if ("values" %in% items) files$values <- sprintf("%s_values_%s%s%s.csv", product$id, span, mark, if (zeros) "" else "_positive")
   if ("samples" %in% items) files$samples <- sprintf("%s_samples_%s%s.csv", product$id, span, mark)
   files$grid <- sprintf("%s_grid%s.csv", product$id, mark)
+  if (free) files$region <- sprintf("%s_region%s.csv", product$id, mark)
   grids <- list()
   if ("ascii" %in% items) {
     grids$ascii <- sprintf("ascii/%s_values_%s%s.asc", product$id, months, mark)
@@ -84,7 +87,7 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   }
   if ("netcdf" %in% items) grids$netcdf <- sprintf("%s_values_%s%s.nc", product$id, span, mark)
   holds <- c(count_of(length(files), "CSV file"), if ("ascii" %in% items) count_of(n, "ESRI ASCII grid"), if ("netcdf" %in% items) "1 NetCDF file")
-  what <- c(unname(DATA_ITEMS[intersect(items, DATA_TABLES)]), "the grid cells", if (length(grids)) "the maps")
+  what <- c(unname(DATA_ITEMS[intersect(items, DATA_TABLES)]), "the grid cells", if (free) "the region's cells", if (length(grids)) "the maps")
   when <- if (n > 1) sprintf("%s to %s", month_short(months[1]), month_short(months[n])) else month_name(months)
   label <- sprintf("%s in one zip: %s of %s, %s in %s", join_and(holds), join_and(what), when, count_of(rr$n_cells, "grid cell"), region_label(rr))
   notes <- rr$notes
@@ -94,7 +97,7 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   if (length(grids)) notes <- c(notes, sprintf("The grids hold %s by %s, the region's window.", count_of(rr$window$ncols, "column"), count_of(rr$window$nrows, "row")))
   list(ok = TRUE, message = "", what = "data", items = items, zeros = zeros, months = months, n = n, region = rr, rows = rows, files = files, grids = grids,
        name = sprintf("%s_data_%s%s.zip", product$id, span, mark), zip = TRUE,
-       n_steps = 1 + ("monthly" %in% items) + (if ("values" %in% items) n else 0) + ("samples" %in% items) +   # the tables (the cell values month by month),
+       n_steps = 1 + free + ("monthly" %in% items) + (if ("values" %in% items) n else 0) + ("samples" %in% items) +   # the tables (the cell values month by month; the region file of a free region),
                  (if ("ascii" %in% items) n else 0) + ("netcdf" %in% items) + 2,                               # the grids (the ASCII grids month by month), the check, the zip
        notes = notes, label = label)
 }
@@ -124,6 +127,16 @@ export_verify_data <- function(dir, product, spec) {
   if (!all(cell_at(C$lon[g$cell], C$lat[g$cell], product$grid) == g$cell)) return(fail("grid", "a center lies outside its cell"))
   if (!all(region_holds(rr, C$lon[g$cell], C$lat[g$cell], g$cell))) return(fail("grid", "a cell outside the region"))
   lines <- sprintf("The table of the grid cells holds the region's %s with data; each center lies in its own cell and in the region.", count_of(rr$n_cells, "cell"))
+  # the region file of a free region: the cells as given, each with its center and its type
+  if (!is.null(spec$files$region)) {
+    q <- read_table_csv(file.path(dir, spec$files$region))
+    if (!identical(as.integer(q$cell), as.integer(rr$inside))) return(fail("region", "its cells are not the region's"))
+    if (!same_numbers(q$lon, C$lon[q$cell]) || !same_numbers(q$lat, C$lat[q$cell]) || !identical(as.integer(q$row), as.integer(C$row[q$cell])) || !identical(as.integer(q$col), as.integer(C$col[q$cell])))
+      return(fail("region", "a cell is not at its place on the grid"))
+    if (!identical(as.character(q$cell_type), grid_cell_type(product, q$cell))) return(fail("region", "a type is not its cell's"))
+    if (!identical(as.integer(q$cell[q$cell_type == "water"]), as.integer(g$cell))) return(fail("region", "its water cells are not the grid table's"))
+    lines <- c(lines, sprintf("The region's file lists its %s, each with its center and its type; those of type water are the cells of the grid table.", count_of(length(rr$inside), "cell")))
+  }
   # the cell values: every row on a cell of the region, with its center and the product's value
   from_values <- NULL
   if (!is.null(spec$files$values)) {
@@ -289,7 +302,8 @@ export_readme_data <- function(product, spec, receipt, root = ".", date = Sys.Da
                                               count_of(near, "sample")))
   }
   what <- c(monthly = "one row per month", values = if (spec$zeros) "a row for every cell of the region in every month" else "a row for every value above zero",
-            samples = "a row per sample", grid = "a row per grid cell of the region")
+            samples = "a row per sample", grid = if (is.null(spec$files$region)) "a row per grid cell of the region" else "a row per grid cell of the region with data",
+            region = "a row per grid cell of the region as given")
   about <- data_descriptions(product, zeros = spec$zeros)
   files <- unlist(lapply(names(spec$files), function(k) c(wrap(sprintf("%s: %s, %s", spec$files[[k]], what[[k]], count_of(spec$rows[[k]], "row")), indent = 2), wrap(about[[k]], indent = 4, exdent = 4))))   # the file with its rows, then its description as a block
   if (!is.null(spec$grids$ascii))    # the grids: the ASCII grids by their pattern, one line for all the months
@@ -336,6 +350,7 @@ export_run_data <- function(product, spec, file, root = ".", progress = NULL, ch
   if ("values" %in% spec$items) write_values_csv(path("values"), product, rr, spec$months, zeros = spec$zeros, progress = function(i, n) tick())
   if ("samples" %in% spec$items) { write_table_csv(samples_table(product, rr, spec$months), path("samples")); tick() }
   write_table_csv(grid_table(product, rr), path("grid")); tick()
+  if (!is.null(spec$files$region)) { write_table_csv(region_table(product, rr), path("region")); tick() }
   if ("ascii" %in% spec$items) {
     dir.create(file.path(dir, "ascii"))
     for (i in seq_along(spec$months)) { f <- file.path(dir, spec$grids$ascii[i]); write_ascii_grid(f, product, rr, spec$months[i]); write_ascii_prj(f, product); tick() }

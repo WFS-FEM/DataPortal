@@ -73,6 +73,21 @@
 .data-map.region-draw img { -webkit-user-drag: none; -webkit-touch-callout: none; }   /* no drag of the image, no menu of the image under a finger held down */
 .region-drag { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .region-drag.region-sent { stroke-dasharray: 6 4; }
+/* a free region (www/draw.js, www/region.js): the outline of its cells as the server holds them, dashed as the box is;
+   the lasso's outline and the brush's cells while a stroke is under way, red for a stroke that erases; the tools'
+   settings under the region's choice, and the field that holds the region's cells, which is not shown */
+.region-outline { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.region-outline.region-refused { stroke: #b02a37; }
+.region-lasso { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.region-lasso.region-sent { stroke-dasharray: 6 4; }
+.region-paint { fill: rgba(13, 110, 253, .38); stroke: none; }
+.region-lasso.region-erase { fill: rgba(176, 42, 55, .12); stroke: #b02a37; }
+.region-paint.region-erase { fill: rgba(176, 42, 55, .32); }
+.data-free { margin-left: 1.5rem; }
+.data-free .shiny-input-container { margin-bottom: 0; }
+.data-free .shiny-options-group { margin-bottom: .15rem; }
+.data-free-buttons { display: flex; gap: .5rem; margin: .25rem 0 .1rem 0; }
+.region-cells-field { display: none; }
 .data-box { display: flex; flex-wrap: wrap; gap: .2rem .6rem; margin-left: 1.5rem; }
 .data-box .shiny-input-container { margin-bottom: 0; width: 6rem !important; }   /* the four fields on one row */
 /* the fields hold typed or drawn numbers of up to four decimals (-84.6667): the room of the small arrows goes to the digits */
