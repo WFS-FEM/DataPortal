@@ -33,7 +33,18 @@ test_that("the page offers what the product can give, opens on the year of the l
   expect_match(html, "<option value=\"01\" selected>Jan</option>", fixed = TRUE); expect_match(html, "<option value=\"02\" selected>Feb</option>", fixed = TRUE)   # January to February 2024: the year of the last month
   expect_match(html, "class=\"btn btn-outline-secondary btn-sm range-all\" data-prefix=\"mini-data-\" data-from=\"202401\" data-to=\"202402\"", fixed = TRUE)
   expect_match(html, "All months available (Jan 2024 to Feb 2024)", fixed = TRUE)
-  expect_match(html, "The whole domain: every grid cell with data.", fixed = TRUE)
+  expect_match(html, "The whole domain: every grid cell with data", fixed = TRUE)
+  # the region (step 4): the whole domain ticked, a box by four fields that open on the grid's edges and commit on leaving them, and the overlay over the map
+  expect_match(html, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"domain\"[^>]*checked")
+  expect_match(html, "A bounding box, by its coordinates", fixed = TRUE)
+  for (k in c("west", "east", "south", "north")) expect_match(html, sprintf("id=\"mini-data-%s\"", k), fixed = TRUE)
+  expect_match(html, "id=\"mini-data-west\"[^>]*value=\"-83\"|value=\"-83\"[^>]*id=\"mini-data-west\""); expect_match(html, "data-update-on=\"blur\"", fixed = TRUE)
+  expect_match(html, "<svg[^>]*id=\"mini-data-overlay\"|id=\"mini-data-overlay\"[^>]*class=\"region-overlay\"")
+  old <- Sys.getenv("WFS_PORTAL_OPEN", unset = NA); Sys.setenv(WFS_PORTAL_OPEN = "data:box:-82.9,-82.5,26.25,26.5")
+  boxed <- as.character(mod_data_ui("mini-data", p, netcdf = TRUE)); st <- data_page_state()
+  if (is.na(old)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = old)
+  expect_equal(st, list(open = TRUE, region = "box", box = c(-82.9, -82.5, 26.25, 26.5)))
+  expect_match(boxed, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"box\"[^>]*checked"); expect_match(boxed, "value=\"-82.9\"", fixed = TRUE)
   expect_match(html, "id=\"mini-data-base-img\"", fixed = TRUE)      # the map: the image module under an id that does not end in "map"
   expect_match(html, "aspect-ratio: 1200 / 1070;", fixed = TRUE)     # the wrapper in the shape of the main panel
   # the README on the page: a table of the columns of each of the four tables, the cautions, the provenance
@@ -63,6 +74,20 @@ test_that("the page's inputs describe a request, and nothing ticked is refused w
   expect_false(lim$ok); expect_match(lim$message, "a download holds at most 30")
   expect_true(data_request(p, c(ends, list(items = c("ascii", "netcdf"))), netcdf = TRUE)$ok)
   expect_false(data_request(p, c(ends, list(items = "netcdf")), netcdf = FALSE)$ok)
+  b <- data_request(p, c(ends, list(items = "monthly", region = "box", west = -82.9, east = -82.5, south = 26.25, north = 26.5)))   # a box by its four fields
+  expect_true(b$ok); expect_equal(b$region$cells, c(8L, 9L, 10L, 14L, 15L, 16L)); expect_equal(b$name, "mini_data_202401-202402_box_82.9W-82.5W_26.25N-26.5N.zip")
+  bad <- data_request(p, c(ends, list(items = "monthly", region = "box", west = NA, east = -82.5, south = 26.25, north = 26.5)))            # an empty field
+  expect_false(bad$ok); expect_equal(bad$message, "The box needs four numbers, west, east, south and north: west missing or not a number")
+  expect_equal(data_request(p, c(ends, list(items = "monthly", region = "domain", west = -82.9, east = -82.5, south = 26.25, north = 26.5)))$region$n_cells, 20)   # the fields are not read for the whole domain
+  # the message that draws the region on the map: nothing for the whole domain; for a box its edges, its verdict and its cells
+  pr <- list(plt = c(0.1, 0.9, 0.1, 0.9), usr = c(-83, -82.25, 26, 26.625))
+  expect_equal(region_message(p, list(region = "domain"), pr, "o")$type, "domain"); expect_null(region_message(p, list(region = "domain"), pr, "o")$mask)
+  m <- region_message(p, list(region = "box", west = -82.9, east = -82.5, south = 26.25, north = 26.5), pr, "o")
+  expect_equal(m$id, "o"); expect_equal(m$type, "box"); expect_true(m$ok); expect_equal(as.numeric(m$box), c(-82.9, -82.5, 26.25, 26.5))
+  expect_equal(which(strsplit(m$mask, "")[[1]] == "1"), c(8L, 9L, 10L, 14L, 15L, 16L)); expect_equal(nchar(m$mask), 30); expect_equal(c(m$ncols, m$nrows), c(6, 5))
+  no <- region_message(p, list(region = "box", west = -83, east = -82.9, south = 26, north = 26.625), pr, "o")   # a box on land: drawn as typed, refused, no cells
+  expect_false(no$ok); expect_null(no$mask); expect_equal(as.numeric(no$box), c(-83, -82.9, 26, 26.625))
+  expect_null(region_message(p, list(region = "box", west = NA, east = -82.9, south = 26, north = 26.625), pr, "o")$box)   # a missing edge: nothing to draw
 })
 
 test_that("the opening state of the page comes from WFS_PORTAL_OPEN", {

@@ -9,6 +9,18 @@ test_that("the package check lists what is absent among the optional packages an
   expect_equal(formals(check_packages)$asked, "ncdf4")
 })
 
+test_that("the package check refuses a required package older than the version the portal needs, the one DESCRIPTION states", {
+  have <- as.character(utils::packageVersion("stats"))
+  expect_error(check_packages(pkgs = "stats", optional = character(0), asked = character(0), minimum = c(stats = "99.0.0")),
+               sprintf("stats %s is installed and 99.0.0 or later is needed\nInstall with: install.packages(c(\"stats\"))", have), fixed = TRUE)
+  expect_silent(check_packages(pkgs = "stats", optional = character(0), asked = character(0), minimum = c(stats = have)))       # the version itself is enough
+  expect_silent(check_packages(pkgs = "stats", optional = character(0), asked = character(0), minimum = c(utils = "99.0.0")))   # only the required packages are judged
+  expect_equal(eval(formals(check_packages)$minimum), c(shiny = "1.11.0"))
+  expect_match(paste(readLines(file.path(portal_root, "DESCRIPTION")), collapse = "\n"), "shiny (>= 1.11.0)", fixed = TRUE)
+  expect_true(utils::compareVersion(as.character(utils::packageVersion("shiny")), "1.11.0") >= 0)   # this library runs the page: numericInput(updateOn = "blur")
+  expect_true("updateOn" %in% names(formals(shiny::numericInput)))
+})
+
 test_that("the package check of a fresh session finds ncdf4 without loading it", {
   skip_if_not_installed("ncdf4")
   s <- tempfile(fileext = ".R")
