@@ -42,11 +42,8 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
   years <- unique(substr(vm, 1, 4))
   year <- substr(yrmo, 1, 4)
   in_year <- vm[substr(vm, 1, 4) == year]       # a range opens on the year of the month shown
-  months <- stats::setNames(sprintf("%02d", 1:12), month.abb)
   fmts <- export_formats()
   pick <- function(id, choices, selected) shiny::selectInput(ns(id), NULL, choices = choices, selected = selected, selectize = FALSE, width = "auto")
-  end <- function(label, id, m) htmltools::div(class = "export-end", htmltools::span(class = "export-end-label", label),
-                                               pick(paste0(id, "_month"), months, substr(m, 5, 6)), pick(paste0(id, "_year"), years, substr(m, 1, 4)))
   mm <- limits$max_months
   shiny::modalDialog(
     title = sprintf("Export: %s", product$name), easyClose = TRUE, size = "m",
@@ -56,7 +53,7 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
       shiny::radioButtons(ns("span"), "Months", selected = span, width = "100%",
                           choices = stats::setNames(c("one", "range"), c(sprintf("The month shown (%s)", month_name(yrmo)), "A range of months, as one zip")))),
     shiny::conditionalPanel("input.what == 'gif' || ((input.what == 'map' || input.what == 'dashboard') && input.span == 'range')", ns = ns,
-      htmltools::div(class = "export-range", end("From", "from", in_year[1]), end("To", "to", in_year[length(in_year)])),
+      month_range_ui(ns, in_year[1], in_year[length(in_year)], years),   # the From and To selects (R/month_range.R), shared with the Data page
       shiny::conditionalPanel("input.what != 'gif'", ns = ns,
         htmltools::div(class = "export-hint", sprintf("One download holds at most %s maps or %s dashboards.", fmt_n(mm[["map"]]), fmt_n(mm[["dashboard"]])))),
       shiny::conditionalPanel("input.what == 'gif'", ns = ns,

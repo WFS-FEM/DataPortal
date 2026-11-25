@@ -30,6 +30,32 @@
 .export-summary { margin-top: .4rem; padding: .5rem .7rem; border-left: 3px solid #0d6efd; background: #f4f7fb; }
 .export-summary.export-refused { border-left-color: #b02a37; background: #fbf3f4; color: #842029; }
 
+/* the Data page (issue #3): the form on the left; the map of the month shown and the series of the
+   region on the right. The map's wrapper takes the main panel's shape from the style (an inline
+   aspect-ratio), so the image fills it and an overlay can share its coordinates. */
+.data-page { display: grid; grid-template-columns: minmax(20rem, 28rem) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.data-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 .7rem 0; }
+.data-label { font-weight: 500; margin: .7rem 0 .3rem 0; }
+.data-form .export-range { margin-left: 0; }
+.data-form .range-all { margin: .1rem 0 .1rem 0; }
+.data-form .shiny-input-container { margin-bottom: .3rem; }
+.data-zeros { margin: 0 0 0 1.5rem; }
+.data-region { color: #333; }
+.data-note { font-size: .9rem; color: #444; margin-top: .25rem; }
+.data-form .export-summary { margin-top: .9rem; }
+.data-download { margin-top: .7rem; }
+.data-view { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.data-series { height: 230px; max-width: 100%; }
+/* a window too narrow for the two columns beside the sidebar: the map and the series go under the form, and the map may be taller */
+@media (max-width: 1300px) {
+  .data-page { grid-template-columns: minmax(0, 1fr); --data-map-room: 200px; }
+  .data-form { max-width: 34rem; }
+}
+/* as on the Maps page, nothing fades while the server works: the line and the plot are replaced when
+   the new ones are ready. Shiny fades the children of an output that is being recalculated through
+   this variable (its busy indicators), so the variable is set, not the opacity. */
+.data-page { --shiny-fade-opacity: 1; }
+
 /* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
    than the page; the arrangement of the approved PNGs */
 .dash {

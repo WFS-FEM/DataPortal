@@ -15,12 +15,19 @@ www_href <- function(file) {
   paste0(file, "?v=", substr(unname(tools::md5sum(p)), 1, 8))
 }
 
+#' The value of a product's Data page in the navbar (input$nav): "<id>-data".
+data_nav_value <- function(product) paste0(product$id, "-data")
+
 app_ui <- function(site, products) {
   months <- union_months(products)
   one <- length(products) == 1
+  # the Data pages (issue #3): one page "Data" for one product, a menu "Data" of the products for several
+  data_panels <- lapply(products, function(p) bslib::nav_panel(title = if (one) "Data" else p$short, value = data_nav_value(p), mod_product_data_ui(p$id, p, site)))
   panels <- c(lapply(products, function(p) bslib::nav_panel(title = if (one) "Maps" else p$short, value = p$id, mod_product_ui(p$id, p, site$layout))),
+              if (one) data_panels else list(do.call(bslib::nav_menu, c(list(title = "Data"), unname(data_panels)))),
               list(bslib::nav_panel(title = "About", value = "about", about_ui(site, products))))
   args <- c(list(title = site$title, id = "nav", fillable = FALSE,
+                 selected = if (data_page_state()$open) data_nav_value(products[[1]]) else NULL,   # WFS_PORTAL_OPEN=data: the app opens on the Data page
                  sidebar = bslib::sidebar(width = 330, open = TRUE, title = NULL,
                                           lapply(unname(products), function(p) mod_product_palette_ui(p$id, p)),   # the palette toggle, at the top
                                           mod_month_ui("month", months, site),
@@ -32,7 +39,8 @@ app_ui <- function(site, products) {
                    htmltools::tags$script(src = www_href("keys.js")),
                    htmltools::tags$script(src = www_href("series.js")),
                    htmltools::tags$script(src = www_href("hover.js")),
-                   htmltools::tags$script(src = www_href("preload.js"))),
+                   htmltools::tags$script(src = www_href("preload.js")),
+                   htmltools::tags$script(src = www_href("range.js"))),
                  footer = footer_ui(products)),
             unname(panels))
   do.call(bslib::page_navbar, args)
