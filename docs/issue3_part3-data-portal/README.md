@@ -12,8 +12,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 1 | the tables for the whole domain, without a page: the region, the monthly table, the cell values, the samples, the grid table, the README of a download and its check before delivery; `scripts/export.R <product> data` | A (with Holden, 24 Nov 2026): the whole record and the year 2018 from the command line; the 37 columns and the README's text for Holden's wording; times and sizes; the whole-domain table equal to the bundle's summary; the cache untouched | cdf9b22 (feat), a7cef9a (test), 42399df (docs) |
 | 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B (with Holden, 24 Nov 2026): the grid of 2018-09 and the NetCDF file of 2018 read back, in base R, through ncdf4 and through terra; a figure drawn from the two files; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | 30c2487 (feat), 8b42b08 (build), 167f743 (test), dd21ff7 (docs) |
 | 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C (with Holden, 24 Nov 2026): the page in headless Chrome; then Holden's click-through and real downloads | a80087e (feat), d3e01f2 (test), 8bdb488 (docs); his changes at the checkpoint: bd172f6 (feat), 93109e3 (test) |
-| 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D (with Holden, 25 Nov 2026): the checks on the fixture and on the real grid; a figure drawn from a download itself; the page in headless Chrome; Holden typed boxes and downloaded them | 0baa002 (feat), f64dd79 (build), 311f3c0 (test), b8d51d7 (fix), a58c69d (test), docs |
-| 5 | drawing the box on the map | E: the synthetic-drag log; then Holden's mouse and touch | |
+| 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D (with Holden, 25 Nov 2026): the checks on the fixture and on the real grid; a figure drawn from a download itself; the page in headless Chrome; Holden typed boxes and downloaded them | 0baa002 (feat), f64dd79 (build), 311f3c0 (test), b8d51d7 (fix), a58c69d (test), 42c0b03 (docs); the graticule and the readout: 5bea6af (feat) |
+| 5 | drawing the box on the map | E (with Holden, 25 Nov 2026): the log of the drags sent to the page, a mouse and a finger; Holden's mouse and touch screen; the data of a box checked against the bundle and the pipeline's own files | 0f607eb (feat), 941995f (test), docs |
 | 6 | a free region: prototypes of the lasso and the brush, Holden's choice, then the tool | F: the prototypes, then a download of a drawn region; Holden draws | |
 | 7 | the root README, this folder's results, the checklist; the pull request ready | G: Holden's review; who merges and deletes the branch | |
 
@@ -27,6 +27,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | `coastal_samples_issue3.R` | where the bundle's samples fall on the grid: the numbers of the section on the coastal stations (`Rscript docs/issue3_part3-data-portal/coastal_samples_issue3.R` from the repository root) |
 | `grids_figure_issue3.R` | the grids of a download read back and drawn: it makes the download of 2018 with both grid formats, prints what the files say of themselves and writes `figures/grids_201809.png` (run the same way) |
 | `box_figure_issue3.R` | the data of a bounding box drawn from a download itself: it makes the download of the test box for 2018 with every item, prints what its files hold and writes `figures/box_83.5W-82W_26.5N-28N.png` (run the same way) |
+| `data_accuracy_issue3.R` | are the data of a download accurate: it makes downloads from the command line and checks their files, without the portal's code, against the bundle read in base R and against the pipeline's own ASCII maps and sample table in the RedTideMaps clone beside this repository (run the same way; `--tamper` shows that it notices a changed value) |
 | `hoard/` | local copies: the handoff note of the session of #11, the downloads of the checkpoints (gitignored) |
 
 ## Results
@@ -303,7 +304,7 @@ No script error in the run. One console line, when the driver changed the size o
 
 **Changes to the plan.**
 - The overlay marks the region with a veil over the cells outside it and the box as typed, in place of the outline of its cells and a hatch; Holden approved the look at checkpoint D. Its svg is in fractions of the image, not in its pixels.
-- The plan's graticule at whole degrees and the readout of the pointer's longitude and latitude (4.7) are not built at this commit: Holden asked at checkpoint D what they are, and decides on a preview.
+- The plan's graticule at whole degrees and the readout of the pointer's longitude and latitude (4.7) were not built at the commits of step 4: Holden asked at checkpoint D what they are, saw them as a preview and kept both (the paragraph on the graticule and the readout below).
 - No `R/mod_region.R`: the region's inputs and its message are a few lines of `R/mod_data.R`. Item 15 of the checklist names that file alone.
 - `check_packages()` has a fourth argument, `minimum`: an older shiny stops the app's start with the version installed, the version needed and the line that installs it.
 - A longitude typed without its minus sign has a hint of its own in the refusals, and a note when the box can still be used (the east edge alone).
@@ -312,3 +313,66 @@ No script error in the run. One console line, when the driver changed the size o
 **Checkpoint D (Holden, 25 Nov 2026).** Put to him: the page with the box, a download of the whole record for the test box, the refusals and the checks. His answers: "I've downloaded a few different boxes, and they appear to work"; "The dashed box is good; well done with the design"; the word to commit; and a request to have the graticule and the readout explained.
 
 **For later (Holden, 25 Nov 2026).** Once the regional downloads are finished, the Dashboard gets a similar choice of a region. It is not a step of this issue; `region_resolve()`, the message of the region and the overlay are written so that another page can use them.
+
+**After checkpoint D: the graticule and the readout** (5bea6af; `www/region.js`, `www/portal.css`). The map of the page has no scale of longitude and latitude, so the numbers of a box could only be found by trying. With a box chosen, the map now carries the lines of longitude and latitude at whole degrees (the graticule), each with its number at the map's lower edge (-87 to -82) or right edge (26 to 30); a line that would fall on the map's frame is left out. Under the map, for any region, one line reads the longitude and latitude under the pointer to two decimals, in the form the fields take ("Longitude -83.00, latitude 27.50"), and "Point at the map to read a longitude and a latitude." while the pointer is elsewhere (the readout). Both are drawn in the browser from the plot region of the image that the region's message carries; nothing goes to the server. Holden saw them as a preview on 25 Nov 2026 and kept both, with one change: the numbers "a bit lighter" and the lines "lighter". They are a medium gray for the numbers (60% of black, #666) and a light gray for the lines (20% of black); his examples, "gray60" for the text and "gray20" for the lines, are read as percentages of black, since R's `gray20` is darker than the lines were. In headless Chrome (the box check, extended): with the whole domain no line is drawn and a pointer at -84.25, 28.6 reads "Longitude -84.25, latitude 28.60"; with the test box the lines stand at -87 to -82 and 26 to 30 and each of the 11 numbers is within 0.003 px of its line's place, at the three sizes of the page; a pointer at -83, 27.5 reads "Longitude -83.00, latitude 27.50", at the grid's northwest corner "Longitude -87.50, latitude 30.50"; on the color scale, on the map's title and off the map the line shows its hint.
+
+![The graticule over the map and the readout under it, a pointer drawn at -83, 27.5](figures/graticule_readout_1500x1100.png)
+
+### Step 5: drawing the box on the map (25 Nov 2026)
+
+**The code.** `www/draw.js`, new: the pointer handlers of the map, the snap to whole cells and the writing of the four fields. `R/mod_data.R`: the choice reads "A bounding box: typed, or drawn on the map", a second hint under the fields ("Or draw it: drag across the map, and the box takes the whole grid cells under the drag."), and the map's wrapper names the page's inputs to the script (`data-prefix`). `R/app_ui.R`: the script. `www/portal.css`: the crosshair and the rectangle of a drag; the four fields a little wider and without the small arrows, so that a number of four decimals shows whole. Nothing changes on the server: a drawn box reaches it as four typed numbers.
+
+**How it works.** While "A bounding box" is chosen, a drag on the map, with a mouse, a finger or a pen (pointer events), draws a blue rectangle that follows the pointer, snapped outward to the edges of the grid's cells, so it always shows the whole cells the box will take. When the pointer is released the script writes the four fields, west, east, south and north, to four decimals rounded outward (an edge at -84.08333... reads -84.0834 as the west edge), and the fields report as typed numbers do; the server answers with the cells of the box, and the dashed box and the veil replace the rectangle. Nothing is sent while the pointer moves, and the module still updates no input: drawing is another way of typing. A drag shorter than 4 px is a click and draws nothing; Escape abandons a drag; a drag that leaves the map ends at the grid's edge; a drag that starts on the title or the color scale is not a drag on the map. With the whole domain chosen the map takes no drag, and a finger on it scrolls the page as before; with a box chosen a finger on the map draws. During a drag the readout's line shows the box under the pointer ("West -84.6667, east -83.1666, south 28.75, north 29.9167 (18 by 14 cells)"). The names of a drawn box's download carry its four numbers (`redtide_data_202601-202610_box_84.0834W-83.25W_26.8333N-27.3334N.zip`).
+
+![A box being drawn: the rectangle under the pointer, on whole cells, and its edges in the readout's line](figures/draw_dragging_1500x1100.png)
+
+**Why four decimals outward are safe** (`test-region-box.R`): for 40 seeded rectangles of whole cells on the fixture and 40 on the real grid, the box written from the rectangle's edges holds exactly the rectangle's cells, holds the rectangle itself, and is larger than it by less than 0.0001 degrees.
+
+**In headless Chrome** (Chrome 158, the driver page `hoard/browser_check/draw_check.html`, which sends pointer events to the map; no console line in the run):
+
+| step | seen |
+|---|---|
+| the whole domain chosen | the map takes no drag (the cursor is the usual one); a drag draws nothing and reports nothing |
+| "A bounding box: typed, or drawn on the map" chosen | the cursor is a crosshair, a finger on the map does not scroll the page (`touch-action: none`), the hint shown |
+| a drag from -83.42, 27.93 to -82.07, 26.57 (108 by 122 px), the pointer still down | the rectangle stands at -83.5, -82, 26.5 and 28; the fields still read -87.5, -81, 25, 30.5; nothing reported to the server |
+| the release | the fields read -83.5, -82, 26.5, 28; four inputs reported; "231 grid cells in the box 83.5W to 82W, 26.5N to 28N"; the rectangle gone, the box dashed |
+| a drag from -84.03, 27.31 to -83.26, 26.88 | the rectangle at -84.083, -83.250, 26.833 and 27.333; the fields -84.0834, -83.25, 26.8333, 27.3334; 60 cells in the summary, 60 counted by the driver from the grid |
+| the same drag from the other corner | the same box; nothing reported, since the fields hold it |
+| a click, then a drag of 3 px | nothing drawn, nothing reported |
+| Escape during a drag | the rectangle gone; nothing reported at the release |
+| a drag from -82.5, 25.6 beyond the lower right corner of the map | the fields -82.5, -81, 25, 25.6667; 134 cells, 134 counted |
+| a drag that starts on the color scale | nothing |
+| a finger (pointer type touch), the first drag again | the same fields, four inputs reported, 231 cells |
+| the same box drawn again | nothing reported |
+| North typed after drawing (27.5) | 164 cells: typing works as before |
+| a box drawn while West holds the focus with "-8" half typed | the fields take the drawn box; 60 cells |
+| the download of the drawn box | fetched: `redtide_data_202601-202610_box_84.0834W-83.25W_26.8333N-27.3334N.zip`, 5,289 bytes |
+
+The check of the whole page of step 3 (the navbar, "All months available", the refusals, the two downloads of the whole domain with their 93,739 and 412,893 bytes, the month keys on both pages) passes unchanged with the two scripts in the page, without a console line.
+
+**Are the data accurate? (Holden's question at checkpoint E.)** Every download is read back and checked against the bundle before it is delivered (step 1), and the tests cover that check; what had not been done was a check from outside the portal's code, and one against the pipeline's own files. `data_accuracy_issue3.R` does both. It makes downloads from the command line as a user would (the test box for the whole record with every item, and the monthly tables of four boxes that divide the grid between them), reads their files in base R, reads the bundle in base R as its SCHEMA.md says, and reads the pipeline's own ASCII maps and sample table from the RedTideMaps clone. Its 23 checks pass:
+
+| what | compared | differing |
+|---|---|---|
+| the cells of the box, found by a plain filter of `grid.csv`, with the grid table and its columns | 231 cells, 1,617 numbers and flags | 0 |
+| the cell values with the bundle's values | 115,962 values (16,165 above zero) | 0, to the last digit |
+| the cell values with the pipeline's ASCII maps, `out/5min/ecospace_ascii/sdmTMB_log__<yyyymm>.asc`; the 502 files are the ones the bundle was built from, by the md5 it records for each | 115,962 values in 502 months | 0 |
+| the ESRI ASCII grids of the download: the place of each value by the header, the bundle's values, and the pipeline's ASCII map over the grid's window, NODATA for NODATA | 162,648 cells in 502 grids, three times | 0 |
+| the NetCDF file with the bundle's values, missing elsewhere | 162,648 numbers | 0 |
+| the monthly table, every column recomputed in the script from the download's own cell values and samples by the README's definitions (the five columns on how a map was made: the bundle's summary) | 37 columns by 502 months, 18,574 entries | 0 |
+| the samples with the bundle's, filtered in the script by their own longitude and latitude; the type of each sample's cell from `grid.csv` | 115,918 rows, 579,590 numbers | 0 |
+| the samples with the pipeline's own table of filtered FWC samples, `FWC HAB data 19800102-20261021_filtered.Rdata` (183,402 rows), the file the bundle names | 115,918 rows | 0 |
+| four boxes that hold every data cell once, summed month by month, with the pipeline's summary of the whole domain: 11 map columns, the maximum and its cell, 8 sample columns (the 93 samples just north of the grid added back) | 5,522 and 4,016 entries, and the maximum of 502 months | 0 |
+
+With `--tamper` the script raises one cell value by 1 cell/L after reading it, and three checks fail as they must: the value against the bundle, the value against the pipeline's ASCII map, and the exposure and the mean of that month in the monthly table. So the downloads of a box hold the pipeline's map values and the FWC samples exactly as the pipeline delivered them, and the table's numbers follow from them by the README's definitions. What this does not show: whether the maps are right as estimates of red tide (they are model products; the README of every download says so), and the pipeline's own filtering of the FWC data, which is the pipeline's to check. The month of the test box's highest exposure, for a reader who wants a number to look up: February 1996, 341,425,981 cells/L over 49 cells above zero, the highest cell value 52,343,756 cells/L, 163 samples with a highest count of 197,656,000 cells/L.
+
+**Checks.** The suite: 2,546 assertions, 0 failed, 0 skipped (509 in `test-region-box.R`, 214 in `test-data-page.R`; 490 in `test-export.R`, not edited). `test-data-page.R`: the wrapper's `data-prefix`, the hint, the scripts `region.js` and `draw.js` in the page, and `draw.js` writing the fields in the browser with no message to or from the server of its own. The cache: 0 months rendered and 502 up to date under each key.
+
+**Changes to the plan.**
+- No throwaway page for the pointer handlers first: the drag was built on the page with pointer events and checked with events sent to it, a mouse and a finger; Holden tried a real mouse and a touch screen at checkpoint E.
+- The drawing is in its own script, `www/draw.js`, beside `www/region.js`, which draws what the server says.
+- The fields take the snapped edges to four decimals outward, not the cell edges in full (-84.08333333333333).
+- The rectangle shows the snapped box during the drag, so nothing jumps at the release.
+- The four fields have no small arrows.
+
+**Checkpoint E (Holden, 25 Nov 2026).** Put to him: the preview of the graticule and the readout, the drawing of the box, and a note that the series' axis reads in powers of ten for a quiet box. His answers: keep the graticule and the readout, with the lighter numbers and lines; "Clicking-and-dragging and dragging a finger on a touch screen both work"; the downloads work, and "Have you checked that the data is accurate?" (the paragraph above); the series' axis is fine as it is; commit, and on to step 6.
