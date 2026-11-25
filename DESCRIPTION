@@ -14,7 +14,7 @@ Description: A Shiny application that shows the monthly red tide maps of the
 License: MIT + file LICENSE
 Depends: R (>= 4.2)
 Imports:
-    shiny (>= 1.8),
+    shiny (>= 1.11.0),
     bslib,
     jsonlite,
     zip

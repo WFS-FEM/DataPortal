@@ -9,11 +9,20 @@
 # The packages of `optional` are loaded by the check. Those of `asked` are looked up without loading
 # them: ncdf4 brings the NetCDF and HDF5 libraries, and loads inside a NetCDF download only
 # (R/data_grids.R).
-check_packages <- function(pkgs = c("shiny", "bslib", "jsonlite", "zip"), optional = c("ragg", "gifski", "testthat", "png", "pdftools", "rsconnect"), asked = "ncdf4") {
+# `minimum` names the oldest version of a required package the portal runs on, as DESCRIPTION states
+# it: shiny from 1.11.0, whose number fields can report on Enter or on leaving the field (the four
+# edges of the bounding box on the Data Export page, issue #3).
+check_packages <- function(pkgs = c("shiny", "bslib", "jsonlite", "zip"), optional = c("ragg", "gifski", "testthat", "png", "pdftools", "rsconnect"), asked = "ncdf4",
+                           minimum = c(shiny = "1.11.0")) {
   missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
   if (length(missing))
     stop("Missing package(s): ", paste(missing, collapse = ", "),
          "\nInstall with: install.packages(c(", paste0("\"", missing, "\"", collapse = ", "), "))", call. = FALSE)
+  have <- vapply(intersect(names(minimum), pkgs), function(p) as.character(utils::packageVersion(p)), character(1))
+  old <- names(have)[vapply(names(have), function(p) utils::compareVersion(have[[p]], minimum[[p]]) < 0, logical(1))]
+  if (length(old))
+    stop(paste(sprintf("%s %s is installed and %s or later is needed", old, have[old], minimum[old]), collapse = "; "),
+         "\nInstall with: install.packages(c(", paste0("\"", old, "\"", collapse = ", "), "))", call. = FALSE)
   absent <- c(optional[!vapply(optional, requireNamespace, logical(1), quietly = TRUE)],
               asked[!nzchar(vapply(asked, function(p) system.file(package = p), character(1)))])
   if (length(absent)) message("Optional package(s) not installed: ", paste(absent, collapse = ", "))
