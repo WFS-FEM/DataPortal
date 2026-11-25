@@ -102,6 +102,27 @@ test_that("the real test box, Tampa Bay to Charlotte Harbor: 231 data cells in a
   expect_equal(region_near_samples(r, p, "201809"), 0); expect_equal(region_near_samples(region_resolve(region_domain(), p), p, p$viewer_months), 0)
 })
 
+test_that("a box drawn on the map holds the rectangle of whole cells under the drag: its edges, written to four decimals outward, take those cells and no other", {
+  outward <- function(v, up) (if (up) ceiling(v * 1e4 - 1e-6) else floor(v * 1e4 + 1e-6)) / 1e4   # the rule of www/draw.js for the numbers it writes into the four fields
+  for (p in list(square_product(), real_product())) {
+    g <- p$grid; ext <- as.numeric(g$extent); C <- p$cells; set.seed(5)
+    for (i in 1:40) {
+      cols <- sort(sample.int(g$ncols, 2, replace = TRUE)); rows <- sort(sample.int(g$nrows, 2, replace = TRUE))   # a rectangle of whole cells, a single cell among them
+      west <- ext[1] + ((cols[1] - 1) * (ext[2] - ext[1])) / g$ncols; east <- ext[1] + (cols[2] * (ext[2] - ext[1])) / g$ncols
+      north <- ext[4] - ((rows[1] - 1) * (ext[4] - ext[3])) / g$nrows; south <- ext[4] - (rows[2] * (ext[4] - ext[3])) / g$nrows
+      b <- region_box(outward(west, FALSE), outward(east, TRUE), outward(south, FALSE), outward(north, TRUE))
+      want <- which(C$col >= cols[1] & C$col <= cols[2] & C$row >= rows[1] & C$row <= rows[2])
+      expect_identical(which(C$lon >= b$west & C$lon <= b$east & C$lat >= b$south & C$lat <= b$north), want, info = paste(p$id, i))
+      expect_true(b$west <= west && b$east >= east && b$south <= south && b$north >= north, info = paste(p$id, i))            # outward: the box as written holds the rectangle as drawn,
+      expect_true(max(west - b$west, b$east - east, south - b$south, b$north - north) < 1e-4, info = paste(p$id, i))          # and is larger by less than 0.0001 degrees
+    }
+  }
+  r <- box(real_product(), -84.0834, -83.25, 26.8333, 27.3334)       # what a drag from -84.03, 27.31 to -83.26, 26.88 writes (the browser check)
+  expect_true(r$ok); expect_equal(r$n_cells, 60); expect_equal(c(r$window$ncols, r$window$nrows), c(10, 6))
+  expect_equal(r$window$extent, c(-87.5 + 41 / 12, -83.25, 25 + 22 / 12, 25 + 28 / 12))
+  expect_equal(region_tag(r$region), "box_84.0834W-83.25W_26.8333N-27.3334N")
+})
+
 test_that("a download of a box holds the box's data, is named for it, and its check refuses a row from outside", {
   skip_if_not_installed("zip"); skip_if_not_installed("ncdf4")
   p <- square_product(); d <- tmp_folder("data_zip_box")

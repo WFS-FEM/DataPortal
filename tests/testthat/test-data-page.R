@@ -36,7 +36,9 @@ test_that("the page offers what the product can give, opens on the year of the l
   expect_match(html, "The whole domain: every grid cell with data", fixed = TRUE)
   # the region (step 4): the whole domain ticked, a box by four fields that open on the grid's edges and commit on leaving them, and the overlay over the map
   expect_match(html, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"domain\"[^>]*checked")
-  expect_match(html, "A bounding box, by its coordinates", fixed = TRUE)
+  expect_match(html, "A bounding box: typed, or drawn on the map", fixed = TRUE)
+  # the drawn box (step 5): the map's wrapper names the page's inputs to the script that draws, and the hint says how
+  expect_match(html, "class=\"data-map\"[^>]*data-prefix=\"mini-data-\""); expect_match(html, "Or draw it: drag across the map", fixed = TRUE)
   for (k in c("west", "east", "south", "north")) expect_match(html, sprintf("id=\"mini-data-%s\"", k), fixed = TRUE)
   expect_match(html, "id=\"mini-data-west\"[^>]*value=\"-83\"|value=\"-83\"[^>]*id=\"mini-data-west\""); expect_match(html, "data-update-on=\"blur\"", fixed = TRUE)
   expect_match(html, "<svg[^>]*id=\"mini-data-overlay\"|id=\"mini-data-overlay\"[^>]*class=\"region-overlay\"")
@@ -164,6 +166,7 @@ test_that("the app has the Data page in its navbar, with the script of its butto
   expect_match(page, "id=\"mini-data-items\"", fixed = TRUE); expect_match(page, "id=\"mini-data-base-img\"", fixed = TRUE)
   head <- paste(vapply(htmltools::renderTags(app_ui(site, list(mini = square_product())))$dependencies, function(d) paste(unlist(d), collapse = " "), ""), collapse = " ")
   expect_true(grepl("range.js", paste(page, head, as.character(htmltools::renderTags(app_ui(site, list(mini = square_product())))$head)), fixed = TRUE))
+  for (js in c("region.js", "draw.js")) expect_true(grepl(js, paste(page, head, as.character(htmltools::renderTags(app_ui(site, list(mini = square_product())))$head)), fixed = TRUE), info = js)   # the region over the map, and the drawn box
   old <- Sys.getenv("WFS_PORTAL_OPEN", unset = NA); Sys.setenv(WFS_PORTAL_OPEN = "data")
   opened <- htmltools::renderTags(app_ui(site, list(mini = square_product())))$html
   if (is.na(old)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = old)
@@ -181,4 +184,8 @@ test_that("the Data page keeps its state in the browser: the module never update
   expect_false(any(grepl("update[A-Za-z]*Input|updateSelectize|updateCheckbox|updateNumeric|updateText|nav_select|updateTabsetPanel", code)))
   js <- readLines(file.path(portal_root, "www", "range.js"))
   expect_true(any(grepl("dispatchEvent(new Event(\"change\"", js, fixed = TRUE)))   # the button sets the selects in the browser, and they report as any pick does
+  draw <- readLines(file.path(portal_root, "www", "draw.js")); draw <- draw[!grepl("^\\s*//", draw)]
+  expect_true(any(grepl("dispatchEvent(new Event(\"change\"", draw, fixed = TRUE)))   # a drawn box is written into the four fields in the browser, and they report as typed numbers do
+  expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage|addCustomMessageHandler", draw)))   # the script itself sends nothing to the server and takes no message from it
+  for (k in c("west", "east", "south", "north")) expect_true(any(grepl(sprintf("\"%s\"", k), draw, fixed = TRUE)), info = k)
 })
