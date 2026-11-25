@@ -23,7 +23,7 @@ test_that("a region comes from what a caller holds: itself, nothing, or its form
   expect_identical(as_region(NULL), region_domain())
   expect_identical(as_region("domain"), region_domain())
   expect_identical(region_parse(region_arg(region_domain())), region_domain())
-  expect_error(region_parse("moon"), "Unknown region: moon (available: domain, box:<west>,<east>,<south>,<north>)", fixed = TRUE)
+  expect_error(region_parse("moon"), "Unknown region: moon (available: domain, box:<west>,<east>,<south>,<north>, cells:<file>)", fixed = TRUE)
   expect_error(as_region(1:3), "Not a region")
   expect_identical(region_resolve(NULL, mini_product())$region, region_domain())
 })
