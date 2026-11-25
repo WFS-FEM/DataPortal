@@ -13,6 +13,11 @@ written <- function(p, s, name) {
   if ("values" %in% s$items) write_values_csv(file.path(d, s$files$values), p, s$region, s$months, zeros = s$zeros)
   if ("samples" %in% s$items) write_table_csv(samples_table(p, s$region, s$months), file.path(d, s$files$samples))
   write_table_csv(grid_table(p, s$region), file.path(d, s$files$grid))
+  if ("ascii" %in% s$items) {
+    dir.create(file.path(d, "ascii"))
+    for (i in seq_along(s$months)) { f <- file.path(d, s$grids$ascii[i]); write_ascii_grid(f, p, s$region, s$months[i]); write_ascii_prj(f, p) }
+  }
+  if ("netcdf" %in% s$items) write_netcdf_grid(file.path(d, s$grids$netcdf), p, s$region, s$months, attributes = netcdf_attributes(p, s))
   d
 }
 # Replace one line of a file (it must occur once), or drop it when `to` is NULL; LF kept.
@@ -61,8 +66,8 @@ test_that("export_spec_data names the download, says what it holds and counts it
 test_that("a data request that cannot be made is refused with its reason", {
   p <- mini_product()
   msg <- function(...) { s <- export_spec_data(p, ...); expect_false(s$ok); expect_equal(s$what, "data"); s$message }
-  expect_equal(msg("202402", items = character(0)), "Nothing to export: choose a table")
-  expect_equal(msg("202402", items = c("monthly", "maps")), "Unknown table: maps (available: monthly, values, samples)")
+  expect_equal(msg("202402", items = character(0)), "Nothing to export: choose a table or a grid")
+  expect_equal(msg("202402", items = c("monthly", "maps")), "Unknown item: maps (available: monthly, values, samples, ascii, netcdf)")
   expect_equal(msg("202402", "202401"), "The last month (Jan 2024) is before the first (Feb 2024)")
   expect_equal(msg("199001"), "No map for the first month (199001): the record runs from Jan 2024 to Feb 2024")
   expect_match(msg("202401", "202403"), "^No map for the last month \\(202403\\)")   # a placeholder month is not offered
@@ -243,6 +248,147 @@ test_that("a download that fails its check, or that cannot be made, delivers not
   expect_error(export_run_data(p, s, file.path(d, s$name), root = file.path(tempdir(), "no_such_root")), "No ATTRIBUTION.md")
   expect_length(list.files(d), 0)                                   # no zip, and no temporary folder left
   expect_length(list.files(tempdir(), pattern = "^export_data_"), 0)
+  unlink(d, recursive = TRUE)
+})
+
+test_that("a request for the maps as grids: the names, the line, and what cannot be made", {
+  q <- square_product()
+  s <- export_spec_data(q, "202401", "202402", items = c("netcdf", "ascii", "monthly"), netcdf = TRUE)
+  expect_true(s$ok); expect_equal(s$items, c("monthly", "ascii", "netcdf"))   # the tables, then the grids, whatever the order asked
+  expect_equal(s$files, list(monthly = "mini_monthly_202401-202402.csv", grid = "mini_grid.csv"))
+  expect_equal(s$grids, list(ascii = c("ascii/mini_values_202401.asc", "ascii/mini_values_202402.asc"), prj = c("ascii/mini_values_202401.prj", "ascii/mini_values_202402.prj"),
+                             netcdf = "mini_values_202401-202402.nc"))
+  expect_equal(s$label, "2 CSV files, 2 ESRI ASCII grids and 1 NetCDF file in one zip: the monthly table, the grid cells and the maps of Jan 2024 to Feb 2024, 20 grid cells in the whole domain")
+  expect_equal(s$notes, "The grids hold 6 columns by 5 rows, the region's window.")
+  expect_equal(s$n_steps, 7)                                        # the monthly table, the grid cells, two ASCII grids, the NetCDF file, then the check and the zip
+  expect_equal(s$name, "mini_data_202401-202402.zip")               # the name of the zip is the same for any choice of files
+  one <- export_spec_data(q, "202402", items = "ascii")
+  expect_equal(one$label, "1 CSV file and 1 ESRI ASCII grid in one zip: the grid cells and the maps of February 2024, 20 grid cells in the whole domain")
+  expect_equal(one$grids, list(ascii = "ascii/mini_values_202402.asc", prj = "ascii/mini_values_202402.prj")); expect_equal(one$n_steps, 4)
+  nc <- export_spec_data(q, "202402", items = "netcdf", netcdf = TRUE)
+  expect_equal(nc$label, "1 CSV file and 1 NetCDF file in one zip: the grid cells and the maps of February 2024, 20 grid cells in the whole domain")
+  expect_equal(nc$grids, list(netcdf = "mini_values_202402.nc")); expect_equal(nc$n_steps, 4)
+  other <- q; other$grid$crs <- "EPSG:32617"
+  expect_null(export_spec_data(other, "202402", items = "ascii")$grids$prj)   # a projection file only where the bundle's CRS is WGS 84
+  expect_length(export_spec_data(q, "202402")$grids, 0)             # the tables alone: no grids
+  no <- export_spec_data(q, "202402", items = "netcdf", netcdf = FALSE)       # where ncdf4 is not installed
+  expect_false(no$ok); expect_equal(no$message, "The NetCDF file needs the ncdf4 package, which is not installed here: install.packages(\"ncdf4\")")
+  expect_true(export_spec_data(q, "202402", items = c("monthly", "ascii"), netcdf = FALSE)$ok)   # the rest is made without it
+  p <- mini_product()                                               # the fixture's own cells are 1/6 by 1/10 degree
+  sq <- export_spec_data(p, "202402", items = c("monthly", "ascii"))
+  expect_false(sq$ok); expect_equal(sq$message, "ESRI ASCII grids need square cells: the cells of Mini are 0.166667 by 0.1 degrees")
+  expect_true(export_spec_data(p, "202402", items = "netcdf", netcdf = TRUE)$ok)   # the NetCDF file has no such need
+  expect_identical(formals(export_spec_data)$netcdf, quote(netcdf_available()))
+})
+
+test_that("a download with the maps as grids: the ASCII grids in their folder, the NetCDF file, and a README that lays them out", {
+  skip_if_not_installed("zip"); skip_if_not_installed("ncdf4")
+  q <- square_product(); q$credit <- data_credit; d <- tmp_folder("data_zip_grids")
+  s <- export_spec_data(q, "202401", "202402", items = c("monthly", "ascii", "netcdf"))
+  seen <- integer(0)
+  f <- export_run_data(q, s, file.path(d, s$name), root = portal_root, progress = function(i, n) seen <<- c(seen, i, n))
+  expect_equal(seen, as.vector(rbind(1:7, 7)))                      # one call per step
+  expect_setequal(setdiff(zip::zip_list(f)$filename, "ascii/"), c(unlist(s$files, use.names = FALSE), unlist(s$grids, use.names = FALSE), "README.txt"))
+  ex <- file.path(d, "unzipped"); zip::unzip(f, exdir = ex)
+  expect_equal(readLines(file.path(ex, "ascii", "mini_values_202402.asc")),
+               c("NCOLS 6", "NROWS 5", "XLLCORNER -83", "YLLCORNER 26", "CELLSIZE 0.125", "NODATA_value -3.4e+38", "-3.4e+38 0 0 0 0 -3.4e+38", "-3.4e+38 500 5000 50000 0 -3.4e+38",
+                 "-3.4e+38 500000 5000000 0 0 -3.4e+38", "-3.4e+38 0 0 0 0 -3.4e+38", "-3.4e+38 0 0 0 0 -3.4e+38"))
+  expect_equal(readLines(file.path(ex, "ascii", "mini_values_202401.prj")), WGS84_PRJ)
+  g <- read_netcdf_grid(file.path(ex, "mini_values_202401-202402.nc"))
+  expect_equal(g$values[2:4, 4, 2], c(500, 5000, 50000)); expect_identical(g$yrmo, c(202401L, 202402L))
+  expect_equal(names(g$attributes), c("Conventions", "title", "creator_name", "source", "acknowledgement", "bundle", "region", "comment"))
+  expect_equal(g$attributes[c("title", "creator_name", "source", "acknowledgement", "bundle")],
+               list(title = "Mini: the maps of January 2024 to February 2024, the whole domain", creator_name = "Made by A and B.", source = provenance_line(q),
+                    acknowledgement = "Supported by C.", bundle = bundle_line(q)))
+  expect_equal(g$attributes$region, paste("As given: the whole domain. The rule: every grid cell with data is included, and every sample of the bundle in these months.",
+                                          "As resolved: 20 grid cells with data, 348 km2, within the rectangle of whole cells from longitude -83 to -82.25 and latitude 26 to 26.625 (6 columns by 5 rows of the grid)."))
+  expect_equal(g$attributes$comment, paste(netcdf_comment(q), collapse = " "))
+  expect_match(g$attributes$comment, "^The maps are model products, not observations\\. How a month's map was made differs from month to month")
+  readme <- readLines(file.path(ex, "README.txt"), encoding = "UTF-8"); txt <- paste(trimws(readme), collapse = " ")
+  expect_true(grepl(s$label, txt, fixed = TRUE))
+  for (h in c("Files", "Columns", "Grids", "Checks", "Before you use the data")) expect_true(h %in% readme, info = h)
+  expect_true("  ascii/mini_values_<yyyymm>.asc: one grid per month, 2 files, each with a .prj" %in% readme)
+  expect_true("  mini_values_202401-202402.nc: one file, 2 months on 5 latitudes by 6 longitudes" %in% readme)
+  about <- data_descriptions(q)                                     # under each, its short description
+  expect_true(grepl(paste("each with a .prj", about[["ascii"]]), txt, fixed = TRUE)); expect_true(grepl(paste("by 6 longitudes", about[["netcdf"]]), txt, fixed = TRUE))
+  expect_true(grepl(paste("ESRI ASCII: one text file per month under ascii/. The header gives NCOLS and NROWS (6 by 5), XLLCORNER and YLLCORNER (the southwest corner of the region's window, -83 and 26),",
+                          "CELLSIZE (0.125 degrees, printed so that it reads back exactly) and NODATA_value (-3.4e+38). The values follow row by row from north to south, each row from west to east, in cells/L.",
+                          "The grid has NODATA on land, on water without data and on the cells of the window outside the region. The .prj beside each grid names WGS 84 longitude and latitude (EPSG:4326)."), txt, fixed = TRUE))
+  expect_true(grepl(paste("NetCDF: one file, NetCDF-4 with compression, CF-1.8 conventions. The variable mini(time, lat, lon) holds the maps in cells/L as doubles and is missing (NaN, its _FillValue)",
+                          "on land, on water without data and on the cells of the window outside the region. lon and lat are the centers of the cells in decimal degrees (WGS 84, named by the variable crs),",
+                          "latitude from south to north."), txt, fixed = TRUE))
+  expect_true(grepl(paste("The 2 ESRI ASCII grids: each header places its grid on the region's window, 6 columns by 5 rows, cell for cell; in each the cells with a value are the region's 20,",
+                          "with the product's values, and every other cell is NODATA."), txt, fixed = TRUE))
+  expect_true(grepl(paste("The NetCDF file, read back through ncdf4: 2 months on 5 latitudes by 6 longitudes; its coordinates are the bundle's cell centers, each in its own cell;",
+                          "in every month the cells with a value are the region's 20, with the product's values, and every other cell is missing."), txt, fixed = TRUE))
+  expect_true(grepl("Land and the water cells without data are in no table and are missing in the grids.", txt, fixed = TRUE))
+  expect_true(grepl("They are not Ecospace driver files: those remain the pipeline's own, on the full grid.", txt, fixed = TRUE))
+  expect_true(all(nchar(readme) < 100))
+  expect_setequal(list.files(d), c(basename(f), "unzipped")); expect_length(list.files(tempdir(), pattern = "^export_data_"), 0)   # nothing else, and no temporary folder left
+  one <- export_spec_data(q, "202402", items = c("ascii", "netcdf"))   # one month: said in the singular
+  zip::unzip(export_run_data(q, one, file.path(d, one$name), root = portal_root), files = "README.txt", exdir = file.path(d, "one"))
+  readme <- readLines(file.path(d, "one", "README.txt"), encoding = "UTF-8"); txt <- paste(trimws(readme), collapse = " ")
+  expect_true("  ascii/mini_values_<yyyymm>.asc: one grid per month, 1 file, each with a .prj" %in% readme)
+  expect_true("  mini_values_202402.nc: one file, 1 month on 5 latitudes by 6 longitudes" %in% readme)
+  expect_true(grepl("The ESRI ASCII grid: its header places the grid on the region's window, 6 columns by 5 rows, cell for cell; in it the cells with a value are the region's 20,", txt, fixed = TRUE))
+  expect_true(grepl("1 month on 5 latitudes by 6 longitudes; its coordinates are the bundle's cell centers, each in its own cell; in the month the cells with a value are the region's 20,", txt, fixed = TRUE))
+  none <- export_spec_data(q, "202402")                             # the tables alone: no section on the grids
+  zip::unzip(export_run_data(q, none, file.path(d, none$name), root = portal_root), files = "README.txt", exdir = file.path(d, "none"))
+  readme <- readLines(file.path(d, "none", "README.txt"), encoding = "UTF-8")
+  expect_false("Grids" %in% readme); expect_true("Land and the water cells without data are in no table." %in% readme)
+  unlink(d, recursive = TRUE)
+})
+
+test_that("the check refuses a download whose grids are not the region's", {
+  skip_if_not_installed("ncdf4")
+  q <- square_product()
+  s <- export_spec_data(q, "202401", "202402", items = c("ascii", "netcdf"))
+  d <- written(q, s, "data_check_grids")
+  r <- export_verify_data(d, q, s)
+  expect_true(r$ok); expect_length(r$lines, 3)                      # the grid cells, the ASCII grids, the NetCDF file
+  said <- function() { r <- export_verify_data(d, q, s); expect_false(r$ok); expect_length(r$lines, 0); r$message }
+  asc <- file.path(d, "ascii", "mini_values_202402.asc"); row <- "-3.4e+38 500 5000 50000 0 -3.4e+38"
+  rewrite(asc, row, "-3.4e+38 501 5000 50000 0 -3.4e+38")
+  expect_equal(said(), "ascii/mini_values_202402.asc: a value is not the product's")
+  rewrite(asc, "-3.4e+38 501 5000 50000 0 -3.4e+38", "7 500 5000 50000 0 -3.4e+38")
+  expect_equal(said(), "ascii/mini_values_202402.asc: a value on a cell that is not a data cell of the region")   # a value on land
+  rewrite(asc, "7 500 5000 50000 0 -3.4e+38", row); rewrite(asc, "XLLCORNER -83", "XLLCORNER -82.875")
+  expect_equal(said(), "ascii/mini_values_202402.asc: its header does not place the cells on the region's window")
+  rewrite(asc, "XLLCORNER -82.875", "XLLCORNER -83")
+  expect_true(export_verify_data(d, q, s)$ok)                       # restored: the check passes again
+  file.copy(asc, file.path(d, "ascii", "mini_values_202401.asc"), overwrite = TRUE)
+  expect_equal(said(), "ascii/mini_values_202401.asc: a value is not the product's")   # the grid of another month under this month's name
+  write_ascii_grid(file.path(d, "ascii", "mini_values_202401.asc"), q, s$region, "202401")
+  unlink(file.path(d, "ascii", "mini_values_202401.prj"))
+  expect_equal(said(), "ascii/mini_values_202401.prj: it is not the projection file of WGS 84")
+  write_ascii_prj(file.path(d, "ascii", "mini_values_202401.asc"), q)
+  nc <- ncdf4::nc_open(file.path(d, s$grids$netcdf), write = TRUE); ncdf4::ncvar_put(nc, "mini", 7, start = c(1, 1, 2), count = c(1, 1, 1)); ncdf4::nc_close(nc)
+  expect_equal(said(), "mini_values_202401-202402.nc: a value on a cell that is not a data cell of the region")
+  unlink(file.path(d, s$grids$netcdf))
+  expect_equal(said(), "mini_values_202401-202402.nc: it does not read as the NetCDF file of a download")
+  unlink(d, recursive = TRUE)
+})
+
+test_that("a download of the real product with the maps as grids passes its check", {
+  skip_if_not_installed("zip"); skip_if_not_installed("ncdf4")
+  p <- real_product(); d <- tmp_folder("data_zip_real_grids")
+  s <- export_spec_data(p, "201801", "201812", items = c("monthly", "ascii", "netcdf"))
+  expect_true(s$ok); expect_length(s$grids$ascii, 12); expect_equal(s$grids$netcdf, "redtide_values_201801-201812.nc")
+  expect_equal(s$notes, "The grids hold 78 columns by 66 rows, the region's window.")
+  f <- export_run_data(p, s, file.path(d, s$name), root = portal_root)
+  expect_length(setdiff(zip::zip_list(f)$filename, "ascii/"), 2 + 24 + 1 + 1)   # two tables, twelve grids with their projection files, the NetCDF file, the README
+  zip::unzip(f, files = c("README.txt", s$grids$netcdf, s$grids$ascii[9]), exdir = d)
+  txt <- paste(trimws(readLines(file.path(d, "README.txt"), encoding = "UTF-8")), collapse = " ")
+  expect_true(grepl("The 12 ESRI ASCII grids: each header places its grid on the region's window, 78 columns by 66 rows, cell for cell; in each the cells with a value are the region's 3,782,", txt, fixed = TRUE))
+  expect_true(grepl("CELLSIZE (0.083333333333333329 degrees, printed so that it reads back exactly)", txt, fixed = TRUE))
+  g <- read_netcdf_grid(file.path(d, s$grids$netcdf))
+  expect_equal(g$attributes$title, "Red Tide Maps: the maps of January 2018 to December 2018, the whole domain")
+  expect_equal(g$attributes$source, provenance_line(p)); expect_equal(g$attributes$creator_name, p$credit$by); expect_equal(g$attributes$acknowledgement, p$credit$funding)
+  expect_equal(sum(g$values[, , 9], na.rm = TRUE), p$summary$exposure[p$summary$yrmo == "201809"])
+  expect_equal(sum(read_ascii_grid(file.path(d, s$grids$ascii[9]))$values, na.rm = TRUE), p$summary$exposure[p$summary$yrmo == "201809"])
+  whole <- export_spec_data(p, p$viewer_months[1], utils::tail(p$viewer_months, 1), items = "netcdf")   # the whole record as one NetCDF file: under a megabyte
+  h <- export_run_data(p, whole, file.path(d, whole$name), root = portal_root)
+  expect_lt(file.size(h), 1024^2)
   unlink(d, recursive = TRUE)
 })
 

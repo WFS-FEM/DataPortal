@@ -209,7 +209,10 @@ test_that("every column written has its definition, in the order of the file", {
 test_that("every table of a download has a short description: its name, what it is, what a row carries", {
   p <- mini_product()
   d <- data_descriptions(p)
-  expect_equal(names(d), c("monthly", "values", "samples", "grid"))
+  expect_equal(names(d), c("monthly", "values", "samples", "grid", "ascii", "netcdf"))   # the tables, then the grids
+  expect_equal(d[["ascii"]], "The ESRI ASCII grids: the maps for a GIS. The map of each month on the region's window of whole cells, in cells/L, with NODATA where the region has no data.")
+  expect_equal(d[["netcdf"]], paste("The NetCDF file: the maps on time, latitude and longitude. The variable mini in cells/L, missing where the region has no data,",
+                                    "with the cell numbers, the cell areas and the months beside it."))
   expect_equal(d[["monthly"]], paste("The monthly table: the time series of the region. Each month's exposure (the sum of the cell values), mean and maximum;",
                                      "the cells above zero by class, and the cells and their area at or above each threshold; the samples taken there; how the map was made."))
   expect_equal(d[["values"]], "The cell values: the maps as a table. The value of each grid cell of the region in each month, in cells/L, with the cell's number and the longitude and latitude of its center.")
@@ -224,7 +227,7 @@ test_that("every table of a download has a short description: its name, what it 
   q <- p; q$credit <- list(samples = "Toy samples")                  # the source of the samples, where the product's credit names it
   expect_match(data_descriptions(q)[["samples"]], "Each sample taken in the region in these months (Toy samples), with its count in cells/L", fixed = TRUE)
   q <- p; q$samples <- NULL                                          # what a product does not carry is not described
-  expect_equal(names(data_descriptions(q)), c("monthly", "values", "grid"))
+  expect_equal(names(data_descriptions(q)), c("monthly", "values", "grid", "ascii", "netcdf"))
   expect_false(grepl("sample", data_descriptions(q)[["monthly"]], fixed = TRUE))
   q <- p; q$cells$depth_m <- NULL; q$style$bands <- NULL; q$summary <- q$summary[setdiff(names(q$summary), DATA_METHOD_COLUMNS)]
   expect_equal(data_descriptions(q)[["monthly"]], "The monthly table: the time series of the region. Each month's exposure (the sum of the cell values), mean and maximum; the cells above zero; the samples taken there.")

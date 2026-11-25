@@ -16,6 +16,7 @@ test_that("make_product builds the object, drops the placeholder from the viewer
   expect_equal(p$viewer_months, c("202401", "202402"))
   expect_equal(dim(p$values), c(30, 12)); expect_equal(nrow(p$months), 12)
   expect_equal(p$units, "cells/L"); expect_equal(p$total_column, "exposure")
+  expect_equal(p$layer_name, "A toy layer, cells/L")                 # the layer's name in layers.csv
   expect_equal(length(p$palette$colors), 402)
   expect_true(is.function(p$info))
   expect_equal(nchar(p$key), 8)

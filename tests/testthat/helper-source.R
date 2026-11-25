@@ -28,6 +28,17 @@ mini_product <- function() {
   make_product(def, read_bundle(fixture_dir), root = portal_root)
 }
 
+# The fixture product on a grid of square cells of 1/8 degree (the fixture's own are 1/6 by 1/10
+# degree, which an ESRI ASCII grid cannot hold): the same cells, values and samples, moved to the
+# extent -83 to -82.25 and 26 to 26.625, where every edge and every center is exact in binary.
+square_product <- function() {
+  p <- mini_product()
+  p$samples$lon <- -83 + (p$samples$lon + 83) * 0.75; p$samples$lat <- 26 + (p$samples$lat - 26) * 1.25
+  p$grid$extent <- c(-83, -82.25, 26, 26.625); p$grid$xllcorner <- -83; p$grid$yllcorner <- 26; p$grid$cellsize <- 0.125
+  p$cells$lon <- -83 + (p$cells$col - 0.5) / 8; p$cells$lat <- 26.625 - (p$cells$row - 0.5) / 8
+  p
+}
+
 # The stops palettes of bundle schema 1.1 (the rainbow and the red of RedTideMaps issue #26), as style.json carries them
 # without colors_hex, so palette_of() expands them here.
 stops_palette <- function(name) {
