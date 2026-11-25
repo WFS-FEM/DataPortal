@@ -16,7 +16,7 @@
 mod_export_ui <- function(id) {
   ns <- shiny::NS(id)
   htmltools::div(class = "export-open",
-    shiny::actionButton(ns("open"), "Export", icon = shiny::icon("download"), class = "btn-outline-primary", width = "100%",
+    shiny::actionButton(ns("open"), "Export Maps", icon = shiny::icon("download"), class = "btn-outline-primary", width = "100%",
                         title = "save the map, the dashboard, the year pages or an animation as files"))
 }
 

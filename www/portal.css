@@ -51,6 +51,13 @@
   .data-page { grid-template-columns: minmax(0, 1fr); --data-map-room: 200px; }
   .data-form { max-width: 34rem; }
 }
+/* the README on the page, under the form and the map: what each file is and a table of its columns */
+.data-readme { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #ddd; max-width: 70rem; }
+.data-file { font-size: 1.1rem; font-weight: 700; margin: 1.3rem 0 .4rem 0; }
+.data-file-count { font-weight: 400; font-size: .9rem; color: #555; margin-left: .6rem; }
+.data-columns { font-size: .95rem; }
+.data-columns td:first-child { white-space: nowrap; width: 1%; padding-right: 1.2rem; }
+.data-provenance { font-size: .95rem; color: #333; margin: .15rem 0; }
 /* as on the Maps page, nothing fades while the server works: the line and the plot are replaced when
    the new ones are ready. Shiny fades the children of an output that is being recalculated through
    this variable (its busy indicators), so the variable is set, not the opacity. */

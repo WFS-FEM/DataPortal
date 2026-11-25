@@ -42,9 +42,9 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
   # column's, or less where the window is short (the room kept for the rest of the page is the stylesheet's)
   sz <- product$style$sizes$main
   map_shape <- sprintf("aspect-ratio: %s / %s; width: min(100%%, calc((100vh - var(--data-map-room, 420px)) * %s / %s));", sz$w, sz$h, sz$w, sz$h)
-  htmltools::div(class = "data-page",
+  htmltools::tagList(htmltools::div(class = "data-page",
     htmltools::div(class = "data-form",
-      htmltools::h2(class = "data-title", sprintf("Data: %s", product$name)),
+      htmltools::h2(class = "data-title", sprintf("Data Export: %s", product$name)),
       shiny::checkboxGroupInput(ns("items"), "What", choices = data_page_items(product, netcdf), selected = "monthly", width = "100%"),
       shiny::conditionalPanel("input.items && input.items.indexOf('values') > -1", ns = ns,
         htmltools::div(class = "data-zeros", shiny::checkboxInput(ns("positive"), "Cell values above zero only (the zeros left out)", value = FALSE, width = "100%"))),
@@ -60,7 +60,40 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
       shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "data-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary"))),
     htmltools::div(class = "data-view",
       htmltools::div(class = "data-map", style = map_shape, mod_map_ui(ns("base"))),
-      htmltools::div(class = "data-series", shiny::plotOutput(ns("series"), height = "100%"))))
+      htmltools::div(class = "data-series", shiny::plotOutput(ns("series"), height = "100%")))),
+    data_readme_ui(product, netcdf))
+}
+
+#' The README of a download on the page, under the form and the map (Holden, 24 Nov 2026): what each
+#' file is (data_descriptions()), a table of the columns of each of the four tables with their
+#' definitions (data_columns()), what to know before using the data (data_cautions()) and the
+#' provenance. The parts of a README that belong to one request (the region as resolved, the months,
+#' the checks) are in the README.txt of each download.
+data_readme_ui <- function(product, netcdf = netcdf_available()) {
+  about <- data_descriptions(product)
+  tables <- c(monthly = "The monthly table", values = "The cell values", if (!is.null(product$samples)) c(samples = "The samples"), grid = "The grid cells")
+  grids <- c(if (is.null(ascii_refusal(product))) "ascii", if (isTRUE(netcdf)) "netcdf")
+  body <- function(x) sub("^[^:]*: ", "", x)   # the description without its leading name, which the heading gives
+  columns <- function(k) {
+    d <- data_columns(product, k)
+    htmltools::tags$table(class = "table table-sm data-columns",
+      htmltools::tags$thead(htmltools::tags$tr(htmltools::tags$th("Column"), htmltools::tags$th("Description"))),
+      htmltools::tags$tbody(lapply(seq_along(d), function(i) htmltools::tags$tr(htmltools::tags$td(htmltools::tags$code(names(d)[i])), htmltools::tags$td(d[[i]])))))
+  }
+  htmltools::div(class = "data-readme",
+    htmltools::h2(class = "data-title", "About the files"),
+    htmltools::p("Every download is one zip with the files chosen above, the table of the region's grid cells and a README.txt. The README states the region and the months of that download and the checks made on its files before it was delivered; the rest of it is below."),
+    lapply(names(tables), function(k) htmltools::tagList(
+      htmltools::h3(class = "data-file", tables[[k]], htmltools::span(class = "data-file-count", sprintf("%s columns", length(data_columns(product, k))))),
+      htmltools::p(body(about[[k]])), columns(k))),
+    if (length(grids)) htmltools::tagList(
+      htmltools::h3(class = "data-file", "The maps as grids"),
+      lapply(grids, function(k) htmltools::p(about[[k]]))),
+    htmltools::h3(class = "data-file", "Before you use the data"),
+    htmltools::tags$ul(lapply(data_cautions(product, grids = length(grids) > 0), htmltools::tags$li)),
+    htmltools::h3(class = "data-file", "Provenance"),
+    lapply(c(export_footer(product), bundle_line(product)), function(x) htmltools::div(class = "data-provenance", x)),
+    htmltools::p(class = "data-provenance", "The full attribution is on the About page and in the README.txt of every download."))
 }
 
 #' The request the page's inputs describe, as an export_spec_data(); NULL while the month selects
