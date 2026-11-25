@@ -13,8 +13,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B (with Holden, 24 Nov 2026): the grid of 2018-09 and the NetCDF file of 2018 read back, in base R, through ncdf4 and through terra; a figure drawn from the two files; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | 30c2487 (feat), 8b42b08 (build), 167f743 (test), dd21ff7 (docs) |
 | 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C (with Holden, 24 Nov 2026): the page in headless Chrome; then Holden's click-through and real downloads | a80087e (feat), d3e01f2 (test), 8bdb488 (docs); his changes at the checkpoint: bd172f6 (feat), 93109e3 (test) |
 | 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D (with Holden, 25 Nov 2026): the checks on the fixture and on the real grid; a figure drawn from a download itself; the page in headless Chrome; Holden typed boxes and downloaded them | 0baa002 (feat), f64dd79 (build), 311f3c0 (test), b8d51d7 (fix), a58c69d (test), 42c0b03 (docs); the graticule and the readout: 5bea6af (feat) |
-| 5 | drawing the box on the map | E (with Holden, 25 Nov 2026): the log of the drags sent to the page, a mouse and a finger; Holden's mouse and touch screen; the data of a box checked against the bundle and the pipeline's own files | 0f607eb (feat), 941995f (test), docs |
-| 6 | a free region: prototypes of the lasso and the brush, Holden's choice, then the tool | F: the prototypes, then a download of a drawn region; Holden draws | |
+| 5 | drawing the box on the map | E (with Holden, 25 Nov 2026): the log of the drags sent to the page, a mouse and a finger; Holden's mouse and touch screen; the data of a box checked against the bundle and the pipeline's own files | 0f607eb (feat), 941995f (test), 055872e (docs) |
+| 6 | a free region: a set of grid cells made on the map with a lasso or a brush, or given as a file on the command line; the region file in the zip | F (with Holden, 25 Nov 2026): both tools on the page, the log of the strokes sent to it, a mouse and a finger, and a download of a drawn region; Holden tried both tools and kept both | 115e17d (feat), 9f212d2 (test), dfe4c2d (fix), a38aa98 (test), docs |
 | 7 | the root README, this folder's results, the checklist; the pull request ready | G: Holden's review; who merges and deletes the branch | |
 
 ## Files
@@ -27,8 +27,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | `coastal_samples_issue3.R` | where the bundle's samples fall on the grid: the numbers of the section on the coastal stations (`Rscript docs/issue3_part3-data-portal/coastal_samples_issue3.R` from the repository root) |
 | `grids_figure_issue3.R` | the grids of a download read back and drawn: it makes the download of 2018 with both grid formats, prints what the files say of themselves and writes `figures/grids_201809.png` (run the same way) |
 | `box_figure_issue3.R` | the data of a bounding box drawn from a download itself: it makes the download of the test box for 2018 with every item, prints what its files hold and writes `figures/box_83.5W-82W_26.5N-28N.png` (run the same way) |
-| `data_accuracy_issue3.R` | are the data of a download accurate: it makes downloads from the command line and checks their files, without the portal's code, against the bundle read in base R and against the pipeline's own ASCII maps and sample table in the RedTideMaps clone beside this repository (run the same way; `--tamper` shows that it notices a changed value) |
-| `hoard/` | local copies: the handoff note of the session of #11, the downloads of the checkpoints (gitignored) |
+| `data_accuracy_issue3.R` | are the data of a download accurate: it makes downloads from the command line and checks their files, without the portal's code, against the bundle read in base R and against the pipeline's own ASCII maps and sample table in the RedTideMaps clone beside this repository, a box and a free region made of the box's cells (run the same way; `--tamper` shows that it notices a changed value) |
+| `hoard/` | local copies (gitignored): the handoff note of the session of #11, the downloads of the checkpoints, and under `hoard/browser_check/` the driver pages, the runners and the logs of the checks in headless Chrome |
 
 ## Results
 
@@ -376,3 +376,78 @@ With `--tamper` the script raises one cell value by 1 cell/L after reading it, a
 - The four fields have no small arrows.
 
 **Checkpoint E (Holden, 25 Nov 2026).** Put to him: the preview of the graticule and the readout, the drawing of the box, and a note that the series' axis reads in powers of ten for a quiet box. His answers: keep the graticule and the readout, with the lighter numbers and lines; "Clicking-and-dragging and dragging a finger on a touch screen both work"; the downloads work, and "Have you checked that the data is accurate?" (the paragraph above); the series' axis is fine as it is; commit, and on to step 6.
+
+### Step 6: a free region (25 Nov 2026)
+
+**The code.** `R/region.R`: the free region, a set of grid cells (`region_cells()`), from the page's field (`region_mask()`) or from a file (`read_cells_file()`, `cells:<file>` on the command line), its mark in the names (`cells_` and the first eight characters of the md5 of its list), its refusals, and its rule in `region_holds()`. `R/data_tables.R`: the region file (`region_table()`, `grid_cell_type()`), its description and its columns. `R/export_data.R`: the region file in a download of a free region, in its check before delivery and in its README. `R/mod_data.R`: the third choice of the region, the tools and their settings, the field that holds the region, the request, the message for the overlay, and the opening states `WFS_PORTAL_OPEN=data:cells` and `data:cells:<west>,<east>,<south>,<north>`. `www/draw.js`: the lasso and the brush beside the drawn box. `www/region.js`: the outline of a free region; the graticule with it. `www/portal.css`. `scripts/export.R`: `--region cells:<file>`. The tables, the grids and the check were written against a resolved region and take a free region as they took a box: `R/data_grids.R` is not edited.
+
+**The region.** A free region is a set of grid cells, whatever made it. A grid cell belongs to it when it is listed; a sample when the grid cell it falls in is listed, so a land cell brings the samples of its coastal stations and no map value. Land and the water without data are in no table, as for every region; the grids cover the region's window, the smallest rectangle of whole cells around its cells. Its downloads are named for the list: `redtide_data_201801-201812_cells_c298dffc.zip`, the eight characters the start of the md5 of the list written as "12,13,40", so the same region has the same name on every machine, and two different regions share a name only if those eight characters coincide (one chance in 4.3 billion for a pair). The zip carries one more file, the region file (`redtide_region_cells_c298dffc.csv`: `cell, row, col, lon, lat, cell_type`, with the type water, land or no_data), the region as given; the grid table lists the cells with data among them. The same file gives the region to the command line: `Rscript scripts/export.R redtide data 201801 201812 --region cells:redtide_region_cells_c298dffc.csv` (any CSV file with a column `cell`, the grid table of a download among them, or a file of cell numbers).
+
+**A free region that cannot be used is refused with its reason**, on the page in place of the summary line (its outline in red, no Download button) and on the command line. On the real grid:
+
+| given | the answer |
+|---|---|
+| nothing drawn yet, or the region cleared | "The free region holds no cell yet: outline or shade it on the map" |
+| land alone: 49 cells under a lasso | "The free region holds no grid cell with data: its 49 cells lie on land or on water without data" (the same sentence with 93 for a file of the test box's 93 land cells) |
+| a file with 0, 2864 and 5149 | "The free region lists 2 entries that are not a cell of this grid (the cells are the whole numbers from 1 to 5,148)" |
+| a text in the page's field that is not this grid's list | "The free region is not a list of this grid's 5,148 cells: draw it again" |
+| a file without a column `cell`; an empty file; no such file | "The file of cells has no column named cell: no_column.csv"; "The file of cells lists no cell: empty.txt"; "No such file of cells: ..." |
+
+A region with land cells among its cells carries a note, under the summary line and in the README: "93 of its cells lie on land or on water without data: no map value there; the samples taken in them are included."
+
+**The page.** A third choice of the region, "A free region: outlined or shaded on the map", with two tools. The lasso: drag an outline around an area, and the cells whose centers lie inside it are taken; a click takes the cell under the pointer, and an outline around no center the cells it runs through. The brush: drag over the map, and the cells it passes over are taken, in a width of 1, 3 or 5 cells. Each stroke adds its cells to the region or, with "Erase from it", takes them from it; "Undo" puts back the region as it was before the last stroke (and before a Clear), and "Clear" empties it. While a stroke is under way the lasso's outline or the brush's cells show in blue (red for a stroke that erases); at its end the region is written once into a field of the page that is not shown, one character per cell, which reports as a typed text does; the server answers with the cells it will export, and the overlay draws the region's outline, dashed, along the cells' edges, the veil over every cell the region has no data for, and the graticule. Nothing goes to the server while the pointer moves, and the module still updates no input. A mouse, a finger and a pen are the same pointer events as for the drawn box. The summary line names the region ("... 231 grid cells in the free region of 324 cells"), and so does the series under the map ("Total exposure in the free region of 324 cells").
+
+![The lasso under way: its outline in blue, nothing sent yet](figures/free_lasso_drawing_1500x1100.png)
+
+![After the release: the region's outline along the cells' edges, its land cells under the veil, and the summary of its download](figures/free_lasso_released_1500x1100.png)
+
+![The brush, 3 cells wide, adding to a region](figures/free_brush_drawing_1500x1100.png)
+
+**In headless Chrome** (Chrome 158, the driver page `hoard/browser_check/free_check.html`, pointer events sent to the map; no console line in the run):
+
+| step | seen |
+|---|---|
+| "A free region" chosen | the tools shown (the lasso chosen, Undo and Clear), the field of the cells not shown; the map takes a stroke (crosshair, no scrolling by a finger); "The free region holds no cell yet: outline or shade it on the map" in the refusal's colors; no Download button; the graticule drawn |
+| the lasso around -83.49 to -82.01, 26.51 to 27.99, the pointer still down | the outline shown, 25 points; nothing reported; the field still empty |
+| the release | the field holds 324 cells, 231 with data, the driver's own count for that rectangle; one input reported, the 5,148 characters of the field; "231 grid cells in the free region of 324 cells" with the note on its 93 land cells; the outline of 324 cells, 231 clear of the veil |
+| the brush, 3 cells wide, from -85.5, 27.5 to -84.5, 27.5 | 36 cells shaded while the pointer is down, nothing reported; at the release 360 listed, 267 with data, one input reported, and the summary follows |
+| Erase, the brush 1 cell wide, on one cell | 1 cell in red; 359 listed |
+| Erase, the lasso around the region's northwest corner | the outline in red; 36 cells leave: 323 listed, 230 with data |
+| Undo, Undo | 359 listed, then 360 |
+| Clear | no cell; the refusal; no Download button |
+| Undo after Clear | 360 listed, 267 with data again |
+| a click of the lasso | 1 cell more |
+| a finger with the brush 5 cells wide | 59 cells; 420 listed, 327 with data |
+| Escape during a stroke; a stroke that starts on the color scale | nothing changes, nothing reported |
+| 2018, everything | "5 CSV files, 12 ESRI ASCII grids and 1 NetCDF file in one zip ... 327 grid cells in the free region of 420 cells"; fetched: `redtide_data_201801-201812_cells_c298dffc.zip`, 101,428 bytes, 31 files |
+| the lasso over land alone | 49 cells, none with data: "The free region holds no grid cell with data: its 49 cells lie on land or on water without data"; the outline in red; no Download button |
+| the whole domain, then the free region again | nothing drawn and no stroke taken; then the region as it was |
+
+**The browser's download and the command line's.** The driver reads the list of the fetched zip (the name, the size and the checksum of each file) and the 420 cells of the page's field; the same cells in a file, given to the command line with the same months and items, make a zip of the same name with the same 31 files, 29 of them the same by size and checksum. The two others, the README and the NetCDF file, are 32 bytes longer from the command line: they name the file the list was read from (" read from cells_of_the_page.csv").
+
+**From the command line** (`Rscript scripts/export.R redtide data ... --region cells:cells_of_the_box.csv`, the 324 cells whose centers lie in the test box; the files are under `hoard/checkpoint_F/`):
+
+| arguments | the download | time | size |
+|---|---|---|---|
+| `201809 --items monthly,values` | 1 row, 231 rows, the grid cells and the region's cells | 0.3 s | 13 KB |
+| `201801 201812 --items monthly,values,samples,ascii,netcdf` | everything for 2018: 31 files | 0.7 s | 86 KB |
+| `all` | the monthly table of the whole record, 502 rows, the grid cells and the region's cells | 0.4 s | 35 KB |
+| `all --items monthly,values,samples` | 502, 115,962, 115,909, 231 and 324 rows | 2.7 s | 1,076 KB |
+| `all --items ascii,netcdf` | 502 grids of 18 by 18 with their `.prj`, and the NetCDF file | 2.6 s | 545 KB |
+| `all --items monthly,values,samples,ascii,netcdf` | everything for the whole record: 1,011 files | 5.0 s | 1,613 KB |
+
+The download of 2018 (88,078 bytes): the monthly table with the box's numbers for September 2018 (`n_cells` 231, `exposure` 159766772.265625, `n_pos` 158, `n_samples` 546); 2,772 cell values; 5,493 samples (3,728 on water cells, 1,765 coastal); the grid table of 231 rows; the region file of 324 rows (231 water, 93 land); 12 grids of 18 by 18 from `XLLCORNER -83.5`, `YLLCORNER 26.5`; the NetCDF file of 37,511 bytes. Its README states the region ("As given: a free region, a list of 324 grid cells read from cells_of_the_box.csv; the region file of the download lists them, and cells_bf74dcc7 in the names of the files marks this list."), the rule, the region as resolved (231 grid cells with data, 17,577 km2, 18 columns by 18 rows) and, among the checks, "The region's file lists its 324 cells, each with its center and its type; those of type water are the cells of the grid table." and "The samples table holds 5,493 rows: the bundle's samples of the region in these months, each in the region by the grid cell it falls in." The download's own region file, given back as `--region cells:redtide_region_cells_bf74dcc7.csv`, makes the same download: the same names, 29 of the 31 files the same by size and checksum, the README and the NetCDF file naming the other file.
+
+**The data of a free region** (`test-region-cells.R`, `data_accuracy_issue3.R`). A free region made of the cells of a box holds the box's data: on the fixture and on the real grid, the same cells, window, grid table, monthly map columns and grid values. For the test box on the real record (the accuracy script, from the command line): the region file lists the 324 cells with their types (231 water, 93 land); the 115,962 cell values are the box's, row for row; the monthly table equals the box's in the 28 columns that do not count samples (14,056 entries); and its 115,909 samples are the bundle's samples whose grid cell is listed. The box holds 9 more, on its south and east edges: a box takes a sample by its own position, a list of cells by its cell. The script's 28 checks pass (23 at step 5; the 5 of the free region are its ninth part).
+
+**Two wordings corrected** (dfe4c2d, a38aa98), found while the command line was run for this section. The README's sentence on the samples table ended "each in the region by its own coordinates" for every region; for a free region it now reads "by the grid cell it falls in", which is its rule (the check itself was right). An empty file of cells stopped the command line with the page's sentence about the map; it now stops with "The file of cells lists no cell: empty.txt".
+
+**Checks.** The suite: 2,739 assertions, 0 failed, 0 skipped (131 in `test-region-cells.R`, new; 275 in `test-data-page.R`, 194 in `test-data-tables.R`; 490 in `test-export.R`, not edited). The drawn box, the typed box and the whole page pass their browser checks again with the rewritten `www/draw.js`. The cache: 0 months rendered and 502 up to date under each key.
+
+**Changes to the plan.**
+- Both tools were built on the page for Holden to try, in place of throwaway prototypes; the cell-set region behind them is the same for either, and both are kept.
+- The region is the text of a field of the page, written in the browser, not a custom input of the script: it reports as a typed text does, and the tests set it as any input.
+- The region file lists every cell given, with its type; the grid table keeps the cells with data.
+- The overlay draws the outline of the cells as given and the veil over the cells without data, as it does for a box.
+
+**Checkpoint F (Holden, 25 Nov 2026).** Put to him: the two tools on the page, three pictures, the log of the strokes, the download of a drawn region, and the data check extended to a free region. His answers: "Both tools work. Please keep both."; the word to commit; on to step 7; and, after this issue, a sub-issue that brings similar capacities to the interactive Dashboard (his note at checkpoint D).

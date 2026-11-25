@@ -15,7 +15,10 @@
 #      by the definitions of the README (the five columns on how a map was made: the bundle's summary);
 #   6. the samples with the bundle's, filtered here by their own longitude and latitude;
 #   7. the four boxes summed, month by month, with the pipeline's own summary of the whole domain;
-#   8. the samples with the pipeline's own table of filtered FWC samples, the file the bundle names.
+#   8. the samples with the pipeline's own table of filtered FWC samples, the file the bundle names;
+#   9. a free region (--region cells:<file>) made of the grid cells of the test box, land cells
+#      among them: its region file, its cell values and its monthly table against the box's, and
+#      its samples against the bundle's samples whose grid cell is listed.
 # It prints, check by check, how many numbers were compared and how many differ, and ends with an
 # error if any does. With --tamper one cell value of the download is raised by 1 cell/L after it is
 # read, to show that the comparisons notice: the checks of the cell values and of the monthly table
@@ -192,6 +195,27 @@ if (file.exists(fp)) {
   say(nrow(P) == nrow(S) && differ(S$yrmo, sprintf("%04d%02d", P$year, P$month)) + differ(S$cells, P$cells) + differ(S$lon, P$lon) + differ(S$lat, P$lat) == 0,
       "the download's %s samples are the rows of %s (%s rows) with a count, in these months and in the box: the same months, counts, longitudes and latitudes", n(nrow(S)), meta$samples$file, n(all_rows))
 } else cat(sprintf("      (no file %s: the comparison is left out)\n", fp))
+
+cat("\n9. A free region made of the grid cells of the box\n")
+listed <- grid$cell[inbox(grid$lon, grid$lat)]   # every cell whose center lies in the box, the land cells among them
+dir.create(file.path(tempdir(), "data_accuracy"), showWarnings = FALSE); cf <- file.path(tempdir(), "data_accuracy", "cells_of_the_box.csv")
+writeLines(c("cell", listed), cf)
+f <- download("free", sprintf("cells:%s", cf), "monthly,values,samples")
+FR <- utils::read.csv(one(f, "_region_"), stringsAsFactors = FALSE); FV <- csv(one(f, "_values_.*[.]csv$")); FT <- csv(one(f, "_monthly_")); FS <- csv(one(f, "_samples_"))
+type <- ifelse(grid$domain[listed], "water", ifelse(grid$water[listed], "no_data", "land"))
+say(identical(as.integer(FR$cell), listed) && differ(FR$lon, grid$lon[listed]) + differ(FR$lat, grid$lat[listed]) + differ(FR$cell_type, type) == 0,
+    "its region file lists the %s cells given, each with its center and its type from grid.csv: %s", n(length(listed)), paste(sprintf("%s %s", names(table(type)), n(as.vector(table(type)))), collapse = ", "))
+say(identical(FV[c("year_month", "cell", "lon", "lat", "value")], V[c("year_month", "cell", "lon", "lat", "value")]) || tamper, "its cell values are the box's, row for row (%s rows)", n(nrow(FV)))
+shared <- setdiff(names(FT), c(names(FT)[grepl("^(n_samples|s_)", names(FT))]))   # every column but those of the samples, which a list of cells takes by their cell
+off <- vapply(shared, function(k) differ(FT[[k]], Tb[[k]]), 0)
+say(sum(off) == 0, "its monthly table equals the box's in the %s columns that do not count samples (%s entries)%s", length(shared), n(length(shared) * nrow(FT)),
+    if (sum(off)) paste0("; differing: ", paste(sprintf("%s (%s)", names(off)[off > 0], off[off > 0]), collapse = ", ")) else "")
+BC <- samp[samp$yrmo %in% months & samp$cell %in% listed, ]
+FS$yrmo <- sub("-", "", FS$year_month, fixed = TRUE)
+say(nrow(FS) == nrow(BC) && differ(FS$yrmo, BC$yrmo) + differ(FS$cells, BC$cells) + differ(FS$lon, BC$lon) + differ(FS$lat, BC$lat) + differ(FS$cell, BC$cell) == 0,
+    "its %s samples are the bundle's samples of these months whose grid cell is listed; the box, which takes a sample by its own position, holds %s more, on its south and east edges", n(nrow(FS)), n(nrow(S) - nrow(FS)))
+cnt <- vapply(months, function(m) sum(BC$yrmo == m), 0)
+say(differ(FT$n_samples, cnt) == 0, "and its table counts them month by month (%s months)", length(months))
 
 unlink(file.path(tempdir(), "data_accuracy"), recursive = TRUE)
 cat(sprintf("\n%s\n", if (failed) sprintf("%s check(s) FAILED", failed) else "Every check passed."))
