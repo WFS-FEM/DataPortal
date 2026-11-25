@@ -185,6 +185,15 @@ test_that("the Data page says what the download holds, downloads it under its na
     expect_equal(output$ok, "no"); expect_match(output$summary$html, "The free region holds no cell yet: outline or shade it on the map", fixed = TRUE); expect_false(over()$ok)
     session$setInputs(region = "domain", items = c("ascii", "monthly"))
     expect_equal(output$ok, "yes"); expect_equal(kind(), "domain")
+    # a box on the module: the summary, the message of the overlay and the download's name; then three regions one after the other, as quick clicks send them: what stays is the last
+    session$setInputs(region = "box", west = -82.9, east = -82.5, south = 26.25, north = 26.5, items = "monthly")
+    expect_match(output$summary$html, "6 grid cells in the box 82.9W to 82.5W, 26.25N to 26.5N", fixed = TRUE)
+    expect_equal(kind(), "box"); expect_true(over()$ok); expect_equal(as.numeric(over()$box), c(-82.9, -82.5, 26.25, 26.5)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(8L, 9L, 10L, 14L, 15L, 16L))
+    expect_equal(basename(output$download), "mini_data_202401-202402_box_82.9W-82.5W_26.25N-26.5N.zip")
+    session$setInputs(region = "cells", cells = paste(as.integer(1:30 %in% c(8, 9)), collapse = "")); session$setInputs(region = "domain"); session$setInputs(region = "box", west = -82.75)
+    expect_equal(kind(), "box"); expect_equal(as.numeric(over()$box), c(-82.75, -82.5, 26.25, 26.5)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(9L, 10L, 15L, 16L))
+    expect_match(output$summary$html, "4 grid cells in the box 82.75W to 82.5W, 26.25N to 26.5N", fixed = TRUE)
+    session$setInputs(region = "domain")
     # the map: silent while another page shows, then the month shown, then each month while this page shows
     active(TRUE); session$flushReact()
     img <- function() { m <- msgs(); m[[grep("base-img$", names(m))[1]]] }
