@@ -1,6 +1,6 @@
 # Issue #3: the red tide data portal (Part 3 of the portal)
 
-The data behind the maps as downloads, for a range of months and for the whole grid or a region: a monthly table, the cell values, the FWC samples, and the maps as ESRI ASCII grids and as one NetCDF file, from a Data page in the app and from `scripts/export.R`. Every download is one zip with a README and is checked against its region before it is delivered. Part 3 of the portal (RedTideMaps [#23](https://github.com/WFS-FEM/RedTideMaps/issues/23)), after the viewer (#1) and the figure exports (#2, #15). Issue [#3](https://github.com/WFS-FEM/DataPortal/issues/3), branch `3-build-red-tide-data-export-portal`, pull request [#18](https://github.com/WFS-FEM/DataPortal/pull/18), November 2026. The plan, with Holden's decisions (P1 to P4) and the routine calls (P5 to P19), is `issue3-part3-data-portal-plan.md`; the verification items are in `checklist.md`.
+The data behind the maps as downloads, for a range of months and for the whole grid or a region (a bounding box, typed or drawn on the map, or a free region made with a lasso or a brush): a monthly table, the cell values, the FWC samples, and the maps as ESRI ASCII grids and as one NetCDF file, from the Data Export page of the app and from `scripts/export.R`. Every download is one zip with a README and is checked against its region before it is delivered. Part 3 of the portal (RedTideMaps [#23](https://github.com/WFS-FEM/RedTideMaps/issues/23)), after the viewer (#1) and the figure exports (#2, #15). Issue [#3](https://github.com/WFS-FEM/DataPortal/issues/3), branch `3-build-red-tide-data-export-portal`, pull request [#18](https://github.com/WFS-FEM/DataPortal/pull/18), November 2026. The plan, with Holden's decisions (P1 to P4) and the routine calls (P5 to P19), is `issue3-part3-data-portal-plan.md`; the verification items are in `checklist.md`.
 
 The conventions of the docs folders apply: one folder per issue with the plan, the figures approved at the checkpoints and the checklist; every number in this README comes from a table, a test or a script the repository runs.
 
@@ -14,8 +14,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C (with Holden, 24 Nov 2026): the page in headless Chrome; then Holden's click-through and real downloads | a80087e (feat), d3e01f2 (test), 8bdb488 (docs); his changes at the checkpoint: bd172f6 (feat), 93109e3 (test) |
 | 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D (with Holden, 25 Nov 2026): the checks on the fixture and on the real grid; a figure drawn from a download itself; the page in headless Chrome; Holden typed boxes and downloaded them | 0baa002 (feat), f64dd79 (build), 311f3c0 (test), b8d51d7 (fix), a58c69d (test), 42c0b03 (docs); the graticule and the readout: 5bea6af (feat) |
 | 5 | drawing the box on the map | E (with Holden, 25 Nov 2026): the log of the drags sent to the page, a mouse and a finger; Holden's mouse and touch screen; the data of a box checked against the bundle and the pipeline's own files | 0f607eb (feat), 941995f (test), 055872e (docs) |
-| 6 | a free region: a set of grid cells made on the map with a lasso or a brush, or given as a file on the command line; the region file in the zip | F (with Holden, 25 Nov 2026): both tools on the page, the log of the strokes sent to it, a mouse and a finger, and a download of a drawn region; Holden tried both tools and kept both | 115e17d (feat), 9f212d2 (test), dfe4c2d (fix), a38aa98 (test), docs |
-| 7 | the root README, this folder's results, the checklist; the pull request ready | G: Holden's review; who merges and deletes the branch | |
+| 6 | a free region: a set of grid cells made on the map with a lasso or a brush, or given as a file on the command line; the region file in the zip | F (with Holden, 25 Nov 2026): both tools on the page, the log of the strokes sent to it, a mouse and a finger, and a download of a drawn region; Holden tried both tools and kept both | 115e17d (feat), 9f212d2 (test), dfe4c2d (fix), a38aa98 (test), 11db3ff (docs) |
+| 7 | the root README, this folder's results, the checklist; the plan's verification read against the tests; the last checks at the final code; the pull request ready | G: Holden's review of the pull request; who merges it and deletes the branch | 33b5874 (test), docs |
 
 ## Files
 
@@ -451,3 +451,56 @@ The download of 2018 (88,078 bytes): the monthly table with the box's numbers fo
 - The overlay draws the outline of the cells as given and the veil over the cells without data, as it does for a box.
 
 **Checkpoint F (Holden, 25 Nov 2026).** Put to him: the two tools on the page, three pictures, the log of the strokes, the download of a drawn region, and the data check extended to a free region. His answers: "Both tools work. Please keep both."; the word to commit; on to step 7; and, after this issue, a sub-issue that brings similar capacities to the interactive Dashboard (his note at checkpoint D).
+
+### Step 7: the repository README, the last checks, the pull request ready (25 Nov 2026)
+
+**The repository README** (`README.md`). The status; the three pages of the navbar; a section of its own, "The Data Export page and the data downloads" (the page, the files of a download, the three regions, the check before delivery, the command line, the check of the data); the preset's `export$max_rows` and the opening states `WFS_PORTAL_OPEN=data...`; the layout of the repository; the tests; the attribution in a download; `ncdf4` under Deployment. Two lines that had stayed as they were before checkpoint C are corrected: the sidebar's button is "Export Maps", and the palette toggle stands under the month buttons. Two comments in the code follow: the head of `R/mod_data.R` names the free region, and `region_tag()` in `R/region.R` says when two regions can share a name.
+
+**The issue's tasks, and where each is met.**
+
+| task of the issue | met by |
+|---|---|
+| 1. The tables and maps to export; the time series with the total exposure and other metrics, with columns for year-month, year and month | the monthly table of 37 columns, the cell values, the samples, and the maps as ESRI ASCII grids and as one NetCDF file (in place of the GeoTIFF the issue names: P4); every table leads with `year_month` (YYYY-MM), `year` and `month` (steps 1 and 2) |
+| 2. All data, every grid cell with its latitude and longitude, or aggregated by year and month | the cell values, a row per cell and month with the cell's center, and the monthly table, a row per month (P3: no yearly table) (step 1) |
+| 3. The whole domain on an interactive page with "All months available"; then a bounding box by its coordinates, with checks that the exported data lie within the box | the Data Export page (step 3); the box typed into four fields, the checks of `test-region-box.R` and the check of every download before it is delivered (step 4); the data of a box checked against the pipeline's own files (step 5) |
+| 4. A box the user draws | a drag across the map, with a mouse, a finger or a pen (step 5) |
+| 5. If possible, a free region: a lasso, or shading a region | both, the lasso and the brush, with the same downloads and a file that lists the region's cells (step 6) |
+
+**The plan's verification read against the tests** (33b5874). One item of the plan's section 6 had no test: "three regions in a burst leaving the last", on `shiny::testServer`. The module is now tested with a box (its summary, the message of its overlay, the name of its download) and with three regions set one after the other, where the message that stays is the last region's (`test-data-page.R`, 285 assertions, 10 more). Until then the module was tested with the whole domain and a free region, and a box through `data_request()` and `region_message()` alone.
+
+**The last checks, at the final code.**
+
+| check | result |
+|---|---|
+| the suite | 2,749 assertions, 0 failed, 0 skipped, in 35 s (1,046 before this issue); `test-export.R` not edited, 490 |
+| the dataset's suite | 337, 0 failed, in 4 s |
+| the files the plan lists as not changed | none differs from `main`: `R/export.R`, `R/plot_*.R`, `R/cache.R`, `R/style.R`, `R/mod_map.R`, `config/style/redtide.json`, `www/panels.js`, `www/hover.js`, `www/keys.js`, `www/series.js`, `tests/testthat/test-export.R`, the fixture bundle |
+| the cache | `scripts/prerender.R redtide`: 0 months rendered and 502 up to date under `42c21f97` (2,515 files) and under `3d4bbc34` (1,507 files) |
+| `data_accuracy_issue3.R` | 28 checks, none failed |
+| headless Chrome 158, the four driver pages | the whole page (the two downloads of 2018 fetched, 93,739 and 412,893 bytes); the typed box (the overlay within 0.015 px of the image, the box within 0.012 px of its place, none of the 5,148 cell centers on the wrong side of the veil; 86,273 bytes fetched); the drawn box (231, 60 and 134 cells; 5,289 bytes fetched); the free region (step 6; 101,428 bytes fetched). Each run ends without a script error; one console line in the four runs, the browser's notice when the box's driver resizes the page |
+
+The command line at the final code (`Rscript scripts/export.R redtide data ...`; the time is the writing of the download, and the start of R adds about 1 s; the files are under `hoard/checkpoint_G/`):
+
+| arguments | the download | time | size |
+|---|---|---|---|
+| `201809` | the monthly table of one month and the grid cells, the whole domain | 0.3 s | 58 KB |
+| `201801 201812` | the monthly table of 2018 | 0.3 s | 59 KB |
+| `all` | the monthly table of the 502 months | 0.5 s | 86 KB |
+| `201801 201812 --items monthly,values,samples,ascii,netcdf` | everything for 2018: 30 files, 412,893 bytes, the size fetched in the browser | 1.1 s | 403 KB |
+| `all --items monthly,values,samples,ascii,netcdf` | everything of the whole record: 1,010 files | 21.1 s | 10,152 KB |
+| `all --items values --no-zeros` | the cell values above zero of the whole record | 0.8 s | 546 KB |
+| the items of the fourth row, `--region box:-83.5,-82,26.5,28` | everything for 2018 in the test box: 30 files, 86,273 bytes, the size fetched in the browser | 1.5 s | 84 KB |
+| the items of the fifth row, the same box | 1,010 files | 4.9 s | 1,628 KB |
+| the items of the fourth row, `--region cells:cells_of_the_box.csv` | everything for 2018 in the free region of the box's 324 cells: 31 files, 88,078 bytes | 0.7 s | 86 KB |
+| the items of the fifth row, the same cells | 1,011 files | 5.1 s | 1,613 KB |
+
+**The pictures of the page** were taken again on the final page, which shows the three choices of the region: `figures/data_page_*.png` (the whole domain, three sizes of the window), `figures/data_box_*.png` (the test box, four sizes) and, new, `figures/data_free_1500x1100.png` (a free region, the grid cells of the test box). No console line in those runs.
+
+![The Data Export page opened on a free region, the 324 grid cells of the test box](figures/data_free_1500x1100.png)
+
+**What stays open.**
+- A choice of a region on the Dashboard: Holden's note at checkpoints D and F, a sub-issue to open after this one. The region's code does not belong to the page's form: `region_resolve()` and `region_message()` on the server; in the browser `www/region.js`, which draws into the overlay the server's message names, and `www/draw.js`, which finds a map by its wrapper (`.data-map` with `data-prefix`) and the page's inputs by that prefix.
+- The parked notes of the plan (section 7): yearly and seasonal tables, a wide layout of the cell values, GeoTIFF, a polygon given by coordinates, a background process for long downloads, the downloads of the Ecospace layers.
+- [#13](https://github.com/WFS-FEM/DataPortal/issues/13), the citation and the data license, before a public release: they reach every download through `ATTRIBUTION.md`. [#10](https://github.com/WFS-FEM/DataPortal/issues/10), the host: whether it carries `ncdf4`, without which the NetCDF file is not offered.
+
+**Checkpoint G.** Put to Holden on 25 Nov 2026: the pull request, marked ready for review; who merges it and deletes the branch (a merge commit, not a squash).

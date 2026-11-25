@@ -111,7 +111,8 @@ degrees_text <- function(x, axis = c("lon", "lat")) {
 #' The mark of a region in the names of a download: nothing for the whole domain, so those names
 #' stay plain (as the default palette leaves the names of the figures unmarked); the edges of a box
 #' ("box_83.5W-82W_26.5N-28N"); for a free region the first eight characters of the md5 of its list
-#' of cells ("cells_1a2b3c4d"), so two different regions never share a name.
+#' of cells ("cells_1a2b3c4d"), so two different regions share a name only if those eight characters
+#' coincide (one chance in 4.3 billion for a pair); the region file inside a download lists the cells.
 region_tag <- function(region) switch(region$type, domain = "",
   box = sprintf("box_%s-%s_%s-%s", degrees_text(region$west), degrees_text(region$east), degrees_text(region$south, "lat"), degrees_text(region$north, "lat")),
   cells = sprintf("cells_%s", region$hash),
