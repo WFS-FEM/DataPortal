@@ -233,10 +233,11 @@ data_columns <- function(product, table) {
     stop("Unknown table: ", table, call. = FALSE))
 }
 
-#' A short description of each table of a download, by table ("monthly", "values", "samples", "grid"),
-#' for the list of the files in the README: the table's name, what it is, then what a row carries.
-#' The wording follows what the product carries (the classes, the samples and their source, the
-#' columns on how a map was made, the optional columns of grid.csv), as data_columns() does.
+#' A short description of each file of a download, by table ("monthly", "values", "samples", "grid")
+#' and by grid format ("ascii", "netcdf"), for the list of the files in the README: the file's name
+#' in words, what it is, then what it carries. The wording follows what the product carries (the
+#' classes, the samples and their source, the columns on how a map was made, the optional columns of
+#' grid.csv), as data_columns() does.
 #' @param zeros as in export_spec_data(): FALSE when the cell values hold the values above zero only.
 #' @return a named character vector; no "samples" for a product without samples.
 data_descriptions <- function(product, zeros = TRUE) {
@@ -255,6 +256,9 @@ data_descriptions <- function(product, zeros = TRUE) {
            samples = sprintf("The samples: observations, not map values. Each sample taken in the region in these months%s, with its count in %s, its own longitude and latitude, and the grid cell it falls in with that cell's type (water, coastal or outside).",
                              if (!is.null(product$credit$samples)) sprintf(" (%s)", product$credit$samples) else "", u),
            grid = sprintf("The grid cells: the region as resolved. Each grid cell of the region that carries data: %s. The other tables name a cell by this number.",
-                          join(c("its number", "row and column", "the longitude and latitude of its center", unname(extra[intersect(names(extra), names(product$cells))])))))
+                          join(c("its number", "row and column", "the longitude and latitude of its center", unname(extra[intersect(names(extra), names(product$cells))])))),
+           ascii = sprintf("The ESRI ASCII grids: the maps for a GIS. The map of each month on the region's window of whole cells, in %s, with NODATA where the region has no data.", u),
+           netcdf = sprintf("The NetCDF file: the maps on time, latitude and longitude. The variable %s in %s, missing where the region has no data, with the cell numbers, the cell areas and the months beside it.",
+                            netcdf_name(product), u))
   if (is.null(product$samples)) out[names(out) != "samples"] else out
 }
