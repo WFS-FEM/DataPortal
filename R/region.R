@@ -181,7 +181,8 @@ region_resolve <- function(region, product) {
   if (identical(region$type, "cells")) {   # a free region: a list of this grid's cells
     if (!is.null(region$problem)) return(refused(region$problem))
     v <- region$cells
-    if (!length(v)) return(refused("The free region holds no cell yet: outline or shade it on the map"))
+    if (!length(v)) return(refused(if (is.null(region$source)) "The free region holds no cell yet: outline or shade it on the map"   # the page: nothing drawn so far
+                                   else sprintf("The file of cells lists no cell: %s", region$source)))                            # the command line: an empty file
     wrong <- is.na(v) | v != round(v) | v < 1 | v > nrow(C)
     if (any(wrong)) return(refused(sprintf("The free region lists %s not a cell of this grid (the cells are the whole numbers from 1 to %s)", if (sum(wrong) == 1) "1 entry that is" else sprintf("%s entries that are", fmt_n(sum(wrong))), fmt_n(nrow(C)))))
   }

@@ -187,7 +187,8 @@ export_verify_data <- function(dir, product, spec) {
     if (!same_numbers(as.numeric(s$cells), src$cells) || !same_numbers(as.numeric(s$lon), src$lon) || !same_numbers(as.numeric(s$lat), src$lat) ||
         !identical(as.integer(s$cell), as.integer(src$cell)) || !identical(as.character(s$cell_type), sample_cell_type(product, src$cell))) return(fail("samples", "a row is not the bundle's"))
     if (!all(region_holds(rr, src$lon, src$lat, src$cell))) return(fail("samples", "a sample outside the region"))
-    lines <- c(lines, sprintf("The samples table holds %s: the bundle's samples of the region in these months, each in the region by its own coordinates.", count_of(nrow(s), "row")))
+    lines <- c(lines, sprintf("The samples table holds %s: the bundle's samples of the region in these months, each in the region by %s.", count_of(nrow(s), "row"),
+                              if (identical(rr$region$type, "cells")) "the grid cell it falls in" else "its own coordinates"))   # the rule of the region (region_holds())
   }
   # the grids: each file read back and placed on the region's window, cell for cell (R/data_grids.R)
   fail_at <- function(name, what) list(ok = FALSE, message = sprintf("%s: %s", name, what), lines = character(0))
