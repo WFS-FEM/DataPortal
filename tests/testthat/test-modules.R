@@ -193,7 +193,8 @@ test_that("the sidebar offers the palette toggle only to a product with a second
   expect_false(grepl("palette_alt", as.character(htmltools::tagList(mod_product_sidebar_ui("mini", mini_product_palettes()))), fixed = TRUE))
   page <- htmltools::renderTags(app_ui(list(title = "T", layout = "auto", speeds_ms = c(500, 200, 100), play_interval_ms = 200), list(mini = mini_product_palettes())))$html
   expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) > 0)
-  expect_true(as.integer(regexpr("mini-palette_alt", page, fixed = TRUE)) < as.integer(regexpr("month-label", page, fixed = TRUE)))   # the toggle first, then the month control
+  at_page <- function(s) as.integer(regexpr(s, page, fixed = TRUE))
+  expect_true(at_page("class=\"month-buttons\"") < at_page("mini-palette_alt") && at_page("mini-palette_alt") < at_page("id=\"month-speed\""))   # the toggle under the month buttons, above the play speed (Holden, 24 Nov 2026)
   expect_true(as.integer(regexpr("month-help", page, fixed = TRUE)) > as.integer(regexpr("mini-series-metric", page, fixed = TRUE)))   # the keys hint last, under the time series control
   expect_false(grepl("month-help", as.character(htmltools::tagList(mod_month_ui("month", c("202401", "202402"), list(speeds_ms = c(500, 200, 100), play_interval_ms = 200)))), fixed = TRUE))
   html2 <- as.character(mod_product_palette_ui("mini", mini_product_palettes()))

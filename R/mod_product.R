@@ -31,6 +31,9 @@ mod_product_sidebar_ui <- function(id, product) {
     mod_export_ui(shiny::NS(id, "export")))
 }
 
+#' The product's Data page (issue #3; R/mod_data.R), a page of the navbar beside the maps.
+mod_product_data_ui <- function(id, product, site = NULL) mod_data_ui(shiny::NS(id, "data"), product, site)
+
 #' The palette control of a product with more than one palette (bundle schema 1.1), for the top of the
 #' sidebar: with two palettes a toggle on one row, a palette named on each side (the default on the
 #' left, where the toggle starts; "ROYGB | Red" for the red tide maps, the names from the style's
@@ -59,7 +62,9 @@ palette_shown <- function(product, input) {
 
 #' @param root the app directory: the folder the cache lives under and the one that holds
 #'   ATTRIBUTION.md for the exports (a temp folder in the tests).
-mod_product_server <- function(id, product, month, site, jump = NULL, root = ".") {
+#' @param nav  a reactive that gives the page the navbar shows (input$nav), or NULL: the map of the
+#'   product's Data page follows the month only while that page shows (never without `nav`).
+mod_product_server <- function(id, product, month, site, jump = NULL, root = ".", nav = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     has <- function(panel) panel %in% product$panels
     shown <- list(yrmo = shiny::throttle(month$yrmo, 100), index = month$index)   # the panels' pace
@@ -67,6 +72,8 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     current <- shiny::reactive(with_palette(product, palette_shown(product, input)))
     # the dialog opens on the month the control shows, not the throttled one, and on the palette shown
     mod_export_server("export", product, month, site, root, palette = shiny::reactive(current()$palette_name))
+    # the Data page (issue #3): its map at the panels' pace, in the palette shown, while the page shows
+    mod_data_server("data", product, shown, site, root, active = if (is.null(nav)) function() FALSE else shiny::reactive(identical(nav(), data_nav_value(product))), current = current)
     if (has("map")) mod_map_server("map", current, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)

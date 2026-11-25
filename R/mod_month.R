@@ -9,7 +9,8 @@
 # index = reactive); the index is the control's own, the yrmo is what every panel follows.
 #' @param months the months offered (a character vector of yrmo, ascending): the viewer months of a product or their union.
 #' @param site   the preset (speeds_ms, play_interval_ms).
-mod_month_ui <- function(id, months, site) {
+#' @param above_speed tags placed between the buttons and the play speed (the products' palette toggle; Holden, 24 Nov 2026), or NULL.
+mod_month_ui <- function(id, months, site, above_speed = NULL) {
   ns <- shiny::NS(id)
   speeds <- site$speeds_ms
   names(speeds) <- c("slow", "normal", "fast")[seq_along(speeds)]
@@ -26,6 +27,7 @@ mod_month_ui <- function(id, months, site) {
                              shiny::icon("play"), htmltools::span(class = "btn-caption", "play")),
       step("next", "forward-step", "1 month", "a month forward (right arrow)"),
       step("yearnext", "forward-fast", "1 year", "a year forward (up arrow)")),
+    above_speed,
     shiny::selectInput(ns("speed"), "Play speed", choices = speeds, selected = site$play_interval_ms, width = "100%"),
     shiny::selectInput(ns("year"), "Jump to year", choices = years, selected = substr(months[length(months)], 1, 4), width = "100%")
   )

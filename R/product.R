@@ -97,6 +97,7 @@ make_product <- function(def, bundle, root = ".") {
             values = lay$values, summary = lay$summary, n_rows = lay$n_rows,
             samples = if ("samples" %in% def$panels) bundle$samples else NULL,
             style = style, panels = def$panels, units = lay$layer$units, total_column = lay$layer$total_column,
+            layer_name = lay$layer$name,   # the layer's own name in layers.csv (the long name of the variable in a NetCDF download)
             info = info_fn, geometry = geometry, palette = palette, key = key,
             cache = file.path("cache", def$bundle, key),
             palette_name = default_name, palette_default = default_name, variants = variants,

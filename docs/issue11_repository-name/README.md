@@ -14,9 +14,9 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 3 | the tree: seven root finders that no longer name the project file, the project file renamed; the title of the integrated preset and the `DESCRIPTION` title; the README, the About link, two comments, and the prose, the user agent and the default `repo` of `redtide_reports` | 19 files, 26 lines changed, and the rename; `WFS-Portal` outside `docs/` from 34 lines in 24 files to 12 lines in 8; 1,046 assertions, 0 failed, and 337, 0 failed, in the dataset's suite; the title in headless Chrome | 1501551 (build), 259eda1 (feat), f549bf1 (docs) |
 | 4 | the checks that the rename breaks nothing in the workflow: every script in the working tree, a fresh clone from the new address through the quick start and the monthly update, the app, the snapshot workflow | "The checks of step 4" below | docs |
 | 5 | RedTideMaps: its README, its comments and the log line of step 9 | RedTideMaps pull request [#30](https://github.com/WFS-FEM/RedTideMaps/pull/30) (13 lines in 5 files) | 0cb3b78 there |
-| 6 | Holden's review, the merge (a merge commit) | | |
-| 7 | the local folder renamed (Holden, with RStudio and Claude Code closed); the Claude Code memory notes under the new folder's key | | |
-| 8 | #10 updated (its checklist item 6 and the row H2 of its README are filled here; the issue's own text is Holden's); #11 closed | | |
+| 6 | Holden's review, the merge (a merge commit) | pull request #17 merged on 24 Nov 2026 as `485db0a`, and RedTideMaps #30 as `d314efe`, each by a merge commit at Holden's word; the two merged branches deleted, on GitHub and locally | 485db0a (the merge) |
+| 7 | the local folder renamed (Holden, with RStudio and Claude Code closed); the Claude Code memory notes under the new folder's key | done by Holden, 24 Nov 2026; checked that day at the start of the session of #3: the session runs in `C:\Repos\WFS-FEM\DataPortal`, no folder `WFS-Portal` is left beside it, the notes under the new key equal the old key's copy, and the suites pass in the renamed folder (1,046 and 337 assertions, 0 failed) | |
+| 8 | #10 updated (its checklist item 6 and the row H2 of its README are filled here; the issue's own text is Holden's); #11 closed | #11 closed by Holden, 24 Nov 2026; the task "Repository name: #11" ticked in the text of #10 | |
 
 ## What changed in the tree (step 3)
 
@@ -64,11 +64,11 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 
 **The app's title** (23 Nov 2026, headless Chrome 157, the app on port 8771): with `WFS_PORTAL_CONFIG=config/portal.R` the page title and the navbar read "WFS-FEM Data Portal" (`figures/portal_preset_title.png`); with the default preset both read "Red Tide Maps". No console message in either.
 
-**Not checked here, Holden's.** RStudio opening the project from `DataPortal.Rproj`; a clone on another machine; Claude Code cloud sessions and the Claude GitHub App under the new name.
+**Not checked here, Holden's.** RStudio opening the project from `DataPortal.Rproj` (confirmed by Holden, 24 Nov 2026); a clone on another machine; Claude Code cloud sessions and the Claude GitHub App under the new name.
 
 ## What is left
 
-- The local folder, `C:\Repos\WFS-FEM\WFS-Portal`, renamed to `DataPortal` by Holden with RStudio and Claude Code closed. Nothing tracked depends on the folder's name (the fresh clone ran from another path). Ignored files that hold the old path and are written again when next used: `docs/issue15_gif-animation/hoard/browser_check/browser_check.sh` and 22 frame lists under `docs/issue15_gif-animation/hoard/frames/`. The empty folder `C:\Repos\WFS-FEM\WFS-Portal-26-palette` holds no clone and can go.
+- The local folder is renamed (step 7; Holden, 24 Nov 2026). Ignored files that hold the old path and are written again when next used: `docs/issue15_gif-animation/hoard/browser_check/browser_check.sh` and 22 frame lists under `docs/issue15_gif-animation/hoard/frames/`. The empty folder `C:\Repos\WFS-FEM\WFS-Portal-26-palette` holds no clone and can go.
 - The 12 lines of step 3 at their next rebuild; the bundle's `SCHEMA.md` with a schema note at the next bundle (RedTideMaps).
 - For #10: the landing page's address and the preset of the first deploy; for #13: a root `CITATION.cff` with the app's name (the plan, section 5).
 
