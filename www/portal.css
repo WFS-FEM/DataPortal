@@ -66,8 +66,18 @@
 .region-labels .lat { transform: translate(calc(-100% - 3px), calc(-100% - 2px)); }      /* above its line, at the map's right edge */
 .region-readout { font-size: .85rem; line-height: 1.2rem; min-height: 1.2rem; color: #777; font-variant-numeric: tabular-nums; }
 .region-readout.region-reading { color: #222; }
-.data-box { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-left: 1.5rem; }
-.data-box .shiny-input-container { margin-bottom: 0; width: 5.6rem !important; }   /* the four fields on one row */
+/* drawing the box (www/draw.js): while a box is chosen the map takes a drag, with a mouse, a finger or a
+   pen (no scrolling of the page by a finger on the map then); the rectangle under the pointer, and the
+   same dashed once the pointer is released and the fields are written, until the server's answer replaces it */
+.data-map.region-draw { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.data-map.region-draw img { -webkit-user-drag: none; -webkit-touch-callout: none; }   /* no drag of the image, no menu of the image under a finger held down */
+.region-drag { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.region-drag.region-sent { stroke-dasharray: 6 4; }
+.data-box { display: flex; flex-wrap: wrap; gap: .2rem .6rem; margin-left: 1.5rem; }
+.data-box .shiny-input-container { margin-bottom: 0; width: 6rem !important; }   /* the four fields on one row */
+/* the fields hold typed or drawn numbers of up to four decimals (-84.6667): the room of the small arrows goes to the digits */
+.data-box input[type=number] { -moz-appearance: textfield; appearance: textfield; padding-left: .5rem; padding-right: .5rem; }
+.data-box input[type=number]::-webkit-outer-spin-button, .data-box input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .data-box-hint { margin: .3rem 0 0 1.5rem; }
 /* the README on the page, under the form and the map: what each file is and a table of its columns */
 .data-readme { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #ddd; max-width: 70rem; }

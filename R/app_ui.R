@@ -41,7 +41,8 @@ app_ui <- function(site, products) {
                    htmltools::tags$script(src = www_href("hover.js")),
                    htmltools::tags$script(src = www_href("preload.js")),
                    htmltools::tags$script(src = www_href("range.js")),
-                   htmltools::tags$script(src = www_href("region.js"))),
+                   htmltools::tags$script(src = www_href("region.js")),
+                   htmltools::tags$script(src = www_href("draw.js"))),
                  footer = footer_ui(products)),
             unname(panels))
   do.call(bslib::page_navbar, args)

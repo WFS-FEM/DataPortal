@@ -7,7 +7,8 @@
 # download is export_run_data() under a progress bar, inside the download itself, as in the Export
 # dialog (R/mod_export.R). Everything the user sets is an input set in the browser: the server never
 # updates an input, so no echo can replay (the button "All months available" sets the four selects
-# in the browser, www/range.js).
+# in the browser, www/range.js; a drag on the map writes the four fields of a box in the browser,
+# www/draw.js).
 # The map is the image module of the Maps page (R/mod_map.R) under another id; it follows the month
 # only while the Data page is shown, so the Maps page sends nothing more than before.
 
@@ -65,7 +66,7 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
                              sprintf("All months available (%s to %s)", month_short(vm[1]), month_short(last))),
       htmltools::div(class = "data-label", "Region"),
       shiny::radioButtons(ns("region"), NULL, selected = open$region, width = "100%",
-                          choices = c("The whole domain: every grid cell with data" = "domain", "A bounding box, by its coordinates" = "box")),
+                          choices = c("The whole domain: every grid cell with data" = "domain", "A bounding box: typed, or drawn on the map" = "box")),
       shiny::conditionalPanel("input.region == 'box'", ns = ns,
         # the four edges commit on Enter or on leaving the field, so a half-typed number is not judged
         htmltools::div(class = "data-box",
@@ -74,12 +75,15 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available()) {
           shiny::numericInput(ns("south"), "South", value = open$box[3], step = 0.1, width = "7rem", updateOn = "blur"),
           shiny::numericInput(ns("north"), "North", value = open$box[4], step = 0.1, width = "7rem", updateOn = "blur")),
         htmltools::div(class = "export-hint data-box-hint", sprintf("Decimal degrees; west of Greenwich is negative. The grid runs from %s to %s and from %s to %s. A cell is in the box when its center is; a sample by its own position.",
-                                                                    fmt_num(ext[1]), fmt_num(ext[2]), fmt_num(ext[3]), fmt_num(ext[4])))),
+                                                                    fmt_num(ext[1]), fmt_num(ext[2]), fmt_num(ext[3]), fmt_num(ext[4]))),
+        # the drawn box (www/draw.js): a drag on the map writes the four fields in the browser, so drawing is another way of typing
+        htmltools::div(class = "export-hint data-box-hint data-draw-hint", "Or draw it: drag across the map, and the box takes the whole grid cells under the drag.")),
       shiny::uiOutput(ns("summary")),
       shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "data-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary"))),
     htmltools::div(class = "data-view",
-      # the map with the region drawn over it (www/region.js): the overlay shares the image's box, in fractions of it
-      htmltools::div(class = "data-map", style = map_shape, mod_map_ui(ns("base")),
+      # the map with the region drawn over it (www/region.js): the overlay shares the image's box, in fractions of it;
+      # data-prefix names the page's inputs to the script that draws a box (www/draw.js: the region's choice and the four fields)
+      htmltools::div(class = "data-map", style = map_shape, `data-prefix` = ns(""), mod_map_ui(ns("base")),
                      htmltools::tags$svg(id = ns("overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true")),
       htmltools::div(class = "data-series", shiny::plotOutput(ns("series"), height = "100%")))),
     data_readme_ui(product, netcdf))
