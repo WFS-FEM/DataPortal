@@ -9,10 +9,10 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | step | what | evidence at the checkpoint | commits |
 |---|---|---|---|
 | 0 | the branch (Holden's, created from the issue), the baseline, this folder with the plan, the draft pull request [#18](https://github.com/WFS-FEM/DataPortal/pull/18); two leftovers of the session of #11 (the dataset's test count in the root README, the ending of #11 in its folder) | the folder; the pull request | e380152 (docs), docs |
-| 1 | the tables for the whole domain, without a page: the region, the monthly table, the cell values, the samples, the grid table, the README of a download and its check before delivery; `scripts/export.R <product> data` | A (with Holden, 24 Nov 2026): the whole record and the year 2018 from the command line; the 37 columns and the README's text for Holden's wording; times and sizes; the whole-domain table equal to the bundle's summary; the cache untouched | cdf9b22 (feat), a7cef9a (test), docs |
-| 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B (with Holden, 24 Nov 2026): the grid of 2018-09 and the NetCDF file of 2018 read back, in base R, through ncdf4 and through terra; a figure drawn from the two files; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | 30c2487 (feat), 8b42b08 (build), 167f743 (test), docs |
-| 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C (with Holden, 24 Nov 2026): the page in headless Chrome; then Holden's click-through and real downloads | a80087e (feat), d3e01f2 (test), docs |
-| 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D: the checks on the fixture and on the real grid; a figure drawn from a download itself; Holden types boxes and downloads | |
+| 1 | the tables for the whole domain, without a page: the region, the monthly table, the cell values, the samples, the grid table, the README of a download and its check before delivery; `scripts/export.R <product> data` | A (with Holden, 24 Nov 2026): the whole record and the year 2018 from the command line; the 37 columns and the README's text for Holden's wording; times and sizes; the whole-domain table equal to the bundle's summary; the cache untouched | cdf9b22 (feat), a7cef9a (test), 42399df (docs) |
+| 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B (with Holden, 24 Nov 2026): the grid of 2018-09 and the NetCDF file of 2018 read back, in base R, through ncdf4 and through terra; a figure drawn from the two files; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | 30c2487 (feat), 8b42b08 (build), 167f743 (test), dd21ff7 (docs) |
+| 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C (with Holden, 24 Nov 2026): the page in headless Chrome; then Holden's click-through and real downloads | a80087e (feat), d3e01f2 (test), 8bdb488 (docs); his changes at the checkpoint: bd172f6 (feat), 93109e3 (test) |
+| 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D (with Holden, 25 Nov 2026): the checks on the fixture and on the real grid; a figure drawn from a download itself; the page in headless Chrome; Holden typed boxes and downloaded them | 0baa002 (feat), f64dd79 (build), 311f3c0 (test), b8d51d7 (fix), a58c69d (test), docs |
 | 5 | drawing the box on the map | E: the synthetic-drag log; then Holden's mouse and touch | |
 | 6 | a free region: prototypes of the lasso and the brush, Holden's choice, then the tool | F: the prototypes, then a download of a drawn region; Holden draws | |
 | 7 | the root README, this folder's results, the checklist; the pull request ready | G: Holden's review; who merges and deletes the branch | |
@@ -26,6 +26,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | `figures/` | the samples and figures approved at the checkpoints; `figures/redtide_data_201801-201812/` holds the README and the monthly table of the download of 2018 |
 | `coastal_samples_issue3.R` | where the bundle's samples fall on the grid: the numbers of the section on the coastal stations (`Rscript docs/issue3_part3-data-portal/coastal_samples_issue3.R` from the repository root) |
 | `grids_figure_issue3.R` | the grids of a download read back and drawn: it makes the download of 2018 with both grid formats, prints what the files say of themselves and writes `figures/grids_201809.png` (run the same way) |
+| `box_figure_issue3.R` | the data of a bounding box drawn from a download itself: it makes the download of the test box for 2018 with every item, prints what its files hold and writes `figures/box_83.5W-82W_26.5N-28N.png` (run the same way) |
 | `hoard/` | local copies: the handoff note of the session of #11, the downloads of the checkpoints (gitignored) |
 
 ## Results
@@ -213,3 +214,101 @@ After the page had settled no output was marked as recalculating and the summary
 **Checks.** The suite: 1,917 assertions, 0 failed, 0 skipped (101 in `test-data-page.R`, new; 131 in `test-modules.R`, where one test now finds the month control by its class, since the ids of the page's month selects end in "month-label"; 490 in `test-export.R`, not edited). The download of the page holds the files the command line writes for the same request: the same names, sizes and checksums inside the zip (`test-data-page.R`, on the fixture), and for 2018 with everything the same 412,893 bytes fetched in the browser as written by `scripts/export.R`. The cache: 0 months rendered and 502 up to date under each key.
 
 **Checkpoint C (Holden, 24 Nov 2026).** He made several downloads in his browser and they work, and gave the word to commit. His changes, which follow these commits: the tab named "Data Export"; the README's text on the page under the current content, with four tables of the columns and their descriptions; the sidebar kept, its button renamed "Export Maps"; the tab "Maps" renamed "Dashboard".
+
+**His changes, made the same day** (bd172f6, 93109e3). The tabs read "Dashboard" (the maps) and "Data Export" (the page of this issue), and the menu of several products is titled "Data Export" as well. The sidebar's button reads "Export Maps". The palette toggle stands in the month control, under its buttons and above the play speed, a further change he asked for that evening (`mod_month_ui(above_speed = )`). The page's title reads "Data Export: Red Tide Maps", and under the form and the map stands "About the files" (`data_readme_ui()`): what each file is, a table of column and description for each of the four tables (the monthly table with its 37 columns, the cell values with 7, the samples with 8, the grid cells with 8; three tables for a product without samples), the two grid formats, what to know before using the data, and the provenance. The parts of a README that belong to one request (the region as resolved, the months, the checks) stay in the `README.txt` of each download. The suite after them: 1,989 assertions, 0 failed, 0 skipped (173 in `test-data-page.R`, 131 in `test-modules.R`; 490 in `test-export.R`, not edited). He reviewed the page that evening: "the updates look good". The section as it stands at step 4 is in `figures/data_box_1500x3600.png`.
+
+### Step 4: the bounding box by its coordinates (24 and 25 Nov 2026)
+
+**The code.** `R/region.R`: the box (`region_box()`), its form on the command line (`region_parse()`, `region_arg()`), its mark in the names of a download and its words (`region_tag()`, `region_label()`, `region_given()`), why a box cannot be used (`box_refusal()`), the box resolved to cells (`region_resolve()`), the rule on a point (`region_holds()`), and the samples a rounding step outside a box (`region_near_samples()`). `R/mod_data.R`: the choice of the region and the four fields, the request of a box, the message that draws the region (`region_message()`), and the opening state `WFS_PORTAL_OPEN=data:box:<west>,<east>,<south>,<north>`. `www/region.js`, new: the overlay over the map. `R/app_ui.R`: the script. `www/portal.css`: the overlay and the fields. `scripts/export.R`: `--region box:<west>,<east>,<south>,<north>`. `R/export_data.R`: one sentence of the README. `DESCRIPTION` and `R/packages.R`: `shiny (>= 1.11.0)`. The tables, the grids and the check before delivery were written against a resolved region at steps 1 and 2 and take a box as they took the whole domain: `R/data_tables.R` and `R/data_grids.R` are not edited.
+
+**The rule.** A box is four numbers in decimal degrees, west, east, south and north, west of Greenwich negative. A grid cell belongs to it when its center lies inside, the four edges included; land and the water without data are in no table, as for the whole domain. A sample belongs by its own longitude and latitude, compared as the bundle stores them, with no tolerance, so a sample may lie in the box while the center of its cell does not. The grids are cropped to the box's window, the smallest rectangle of whole cells around its cells; a cell of the window without data is NODATA in an ASCII grid and missing in the NetCDF file.
+
+**A box that cannot be used is refused with its reason.** The page shows the reason in place of the summary line, draws the box in red and hides the Download button; the command line stops with the same sentence (`Rscript scripts/export.R redtide data 201809 --region box:83.5,-82,26.5,28`). On the real grid:
+
+| given (west, east, south, north) | the answer |
+|---|---|
+| an empty field, or text | "The box needs four numbers, west, east, south and north: west missing or not a number" |
+| -200, -82, 26.5, 28 | "A longitude lies between -180 and 180" |
+| 26.5, 28, -83.5, 95 | "A latitude lies between -90 and 90: are the longitudes and the latitudes swapped?" |
+| 83.5, -82, 26.5, 28 | "The west edge (83.5) must be west of the east edge (-82): longitudes west of Greenwich are negative (the grid runs from -87.5 to -81)" |
+| -82, -83.5, 26.5, 28 | "The west edge (-82) must be west of the east edge (-83.5): of two negative longitudes the west one is the larger number without its sign" |
+| -83.5, -82, 28, 27 | "The south edge (28) must be south of the north edge (27)" |
+| 82, 83.5, 26.5, 28 | "The box lies outside the grid (longitude -87.5 to -81, latitude 25 to 30.5): longitudes west of Greenwich are negative (the grid runs from -87.5 to -81)" |
+| 26.5, 28, -83.5, -82 | "The box lies outside the grid (longitude -87.5 to -81, latitude 25 to 30.5): are the longitudes and the latitudes swapped?" |
+| -83.5, -82, 31, 32 | "The box lies outside the grid (longitude -87.5 to -81, latitude 25 to 30.5)" |
+| -83.03, -83.01, 27.01, 27.03 | "The box holds no cell center: a cell belongs to a box when its center is inside (the nearest center is at longitude -83.041666666666671, latitude 27.041666666666668)" |
+| -82, -81.5, 27.5, 28 | "The box holds no grid cell with data: its 36 cells lie on land or on water without data" |
+
+A box that can be used may carry a note, shown under the summary line and printed in the README: -90, -85, 24, 27 gives 720 cells and "The box reaches beyond the grid (longitude -87.5 to -81, latitude 25 to 30.5) and ends at its edge."; -83.5, 82, 26.5, 28, the east edge without its minus sign, gives the 231 cells of the test box in a window of 30 by 18 and, after that note, "The east edge (82) lies east of Greenwich: longitudes west of Greenwich are negative."
+
+**The test box**, Tampa Bay to Charlotte Harbor: longitude -83.5 to -82, latitude 26.5 to 28 (`test-region-box.R`). It holds 231 grid cells with data, 17,577 km2, and 93 land cells, in a window of 18 by 18 cells whose edges are the box's own, since they fall on cell edges. Over the 502 months it holds 115,918 samples, 83,862 on water cells and 32,056 at coastal stations. Four more samples are stored one floating-point step outside an edge: three at latitude 28.000000000000004 (March and May 1989) and one at 26.499999999999996 (August 2018, a count of 7,389,480 cells/L). Compared as stored they are out, as the pipeline put them in cells whose centers lie outside the box (cells 2317 and 3808); compared at six decimals they would be in, 115,922 in all. The README of a download says so where there are any: "Not among them: 4 samples stored a rounding step outside an edge of the box (within 0.0000005 degrees of it); a sample belongs to the box by its position as the bundle stores it."
+
+**A download of the test box**, for 2018 with every item: 30 files, 86,273 bytes (`box_figure_issue3.R` makes it and prints what its files hold).
+
+| file | holds |
+|---|---|
+| `redtide_monthly_201801-201812_box_83.5W-82W_26.5N-28N.csv` | 12 rows, the 37 columns recomputed from the box's cells and samples. September 2018: `n_cells` 231, `exposure` 159766772.265625, `n_pos` 158, `max_cells` 7746619 at `max_cell` 2864, `n_samples` 546 (398 on water cells, 365 above zero) |
+| `redtide_values_201801-201812_box_83.5W-82W_26.5N-28N.csv` | 2,772 rows: the 231 cells in each of the 12 months, 870 values above zero |
+| `redtide_samples_201801-201812_box_83.5W-82W_26.5N-28N.csv` | 5,493 rows, longitude -83.47994 to -82.000728 and latitude 26.500277999999998 to 27.999800000000004: 3,728 on water cells, 1,765 coastal; 1 more a rounding step outside |
+| `redtide_grid_box_83.5W-82W_26.5N-28N.csv` | 231 rows, centers from -83.458333333333329 to -82.125 and from 26.541666666666668 to 27.958333333333332 |
+| `ascii/redtide_values_<yyyymm>_box_83.5W-82W_26.5N-28N.asc` | 12 grids with their `.prj`: `NCOLS 18`, `NROWS 18`, `XLLCORNER -83.5`, `YLLCORNER 26.5`; in September 2018, 231 cells of 324 with a value, their sum the table's exposure |
+| `redtide_values_201801-201812_box_83.5W-82W_26.5N-28N.nc` | 37 KB: 12 months on 18 latitudes by 18 longitudes, the same numbers on the same cells as the ASCII grids; its `region` attribute states the box as given and as resolved |
+| `README.txt` | under Region: the box as given, the rule, "As resolved: 231 grid cells with data, 17,577 km2, within the rectangle of whole cells from longitude -83.5 to -82 and latitude 26.5 to 28 (18 columns by 18 rows of the grid).", "Not in the tables: 93 land cells and 0 water cells without data (the Atlantic-side box).", and the samples by the type of their cell |
+
+The names of a box download carry the box (`box_83.5W-82W_26.5N-28N`), so a download of a box never replaces one of the whole domain in a folder.
+
+**From the command line** (`Rscript scripts/export.R redtide data ... --region box:-83.5,-82,26.5,28`; the files are under `hoard/checkpoint_D/`):
+
+| arguments | the download | time | size |
+|---|---|---|---|
+| `201809 --items monthly,values` | 1 row, 231 rows and the grid cells | 0.3 s | 10 KB |
+| `201801 201812 --items monthly,values,samples,ascii,netcdf` | everything for 2018: 30 files | 0.6 s | 84 KB |
+| `all` | the monthly table of the whole record, 502 rows, and the grid cells | 0.3 s | 33 KB |
+| `all --items monthly,values,samples` | 502, 115,962, 115,918 and 231 rows | 2.6 s | 1,074 KB |
+| `all --items ascii,netcdf` | 502 grids of 18 by 18 with their `.prj`, and the NetCDF file | 2.7 s | 561 KB |
+| `all --items monthly,values,samples,ascii,netcdf` | everything for the whole record: 1,010 files | 5.0 s | 1,628 KB |
+
+For the whole domain the last row took 22.1 s and 10,152 KB (step 2). A box written with three numbers stops with "A box is written box:<west>,<east>,<south>,<north>, as in box:-83.5,-82,26.5,28", and an unknown region with "Unknown region: moon (available: domain, box:<west>,<east>,<south>,<north>)".
+
+**The page.** Region is a choice: "The whole domain: every grid cell with data" or "A bounding box, by its coordinates". The box has four fields, West, East, South and North, which open on the grid's own edges (-87.5, -81, 25, 30.5) and report when Enter is pressed or the field is left, so a half-typed number is not judged; under them a hint ("Decimal degrees; west of Greenwich is negative. The grid runs from -87.5 to -81 and from 25 to 30.5. A cell is in the box when its center is; a sample by its own position."). The summary line names the box ("... 231 grid cells in the box 83.5W to 82W, 26.5N to 28N"), and the series under the map is the box's ("Total exposure in the box 83.5W to 82W, 26.5N to 28N"). Over the map lies an overlay (`www/region.js`), an svg in fractions of the image: a veil over every cell the box does not hold, land among them, and the box as typed, dashed, red when it is refused. The server decides which cells a box holds and sends them with the box (`region_message()`); the browser draws what it is told. Back on the whole domain the overlay empties and the fields keep their numbers. The module still updates no input.
+
+![The Data Export page opened on the test box, in a window of 1500 by 1100 px](figures/data_box_1500x1100.png)
+
+**In headless Chrome** (Chrome 158, the driver page `hoard/browser_check/box_check.html`, a window of 1500 by 1100):
+
+| step | seen |
+|---|---|
+| the page opens | the whole domain chosen, the four fields hidden, nothing drawn over the map |
+| "A bounding box" chosen | the fields show -87.5, -81, 25 and 30.5; "3,782 grid cells in the box 87.5W to 81W, 25N to 30.5N"; the veil leaves 3,782 cells clear |
+| West typed, Enter pressed | "828 grid cells in the box 83.5W to 81W, 25N to 30.5N" |
+| "-8" typed into East, the field not left | the summary does not change |
+| East, South and North typed, each field left | "231 grid cells in the box 83.5W to 82W, 26.5N to 28N"; the Download button shown; the series drawn; the veil leaves 231 cells clear |
+| the overlay measured at three sizes of the page (1480 by 1000, 1080 by 780 in one column, 1880 by 1100) | the overlay's frame is off the image by 0.015 px at most; the box as drawn is off its place on the map by 0.012 px at most; of the 5,148 cell centers none is on the wrong side of the veil, against the cells the driver works out for itself from the grid |
+| 83.5 typed for West | the refusal of the missing minus sign, in the refusal's colors; the box drawn in red, no veil, the Download button hidden |
+| West emptied | "The box needs four numbers ...: west missing or not a number"; nothing drawn |
+| a box on land, then a box between the cell centers | each refused with its sentence of the table above, the box drawn in red |
+| South and North in the wrong order | refused with its sentence |
+| -90, -85, 24, 27 | 720 cells, the note of a box that reaches beyond the grid, the Download button shown |
+| 82 typed for East | the 231 cells and the two notes |
+| 2018, everything, the test box | the link fetched inside the page: status 200, `redtide_data_201801-201812_box_83.5W-82W_26.5N-28N.zip`, `application/zip`, 86,273 bytes, the size of the same download from the command line |
+| the whole domain chosen, then the box again | the fields hidden and nothing drawn; then the fields with their numbers and the 231 cells |
+
+No script error in the run. One console line, when the driver changed the size of the page: the browser's notice "ResizeObserver loop completed with undelivered notifications". The screenshots of the page opened on the test box are under `figures/` (`data_box_1500x1100.png`, `data_box_1100x800.png`, `data_box_1900x1200.png`, and the whole page in `data_box_1500x3600.png`); no console line in those runs.
+
+**The figure drawn from a download** (`box_figure_issue3.R`, from the files of the download of 2018 alone; the grid around the box is the product's, for orientation). Left: the 231 cells of the grid table and the 5,493 samples at their own positions, all inside the box as given. Middle and right: the map of September 2018 from the ESRI ASCII grid and from the NetCDF file, each placed by what the file says of itself: 18 by 18 cells that end at the box's edges, missing on land. Every cell of the cell values and of the grids lies in the box and is a cell of the grid table, with the product's values; no sample's cell has its center outside the box.
+
+![The download of the test box for 2018: its grid cells and samples, and the map of September 2018 from its two grid files](figures/box_83.5W-82W_26.5N-28N.png)
+
+**Checks.** The suite: 2,291 assertions, 0 failed, 0 skipped (264 in `test-region-box.R`, new; 204 in `test-data-page.R`, 15 in `test-packages.R`, 45 in `test-region.R`; 490 in `test-export.R`, not edited). The checks that the data of a box lie within the box (`test-region-box.R`): edges exactly on cell centers, where those cells are in, and a hair inside them, where they are out; a box smaller than a cell, around a center and between centers; a box over land, over water without data and partly outside the grid; 25 seeded random boxes on the fixture and 25 on the real grid against a plain loop over the cells; each of those boxes and the rest of the domain summing to the whole domain's exposure and cells above zero; four quadrants of the real grid that hold every sample once and every data cell once; and a download of a box on the fixture whose check refuses a row from outside the box ("mini_values_202401-202402_box_82.9W-82.5W_26.25N-26.5N.csv: a cell outside the region"). The cache: `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date under `42c21f97` (2,515 files) and under `3d4bbc34` (1,507 files).
+
+**Changes to the plan.**
+- The overlay marks the region with a veil over the cells outside it and the box as typed, in place of the outline of its cells and a hatch; Holden approved the look at checkpoint D. Its svg is in fractions of the image, not in its pixels.
+- The plan's graticule at whole degrees and the readout of the pointer's longitude and latitude (4.7) are not built at this commit: Holden asked at checkpoint D what they are, and decides on a preview.
+- No `R/mod_region.R`: the region's inputs and its message are a few lines of `R/mod_data.R`. Item 15 of the checklist names that file alone.
+- `check_packages()` has a fourth argument, `minimum`: an older shiny stops the app's start with the version installed, the version needed and the line that installs it.
+- A longitude typed without its minus sign has a hint of its own in the refusals, and a note when the box can still be used (the east edge alone).
+- The fields report on Enter or on leaving the field (`updateOn = "blur"`). By Shiny's rule for such a field (read in its script, not tried with a mouse), a change made while the field holds the focus, the small arrows of a number field among them, is read when the field is left.
+
+**Checkpoint D (Holden, 25 Nov 2026).** Put to him: the page with the box, a download of the whole record for the test box, the refusals and the checks. His answers: "I've downloaded a few different boxes, and they appear to work"; "The dashed box is good; well done with the design"; the word to commit; and a request to have the graticule and the readout explained.
+
+**For later (Holden, 25 Nov 2026).** Once the regional downloads are finished, the Dashboard gets a similar choice of a region. It is not a step of this issue; `region_resolve()`, the message of the region and the overlay are written so that another page can use them.
