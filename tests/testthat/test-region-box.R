@@ -44,6 +44,7 @@ test_that("a box that cannot be used is refused with its reason, and one that re
   expect_equal(msg(26.2, 26.5, -82.9, 95), "A latitude lies between -90 and 90: are the longitudes and the latitudes swapped?")
   expect_equal(msg(82.5, 82.9, 26.25, 26.5), "The box lies outside the grid (longitude -83 to -82.25, latitude 26 to 26.625): longitudes west of Greenwich are negative (the grid runs from -83 to -82.25)")
   expect_equal(msg(82.9, 82.5, 26.25, 26.5), "The west edge (82.9) must be west of the east edge (82.5): longitudes west of Greenwich are negative (the grid runs from -83 to -82.25)")
+  expect_equal(msg(82.9, -82.5, 26.25, 26.5), "The west edge (82.9) must be west of the east edge (-82.5): longitudes west of Greenwich are negative (the grid runs from -83 to -82.25)")   # one minus sign missing
   expect_equal(msg(-82.5, -82.9, 26.25, 26.5), "The west edge (-82.5) must be west of the east edge (-82.9): of two negative longitudes the west one is the larger number without its sign")
   expect_equal(msg(-82.9, -82.5, 26.5, 26.25), "The south edge (26.5) must be south of the north edge (26.25)")
   expect_equal(msg(-82.9, -82.5, 27, 28), "The box lies outside the grid (longitude -83 to -82.25, latitude 26 to 26.625)")
@@ -55,6 +56,9 @@ test_that("a box that cannot be used is refused with its reason, and one that re
   expect_true(out$ok); expect_equal(out$notes, "The box reaches beyond the grid (longitude -83 to -82.25, latitude 26 to 26.625) and ends at its edge.")
   expect_equal(out$cells, c(20L, 21L, 22L, 26L, 27L, 28L))
   expect_length(box(p, -82.9, -82.5, 26.25, 26.5)$notes, 0)
+  east <- box(p, -82.9, 82.5, 26.25, 26.5)                          # the east edge without its minus sign: a box to the grid's east edge, and two notes
+  expect_true(east$ok); expect_equal(east$cells, c(8L, 9L, 10L, 11L, 14L, 15L, 16L, 17L))
+  expect_equal(east$notes, c("The box reaches beyond the grid (longitude -83 to -82.25, latitude 26 to 26.625) and ends at its edge.", "The east edge (82.5) lies east of Greenwich: longitudes west of Greenwich are negative."))
   whole <- box(p, -90, -80, 20, 30); expect_equal(whole$cells, region_resolve(region_domain(), p)$cells)   # a box around the grid: every data cell
 })
 
@@ -94,6 +98,8 @@ test_that("the real test box, Tampa Bay to Charlotte Harbor: 231 data cells in a
   expect_equal(as.vector(table(sample_cell_type(p, s$cell))[c("water", "coastal")]), c(83862, 32056))
   near <- p$samples[p$samples$yrmo %in% p$viewer_months & round(p$samples$lon, 6) >= -83.5 & round(p$samples$lon, 6) <= -82 & round(p$samples$lat, 6) >= 26.5 & round(p$samples$lat, 6) <= 28, ]
   expect_equal(nrow(near), 115922)                                   # four samples sit one floating-point step outside an edge: compared as stored, they are out
+  expect_equal(region_near_samples(r, p, p$viewer_months), 4)        # the README of a download counts them
+  expect_equal(region_near_samples(r, p, "201809"), 0); expect_equal(region_near_samples(region_resolve(region_domain(), p), p, p$viewer_months), 0)
 })
 
 test_that("a download of a box holds the box's data, is named for it, and its check refuses a row from outside", {
@@ -113,6 +119,13 @@ test_that("a download of a box holds the box's data, is named for it, and its ch
   expect_true(grepl("As given: a bounding box, west -82.9, east -82.5, south 26.25, north 26.5 (decimal degrees; west of Greenwich is negative).", txt, fixed = TRUE))
   expect_true(grepl("As resolved: 6 grid cells with data, 104 km2, within the rectangle of whole cells from longitude -82.875 to -82.5 and latitude 26.25 to 26.5 (3 columns by 2 rows of the grid).", txt, fixed = TRUE))
   expect_false(grepl("26 shared columns", txt, fixed = TRUE))        # the summary of the bundle is the whole domain's: not compared for a box
+  expect_false(grepl("Not among them", txt, fixed = TRUE))           # no sample a rounding step outside an edge
+  q <- p; q$samples$lat[which(q$samples$yrmo == "202402")[1]] <- 26.5 + 2^-48   # one sample a floating-point step north of the box: left out, and counted in the README
+  expect_equal(region_near_samples(s$region, q, s$months), 1); expect_equal(region_near_samples(s$region, p, s$months), 0)
+  sq <- export_spec_data(q, "202401", "202402", region = region_box(-82.9, -82.5, 26.25, 26.5), items = "samples"); expect_equal(sq$rows$samples, 6)
+  zip::unzip(export_run_data(q, sq, file.path(d, "q.zip"), root = portal_root), exdir = file.path(d, "q"))
+  expect_true(grepl("Not among them: 1 sample stored a rounding step outside an edge of the box (within 0.0000005 degrees of it); a sample belongs to the box by its position as the bundle stores it.",
+                    paste(trimws(readLines(file.path(d, "q", "README.txt"), encoding = "UTF-8")), collapse = " "), fixed = TRUE))
   w <- file.path(d, "w"); dir.create(w)                              # the files as written, then one row from outside the box
   write_values_csv(file.path(w, s$files$values), p, s$region, s$months); write_table_csv(grid_table(p, s$region), file.path(w, s$files$grid))
   only <- export_spec_data(p, "202401", "202402", region = region_box(-82.9, -82.5, 26.25, 26.5), items = "values")
