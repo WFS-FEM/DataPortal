@@ -21,6 +21,7 @@ Imports:
 Suggests:
     ragg,
     gifski,
+    ncdf4,
     testthat (>= 3.0),
     png,
     pdftools,
