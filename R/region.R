@@ -67,8 +67,8 @@ box_refusal <- function(region, product) {
   if (anyNA(b)) return(sprintf("The box needs four numbers, west, east, south and north: %s missing or not a number", paste(names(b)[is.na(b)], collapse = ", ")))
   if (any(abs(b[1:2]) > 180)) return("A longitude lies between -180 and 180")
   if (any(abs(b[3:4]) > 90)) return(sprintf("A latitude lies between -90 and 90%s", if (all(abs(b[1:2]) <= 90)) ": are the longitudes and the latitudes swapped?" else ""))
-  minus <- if (ext[2] < 0 && all(b[1:2] > 0)) sprintf(": longitudes west of Greenwich are negative (the grid runs from %s to %s)", fmt_num(ext[1]), fmt_num(ext[2])) else ""
-  if (b[["west"]] >= b[["east"]]) return(sprintf("The west edge (%s) must be west of the east edge (%s)%s", fmt_num(b[["west"]]), fmt_num(b[["east"]]), if (nzchar(minus)) minus else if (ext[2] < 0) ": of two negative longitudes the west one is the larger number without its sign" else ""))
+  minus <- if (ext[2] < 0 && any(b[1:2] > 0)) sprintf(": longitudes west of Greenwich are negative (the grid runs from %s to %s)", fmt_num(ext[1]), fmt_num(ext[2])) else ""   # a longitude typed without its minus sign
+  if (b[["west"]] >= b[["east"]]) return(sprintf("The west edge (%s) must be west of the east edge (%s)%s", fmt_num(b[["west"]]), fmt_num(b[["east"]]), if (nzchar(minus)) minus else if (all(b[1:2] < 0)) ": of two negative longitudes the west one is the larger number without its sign" else ""))
   if (b[["south"]] >= b[["north"]]) return(sprintf("The south edge (%s) must be south of the north edge (%s)", fmt_num(b[["south"]]), fmt_num(b[["north"]])))
   if (b[["east"]] < ext[1] || b[["west"]] > ext[2] || b[["north"]] < ext[3] || b[["south"]] > ext[4]) {
     swapped <- !(b[["north"]] < ext[1] || b[["south"]] > ext[2] || b[["east"]] < ext[3] || b[["west"]] > ext[4])   # the latitudes given as longitudes
@@ -115,6 +115,8 @@ region_resolve <- function(region, product) {
     ext <- as.numeric(product$grid$extent)
     if (region$west < ext[1] || region$east > ext[2] || region$south < ext[3] || region$north > ext[4])
       notes <- sprintf("The box reaches beyond the grid (longitude %s to %s, latitude %s to %s) and ends at its edge.", fmt_num(ext[1]), fmt_num(ext[2]), fmt_num(ext[3]), fmt_num(ext[4]))
+    if (ext[2] < 0 && region$east > 0)   # an east edge typed without its minus sign still gives a box, a wider one than meant: say so
+      notes <- c(notes, sprintf("The east edge (%s) lies east of Greenwich: longitudes west of Greenwich are negative.", fmt_num(region$east)))
   }
   inside <- switch(region$type,
     domain = seq_len(nrow(C)),
@@ -149,6 +151,20 @@ region_samples <- function(rr, product, months) {
   S <- product$samples
   if (is.null(S)) return(integer(0))
   which(S$yrmo %in% months & region_holds(rr, S$lon, S$lat, S$cell))
+}
+
+#' The samples of the months given that a box leaves out by a rounding step: outside the box by their
+#' positions as stored, and inside it once it is widened by `tol` degrees on every side (half a unit
+#' of the sixth decimal, the precision the positions are given in: a position stored as
+#' 28.000000000000004 is such a sample for a north edge at 28). The README of a download counts
+#' them, so that a reader who filters at six decimals finds the difference explained. 0 for a
+#' region that is not a box.
+region_near_samples <- function(rr, product, months, tol = 5e-7) {
+  S <- product$samples
+  if (is.null(S) || !identical(rr$region$type, "box")) return(0L)
+  b <- rr$region
+  wide <- S$lon >= b$west - tol & S$lon <= b$east + tol & S$lat >= b$south - tol & S$lat <= b$north + tol
+  sum(S$yrmo %in% months & wide & !region_holds(rr, S$lon, S$lat, S$cell))
 }
 
 #' A resolved region in a few words, for the line that says what a download holds: "the whole domain".

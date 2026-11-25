@@ -11,6 +11,7 @@ Shiny.addCustomMessageHandler("portal-region", function (msg) {
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   svg.dataset.type = msg.type;
   svg.dataset.cells = "";
+  svg.dataset.box = "";
   if (msg.type !== "box") return;
   var NS = "http://www.w3.org/2000/svg", plt = msg.plt, usr = msg.usr, ext = msg.extent;
   // longitude and latitude to fractions of the image: through the plot region, the y axis downward

@@ -284,6 +284,9 @@ export_readme_data <- function(product, spec, receipt, root = ".", date = Sys.Da
     type <- sample_cell_type(product, s$cell); n_of <- function(k) fmt_n(sum(type == k))
     region <- c(region, sprintf("Samples: %s in these months; %s on a water cell with map values, %s at coastal stations (cells the grid treats as land), %s just outside the grid%s.",
                                 fmt_n(nrow(s)), n_of("water"), n_of("coastal"), n_of("outside"), if (any(type == "no_data")) sprintf(", %s on a water cell without map values", n_of("no_data")) else ""))
+    near <- region_near_samples(rr, product, spec$months)   # a box: the samples a rounding step outside an edge
+    if (near > 0) region <- c(region, sprintf("Not among them: %s stored a rounding step outside an edge of the box (within 0.0000005 degrees of it); a sample belongs to the box by its position as the bundle stores it.",
+                                              count_of(near, "sample")))
   }
   what <- c(monthly = "one row per month", values = if (spec$zeros) "a row for every cell of the region in every month" else "a row for every value above zero",
             samples = "a row per sample", grid = "a row per grid cell of the region")
