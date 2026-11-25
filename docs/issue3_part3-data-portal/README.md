@@ -10,7 +10,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|---|---|
 | 0 | the branch (Holden's, created from the issue), the baseline, this folder with the plan, the draft pull request [#18](https://github.com/WFS-FEM/DataPortal/pull/18); two leftovers of the session of #11 (the dataset's test count in the root README, the ending of #11 in its folder) | the folder; the pull request | e380152 (docs), docs |
 | 1 | the tables for the whole domain, without a page: the region, the monthly table, the cell values, the samples, the grid table, the README of a download and its check before delivery; `scripts/export.R <product> data` | A (with Holden, 24 Nov 2026): the whole record and the year 2018 from the command line; the 37 columns and the README's text for Holden's wording; times and sizes; the whole-domain table equal to the bundle's summary; the cache untouched | cdf9b22 (feat), a7cef9a (test), docs |
-| 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B: the grid of 2018-09 and the NetCDF file of 2018 read back; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | |
+| 2 | the grids for the whole domain: ESRI ASCII per month, one NetCDF file; ncdf4 among the Suggests | B (with Holden, 24 Nov 2026): the grid of 2018-09 and the NetCDF file of 2018 read back, in base R, through ncdf4 and through terra; a figure drawn from the two files; times and sizes; Holden opens the NetCDF file in his own tools and one ASCII grid in a GIS | 30c2487 (feat), 8b42b08 (build), 167f743 (test), docs |
 | 3 | the Data page for the whole domain: the choices, the map, "All months available", the summary, the download | C: the page in headless Chrome; then Holden's click-through and real downloads | |
 | 4 | the bounding box by coordinates: the box and its refusals, the cropped grids, the overlay on the map, the series of the region, the checks that the data lie within the box | D: the checks on the fixture and on the real grid; a figure drawn from a download itself; Holden types boxes and downloads | |
 | 5 | drawing the box on the map | E: the synthetic-drag log; then Holden's mouse and touch | |
@@ -25,6 +25,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | `checklist.md` | the verification of the plan's section 6, filled in as the steps complete |
 | `figures/` | the samples and figures approved at the checkpoints; `figures/redtide_data_201801-201812/` holds the README and the monthly table of the download of 2018 |
 | `coastal_samples_issue3.R` | where the bundle's samples fall on the grid: the numbers of the section on the coastal stations (`Rscript docs/issue3_part3-data-portal/coastal_samples_issue3.R` from the repository root) |
+| `grids_figure_issue3.R` | the grids of a download read back and drawn: it makes the download of 2018 with both grid formats, prints what the files say of themselves and writes `figures/grids_201809.png` (run the same way) |
 | `hoard/` | local copies: the handoff note of the session of #11, the downloads of the checkpoints (gitignored) |
 
 ## Results
@@ -111,3 +112,73 @@ The tests alter one line of one file at a time, 18 faults in all (a row dropped,
 - P6 has one exception: in the samples table the bundle's logical column `water` is given in words as `cell_type` (`sample_cell_type()`), Holden's choice at checkpoint A.
 
 **Checkpoint A (Holden, 24 Nov 2026).** Put to him: the wording of the README, above all "Before you use the data" and the definitions of the columns (`figures/redtide_data_201801-201812/README.txt`); the 37 columns and their names; the name of the zip, which is the same for any choice of tables (`redtide_data_201801-201812.zip`), so that a second download of the same months replaces the first in a folder and a browser adds "(1)". His answers: the README looks good overall, with a short descriptor wanted for each of the four files; the column names look good; the name of the zip is appropriate. The descriptors were added the same day and sent to him to examine. On reading the samples he asked about the rows in cells the grid treats as land, and chose "coastal" in words (the section on the coastal stations above); the download was remade and sent to him again, and he gave the word to commit step 1 with these notes.
+
+### Step 2: the grids for the whole domain (24 Nov 2026)
+
+**The code.** `R/data_grids.R`: the values of a month on a region's window, the writer and the reader of an ESRI ASCII grid in base R with its projection file, the writer and the reader of the NetCDF file through ncdf4, and the check of each format on a file as written (`check_ascii_grid()`, `check_netcdf_grid()`). `R/export_data.R`: the items `ascii` and `netcdf` in the request (`spec$grids`), in the writer, in the check before delivery and in the README, and the global attributes of the NetCDF file. `R/data_tables.R`: the description of the two formats. `R/product.R`: the product carries `layer_name`, the layer's name in `layers.csv`. `R/packages.R`, `scripts/check_packages.R` and `DESCRIPTION`: ncdf4 among the Suggests, looked up without loading it. `scripts/export.R`: `--items` takes `ascii` and `netcdf`.
+
+**The ESRI ASCII grids.** One file per month in the folder `ascii/` of the zip, `redtide_values_<yyyymm>.asc`, each with a `.prj` that names WGS 84. The header of September 2018, with the keys of the pipeline's files:
+
+```
+NCOLS 78
+NROWS 66
+XLLCORNER -87.5
+YLLCORNER 25
+CELLSIZE 0.083333333333333329
+NODATA_value -3.4e+38
+```
+
+The values follow row by row from north to south, one space between them, LF line ends. The numbers follow the bundle's rule (15 significant digits, 17 where 15 do not read back), so a reader that parses the text as doubles gets the product's values; the cell size is the grid's own, 1/12 degree printed in full, not the 15-digit string of the pipeline's header. NODATA stands on land, on the water without data (the Atlantic-side box) and, for a region smaller than its window, on the window's other cells. The grids are cropped to the region's window; for the whole domain that is the whole grid. A product whose cells are not square is refused ("ESRI ASCII grids need square cells: the cells of Mini are 0.166667 by 0.1 degrees", the fixture). GIS software reads such a grid as 32-bit floats: of the 51,872 values above zero of the record, 85.8% are 32-bit floats exactly and the others differ from the nearest one by 5e-15 at most, relative (measured during the build).
+
+**The NetCDF file.** One file, `redtide_values_201801-201812.nc`: NetCDF-4, compressed (deflate level 4, one chunk per month), CF-1.8.
+
+| in the file | what |
+|---|---|
+| `redtide(time, lat, lon)` | the maps in cells/L as doubles; `_FillValue` NaN on land, on the water without data and outside the region; `long_name` "Karenia brevis cell concentration, delivered map" (the layer's name in `layers.csv`); `grid_mapping` `crs`; `cell_measures` "area: km2" |
+| `lon`, `lat` | the bundle's cell centers, taken from `grid.csv` (centers recomputed from the extent differ in the last digit); latitude from south to north |
+| `time`, `yrmo(time)` | the first day of each month in days since 1970-01-01 (calendar standard); the month as YYYYMM |
+| `cell(lat, lon)`, `km2(lat, lon)` | the number of the grid cell, as in the tables, and its area |
+| `crs` | WGS 84 longitude and latitude: `grid_mapping_name`, the ellipsoid, the well-known text |
+| global attributes | `Conventions`, `title`, `creator_name`, `source` (the data line), `acknowledgement` (the funding), `bundle`, `region` (as given and as resolved), `comment` (what to know before using the maps) |
+
+The file carries no date of writing, so the same request writes the same file (the same md5, tested). Shuffling the bytes before the compression made the file larger and was left out: for the whole record 464.5 KB without it and 622.8 KB with it, against 20.2 MB uncompressed (measured during the build on the main variable alone).
+
+**From the command line** (`Rscript scripts/export.R redtide data ...`; the files are under `hoard/checkpoint_B/`):
+
+| arguments | the download | time | size |
+|---|---|---|---|
+| `201809 --items ascii` | one grid with its `.prj`, and the grid cells | 0.3 s | 62 KB |
+| `201801 201812 --items netcdf` | the NetCDF file of 12 months, and the grid cells | 0.4 s | 89 KB |
+| `201801 201812 --items ascii,netcdf` | 12 grids, the NetCDF file, and the grid cells | 0.6 s | 120 KB |
+| `201801 201812 --items monthly,values,samples,ascii,netcdf` | everything for 2018: 30 files | 1.1 s | 403 KB |
+| `all --items ascii` | 502 grids with their `.prj`, 11.1 MB before the zip | 6.7 s | 706 KB |
+| `all --items netcdf` | the NetCDF file of the 502 months | 0.7 s | 424 KB |
+| `all --items monthly,values,samples,ascii,netcdf` | everything for the whole record: 1,010 files, 124.3 MB before the zip | 22.1 s | 10,152 KB |
+
+The table of the grid cells is in every download (54 KB of each zip for the whole domain). Refused with the reason: an unknown item ("Unknown item: maps (available: monthly, values, samples, ascii, netcdf)"; the word was "table" at step 1), the NetCDF file where ncdf4 is not installed ("The NetCDF file needs the ncdf4 package, which is not installed here: install.packages(\"ncdf4\")"; the other items are made without it), and the ASCII grids of a product whose cells are not square.
+
+**The README of a download with grids** lists them under Files with their descriptions, lays them out in a section Grids (the header and the order of the ASCII grids; the variables of the NetCDF file), prints two more sentences of the check and two more of "Before you use the data": land and the water without data are missing in the grids, and the grids are files for a GIS and for analysis on the region's window, not Ecospace driver files, which remain the pipeline's own on the full grid.
+
+**The check before delivery.**
+
+| file | tested |
+|---|---|
+| each ESRI ASCII grid | read back in base R; the centers of its cells, rebuilt from the header as written, each fall in the cell of the region's window they stand for (`cell_at()`) and equal the bundle's centers within 1e-9 degrees; the cells with a value are the region's data cells and no other; every value is the product's; its projection file is the one of WGS 84 |
+| the NetCDF file | read back through ncdf4; its dimensions are the request's; its cell numbers are the window's; each coordinate is the bundle's center of its cell and falls in that cell; its months and dates are the request's; its areas are the cells'; in every month the cells with a value are the region's data cells and no other, each with the product's value |
+
+The tests alter the files by hand, one fault at a time: 12 faults in an ASCII grid (the corner moved by a cell to the east and to the north, another cell size, a corner shifted within the cells, a size that disagrees with the values, a value on land, a value on water without data, a data cell at NODATA, a changed value, the grid of another month, a value on the other cell of a cropped window, no file) and 13 in the NetCDF file (a changed value, a value on land and on water without data, a missing value on a data cell, a changed month, a changed date, a changed cell number, a moved longitude, a changed area, another request, another region, a file that is not NetCDF, no file), each refused with its reason; and 7 in a download, each named with its file, as in "ascii/mini_values_202402.asc: its header does not place the cells on the region's window".
+
+**Read back** (`grids_figure_issue3.R`, which makes the download of 2018 with both formats and reads its files). The ASCII grid of September 2018: 3,782 cells with a value of 5,148, 648 above zero, their sum 310492554.24511719, the bundle's exposure of the month. The NetCDF file (60 KB): 78 longitudes from -87.458333333333329 to -81.041666666666671, 66 latitudes from 25.041666666666668 to 30.458333333333332, 12 time steps from 2018-01-01 to 2018-12-01; in September the same 3,782 cells and the same sum. The two readings hold the same numbers, the product's, and their centers agree within 3.6e-15 degrees. Through terra 1.8.80 with GDAL 3.11.4: the ASCII grid with the extent -87.5 to -81 and 25 to 30.5, the cell size 0.083333333333333329, WGS 84 from the `.prj`, 32-bit floats, the same cells with a value and no difference to the product in that month; the NetCDF file with the same extent, EPSG 4326, 12 layers dated 2018-01-01 to 2018-12-01, doubles, the product's values. `figures/grids_201809.png` draws the two readings side by side from the files alone: the same map, north up.
+
+![The ESRI ASCII grid and the NetCDF file of September 2018, each drawn from the download's own file](figures/grids_201809.png)
+
+**Checks.** The suite: 1,816 assertions, 0 failed, 0 skipped (159 in `test-data-grids.R`, 8 in `test-packages.R`; 364 in `test-export-data.R`, 193 in `test-data-tables.R`, 42 in `test-product.R`; 490 in `test-export.R`, not edited); the dataset's suite, 337, 0 failed. ncdf4 is looked up without loading it (`test-packages.R`, in fresh sessions): the package check finds it and leaves it unloaded; a download of the tables and the ASCII grids leaves it unloaded, and so does a request for the NetCDF file; the writing of the NetCDF file loads it. The cache: `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date under `42c21f97` (2,515 files) and under `3d4bbc34` (1,507 files).
+
+**Changes to the plan.**
+- The numbers of an ASCII grid follow `fmt_num()` (15 significant digits, 17 where needed), not 15 digits always, and the cell size is printed in full: the text then reads back to the product's doubles and to the grid's own cell size.
+- The NetCDF file names its cell area as the measure of the cells (`cell_measures`), carries `creator_name`, `source`, `acknowledgement`, `bundle`, `region` and `comment` as global attributes and no date of writing; the long name of its variable is the layer's name of `layers.csv`, which the product now carries (`layer_name`).
+- A request says "Unknown item", not "Unknown table", and its line counts the files by kind ("4 CSV files, 12 ESRI ASCII grids and 1 NetCDF file in one zip: ...").
+- `check_packages()` has a third list, `asked`, for packages it looks up without loading; ncdf4 is the first.
+- `shiny (>= 1.11.0)` of P16 joins `DESCRIPTION` at step 4, with the coordinate inputs that need it.
+
+**For Holden at checkpoint B.** The NetCDF file in his own tools and one ASCII grid in a GIS (the files are in `hoard/checkpoint_B/open_these/`, and were sent to him). To look at in the NetCDF file: the missing value (NaN as the `_FillValue`), the latitude from south to north, the time as the first day of the month with `yrmo` beside it, the name of the variable (`redtide`) and the wording of the attributes. Open with #10: whether the public host carries ncdf4. His word of 24 Nov 2026, with checkpoint C: "I made multiple downloads and they work", and to commit the work; he asked for no change to the NetCDF file.

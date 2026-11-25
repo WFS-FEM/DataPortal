@@ -9,7 +9,7 @@ Status (November 2026): Part 1, the red tide visualization tool, is built ([#1](
 ```
 git clone https://github.com/WFS-FEM/DataPortal.git
 cd DataPortal
-Rscript scripts/check_packages.R                 # shiny, bslib, jsonlite, zip (+ ragg, gifski, testthat, png, pdftools, rsconnect optional)
+Rscript scripts/check_packages.R                 # shiny, bslib, jsonlite, zip (+ ragg, gifski, ncdf4, testthat, png, pdftools, rsconnect optional)
 Rscript scripts/fetch_bundle.R redtide_5min      # the red tide bundle from a local RedTideMaps clone (config/local.R) or from GitHub
 Rscript scripts/prerender.R redtide              # every panel of every month as PNG under cache/, in both palettes (about 2 minutes, 93 MB)
 Rscript -e "shiny::runApp('.', launch.browser = TRUE)"
