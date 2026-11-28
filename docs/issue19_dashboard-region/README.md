@@ -8,9 +8,9 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 
 | step | what | evidence at the checkpoint | commits |
 |---|---|---|---|
-| 0 | the branch (Holden's, created from the issue), this folder with the plan, the baseline of the whole domain (the suite, the stored message log, the Dashboard's geometry and pictures, the cache's listing, the flush times of a play), the ending of #3 in its folder | with A | |
-| 1 | the region as a module in the sidebar; the Data Export page reads it | A (put to Holden, 27 Nov 2026): the block in its three states at three sizes; the four driver pages of #3 on the new ids, with the cells and the downloads of #3; the whole domain's Dashboard unchanged in its messages, its geometry and, pixel for pixel, its pictures; the play as fast | |
-| 2 | the region on the Dashboard's map: the fitted overlay, drawing with the three tools, the scripts made safe for two maps | B | |
+| 0 | the branch (Holden's, created from the issue), this folder with the plan, the baseline of the whole domain (the suite, the stored message log, the Dashboard's geometry and pictures, the cache's listing, the flush times of a play), the ending of #3 in its folder | with A | 6923e18 (test); the docs with step 1's |
+| 1 | the region as a module in the sidebar; the Data Export page reads it | A (put to Holden on 27 Nov 2026; his word to commit on 28 Nov, with B's): the block in its three states at three sizes; the four driver pages of #3 on the new ids, with the cells and the downloads of #3; the whole domain's Dashboard unchanged in its messages, its geometry and, pixel for pixel, its pictures; the play as fast | e830029 (feat), 3fc4147 (test), 46dc73c (docs) |
+| 2 | the region on the Dashboard's map: the fitted overlay with the veil, the box or the outline and the graticule, drawing with the three tools, the scripts made safe for two maps, the arrow keys after a click on a choice | B (with Holden, 28 Nov 2026): the overlay on the picture at three sizes, in both layouts, with the sidebar folded and after a resize; a region chosen and drawn on the Dashboard's map with a mouse and a finger; the same lasso on the two maps giving the same cells, and Undo across them; the hover, the series and the keys as before; the driver pages of #3 again; the whole domain's Dashboard unchanged | |
 | 3 | the region's numbers: the regional view, the count box on the map, the key information | C | |
 | 4 | the region's series for each metric | D | |
 | 5 | the three panels of the region, drawn when the month settles | E | |
@@ -23,8 +23,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|
 | `issue19-dashboard-region-plan.md` | the plan as approved on 27 Nov 2026 |
 | `checklist.md` | the verification of the plan's section 6, filled in as the steps complete |
-| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page |
-| `hoard/` | local copies (gitignored): the evidence of each checkpoint under `hoard/checkpoint_<X>/`, and under `hoard/browser_check/` the driver pages, the runners and the logs of the checks in headless Chrome (the geometry and the play of the Dashboard, the pictures of the opening states, the four driver pages of #3 with the region's new ids) |
+| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page (step 1, when the Dashboard's map did not yet show the region); `step2_dashboard_box_1500x1100.png` and `step2_dashboard_free_1500x1100.png`: the Dashboard with a box and with a free region on its map |
+| `hoard/` | local copies (gitignored): the evidence of each checkpoint under `hoard/checkpoint_<X>/`, and under `hoard/browser_check/` the driver pages, the runners and the logs of the checks in headless Chrome (the geometry and the play of the Dashboard, the pictures of the opening states, the four driver pages of #3 with the region's new ids, and from step 2 `fit_check.html`, the overlay against the picture, and `dash_region.html`, a region chosen and drawn on the Dashboard's map) |
 
 ## Results
 
@@ -141,4 +141,99 @@ The one flush of 135 to 151 ms in each play of this step's code at the normal sp
 - Not yet: the readout of the pointer's position as a line of the block (R3) and the arrow keys after a click on a choice come with step 2, with the scripts.
 
 **Checkpoint A.** Put to Holden on 27 Nov 2026: the block in the sidebar and its three states at the three sizes (`hoard/checkpoint_A/pages/`); the Data Export page without its own block; the checks above. The questions: the choices as a row of buttons, or as plain radio buttons on two rows; the short hints with the rules in a line that unfolds; the sidebar 85 px longer with the whole domain chosen. One thing known and left for step 2: a choice clicked with the mouse keeps the keyboard's focus, so the arrow keys then move among the three choices and not through the months, until something else is clicked.
+
+**Holden's reply (28 Nov 2026)**, after trying the app: the region tools, the box and the two freehand tools, still work for the data export; on the Dashboard "nothing seems to happen when you set the bounding box or draw a region", to be assessed and diagnosed (step 2, below); the buttons "look good; well done on the design choice"; the short hints look good, with the line that unfolds for more; and one more thing for the look, the light gray lines of longitude and latitude with their numbers on the Dashboard's map, "like the map in the data export page" (step 2). The reply did not give the word to commit: the files of steps 0 and 1 as they stood at this checkpoint are kept in `hoard/checkpoint_A/tree/`, so the two steps can still be committed apart from step 2.
+
+### Step 2: the region on the Dashboard's map (28 Nov 2026)
+
+**What Holden saw at checkpoint A, and why.** With a box set or a region drawn, the Dashboard did nothing. Nothing was broken: at step 1 only the controls had moved to the sidebar, and the Dashboard's half was not built. Read in the code of step 1: the Dashboard's map was a bare image in its cell (`<div class="dash-map">`), without the class and the prefix by which `www/draw.js` finds a map and the region's inputs, so no stroke was taken there; it had no overlay, and `mod_product_server()` sent no `portal-region` message for it, so nothing was drawn; and no panel read the region. The Region block was there and stated the region, which made the Dashboard look as if it should answer. This step builds the map's half; the numbers follow at step 3, the series at step 4, the three panels at step 5, and until then those still show the whole domain.
+
+**The code.**
+
+- `R/mod_product.R`: `dash_map_ui()`, the Dashboard's map as a map of the region. Its cell of the grid is also a map's wrapper, as the Data Export page's is (class `data-map`): `data-prefix` names the region's inputs, `data-w` and `data-h` give the picture's shape (the style's 1200 by 1070), `data-readout` names the line of the sidebar that reads the pointer. After the image, which is not touched, comes one box, `map-fit`, with the overlay (`<svg id="<product>-map-overlay">`). In `mod_product_server()` one observer sends the region to that overlay with the message the Data Export page's map gets (`region_overlay_message()`).
+- `www/regionview.js`, new, 49 lines: keeps the box on the rectangle the picture takes inside its element. The Dashboard's image is fitted in its cell (`object-fit: contain`, at the top center) and its shape sets the heights of the grid's rows, so its rules cannot be changed to make the element the picture's size; the script computes the rectangle from the wrapper's `data-w` and `data-h` and the image's own `object-position`, on a `ResizeObserver` of the cell and the image, and sets `--map-px`, the size on the screen of one pixel of the picture, for the text that step 3 lays over the map. It sends nothing to the server and takes no message.
+- `www/region.js`: the numbers of the graticule go beside the overlay, in its box; the readout is the line the map's wrapper names, else the line under the map, made as before.
+- `www/draw.js`: the pile that Undo takes from is kept on the field of the cells, not on a map, so two maps share it; the box under a drag is written to the map's readout; and the keyboard's focus is given back (below).
+- `R/mod_region.R`: the readout's line in the block, shown with a box or a free region. `R/app_ui.R` loads the new script. `www/portal.css`: 11 lines added, none removed or changed (52 added against `main`).
+
+**What the Dashboard's map shows** (R3; Holden, 28 Nov 2026). With a box or a free region, what the Data Export page's map shows: the veil over every cell the region does not hold, the box as typed or the outline of the free region, dashed, red when the region cannot be used, and the light gray lines of longitude and latitude at whole degrees with their numbers. With the whole domain nothing is laid over the map, as on the Data Export page, where the lines also come with a box or a free region. A drag on the map draws a box; the lasso and the brush make a free region; Undo and Clear are in the sidebar. The line of the block reads the longitude and the latitude under the pointer, and the box under a drag; it is not shown while the Data Export page is, whose map has its own line under it. The image's own count box, the whole domain's, shows through the veil until step 3 puts the region's in its place.
+
+**The whole domain is sent nothing.** The Dashboard's overlay gets no message until a region other than the whole domain is chosen, so a session that never chooses one sends what it sent before this issue. After that it is told every region, the whole domain too (to be emptied), while the Dashboard shows; a region changed on the Data Export page reaches it on the way back, and the same message is never sent twice. A stroke on the Data Export page costs what it cost (R11).
+
+**The keyboard.** A choice of the block made with a mouse or a finger no longer keeps the focus (the pointer went down in the block less than 0.7 s before the click), and a choice that holds the focus is left when a stroke starts on a map: the arrow keys step the months again. A choice reached with the keyboard keeps the focus and its arrows. The four fields of a box are not left at the start of a stroke, so a half-typed number is reported as in #3, at the release, when the drawn number replaces it.
+
+**The overlay lies on the picture** (headless Chrome 158, `hoard/browser_check/fit_check.html`, the app opened on the test box). The driver computes the rectangle the image paints from the image's own natural size, apart from the script, and compares: the box of the overlay; the box of the region as drawn against where its four edges fall on the picture, through the plot region; a number of the graticule against its line; and `--map-px` against the picture's scale. Five runs, each in six states (as the page opens, the sidebar folded, open again, the window smaller, as before, the whole domain chosen), 30 states in all, the picture from 280 to 1,053 px wide:
+
+| layout and window | the overlay's box off the picture, at most | the drawn box off its edges, at most |
+|---|---|---|
+| landscape, 1100 by 800 | 0.006 px | 0.002 px |
+| landscape, 1500 by 1100 | 0.012 px | 0.011 px |
+| landscape, 1900 by 1200 | 0.012 px | 0.012 px |
+| portrait, 1500 by 1100 | 0.013 px | 0.006 px |
+| portrait, 1000 by 1300 | 0.013 px | 0.006 px |
+
+The numbers of the graticule stand within 0.01 px of their lines (11 numbers for 11 lines), and `--map-px` equals the picture's scale to the five decimals read. The plan asked for half a pixel.
+
+In every layout the grid gives, the picture takes the cell's whole width and stands at its top left, so the centering of a picture fitted by its height was not met in those runs. One more run forced it: with the cell made 300 px high at 1500 by 1100, the picture, 336 px wide in a cell of 644, is centered, and the overlay's box is off it by 0.011 px; with the cell as before, by 0.005 px.
+
+**A region chosen and drawn on the Dashboard's map** (headless Chrome 158, `hoard/browser_check/dash_region.html`, 51 lines at 1500 by 1100 and at 1100 by 800; the two logs differ in two lines, the size of a drag in pixels and the month under a press on the series). The driver chooses in the sidebar as a mouse does and draws with pointer events, a mouse and a finger:
+
+| what | result |
+|---|---|
+| the whole domain | the map takes no stroke; the overlay has never been told a region and holds nothing; a drag reports nothing |
+| "Box" clicked | one input reported; the map takes a stroke (the cursor a cross, a finger's drag kept from scrolling); the overlay shows the box of the grid's edges, 3,782 cells clear of the veil, 11 lines with 11 numbers |
+| a drag from -83.42, 27.93 to -82.07, 26.57 (112 by 128 px) | nothing reported while the pointer is down; the rectangle under the pointer on whole cells, and in the sidebar's line "West -83.5, east -82, south 26.5, north 28 (18 by 18 cells)"; at the release the four fields, reported once; "231 grid cells in the box 83.5W to 82W, 26.5N to 28N, 17,577 km2"; 231 cells clear of the veil, 231 counted by the driver from the fields |
+| the pointer at -83, 27 | the sidebar's line reads "Longitude -83.00, latitude 27.00", and its hint again off the map |
+| a finger, from -84.03, 27.31 to -83.26, 26.88 | the fields -84.0834, -83.25, 26.8333, 27.3334, the numbers #3's page gave for the same drag; 60 cells, 4,570 km2 |
+| the Data Export page | its map shows the same box. A box drawn there is not sent to the Dashboard's map while that page shows (its overlay still holds the box of before) and is on it at the return |
+| "Free region", the lasso on the Dashboard's map around the test box | nothing reported before the release, one input at it (5,148 characters); 324 cells listed, 231 with data, as #3's page gave for the same lasso; the outline of 324 cells, 231 clear of the veil |
+| the brush on the Data Export page's map, then Undo three times | 36 cells added (360 listed); Undo: the field is the lasso's again, character for character; Undo again: the lasso made on the Dashboard's map is taken back, the region empty and refused in red; a third: nothing to report |
+| the same lasso on the Data Export page's map | the field equal to the one after the lasso on the Dashboard's map, character for character |
+| Erase, a lasso by a finger on the Dashboard's map; Undo | 42 cells taken (282 listed, 190 with data); Undo: 324 again |
+| Clear, then "Whole domain" | the region empty; then the overlay emptied (no shape, no number), the map takes no stroke, a drag reports nothing |
+
+**The hover, the series and the keys.** With the box drawn the map's hover gives what it gave with the whole domain at the same place in the same month ("Red tide: 0 cells/L"; "Land / NA" over land). A press on the middle of the series takes the month there (October 2026 to July 2005) with the region kept on the map. After "Box" is clicked the focus is on the page itself and the left arrow steps a month (October to September 2026); the focus is on the page itself too after "Free region" clicked with the button held a second, after "Brush" and after "Whole domain". With the choice reached by the keyboard the arrow is the choice's and the month stays; a stroke on the map then takes the focus from it. Headless Chrome sends the events a script makes, not a hand's: the arrow keys after a real click are Holden's to try.
+
+**The checks of #3, run again** on the scripts as edited. The four driver pages give the logs of checkpoint A line for line (23, 40, 31 and 36 lines) apart from the fetch times and one byte: the downloads are 93,739, 412,893, 86,273 and 101,428 bytes as then, and the drawn box's is 5,289 where it was 5,288 the day before, for the day in its README; the command line writes 5,289 for that box today. The free region's download against the command line's for the same 420 cells: 29 of 31 files the same by size and checksum, the README and the NetCDF file 32 bytes longer from the command line, as before.
+
+**The whole domain is the Dashboard of before.**
+
+| record | result |
+|---|---|
+| the messages | the stored log of step 0 reproduced, act by act (`test-domain-baseline.R`, 24 assertions, not edited): the Dashboard's overlay is sent nothing |
+| the geometry | 1 of the 32 lines differs from step 1's at each of the three sizes and with the sidebar folded: the line that lists what the map's cell holds, the image and now the box of the overlay. The page, the grid, every panel and every painted image are where they were to the hundredth of a pixel. Against step 0 the three lines of the sidebar differ besides, as at step 1 |
+| the pictures | at the three sizes identical to step 1's pixel for pixel, the sidebar included; identical to step 0's in the main area |
+| the cache | `scripts/prerender.R redtide`: 0 months rendered and 502 up to date under `42c21f97` (2,515 files) and `3d4bbc34` (1,507 files); the 4,029 files against the listing of step 0: none gone, none new, the 4,022 PNG files with their md5, the two `cache_info.json` alone differing |
+| the play | 80 months in 8.0 s at the fast speed, median flush 14 ms, the longest 72 ms; 40 months in 8.0 s at the normal, median 42 ms, the longest 117 ms: within the ranges of step 1 |
+
+With a box chosen the play keeps the same pace, the region staying on the map: 80 months in 8.0 s at the fast speed, median flush 15 ms, the longest 98 ms; 40 at the normal, median 45 ms, the longest 82 ms. A month change sends nothing more for a region: the overlay is told the region, not the month.
+
+**The pictures.** The six opening states at the three sizes are in `hoard/checkpoint_B/pages/`; `figures/step2_dashboard_box_1500x1100.png` and `figures/step2_dashboard_free_1500x1100.png` are two of them. Of the nine pictures of the Data Export page seven are identical to checkpoint A's pixel for pixel; two differ in the rectangle of the small series plot and nowhere else (the whole domain at 1500 by 1100, the box at 1900 by 1200). The pictures catch that plot in one of two states: shiny draws it for the width its container has first and again for the width it has last, and the picture is taken at a fixed moment. For the whole domain at 1500 by 1100, three more pictures at this step's code and two kept from step 1's own trials have the main area of this step's picture, pixel for pixel; checkpoint A's picture was the one in the other state.
+
+**Checks.**
+
+| check | result |
+|---|---|
+| the suite | 3,019 assertions, 0 failed, 0 skipped, in 40 s (2,936 at step 1): `test-dashboard-region.R`, new, 83; no other test file edited (`test-domain-baseline.R` 24, `test-export.R` 490) |
+| the dataset's suite | 337, 0 failed, in 4 s |
+| the files the plan lists as not changed | none differs from `main`. Nor do, at this step, `www/panels.js`, `www/keys.js`, `R/mod_map.R`, `R/mod_info.R`, `R/mod_series.R`, `R/cache.R`, `R/app_server.R` and `app.R`; `R/mod_data.R` and the tests of steps 0 and 1 are as they stood at checkpoint A |
+| `www/portal.css` | 11 lines added at this step, none removed or changed |
+| the server sets no input | no `update*Input` in `R/mod_product.R`; the scripts set no input of their own and `www/regionview.js` takes no message (`test-dashboard-region.R`) |
+| headless Chrome 158 | no console line in the runs of the two new drivers, the pictures, the geometry and the plays; one in the box's driver of #3, the browser's notice when that driver resizes the page, as in #3 and at checkpoint A |
+
+**Two things on the way.**
+
+- The first form of the focus rule counted only the press of a pointer in the block, and gave the focus back when the click followed within 0.7 s. A button held longer would have kept the trap. The release now counts as the press does; the runs that use `www/draw.js` (the two drivers of the region on each map, the four of #3, the download against the command line) were made again at that code, and the driver holds the button a second on one choice. The runs that do not draw (the whole domain's records, the pictures, the fit at the five windows, the plays) are of the code one line earlier.
+- Two pictures of the Data Export page differed from checkpoint A's and were traced, above, to the moment the picture is taken.
+
+**Changes to the plan.**
+
+- R3: the readout's line of the sidebar reads the Dashboard's map only and is not shown while the Data Export page is, whose map keeps its own line under it; one rule of the stylesheet (`:has()`). In a browser without that selector both lines show there.
+- 4.3: the Dashboard's map is told its region only while the Dashboard shows, and on the way back (R11 read for the overlay's message too); the plan had each page send whenever the region changes.
+- The count box of the image, the whole domain's, stays under the veil until step 3.
+- Open, put to Holden: the lines of longitude and latitude with the whole domain. They come with a box or a free region on both maps, as on the Data Export page since #3; showing them always would change the whole domain's Dashboard, which the plan's first condition keeps as it was.
+
+**Checkpoint B.** Put to Holden on 28 Nov 2026: the region on the Dashboard's map (`hoard/checkpoint_B/pages/`, `figures/step2_*.png`) and the checks above. The questions: his word to commit, steps 0 and 1 as they stood at checkpoint A and step 2; the lines of longitude and latitude with the whole domain or not; the readout's line in the sidebar. What does not answer yet: the key information, the series and the three panels still show the whole domain, and the count box on the map is the whole domain's under the veil; the numbers come with step 3, the series with step 4, the panels with step 5.
+
+**Holden's reply (28 Nov 2026).** It works on his end: commit. The lines of longitude and latitude stay as they are, with a box or a free region and not with the whole domain. The readout's line is to be explained to him, and he decides at the next round. Step 3 follows. The commits of steps 0 and 1 were made from the files as they stood at checkpoint A, the suite run on them again before (2,936 assertions, 0 failed), then those of step 2.
 
