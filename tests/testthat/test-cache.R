@@ -69,7 +69,7 @@ test_that("prerender writes the panels of the viewer months, the placeholder, th
   expect_true(geom$exposure$x0 > 0 && geom$exposure$x0 < geom$exposure$x1 && geom$exposure$x1 < 1)
   expect_true(file.exists(file.path(dir, "map_geometry.json")))   # the map region for the hover
   region <- map_region(p, root)
-  expect_equal(names(region), c("plt", "usr", "w", "h")); expect_equal(c(region$w, region$h), c(p$style$sizes$main$w, p$style$sizes$main$h))
+  expect_equal(names(region), c("plt", "usr", "w", "h", "info")); expect_equal(c(region$w, region$h), c(p$style$sizes$main$w, p$style$sizes$main$h))   # info: the count box (issue #19; test-region-view.R)
   expect_true(all(region$plt > 0 & region$plt < 1) && region$plt[1] < region$plt[2] && region$plt[3] < region$plt[4])
   expect_true(region$usr[1] <= p$geometry$xlim[1] && region$usr[2] >= p$geometry$xlim[2])
   man <- read_cache_manifest(p, root)

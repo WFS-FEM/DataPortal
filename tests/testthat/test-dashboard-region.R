@@ -12,8 +12,8 @@ test_that("the Dashboard's map is a map of the region: its wrapper names the reg
   html <- as.character(mod_product_ui("mini", p))
   # the cell of the grid is the wrapper: the class the scripts look for, the prefix of the region's inputs, the picture's shape, the readout's line
   expect_match(html, sprintf("<div class=\"dash-map data-map\" data-prefix=\"mini-region-\" data-w=\"%s\" data-h=\"%s\" data-readout=\"mini-region-readout\">", sz$w, sz$h), fixed = TRUE)
-  # the image first and as it was, then the box with the overlay: the image stays the wrapper's first image, the one the scripts read the grid from
-  expect_match(html, "data-readout=\"mini-region-readout\">\\s*<img id=\"mini-map-img\" class=\"panel-img panel-main\" src=\"[^\"]*\" alt=\"\" draggable=\"false\"/>\\s*<div class=\"map-fit\">\\s*<svg id=\"mini-map-overlay\" class=\"region-overlay\" viewBox=\"0 0 1 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg>\\s*</div>\\s*</div>")
+  # the image first and as it was, then the box with the overlay and the region's count box, not shown (step 3): the image stays the wrapper's first image, the one the scripts read the grid from
+  expect_match(html, "data-readout=\"mini-region-readout\">\\s*<img id=\"mini-map-img\" class=\"panel-img panel-main\" src=\"[^\"]*\" alt=\"\" draggable=\"false\"/>\\s*<div class=\"map-fit\">\\s*<svg id=\"mini-map-overlay\" class=\"region-overlay\" viewBox=\"0 0 1 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg>\\s*<div id=\"mini-map-count\" class=\"map-count\" hidden></div>\\s*</div>\\s*</div>")
   expect_equal(lengths(regmatches(html, gregexpr("region-overlay", html, fixed = TRUE))), 1L)
   expect_equal(lengths(regmatches(html, gregexpr("<img id=\"mini-map-img\"", html, fixed = TRUE))), 1L)
   expect_equal(region_inputs_prefix("mini"), "mini-region-"); expect_equal(region_readout_id("mini"), "mini-region-readout")
@@ -125,10 +125,12 @@ test_that("the scripts of the region serve two maps: the fitted box, one pile fo
   head <- as.character(htmltools::renderTags(app_ui(list(title = "T", layout = "landscape", speeds_ms = c(500, 200, 100), play_interval_ms = 200), list(mini = square_product())))$head)
   for (js in c("region.js", "draw.js", "regionview.js")) expect_match(head, js, fixed = TRUE, info = js)
   expect_lt(regexpr("draw.js", head, fixed = TRUE), regexpr("regionview.js", head, fixed = TRUE))
-  # www/regionview.js: the box on the picture, from the wrapper's shape and the image's own object-position; it sends nothing and takes no message
+  # www/regionview.js: the box on the picture, from the wrapper's shape and the image's own object-position; it sends nothing and sets no input,
+  # and takes one message, the region's count box (step 3; test-region-view.R)
   fit <- www("regionview.js")
   for (s in c("dataset.w", "dataset.h", ".map-fit", "objectPosition", "ResizeObserver", "--map-px")) expect_true(has(fit, s), info = s)
-  expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage|addCustomMessageHandler|dispatchEvent", fit)))
+  expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage|dispatchEvent", fit)))
+  expect_equal(sum(grepl("addCustomMessageHandler", fit, fixed = TRUE)), 1L); expect_true(has(fit, "Shiny.addCustomMessageHandler(\"portal-count\""))
   # www/draw.js: the pile of Undo is the field's, so two maps share it; the box under a drag goes to the readout the map names; a choice made with a pointer gives the focus back
   draw <- www("draw.js")
   expect_true(has(draw, "el._undo")); expect_false(has(draw, "wrap._undo"))
