@@ -61,6 +61,10 @@ mod_region_ui <- function(id, product) {
       htmltools::div(class = "region-hint", "Outline or shade the region on the map, stroke by stroke."),
       rules("How a free region is read",
             "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so a land cell brings its coastal stations.")),
+    # the line that reads the longitude and the latitude under the pointer on the Dashboard's map, and the box under a drag
+    # (www/region.js, www/draw.js: the map's wrapper names it); room for two lines, so the block does not move while it reads
+    shiny::conditionalPanel("input.region == 'box' || input.region == 'cells'", ns = ns,
+      htmltools::div(id = ns("readout"), class = "region-readout region-readout-side", "Point at the map to read a longitude and a latitude.")),
     shiny::uiOutput(ns("status"), class = "region-status"))
 }
 

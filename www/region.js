@@ -1,23 +1,34 @@
-// The region over the map of the Data Export page (issue #3, step 4). The overlay is an <svg> that
-// covers the map's image, in fractions of the image (viewBox 0 0 1 1). A "portal-region" message
-// (R/mod_data.R, region_message()) carries the grid, the plot region of the image, and for a box
-// its edges as typed, whether it can be used, and the cells it holds as a string of 0 and 1 in cell
-// order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
+// The region over a map: the map of the Data Export page (issue #3, step 4) and the Dashboard's
+// (issue #19, step 2). The overlay is an <svg> that covers the map's picture, in fractions of the
+// picture (viewBox 0 0 1 1): on the Data Export page it fills the map's wrapper, which has the
+// picture's shape; on the Dashboard it fills a box that www/regionview.js keeps on the picture.
+// A "portal-region" message (R/mod_region.R, region_overlay_message()) carries the grid, the plot
+// region of the image, and for a box its edges as typed, whether it can be used, and the cells it
+// holds as a string of 0 and 1 in cell order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
 // (red when the box cannot be used). For a free region (step 6) the message carries the cells as
 // given, land cells among them, and the outline of that set is drawn, dashed, with the veil over
 // every cell without data. The server decides which cells a region holds; this script only draws
 // what it is told.
 // With a box or a free region come the lines of longitude and latitude at whole degrees, each with
-// its number (the graticule), so that the numbers of the four fields can be found on the map. Under
-// the map one line reads the longitude and latitude under the pointer (the readout), for any region.
+// its number (the graticule), so that the numbers of the four fields can be found on the map. One
+// line reads the longitude and latitude under the pointer (the readout), for any region: the line
+// the map's wrapper names (data-readout, the id of a line of the page: the Dashboard's map names a
+// line of the sidebar's block), else the line under the map, which is made here.
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var HINT = "Point at the map to read a longitude and a latitude.";
-  // the layer of the graticule's numbers over the map, and the readout's line under it, made once
+  // the readout's line of a map: the one its wrapper names, else the element after the wrapper when it is one
+  function readoutOf(wrap) {
+    if (!wrap) return null;
+    if (wrap.dataset.readout) return document.getElementById(wrap.dataset.readout);
+    var out = wrap.nextElementSibling;
+    return out && out.classList.contains("region-readout") ? out : null;
+  }
+  // the layer of the graticule's numbers over the picture, beside the overlay, and the readout's line, made once
   function parts(svg) {
-    var wrap = svg.parentNode, labels = wrap.querySelector(".region-labels"), readout = wrap.nextElementSibling;
-    if (!labels) { labels = document.createElement("div"); labels.className = "region-labels"; labels.setAttribute("aria-hidden", "true"); wrap.appendChild(labels); }
-    if (!readout || !readout.classList.contains("region-readout")) {
+    var box = svg.parentNode, wrap = svg.closest(".data-map") || box, labels = box.querySelector(".region-labels"), readout = readoutOf(wrap);
+    if (!labels) { labels = document.createElement("div"); labels.className = "region-labels"; labels.setAttribute("aria-hidden", "true"); box.appendChild(labels); }
+    if (!readout && !wrap.dataset.readout) {
       readout = document.createElement("div"); readout.className = "region-readout"; readout.textContent = HINT;
       wrap.insertAdjacentElement("afterend", readout);
     }
@@ -120,9 +131,9 @@
   var shown = null;   // the readout that shows a position
   function read(e) {
     var wrap = e.target && e.target.closest ? e.target.closest(".data-map") : null;
-    var svg = wrap ? wrap.querySelector(".region-overlay") : null, out = wrap ? wrap.nextElementSibling : null;
+    var svg = wrap ? wrap.querySelector(".region-overlay") : null, out = readoutOf(wrap);
     var text = null;
-    if (svg && svg._geo && out && out.classList.contains("region-readout")) {
+    if (svg && svg._geo && out) {
       var r = svg.getBoundingClientRect(), geo = svg._geo;
       if (r.width > 0 && r.height > 0) {
         var x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
@@ -136,4 +147,5 @@
   }
   document.addEventListener("pointermove", read);
   document.addEventListener("pointerdown", read);
+  window.PortalRegion = { readout: readoutOf };   // the readout's line of a map, for www/draw.js (the box under a drag)
 })();

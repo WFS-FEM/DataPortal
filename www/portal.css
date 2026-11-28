@@ -146,6 +146,17 @@
 .region-status .data-note { font-size: .85rem; }
 /* the Data Export form names the region and points to the sidebar */
 .data-form .data-region-hint { margin: 0 0 .3rem 0; }
+/* the region on the Dashboard's map (issue #19, step 2). The map's image is fitted in its cell, so the
+   picture is smaller than its element: the overlay, the numbers of the graticule and whatever else is
+   laid over the picture live in one box that www/regionview.js keeps on the rectangle the picture
+   takes (no size until the script has measured it). The box takes no pointer: the image under it keeps
+   its hover and takes the strokes. The image's own rules are not touched. */
+.map-fit { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+/* the line of the sidebar's block that reads the pointer on the Dashboard's map: room for two lines, so
+   the block keeps its height while it reads (the box under a drag takes two). The Data Export page has
+   its own line under its own map, so this one is not shown while that page is. */
+.region-readout-side { margin-top: .35rem; min-height: 2.4rem; }
+body:has(.tab-pane.active .data-page) .region-readout-side { display: none; }
 
 /* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
    than the page; the arrangement of the approved PNGs */

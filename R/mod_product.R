@@ -13,7 +13,7 @@ mod_product_ui <- function(id, product, layout = "auto") {
   has <- function(panel) panel %in% product$panels
   if (is.null(layout) || !(layout %in% c("auto", "portrait", "landscape"))) layout <- "auto"
   htmltools::div(class = paste("dash", layout),
-    htmltools::div(class = "dash-map", if (has("map")) mod_map_ui(ns("map"))),
+    if (has("map")) dash_map_ui(id, product) else htmltools::div(class = "dash-map"),
     htmltools::div(class = "dash-side",
       if (has("info")) mod_info_ui(ns("info")),
       if (has("thumbs")) mod_thumbs_ui(ns("thumbs")),
@@ -22,6 +22,23 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-dist", if (has("dist")) mod_image_ui(ns("dist"), "dist")),
     htmltools::div(class = "dash-samples", if (has("samples")) mod_image_ui(ns("samples"), "samples")),
     htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
+}
+
+#' The Dashboard's map as a map of the region (issue #19, step 2): the cell of the grid is also a
+#' map's wrapper, as the one of the Data Export page is (class data-map), so the scripts of the
+#' region find it: data-prefix names the region's inputs to the script that draws a region
+#' (www/draw.js), data-readout the line of the sidebar's block that reads the pointer's position
+#' (www/region.js). The image and its rules are not touched: it is fitted in the cell, so the
+#' picture is smaller than its element, and the overlay lies in a box of its own (map-fit) that
+#' www/regionview.js keeps on the rectangle the picture takes, from the picture's shape (data-w and
+#' data-h, the style's size of the main panel). The overlay is empty until a region other than the
+#' whole domain is chosen.
+dash_map_ui <- function(id, product) {
+  ns <- shiny::NS(id); sz <- product$style$sizes$main
+  htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h, `data-readout` = region_readout_id(id),
+    mod_map_ui(ns("map")),
+    htmltools::div(class = "map-fit",
+      htmltools::tags$svg(id = ns("map-overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true")))
 }
 
 #' The product's controls for the sidebar, under the month control: the region (issue #19; the app's
@@ -36,6 +53,10 @@ mod_product_sidebar_ui <- function(id, product) {
 #' The prefix of the inputs of a product's region (R/mod_region.R): "<id>-region-". A map's wrapper
 #' carries it (data-prefix), and www/draw.js finds the region's inputs by it.
 region_inputs_prefix <- function(id) shiny::NS(shiny::NS(id, "region"))("")
+
+#' The id of the line of a product's Region block that reads the pointer's position on the
+#' Dashboard's map (mod_region_ui()): "<id>-region-readout".
+region_readout_id <- function(id) paste0(region_inputs_prefix(id), "readout")
 
 #' The product's Data page (issue #3; R/mod_data.R), a page of the navbar beside the maps.
 mod_product_data_ui <- function(id, product, site = NULL) mod_data_ui(shiny::NS(id, "data"), product, site, region_prefix = region_inputs_prefix(id))
@@ -83,6 +104,23 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     # the Data page (issue #3): its map at the panels' pace, in the palette shown, while the page shows
     mod_data_server("data", product, shown, site, root, active = if (is.null(nav)) function() FALSE else shiny::reactive(identical(nav(), data_nav_value(product))), current = current, region = region)
     if (has("map")) mod_map_server("map", current, shown, root)
+    # the region on the Dashboard's map (issue #19, step 2; www/region.js): what the Data page's map shows, the veil, the box
+    # as typed or the outline of a free region, and the graticule. The whole domain draws nothing, so nothing is sent until
+    # another region is chosen: a session that never chooses one sends what it sent before this issue. Sent while the
+    # Dashboard shows, and when it shows again after the region changed on another page; never the same message twice.
+    if (has("map")) {
+      on_dash <- function() is.null(nav) || is.null(nav()) || identical(nav(), product$id)
+      plot_region <- NULL; told <- NULL   # the plot region of the image, read at the first need; the last message sent
+      shiny::observe({
+        rr <- region$resolved(); given <- region$given()
+        if (!on_dash() || (is.null(told) && identical(given$type, "domain"))) return()
+        if (is.null(plot_region)) plot_region <<- map_region(product, root)
+        msg <- region_overlay_message(product, given, rr, plot_region, session$ns("map-overlay"))
+        if (identical(msg, told)) return()
+        told <<- msg
+        send_panel(session, "portal-region", msg)
+      })
+    }
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)
     if (has("thumbs")) mod_thumbs_server("thumbs", current, shown, jump, root)
