@@ -10,8 +10,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|---|---|
 | 0 | the branch (Holden's, created from the issue), this folder with the plan, the baseline of the whole domain (the suite, the stored message log, the Dashboard's geometry and pictures, the cache's listing, the flush times of a play), the ending of #3 in its folder | with A | 6923e18 (test); the docs with step 1's |
 | 1 | the region as a module in the sidebar; the Data Export page reads it | A (put to Holden on 27 Nov 2026; his word to commit on 28 Nov, with B's): the block in its three states at three sizes; the four driver pages of #3 on the new ids, with the cells and the downloads of #3; the whole domain's Dashboard unchanged in its messages, its geometry and, pixel for pixel, its pictures; the play as fast | e830029 (feat), 3fc4147 (test), 46dc73c (docs) |
-| 2 | the region on the Dashboard's map: the fitted overlay with the veil, the box or the outline and the graticule, drawing with the three tools, the scripts made safe for two maps, the arrow keys after a click on a choice | B (with Holden, 28 Nov 2026): the overlay on the picture at three sizes, in both layouts, with the sidebar folded and after a resize; a region chosen and drawn on the Dashboard's map with a mouse and a finger; the same lasso on the two maps giving the same cells, and Undo across them; the hover, the series and the keys as before; the driver pages of #3 again; the whole domain's Dashboard unchanged | |
-| 3 | the region's numbers: the regional view, the count box on the map, the key information | C | |
+| 2 | the region on the Dashboard's map: the fitted overlay with the veil, the box or the outline and the graticule, drawing with the three tools, the scripts made safe for two maps, the arrow keys after a click on a choice | B (with Holden, 28 Nov 2026): the overlay on the picture at three sizes, in both layouts, with the sidebar folded and after a resize; a region chosen and drawn on the Dashboard's map with a mouse and a finger; the same lasso on the two maps giving the same cells, and Undo across them; the hover, the series and the keys as before; the driver pages of #3 again; the whole domain's Dashboard unchanged | af5fbc6 (feat), 1c8068b (test), a2fbca2 (docs) |
+| 3 | the region's numbers: the regional view (the region's download table over the viewer months), the count box on the map in the place of the picture's own, the key information of the region | C (put to Holden, 28 Nov 2026): the count box and the key information against the monthly table of the region's download, 32 months compared and equal; the picture's own box read off its pixels and covered by the region's at three sizes; the room the key information takes; the play with a region at its pace; the whole domain's Dashboard unchanged | |
 | 4 | the region's series for each metric | D | |
 | 5 | the three panels of the region, drawn when the month settles | E | |
 | 6 | the checks at the final code: the Dashboard's numbers against the download's, the whole domain unchanged, the timings | F | |
@@ -23,7 +23,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|
 | `issue19-dashboard-region-plan.md` | the plan as approved on 27 Nov 2026 |
 | `checklist.md` | the verification of the plan's section 6, filled in as the steps complete |
-| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page (step 1, when the Dashboard's map did not yet show the region); `step2_dashboard_box_1500x1100.png` and `step2_dashboard_free_1500x1100.png`: the Dashboard with a box and with a free region on its map |
+| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page (step 1, when the Dashboard's map did not yet show the region); `step2_dashboard_box_1500x1100.png` and `step2_dashboard_free_1500x1100.png`: the Dashboard with a box and with a free region on its map; `step3_dashboard_box_1500x1100.png` and `step3_dashboard_free_1500x1100.png`: the same with the region's count box on the map and the region's key information |
 | `hoard/` | local copies (gitignored): the evidence of each checkpoint under `hoard/checkpoint_<X>/`, and under `hoard/browser_check/` the driver pages, the runners and the logs of the checks in headless Chrome (the geometry and the play of the Dashboard, the pictures of the opening states, the four driver pages of #3 with the region's new ids, and from step 2 `fit_check.html`, the overlay against the picture, and `dash_region.html`, a region chosen and drawn on the Dashboard's map) |
 
 ## Results
@@ -235,5 +235,126 @@ With a box chosen the play keeps the same pace, the region staying on the map: 8
 
 **Checkpoint B.** Put to Holden on 28 Nov 2026: the region on the Dashboard's map (`hoard/checkpoint_B/pages/`, `figures/step2_*.png`) and the checks above. The questions: his word to commit, steps 0 and 1 as they stood at checkpoint A and step 2; the lines of longitude and latitude with the whole domain or not; the readout's line in the sidebar. What does not answer yet: the key information, the series and the three panels still show the whole domain, and the count box on the map is the whole domain's under the veil; the numbers come with step 3, the series with step 4, the panels with step 5.
 
-**Holden's reply (28 Nov 2026).** It works on his end: commit. The lines of longitude and latitude stay as they are, with a box or a free region and not with the whole domain. The readout's line is to be explained to him, and he decides at the next round. Step 3 follows. The commits of steps 0 and 1 were made from the files as they stood at checkpoint A, the suite run on them again before (2,936 assertions, 0 failed), then those of step 2.
+**Holden's reply (28 Nov 2026).** It works on his end: commit. The lines of longitude and latitude stay as they are, with a box or a free region and not with the whole domain. The readout's line is to be explained to him, and he decides at the next round. Step 3 follows. The commits of steps 0 and 1 were made from the files as they stood at checkpoint A, the suite run on them again before (2,936 assertions, 0 failed), then those of step 2. The draft pull request is #20.
+
+### Step 3: the region's numbers: the count box on the map and the key information (28 Nov 2026)
+
+**The code.**
+
+- `R/region_view.R`, new, 64 lines: `region_view(product, rr)`, the view of a region: NULL for the whole domain and for a region that cannot be used, else `monthly_table()` over the viewer months, with the month as `yrmo`, made once per region. `count_box_lines()` and `count_box_message()` make the region's count box for a month. Nothing is drawn.
+- `R/cache.R`: `measure_info_box()` measures the count box of the main map as the cache draws it; `measure_map_geometry()` is what the pre-render writes to `map_geometry.json`, the plot region and now the box under `info`; `map_region()` reads the file and, for a cache built before this step, measures the box at the first read and writes it back where the folder can be written.
+- `R/summary.R`: `info_lines_redtide(row, product, view = NULL)`; with a view the lines are `info_lines_region()`'s. Without one the function does what it did.
+- `R/mod_info.R`: the box takes the view. `R/mod_product.R`: the view, a reactive that the panels of the Dashboard read; one observer that sends the count box; the box's element beside the overlay.
+- `www/regionview.js`: the `portal-count` message. `www/portal.css`: 11 lines added, none removed or changed.
+
+**The view is the region's download table.** Everything the Dashboard says of a region at this step comes from one table, `monthly_table()` of the region over the 502 viewer months: the table a data download of the same region holds. The second condition of the plan, that the Dashboard's numbers equal the download's, is then a matter of reading the right row. The view is made when a panel of the Dashboard asks for it, so a region set on the Data Export page costs nothing more there (R11), and a view that fails shows the whole domain and says so in a notice.
+
+**The count box on the map** (D2, R5, R13). The map's picture carries the count box of the whole domain, and the picture is never drawn again. With a region, an HTML box is laid over it: white, above the veil and the lines of the graticule, with the region's seven lines where the picture's seven lines stand, in the picture's text size and font, under a heading in bold, "In the box" or "In the free region". The heading takes the line above the picture's first line, so the box is one line taller than the picture's, upward. It takes no pointer: the map under it keeps its hover and takes the strokes. It is not shown for the whole domain, for a region that cannot be used and for a month the product lacks; then the picture's own box shows, which is the whole domain's.
+
+Where the picture's box is, the pre-render measures (R13): the `legend()` call of `draw_map()` is repeated without plotting, on the device and in the frame of the main panel, for each of the 502 months, and the largest rectangle is kept, since the box grows with its longest line (the month of the widest box is November 1988). It goes into `map_geometry.json` beside the plot region, measured on the machine that draws the pictures, whose fonts are the pictures' fonts. No PNG and neither key changes. A cache built before this step has no such measure: the app then takes it at the first read, marks it as its own, and lays the region's box a tenth wider and a third of a line taller, for fonts that may differ.
+
+**The key information of a region** (R4): eight lines where the whole domain has seven. For the test box in September 2018:
+
+```
+Region: 231 grid cells in the box 83.5W to 82W, 26.5N to 28N, 17,577 km2
+Maximum cell: 7.7M cells/L
+Area > 10k: 12,017 km2 (158 cells)
+Area > 100k: 11,031 km2 (145 cells)
+Area > 1M: 3,495 km2 (46 cells)
+Exposure rank: 8 of 502 months, in the region
+Clipping method (whole map): VIIRS + hulls nearshore
+Nearshore hull fill (whole map): 32 cells (fit converged)
+```
+
+The first line is the sentence of the sidebar's line. The maximum, the three areas and the rank are the region's, the rank among the region's own 502 months; a month that is zero in the region reads "Maximum cell: none (the region is zero everywhere)" and "Exposure rank: NA", as the whole domain's box does for a zero map. The clipping method and the hull fill are properties of the whole map and say so.
+
+**The Dashboard's numbers against the download's** (headless Chrome 158, `hoard/browser_check/count_check.html` and `count_numbers.R`). The driver opens the app on the test box, goes to seven months (the last month, November 1988, August 2005, September 2018, January 2006, January 1985, July 2021; the last month a second time at the end) and posts the count box and the key information as the page shows them. The script makes the download of the same box from the command line (`scripts/export.R redtide data all --region box:-83.5,-82,26.5,28 --items monthly`: 33,345 bytes, a monthly table of 502 rows and 37 columns), reads the table in base R, builds the lines again from its columns, with no function of the app but the one that shortens the maximum, and compares them as text: the eight lines of the box and the first six of the key information, the rank worked out from the table's 502 totals (the last two lines, the whole map's, are checked for their keys alone). At the three sizes of the window, and with the free region of the same 324 cells at one: 32 months compared, 32 equal. Some of what was compared, for the box:
+
+| month | the count box | maximum cell | exposure rank in the region |
+|---|---|---|---|
+| November 1988 | exposure 108,000,000 cells/L; 90 positives, all above 1M | 1.2M cells/L | 12 of 502 |
+| August 2005 | exposure 14,000,000 cells/L; 59 positives | 934k cells/L | 62 of 502 |
+| September 2018 | exposure 160,000,000 cells/L; 158 positives | 7.7M cells/L | 8 of 502 |
+| January 1985 | exposure 0 cells/L; 0 positives | none (the region is zero everywhere) | NA |
+| October 2026 | exposure 20,900 cells/L; 21 positives | 994 cells/L | 276 of 502 |
+
+For October 2026 the whole domain has 22,900 cells/L, 23 positives and rank 303. The test for every month of the record, for several regions, is step 6's.
+
+**The box against the picture** (the same driver). The picture's own count box is read off the image's pixels in the browser, its text being the dark ink inside the map's frame, and the region's box must cover it:
+
+| window | states | the picture's ink inside the region's box | clear of the box's right edge in the month of the widest box | the lines of the box against the picture's lines |
+|---|---|---|---|---|
+| 1100 by 800 | 5 | 5 | 5.1 px | within 0.16 px (a line is 11.3 px high) |
+| 1500 by 1100 | 5 | 5 | 8.1 px | within 0.25 px (18.1 px) |
+| 1900 by 1200 | 5 | 5 | 11.1 px | within 0.35 px (24.8 px) |
+
+The states are the month the app opens on, the month of the widest box, two bloom months, and the opening month with the sidebar folded. The lines compared are the five without a letter that hangs below the line; the two with a "p" ("exposure", "positives") have the middle of their ink lower by a tenth of a line, and stand 1.2, 1.9 and 2.6 px off by that measure. The text is 31.17 px of the picture at every size, the size the picture's text has, in Arial, and starts within 0.8 px of the picture's ink. At the middle of the box the pointer finds the map's image, not the box. In R the measure is tested against the picture as drawn: the ink of the main panel lies inside the measured rectangle, in the fixture and, on the real maps, in November 1988 and the last month (`test-region-view.R`).
+
+With "Whole domain" the region's box goes (not shown) and the key information has its seven lines again; with "Box" again the box is back with its lines; a free region with no cell yet shows no box and the seven lines.
+
+**The room the key information takes.** Eight lines, the longer of them wrapped, need more height than seven: with the box chosen the key information is 49.9 px taller at 1100 by 800 (164.4 to 214.3), 37.8 px at 1500 by 1100 (166.2 to 204.0) and 20.8 px at 1900 by 1200 (160.5 to 181.3). The panels under it stand that much lower and the grid is 49.9, 37.8 and 5.8 px taller; the map's picture keeps its size and its place at all three. This is with a region only: the whole domain's page does not move.
+
+**Speed.** On the real maps (`hoard/browser_check/time_view.R`, medians of seven):
+
+| | the view, once per region | per month: the count box's message | per month: the key information's lines |
+|---|---|---|---|
+| the test box, 231 data cells | 30 ms | 0.3 ms | 1.1 ms |
+| the free region of its 324 cells | 50 ms | 0.4 ms | 1.1 ms |
+| a free region of the west half of the grid, 2,414 data cells | 100 ms | 0.3 ms | 1.1 ms |
+| a box that spans the grid, 3,782 data cells | 190 ms | 0.4 ms | 1.1 ms |
+
+The whole domain's key information takes 1.1 ms a month, as before. The measure of the picture's box over the 502 months takes 0.43 s, at the pre-render, and once at the first read of a cache built before this step.
+
+The play, 8 s from January 2017, three times with the whole domain and three times with the box, in headless Chrome 158; every play kept its pace, 80 months in 8.0 s at the fast speed and 40 at the normal:
+
+| play | region | median flush of the three runs | the longest |
+|---|---|---|---|
+| fast, a month every 100 ms | the whole domain | 14, 14, 14 ms | 60, 67, 72 ms |
+| fast | the box | 14, 16, 16 ms | 79, 84, 183 ms |
+| normal, a month every 200 ms | the whole domain | 50, 44, 48 ms | 86, 82, 68 ms |
+| normal | the box | 54, 50, 54 ms | 82, 72, 71 ms |
+
+With a region the median is 0 to 2 ms higher at the fast speed and 4 to 6 ms at the normal, run for run, of the size of the spread between runs at step 1 (46 to 55 ms at the normal speed with the whole domain).
+
+**The whole domain is the Dashboard of before.**
+
+| record | result |
+|---|---|
+| the messages | the stored log of step 0 reproduced, act by act (`test-domain-baseline.R`, 24 assertions, not edited): no count box is sent, and the key information's lines are made by the call of before |
+| the geometry | none of the 32 lines differs from step 2's at the three sizes and with the sidebar folded |
+| the pictures | at the three sizes identical to step 2's pixel for pixel, the sidebar included; identical to step 0's in the main area |
+| the cache | `scripts/prerender.R redtide`: 0 months rendered and 502 up to date under both keys; the 4,029 files against the listing of step 0: none gone, none new, the 4,022 PNG files with their md5; four files differ, the two `cache_info.json` and the two `map_geometry.json`, 497 bytes where they were 164, by the one new field |
+| the play | the table above |
+
+**Checks.**
+
+| check | result |
+|---|---|
+| the suite | 3,168 assertions, 0 failed, 0 skipped, in 52 s (3,019 at step 2): `test-region-view.R`, new, 147; `test-dashboard-region.R` 85 (83: the box's element in the map's cell, and the one message the script takes); `test-cache.R` 153, one line edited (the names of the geometry, with `info`); `test-domain-baseline.R` 24 and `test-export.R` 490 not edited |
+| the dataset's suite | 337, 0 failed |
+| the files the plan lists as not changed | none differs from `main`; `PLOT_VERSION` is "4". Not touched at this step: `www/region.js`, `www/draw.js`, `www/panels.js`, `www/keys.js`, `R/mod_map.R`, `R/mod_series.R`, `R/mod_region.R`, `R/mod_data.R`, `R/app_ui.R`, `R/app_server.R`, `app.R` |
+| `www/portal.css` | 11 lines added at this step, none removed or changed |
+| the drivers of step 2 | the region drawn on the Dashboard's map: the two logs of checkpoint B line for line (51 lines each); the overlay on the picture within 0.013 px (14 states) |
+| the drivers of #3 | the four logs of checkpoint B apart from the fetch times; the downloads 93,739, 412,893, 86,273, 5,289 and 101,428 bytes |
+| headless Chrome 158 | no console line but the one of #3's box driver, as before |
+
+**Two things on the way.**
+
+- The new function that gathers the map's geometry was first named `map_geometry()`, the name of the function that builds a product's map axes (`R/geometry.R`), which is sourced later and took its place: thirteen tests ended in an error on the first run of the suite. It is `measure_map_geometry()`.
+- The region's box was at first as wide as its longest line with the room of the picture's left margin on both sides, 12 px wider than the picture's box in the months of long numbers. With a quarter of that room on the right the box keeps the picture's width in every month tried.
+
+**Changes to the plan.**
+
+- 4.4: the view holds the table and the region's label; the top of the class histogram's axis and the region's samples by month, which the three panels need, come with step 5.
+- R13 as built: the measure is taken by the pre-render on every run (0.43 s) and by the app only for a cache without it; the margin for such a cache is a tenth of the width and a third of a line.
+- R5: the heading stands on a line of its own above the picture's lines, so the region's box is one line taller than the picture's.
+- R4: the first line is the sentence of the sidebar's line ("231 grid cells in the box ..., 17,577 km2") under the key "Region".
+- The key information takes more room with a region, as measured above; the plan did not say so.
+- The line of the Export Maps dialog that says its figures show the whole domain (R12) is not in this step.
+
+**The readout's line**, which Holden asked to have explained before he decides (checkpoint B). With a box or a free region chosen, one gray line stands in the sidebar's Region block: "Point at the map to read a longitude and a latitude." With the pointer on the Dashboard's map it reads the place under the pointer to two decimals, "Longitude -83.00, latitude 27.00", the form the four fields of a box take; while a box is dragged it reads the box under the drag, "West -83.5, east -82, south 26.5, north 28 (18 by 18 cells)", before anything is written. It is there to find the numbers to type and to see what a drag will give. The Data Export page has had the same line under its own map since #3, so the sidebar's is not shown while that page is. What can be decided: keep it in the sidebar; show the place in the map's hover tip, which follows the pointer, with a box or a free region only; or drop it on the Dashboard, where the graticule already gives the degrees.
+
+**Checkpoint C.** Put to Holden on 28 Nov 2026: the count box on the map and the key information of a region (`hoard/checkpoint_C/pages/`, `figures/step3_*.png`), and the checks above. The questions: the wording of the eight lines, "(whole map)" and "in the region" among them; the headings "In the box" and "In the free region"; the key information taller with a region; the readout's line. What does not answer yet: the time series, the two histograms and the samples panel still show the whole domain (steps 4 and 5).
+
+**Holden's reply (28 Nov 2026).** Commit and push. "Free region" is to read "drawn region". The taller key information is acceptable. The longitude and the latitude go into the map's hover tip, as "X,XXX cells/L | XX.XX long, XX.XX lat", and the sidebar's line that says to point at the map goes with that. The class histogram, "Grid cells by class, cells/L", is to have an axis that scales with the month and not a fixed one. He asked what "so a land cell brings its coastal stations" means, and whether the two histograms and the samples panel of a region are work still to come: they are, at step 5. The step is committed as it stood at this checkpoint; the changes he asked for follow it.
 
