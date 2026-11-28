@@ -24,15 +24,21 @@ mod_product_ui <- function(id, product, layout = "auto") {
     htmltools::div(class = "dash-series", if (has("series")) mod_series_ui(ns("series"))))
 }
 
-#' The product's controls for the sidebar, under the month control: the series metric, then the Export button (issue #2).
+#' The product's controls for the sidebar, under the month control: the region (issue #19; the app's
+#' region, chosen once for every page), the series metric, then the Export button (issue #2).
 mod_product_sidebar_ui <- function(id, product) {
   htmltools::tagList(
+    mod_region_ui(shiny::NS(id, "region"), product),
     if ("series" %in% product$panels) mod_series_controls_ui(shiny::NS(id, "series"), product),
     mod_export_ui(shiny::NS(id, "export")))
 }
 
+#' The prefix of the inputs of a product's region (R/mod_region.R): "<id>-region-". A map's wrapper
+#' carries it (data-prefix), and www/draw.js finds the region's inputs by it.
+region_inputs_prefix <- function(id) shiny::NS(shiny::NS(id, "region"))("")
+
 #' The product's Data page (issue #3; R/mod_data.R), a page of the navbar beside the maps.
-mod_product_data_ui <- function(id, product, site = NULL) mod_data_ui(shiny::NS(id, "data"), product, site)
+mod_product_data_ui <- function(id, product, site = NULL) mod_data_ui(shiny::NS(id, "data"), product, site, region_prefix = region_inputs_prefix(id))
 
 #' The palette control of a product with more than one palette (bundle schema 1.1), for the top of the
 #' sidebar: with two palettes a toggle on one row, a palette named on each side (the default on the
@@ -72,8 +78,10 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     current <- shiny::reactive(with_palette(product, palette_shown(product, input)))
     # the dialog opens on the month the control shows, not the throttled one, and on the palette shown
     mod_export_server("export", product, month, site, root, palette = shiny::reactive(current()$palette_name))
+    # the app's region (issue #19): chosen in the sidebar, the same for every page; the Data page downloads it
+    region <- mod_region_server("region", product)
     # the Data page (issue #3): its map at the panels' pace, in the palette shown, while the page shows
-    mod_data_server("data", product, shown, site, root, active = if (is.null(nav)) function() FALSE else shiny::reactive(identical(nav(), data_nav_value(product))), current = current)
+    mod_data_server("data", product, shown, site, root, active = if (is.null(nav)) function() FALSE else shiny::reactive(identical(nav(), data_nav_value(product))), current = current, region = region)
     if (has("map")) mod_map_server("map", current, shown, root)
     if (has("info")) mod_info_server("info", product, shown)
     if (has("notes")) mod_notes_server("notes", product, shown)
