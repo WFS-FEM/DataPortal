@@ -152,6 +152,17 @@
    takes (no size until the script has measured it). The box takes no pointer: the image under it keeps
    its hover and takes the strokes. The image's own rules are not touched. */
 .map-fit { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+/* the count box of a region (step 3; www/regionview.js), laid over the picture's own count box, which is
+   the whole domain's: white, at least as large as the picture's box, above the veil and the lines of the
+   graticule, with its lines where the picture's stand. Its lengths come from the message in pixels of the
+   picture and are turned into pixels of the screen by --map-px, so the text has the size of the picture's
+   text at every size of the window; the font is the pictures' (the device's sans: Arial on Windows). */
+.map-count { position: absolute; z-index: 1; box-sizing: border-box; width: max-content; background: #fff; color: #000; white-space: nowrap;
+             font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: calc(var(--map-px, 1px) * var(--count-font, 31));
+             line-height: calc(var(--map-px, 1px) * var(--count-pitch, 35));
+             padding: calc(var(--map-px, 1px) * var(--count-pad-top, 0)) calc(var(--map-px, 1px) * var(--count-pad-left, 0) * 0.25) 0 calc(var(--map-px, 1px) * var(--count-pad-left, 0)); }   /* little room on the right: a long line then stays within the picture's box, the box's least width */
+.map-count[hidden] { display: none; }
+.map-count-head { font-weight: 700; }
 /* the line of the sidebar's block that reads the pointer on the Dashboard's map: room for two lines, so
    the block keeps its height while it reads (the box under a drag takes two). The Data Export page has
    its own line under its own map, so this one is not shown while that page is. */

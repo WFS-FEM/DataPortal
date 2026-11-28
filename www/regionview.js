@@ -10,8 +10,34 @@
 // the product lacks. The box also carries --map-px, the size on the screen of one pixel of the
 // picture: text laid over the map takes its size from it, and so keeps the size of the text in
 // the picture at every size of the window.
-// The script sends nothing to the server and takes no message from it.
+// The count box of a region (step 3). The picture carries the count box of the whole domain. With
+// a region chosen, a "portal-count" message (R/region_view.R, count_box_message()) gives the lines
+// of the region's box for the month shown, and where the picture's own box and its lines are, in
+// fractions and in pixels of the picture: the region's box is laid over the picture's, white, with
+// its lines where the picture's lines stand, in the picture's text size, under a heading that
+// names the region. A message without lines hides it. The server decides what the box says; this
+// script only writes it.
+// The script sends nothing to the server and sets no input.
 (function () {
+  Shiny.addCustomMessageHandler("portal-count", function (msg) {
+    var el = document.getElementById(msg.id);
+    if (!el) return;
+    if (!msg.show) { el.hidden = true; return; }
+    function pct(v) { return (v * 100).toFixed(4) + "%"; }
+    el.style.left = pct(msg.left); el.style.top = pct(msg.top);
+    el.style.minWidth = pct(msg.width); el.style.minHeight = pct(msg.height);
+    // lengths in pixels of the picture: the stylesheet turns them into pixels of the screen with --map-px
+    el.style.setProperty("--count-font", msg.font); el.style.setProperty("--count-pitch", msg.pitch);
+    el.style.setProperty("--count-pad-left", msg.pad_left); el.style.setProperty("--count-pad-top", msg.pad_top);
+    var lines = [].concat(msg.lines);
+    while (el.childNodes.length > lines.length) el.removeChild(el.lastChild);
+    for (var i = 0; i < lines.length; i++) {
+      var line = el.childNodes[i] || el.appendChild(document.createElement("div"));
+      line.className = i === 0 ? "map-count-head" : "map-count-line";
+      if (line.textContent !== lines[i]) line.textContent = lines[i];
+    }
+    el.hidden = false;
+  });
   function fit(wrap) {
     var img = wrap.querySelector("img"), box = wrap.querySelector(".map-fit");
     var W = Number(wrap.dataset.w), H = Number(wrap.dataset.h);

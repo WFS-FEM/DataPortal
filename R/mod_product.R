@@ -32,13 +32,15 @@ mod_product_ui <- function(id, product, layout = "auto") {
 #' picture is smaller than its element, and the overlay lies in a box of its own (map-fit) that
 #' www/regionview.js keeps on the rectangle the picture takes, from the picture's shape (data-w and
 #' data-h, the style's size of the main panel). The overlay is empty until a region other than the
-#' whole domain is chosen.
+#' whole domain is chosen. The same box holds the region's count box (step 3; R/region_view.R),
+#' not shown until a region has one.
 dash_map_ui <- function(id, product) {
   ns <- shiny::NS(id); sz <- product$style$sizes$main
   htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h, `data-readout` = region_readout_id(id),
     mod_map_ui(ns("map")),
     htmltools::div(class = "map-fit",
-      htmltools::tags$svg(id = ns("map-overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true")))
+      htmltools::tags$svg(id = ns("map-overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true"),
+      htmltools::div(id = ns("map-count"), class = "map-count", hidden = NA)))
 }
 
 #' The product's controls for the sidebar, under the month control: the region (issue #19; the app's
@@ -104,13 +106,23 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     # the Data page (issue #3): its map at the panels' pace, in the palette shown, while the page shows
     mod_data_server("data", product, shown, site, root, active = if (is.null(nav)) function() FALSE else shiny::reactive(identical(nav(), data_nav_value(product))), current = current, region = region)
     if (has("map")) mod_map_server("map", current, shown, root)
+    on_dash <- function() is.null(nav) || is.null(nav()) || identical(nav(), product$id)   # the Dashboard shows (always, without `nav`)
+    # the regional view (issue #19, step 3; R/region_view.R): the region's table over the viewer months, made once per region
+    # and only when a panel of the Dashboard asks for it; NULL for the whole domain and for a region that cannot be used,
+    # and then every panel does what it did before this issue. A region whose view fails shows the whole domain, and says so.
+    view <- shiny::reactive({
+      rr <- region$resolved()
+      tryCatch(region_view(product, rr), error = function(e) {
+        shiny::showNotification(sprintf("The Dashboard shows the whole domain: the region could not be read (%s)", conditionMessage(e)), type = "error")
+        NULL
+      })
+    })
     # the region on the Dashboard's map (issue #19, step 2; www/region.js): what the Data page's map shows, the veil, the box
     # as typed or the outline of a free region, and the graticule. The whole domain draws nothing, so nothing is sent until
     # another region is chosen: a session that never chooses one sends what it sent before this issue. Sent while the
     # Dashboard shows, and when it shows again after the region changed on another page; never the same message twice.
     if (has("map")) {
-      on_dash <- function() is.null(nav) || is.null(nav()) || identical(nav(), product$id)
-      plot_region <- NULL; told <- NULL   # the plot region of the image, read at the first need; the last message sent
+      plot_region <- NULL; told <- NULL   # the geometry of the image, read at the first need; the last message sent
       shiny::observe({
         rr <- region$resolved(); given <- region$given()
         if (!on_dash() || (is.null(told) && identical(given$type, "domain"))) return()
@@ -120,8 +132,22 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
         told <<- msg
         send_panel(session, "portal-region", msg)
       })
+      # the region's count box over the map's own (step 3; www/regionview.js): its lines for the month shown, at the panels'
+      # pace, while the Dashboard shows; hidden once when the view goes (the whole domain, a region that cannot be used) and
+      # for a month the product lacks. A session that keeps the whole domain is sent nothing.
+      counted <- FALSE   # the box shows
+      shiny::observe({
+        m <- shown$yrmo()
+        if (!on_dash()) return()
+        v <- view()
+        if (is.null(v) && !counted) return()
+        if (is.null(plot_region)) plot_region <<- map_region(product, root)
+        msg <- count_box_message(product, v, m, plot_region, session$ns("map-count"))
+        counted <<- isTRUE(msg$show)
+        send_panel(session, "portal-count", msg)
+      })
     }
-    if (has("info")) mod_info_server("info", product, shown)
+    if (has("info")) mod_info_server("info", product, shown, view)
     if (has("notes")) mod_notes_server("notes", product, shown)
     if (has("thumbs")) mod_thumbs_server("thumbs", current, shown, jump, root)
     if (has("bands")) mod_image_server("bands", product, shown, "hist", root)
