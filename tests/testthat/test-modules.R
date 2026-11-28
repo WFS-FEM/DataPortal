@@ -196,6 +196,8 @@ test_that("the sidebar offers the palette toggle only to a product with a second
   at_page <- function(s) as.integer(regexpr(s, page, fixed = TRUE))
   expect_true(at_page("class=\"month-buttons\"") < at_page("mini-palette_alt") && at_page("mini-palette_alt") < at_page("id=\"month-speed\""))   # the toggle under the month buttons, above the play speed (Holden, 24 Nov 2026)
   expect_true(as.integer(regexpr("month-help", page, fixed = TRUE)) > as.integer(regexpr("mini-series-metric", page, fixed = TRUE)))   # the keys hint last, under the time series control
+  expect_true(at_page("id=\"month-year\"") < at_page("mini-region-region") && at_page("mini-region-region") < at_page("mini-series-metric"))   # the app's region between the year select and the series (issue #19)
+  expect_equal(lengths(regmatches(page, gregexpr("name=\"mini-region-region\"", page, fixed = TRUE))), 3)   # one block for the app: its three choices once in the page
   expect_false(grepl("month-help", as.character(htmltools::tagList(mod_month_ui("month", c("202401", "202402"), list(speeds_ms = c(500, 200, 100), play_interval_ms = 200)))), fixed = TRUE))
   html2 <- as.character(mod_product_palette_ui("mini", mini_product_palettes()))
   expect_match(html2, "mini-palette_alt", fixed = TRUE)

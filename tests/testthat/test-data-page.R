@@ -33,34 +33,19 @@ test_that("the page offers what the product can give, opens on the year of the l
   expect_match(html, "<option value=\"01\" selected>Jan</option>", fixed = TRUE); expect_match(html, "<option value=\"02\" selected>Feb</option>", fixed = TRUE)   # January to February 2024: the year of the last month
   expect_match(html, "class=\"btn btn-outline-secondary btn-sm range-all\" data-prefix=\"mini-data-\" data-from=\"202401\" data-to=\"202402\"", fixed = TRUE)
   expect_match(html, "All months available (Jan 2024 to Feb 2024)", fixed = TRUE)
-  expect_match(html, "The whole domain: every grid cell with data", fixed = TRUE)
-  # the region (step 4): the whole domain ticked, a box by four fields that open on the grid's edges and commit on leaving them, and the overlay over the map
-  expect_match(html, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"domain\"[^>]*checked")
-  expect_match(html, "A bounding box: typed, or drawn on the map", fixed = TRUE)
-  # the drawn box (step 5): the map's wrapper names the page's inputs to the script that draws, and the hint says how
-  expect_match(html, "class=\"data-map\"[^>]*data-prefix=\"mini-data-\""); expect_match(html, "Or draw it: drag across the map", fixed = TRUE)
-  # the free region (step 6): the third choice, the lasso and the brush with their settings, Undo and Clear, and the field that holds the region's cells, empty until a stroke
-  expect_match(html, "A free region: outlined or shaded on the map", fixed = TRUE)
-  expect_match(html, "<input[^>]*name=\"mini-data-tool\"[^>]*value=\"lasso\"[^>]*checked"); expect_match(html, "<input[^>]*name=\"mini-data-tool\"[^>]*value=\"brush\"")
-  expect_match(html, "<input[^>]*name=\"mini-data-stroke\"[^>]*value=\"add\"[^>]*checked"); expect_match(html, "<input[^>]*name=\"mini-data-stroke\"[^>]*value=\"erase\"")
-  expect_match(html, "<input[^>]*name=\"mini-data-brush\"[^>]*value=\"3\"[^>]*checked")
-  for (b in c("region-undo", "region-clear")) expect_match(html, sprintf("class=\"btn btn-outline-secondary btn-sm %s\" data-prefix=\"mini-data-\"", b), fixed = TRUE)
-  expect_match(html, "id=\"mini-data-cells\"[^>]*value=\"\""); expect_match(html, "class=\"region-cells-field\"", fixed = TRUE)
-  before <- Sys.getenv("WFS_PORTAL_OPEN", unset = NA); Sys.setenv(WFS_PORTAL_OPEN = "data:cells:-82.9,-82.5,26.25,26.5")   # the page opened on the free region of a box's cells
-  shaded <- as.character(mod_data_ui("mini-data", p, netcdf = TRUE)); st2 <- data_page_state()
-  if (is.na(before)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = before)
-  expect_equal(st2, list(open = TRUE, region = "cells", box = NULL, cells_box = c(-82.9, -82.5, 26.25, 26.5)))
-  expect_match(shaded, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"cells\"[^>]*checked")
-  expect_match(shaded, sprintf("id=\"mini-data-cells\"[^>]*value=\"%s\"", paste(as.integer(1:30 %in% c(8, 9, 10, 14, 15, 16)), collapse = "")))
+  # the region (issue #19): the region of a download is the app's, chosen in the sidebar (R/mod_region.R; test-region-module.R has its
+  # block, which was this page's in issue #3). The page names it as such and has no region input of its own; its map keeps the overlay,
+  # and its wrapper names the region's inputs to the script that draws a region, by the prefix the app gives it
+  expect_match(html, "<div class=\"data-label\">Region</div>", fixed = TRUE)
+  expect_match(html, "Chosen in the sidebar, under Region: the whole domain, a box or a free region, the same as on the Dashboard. A box or a free region can be drawn on the map of this page.", fixed = TRUE)
+  for (k in c("region", "west", "east", "south", "north", "cells", "tool", "brush", "stroke")) expect_false(grepl(sprintf("\"mini-data-%s\"", k), html, fixed = TRUE), info = k)
+  expect_false(grepl("region-undo|region-clear|region-cells-field", html))
+  expect_match(html, "class=\"data-map\"[^>]*data-prefix=\"mini-data-\"")
+  expect_match(as.character(mod_data_ui("mini-data", p, netcdf = TRUE, region_prefix = "mini-region-")), "class=\"data-map\"[^>]*data-prefix=\"mini-region-\"")
+  expect_match(as.character(mod_product_data_ui("mini", p)), "class=\"data-map\"[^>]*data-prefix=\"mini-region-\"")   # in the app: the prefix of the product's region
+  expect_equal(region_inputs_prefix("mini"), "mini-region-")
   expect_equal(data_page_state("data:cells")[c("region", "cells_box")], list(region = "cells", cells_box = NULL))
-  for (k in c("west", "east", "south", "north")) expect_match(html, sprintf("id=\"mini-data-%s\"", k), fixed = TRUE)
-  expect_match(html, "id=\"mini-data-west\"[^>]*value=\"-83\"|value=\"-83\"[^>]*id=\"mini-data-west\""); expect_match(html, "data-update-on=\"blur\"", fixed = TRUE)
   expect_match(html, "<svg[^>]*id=\"mini-data-overlay\"|id=\"mini-data-overlay\"[^>]*class=\"region-overlay\"")
-  old <- Sys.getenv("WFS_PORTAL_OPEN", unset = NA); Sys.setenv(WFS_PORTAL_OPEN = "data:box:-82.9,-82.5,26.25,26.5")
-  boxed <- as.character(mod_data_ui("mini-data", p, netcdf = TRUE)); st <- data_page_state()
-  if (is.na(old)) Sys.unsetenv("WFS_PORTAL_OPEN") else Sys.setenv(WFS_PORTAL_OPEN = old)
-  expect_equal(st, list(open = TRUE, region = "box", box = c(-82.9, -82.5, 26.25, 26.5), cells_box = NULL))
-  expect_match(boxed, "<input[^>]*name=\"mini-data-region\"[^>]*value=\"box\"[^>]*checked"); expect_match(boxed, "value=\"-82.9\"", fixed = TRUE)
   expect_match(html, "id=\"mini-data-base-img\"", fixed = TRUE)      # the map: the image module under an id that does not end in "map"
   expect_match(html, "aspect-ratio: 1200 / 1070;", fixed = TRUE)     # the wrapper in the shape of the main panel
   # the README on the page: a table of the columns of each of the four tables and of the region file of a free region, the cautions, the provenance
@@ -135,7 +120,10 @@ test_that("the Data page says what the download holds, downloads it under its na
   file.copy(file.path(portal_root, "ATTRIBUTION.md"), root)
   prerender_product(p, root = root, quiet = TRUE)
   month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2)); active <- shiny::reactiveVal(FALSE)
-  shiny::testServer(mod_data_server, args = list(product = p, month = month, site = NULL, root = root, active = active), {
+  # the app's region, as the module of the sidebar hands it to the page (issue #19): the region as given, and the same resolved
+  given <- shiny::reactiveVal(region_domain()); region <- list(given = given, resolved = shiny::reactive(region_resolve(given(), p)))
+  mask <- function(cells) region_mask(paste(as.integer(1:30 %in% cells), collapse = ""), 30)   # a free region as the browser's field holds it
+  shiny::testServer(mod_data_server, args = list(product = p, month = month, site = NULL, root = root, active = active, region = region), {
     session$flushReact()
     msgs <- function() session$userData$panel_msgs
     spec <- session$returned$spec
@@ -171,8 +159,8 @@ test_that("the Data page says what the download holds, downloads it under its na
     key <- function(z) { l <- zip::zip_list(z); l <- l[order(l$filename), ]; paste(l$filename, l$uncompressed_size, l$crc32) }
     expect_identical(key(output$download), key(direct))
     expect_match(output$series$src, "^data:image/png;base64,")      # the series of the region over the months chosen
-    # a free region: the field's text is the region; the summary, the download's name and files, and the message of the overlay follow
-    session$setInputs(region = "cells", cells = paste(as.integer(1:30 %in% c(7, 8, 9)), collapse = ""), items = "monthly")
+    # a free region: the summary, the download's name and files, and the message of the overlay follow the region the sidebar gives
+    given(mask(c(7, 8, 9))); session$setInputs(items = "monthly")
     expect_match(output$summary$html, "3 CSV files in one zip: the monthly table, the grid cells and the region(&#39;|')s cells of Jan 2024 to Feb 2024, 2 grid cells in the free region of 3 cells")
     expect_match(output$summary$html, "1 of its cells lies on land or on water without data: no map value there; the samples taken in it are included.", fixed = TRUE)
     z <- output$download; tag <- region_tag(region_cells(c(7, 8, 9)))
@@ -181,19 +169,19 @@ test_that("the Data page says what the download holds, downloads it under its na
     over <- function() { m <- msgs(); m[[grep("overlay$", names(m))[1]]] }
     kind <- function() { m <- over(); m[names(m) == "type"][[2]] }   # the region's type: the first `type` of a recorded message is the message's own
     expect_equal(kind(), "cells"); expect_true(over()$ok); expect_equal(which(strsplit(over()$listed, "")[[1]] == "1"), c(7L, 8L, 9L)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(8L, 9L))
-    session$setInputs(cells = "")                                    # the region cleared: refused, no download offered
+    given(mask(integer(0))); session$flushReact()                    # the region cleared: refused, no download offered
     expect_equal(output$ok, "no"); expect_match(output$summary$html, "The free region holds no cell yet: outline or shade it on the map", fixed = TRUE); expect_false(over()$ok)
-    session$setInputs(region = "domain", items = c("ascii", "monthly"))
+    given(region_domain()); session$setInputs(items = c("ascii", "monthly"))
     expect_equal(output$ok, "yes"); expect_equal(kind(), "domain")
     # a box on the module: the summary, the message of the overlay and the download's name; then three regions one after the other, as quick clicks send them: what stays is the last
-    session$setInputs(region = "box", west = -82.9, east = -82.5, south = 26.25, north = 26.5, items = "monthly")
+    given(region_box(-82.9, -82.5, 26.25, 26.5)); session$setInputs(items = "monthly")
     expect_match(output$summary$html, "6 grid cells in the box 82.9W to 82.5W, 26.25N to 26.5N", fixed = TRUE)
     expect_equal(kind(), "box"); expect_true(over()$ok); expect_equal(as.numeric(over()$box), c(-82.9, -82.5, 26.25, 26.5)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(8L, 9L, 10L, 14L, 15L, 16L))
     expect_equal(basename(output$download), "mini_data_202401-202402_box_82.9W-82.5W_26.25N-26.5N.zip")
-    session$setInputs(region = "cells", cells = paste(as.integer(1:30 %in% c(8, 9)), collapse = "")); session$setInputs(region = "domain"); session$setInputs(region = "box", west = -82.75)
+    given(mask(c(8, 9))); session$flushReact(); given(region_domain()); session$flushReact(); given(region_box(-82.75, -82.5, 26.25, 26.5)); session$flushReact()
     expect_equal(kind(), "box"); expect_equal(as.numeric(over()$box), c(-82.75, -82.5, 26.25, 26.5)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(9L, 10L, 15L, 16L))
     expect_match(output$summary$html, "4 grid cells in the box 82.75W to 82.5W, 26.25N to 26.5N", fixed = TRUE)
-    session$setInputs(region = "domain")
+    given(region_domain()); session$flushReact()
     # the map: silent while another page shows, then the month shown, then each month while this page shows
     active(TRUE); session$flushReact()
     img <- function() { m <- msgs(); m[[grep("base-img$", names(m))[1]]] }
@@ -205,6 +193,22 @@ test_that("the Data page says what the download holds, downloads it under its na
     expect_match(img()$src, "main/202401.png", fixed = TRUE)         # the page does not show: the map stays
     active(TRUE); session$flushReact()
     expect_match(img()$src, "main/202402.png", fixed = TRUE)         # shown again: the month the control shows
+  })
+  unlink(root, recursive = TRUE)
+})
+
+test_that("the Data page without a region given is the page of the whole domain", {
+  skip_if_not_installed("png")
+  p <- square_product()
+  root <- file.path(tempdir(), "cache_data_page_whole"); unlink(root, recursive = TRUE); dir.create(root)
+  prerender_product(p, root = root, quiet = TRUE)
+  month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2))
+  shiny::testServer(mod_data_server, args = list(product = p, month = month, site = NULL, root = root), {
+    session$setInputs(items = "monthly", from_month = "01", from_year = "2024", to_month = "02", to_year = "2024")
+    expect_true(session$returned$spec()$ok); expect_equal(session$returned$spec()$region$region$type, "domain")
+    expect_match(output$summary$html, "20 grid cells in the whole domain", fixed = TRUE)
+    m <- session$userData$panel_msgs; over <- m[[grep("overlay$", names(m))[1]]]
+    expect_equal(over[names(over) == "type"][[2]], "domain"); expect_null(over$mask)   # nothing to draw over its map
   })
   unlink(root, recursive = TRUE)
 })
