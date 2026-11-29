@@ -1,8 +1,8 @@
 # The class histogram (panel C): the grid cells of the month in each class, the counts above the bars.
 #' @param row  the summary row of the month.
 #' @param ymax the top of the y axis. NULL: this month's largest class, so the axis scales with the
-#'   month and a small month still shows its bars (the Dashboard's panel; Holden, 28 Nov 2026). A
-#'   number fixes it (the exported one-page dashboard takes the record's, bands_ymax()).
+#'   month and a small month still shows its bars: the Dashboard's panel (Holden, 28 Nov 2026) and
+#'   the exported one-page dashboard (29 Nov 2026). A number fixes it.
 draw_bands <- function(row, style, ymax = NULL, main = sprintf("Grid cells by class, %s", style$units), cex_main = style$text$cex_main, cex_info = style$text$cex_info, cex_axis = style$text$cex_axis) {
   counts <- as.integer(row[style$bands$columns])
   top <- if (is.null(ymax) || ymax <= 0) max(counts, 1) else ymax
@@ -21,11 +21,3 @@ draw_bands <- function(row, style, ymax = NULL, main = sprintf("Grid cells by cl
 
 #' The ticks of an axis of counts: the whole numbers among the ticks given.
 count_ticks <- function(at) at[abs(at - round(at)) < 1e-8]
-
-#' The top of the class histogram axis over the viewer months: the axis of the exported one-page
-#' dashboard, the same for every month of the record.
-bands_ymax <- function(product) {
-  if (is.null(product$style$bands)) return(NULL)
-  S <- product$summary[product$summary$yrmo %in% product$viewer_months, product$style$bands$columns, drop = FALSE]
-  max(as.matrix(S), 1)
-}

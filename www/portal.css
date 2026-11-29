@@ -57,15 +57,12 @@
 .region-veil { fill: rgba(255, 255, 255, .62); stroke: none; }
 .region-box { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
 .region-box.region-refused { stroke: #b02a37; }
-/* with a box, the lines of longitude and latitude at whole degrees and their numbers (the graticule);
-   under the map, the line that reads the pointer's position (the readout) */
+/* with a box, the lines of longitude and latitude at whole degrees and their numbers (the graticule) */
 .region-graticule { fill: none; stroke: rgba(0, 0, 0, .2); stroke-width: 1px; vector-effect: non-scaling-stroke; }   /* a light gray, 20% of black (Holden, 25 Nov 2026) */
 .region-labels { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
 .region-labels span { position: absolute; font-size: .7rem; line-height: 1; color: #666; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }   /* the numbers a medium gray, 60% of black */
 .region-labels .lon { transform: translate(3px, calc(-100% - 3px)); }                    /* right of its line, on the map's lower edge */
 .region-labels .lat { transform: translate(calc(-100% - 3px), calc(-100% - 2px)); }      /* above its line, at the map's right edge */
-.region-readout { font-size: .85rem; line-height: 1.2rem; min-height: 1.2rem; color: #777; font-variant-numeric: tabular-nums; }
-.region-readout.region-reading { color: #222; }
 /* drawing the box (www/draw.js): while a box is chosen the map takes a drag, with a mouse, a finger or a
    pen (no scrolling of the page by a finger on the map then); the rectangle under the pointer, and the
    same dashed once the pointer is released and the fields are written, until the server's answer replaces it */

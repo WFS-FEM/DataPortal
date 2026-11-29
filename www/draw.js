@@ -91,11 +91,10 @@
     var f = frac(G.g), rect = shape(d, G, "rect", "region-drag");
     rect.setAttribute("x", f.x(b.west).toFixed(5)); rect.setAttribute("y", f.y(b.north).toFixed(5));
     rect.setAttribute("width", (f.x(b.east) - f.x(b.west)).toFixed(5)); rect.setAttribute("height", (f.y(b.south) - f.y(b.north)).toFixed(5));
-    // the box under the pointer, in words: in the map's readout line (www/region.js) where it has one, else in the tip at the pointer (www/hover.js)
-    var n = numbers(b), out = window.PortalRegion ? window.PortalRegion.readout(d.wrap) : null;
+    // the box under the pointer, in words, as the four fields will take it: in the tip at the pointer (www/hover.js)
+    var n = numbers(b);
     var text = "West " + n.west + ", east " + n.east + ", south " + n.south + ", north " + n.north + " (" + b.ncols + " by " + b.nrows + " cells)";
-    if (out) { out.textContent = text; out.classList.add("region-reading"); }
-    else if (window.PortalTip && window.PortalTip.say) { window.PortalTip.say(text, d.px, d.py); d.tip = true; }
+    if (window.PortalTip && window.PortalTip.say) { window.PortalTip.say(text, d.px, d.py); d.tip = true; }
   }
   // the four fields take the box: a field that holds the focus is left first, since such a field
   // reports when it is left; a field that already holds its number is not touched

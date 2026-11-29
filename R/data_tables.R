@@ -282,7 +282,7 @@ data_descriptions <- function(product, zeros = TRUE) {
            grid = sprintf("The grid cells: the region as resolved. Each grid cell of the region that carries data: %s. The other tables name a cell by this number.",
                           join(c("its number", "row and column", "the longitude and latitude of its center", unname(extra[intersect(names(extra), names(product$cells))])))),
            region = sprintf(paste("The region's cells: a drawn region as given. Each cell outlined or shaded, with its number, row and column, its center and its type (%s).",
-                                  "A land cell has no map value but brings the samples of its coastal stations. The same file names the region to the command line."),
+                                  "A land cell has no map value; a land cell on the coast includes the samples taken there. The same file names the region to the command line."),
                             if (any(product$cells$water & !product$cells$domain)) "water, land or no_data" else "water or land"),
            ascii = sprintf("The ESRI ASCII grids: the maps for a GIS. The map of each month on the region's window of whole cells, in %s, with NODATA where the region has no data.", u),
            netcdf = sprintf("The NetCDF file: the maps on time, latitude and longitude. The variable %s in %s, missing where the region has no data, with the cell numbers, the cell areas and the months beside it.",

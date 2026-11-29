@@ -10,35 +10,21 @@
 // every cell without data. The server decides which cells a region holds; this script only draws
 // what it is told.
 // With a box or a drawn region come the lines of longitude and latitude at whole degrees, each with
-// its number (the graticule), so that the numbers of the four fields can be found on the map. One
-// line reads the longitude and latitude under the pointer (the readout), for any region: the line
-// under the map, which is made here (the Data Export page), or a line of the page that the map's
-// wrapper names by its id (data-readout). A wrapper that says "none" has no line and none is made:
-// the Dashboard's map, whose hover tip gives the place under the pointer (www/hover.js).
+// its number (the graticule), so that the numbers of the four fields can be found on the map. The
+// place under the pointer is read in the map's hover tip, with the cell's value (www/hover.js); the
+// line under the map that read it until then is gone from both maps (Holden, 29 Nov 2026).
 (function () {
   var NS = "http://www.w3.org/2000/svg";
-  var HINT = "Point at the map to read a longitude and a latitude.";
-  // the readout's line of a map: the one its wrapper names (none for "none"), else the element after the wrapper when it is one
-  function readoutOf(wrap) {
-    if (!wrap) return null;
-    if (wrap.dataset.readout) return wrap.dataset.readout === "none" ? null : document.getElementById(wrap.dataset.readout);
-    var out = wrap.nextElementSibling;
-    return out && out.classList.contains("region-readout") ? out : null;
-  }
-  // the layer of the graticule's numbers over the picture, beside the overlay, and the readout's line, made once
-  function parts(svg) {
-    var box = svg.parentNode, wrap = svg.closest(".data-map") || box, labels = box.querySelector(".region-labels"), readout = readoutOf(wrap);
+  // the layer of the graticule's numbers over the picture, beside the overlay, made once
+  function labelsOf(svg) {
+    var box = svg.parentNode, labels = box.querySelector(".region-labels");
     if (!labels) { labels = document.createElement("div"); labels.className = "region-labels"; labels.setAttribute("aria-hidden", "true"); box.appendChild(labels); }
-    if (!readout && !wrap.dataset.readout) {
-      readout = document.createElement("div"); readout.className = "region-readout"; readout.textContent = HINT;
-      wrap.insertAdjacentElement("afterend", readout);
-    }
-    return { labels: labels, readout: readout };
+    return labels;
   }
   Shiny.addCustomMessageHandler("portal-region", function (msg) {
     var svg = document.getElementById(msg.id);
     if (!svg) return;
-    var p = parts(svg);
+    var p = { labels: labelsOf(svg) };
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     while (p.labels.firstChild) p.labels.removeChild(p.labels.firstChild);
     svg.dataset.type = msg.type;
@@ -46,7 +32,6 @@
     svg.dataset.box = "";
     svg.dataset.lines = "";
     svg.dataset.listed = "";
-    svg._geo = { plt: msg.plt, usr: msg.usr };   // the readout turns a place on the image into a longitude and a latitude with it
     if (msg.type !== "box" && msg.type !== "cells") return;
     var plt = msg.plt, usr = msg.usr, ext = msg.extent;
     // longitude and latitude to fractions of the image: through the plot region, the y axis downward
@@ -126,27 +111,4 @@
       svg.dataset.box = b.join(",");
     }
   });
-  // the readout: the longitude and latitude under the pointer (a mouse that moves, a finger or a pen
-  // that touches), to two decimals, in the form the fields of a box take; the hint when the pointer
-  // is off the map
-  var shown = null;   // the readout that shows a position
-  function read(e) {
-    var wrap = e.target && e.target.closest ? e.target.closest(".data-map") : null;
-    var svg = wrap ? wrap.querySelector(".region-overlay") : null, out = readoutOf(wrap);
-    var text = null;
-    if (svg && svg._geo && out) {
-      var r = svg.getBoundingClientRect(), geo = svg._geo;
-      if (r.width > 0 && r.height > 0) {
-        var x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
-        var lon = geo.usr[0] + (x - geo.plt[0]) / (geo.plt[1] - geo.plt[0]) * (geo.usr[1] - geo.usr[0]);
-        var lat = geo.usr[2] + (y - geo.plt[2]) / (geo.plt[3] - geo.plt[2]) * (geo.usr[3] - geo.usr[2]);
-        if (lon >= geo.usr[0] && lon <= geo.usr[1] && lat >= geo.usr[2] && lat <= geo.usr[3]) text = "Longitude " + lon.toFixed(2) + ", latitude " + lat.toFixed(2);
-      }
-    }
-    if (shown && (shown !== out || text === null)) { shown.textContent = HINT; shown.classList.remove("region-reading"); shown = null; }
-    if (text !== null) { out.textContent = text; out.classList.add("region-reading"); out.dataset.lon = lon.toFixed(4); out.dataset.lat = lat.toFixed(4); shown = out; }
-  }
-  document.addEventListener("pointermove", read);
-  document.addEventListener("pointerdown", read);
-  window.PortalRegion = { readout: readoutOf };   // the readout's line of a map, for www/draw.js (the box under a drag)
 })();

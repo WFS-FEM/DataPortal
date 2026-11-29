@@ -27,9 +27,9 @@ mod_product_ui <- function(id, product, layout = "auto") {
 #' The Dashboard's map as a map of the region (issue #19, step 2): the cell of the grid is also a
 #' map's wrapper, as the one of the Data Export page is (class data-map), so the scripts of the
 #' region find it: data-prefix names the region's inputs to the script that draws a region
-#' (www/draw.js); data-readout is "none": this map has no line that reads the pointer's place, the
-#' map's hover tip gives it, with the cell's value (www/hover.js; Holden, 28 Nov 2026), and the box
-#' under a drag. The image and its rules are not touched: it is fitted in the cell, so the
+#' (www/draw.js). No line reads the pointer's place: the map's hover tip gives it, with the cell's
+#' value (www/hover.js; Holden, 28 Nov 2026), and the box under a drag, on this map and on the Data
+#' Export page's. The image and its rules are not touched: it is fitted in the cell, so the
 #' picture is smaller than its element, and the overlay lies in a box of its own (map-fit) that
 #' www/regionview.js keeps on the rectangle the picture takes, from the picture's shape (data-w and
 #' data-h, the style's size of the main panel). The overlay is empty until a region other than the
@@ -37,7 +37,7 @@ mod_product_ui <- function(id, product, layout = "auto") {
 #' not shown until a region has one.
 dash_map_ui <- function(id, product) {
   ns <- shiny::NS(id); sz <- product$style$sizes$main
-  htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h, `data-readout` = "none",
+  htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h,
     mod_map_ui(ns("map")),
     htmltools::div(class = "map-fit",
       htmltools::tags$svg(id = ns("map-overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true"),

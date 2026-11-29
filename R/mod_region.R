@@ -60,7 +60,7 @@ mod_region_ui <- function(id, product) {
         htmltools::div(class = "region-cells-field", shiny::textInput(ns("cells"), NULL, value = open$cells))),
       htmltools::div(class = "region-hint", "Outline or shade the region on the map, stroke by stroke."),
       rules("How a drawn region is read",
-            "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so a land cell brings its coastal stations.")),
+            "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so shading a land cell on the coast includes the samples taken there.")),
     shiny::uiOutput(ns("status"), class = "region-status"))
 }
 
