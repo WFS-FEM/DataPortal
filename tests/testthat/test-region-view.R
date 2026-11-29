@@ -235,5 +235,6 @@ test_that("the script writes the count box it is told and the stylesheet gives i
   expect_true(has(css, "font-size: calc(var(--map-px, 1px) * var(--count-font, 31))")); expect_true(has(css, ".map-count[hidden] { display: none; }"))
   expect_true(has(css, ".map-count { position: absolute; z-index: 1;"))        # above the veil and the lines of the graticule
   src <- readLines(file.path(portal_root, "R", "region_view.R")); code <- src[!grepl("^\\s*#", src)]
-  expect_false(any(grepl("update[A-Za-z]*Input|plot\\(|png\\(|render_png", code)))   # the view sets no input and draws nothing
+  expect_false(any(grepl("update[A-Za-z]*Input|plot\\(|png::", code)))            # the view sets no input; the count box and the key information draw nothing
+  expect_equal(sum(grepl("render_png", code, fixed = TRUE)), 1L)                # one picture is drawn for a region: its series, once per region and metric (step 4; test-region-series.R)
 })
