@@ -15,10 +15,10 @@
 #' short: the three choices on one row, as the buttons of one control (radio buttons, shown as a
 #' row of buttons by the stylesheet; each carries its longer wording as its tooltip); under them,
 #' for a box, its four edges two to a row, which commit on Enter or on leaving the field, so a
-#' half-typed number is not judged; for a free region, the tools and their settings and the field
+#' half-typed number is not judged; for a drawn region, the tools and their settings and the field
 #' that is not shown and holds the region, one character per grid cell, which www/draw.js writes at
 #' the end of every stroke and which reports as a typed text does; then, for a box or a free
-#' region, the line that states it. The rules of a box and of a free region, in the wording of the
+#' region, the line that states it. The rules of a box and of a drawn region, in the wording of the
 #' Data Export page of issue #3, are in a line that unfolds. The block opens on the region of
 #' WFS_PORTAL_OPEN (data_page_state()).
 mod_region_ui <- function(id, product) {
@@ -38,7 +38,7 @@ mod_region_ui <- function(id, product) {
   rules <- function(title, ...) htmltools::tags$details(class = "region-rules", htmltools::tags$summary(title), lapply(list(...), htmltools::div))
   htmltools::div(class = "region-block",
     pick("region", "Region", open$region, domain = c("Whole domain", "The whole domain: every grid cell with data"), box = c("Box", "A bounding box: typed, or drawn on the map"),
-         cells = c("Free region", "A free region: outlined or shaded on the map")),
+         cells = c("Drawn region", "A drawn region: outlined or shaded on the map")),
     shiny::conditionalPanel("input.region == 'box'", ns = ns,
       htmltools::div(class = "data-box", edge("west", "West", open$box[1]), edge("east", "East", open$box[2]), edge("south", "South", open$box[3]), edge("north", "North", open$box[4])),
       # the drawn box (www/draw.js): a drag on a map writes the four fields in the browser, so drawing is another way of typing
@@ -59,18 +59,14 @@ mod_region_ui <- function(id, product) {
           htmltools::tags$button(type = "button", class = "btn btn-outline-secondary btn-sm region-clear", `data-prefix` = ns(""), title = "empty the region", "Clear")),
         htmltools::div(class = "region-cells-field", shiny::textInput(ns("cells"), NULL, value = open$cells))),
       htmltools::div(class = "region-hint", "Outline or shade the region on the map, stroke by stroke."),
-      rules("How a free region is read",
+      rules("How a drawn region is read",
             "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so a land cell brings its coastal stations.")),
-    # the line that reads the longitude and the latitude under the pointer on the Dashboard's map, and the box under a drag
-    # (www/region.js, www/draw.js: the map's wrapper names it); room for two lines, so the block does not move while it reads
-    shiny::conditionalPanel("input.region == 'box' || input.region == 'cells'", ns = ns,
-      htmltools::div(id = ns("readout"), class = "region-readout region-readout-side", "Point at the map to read a longitude and a latitude.")),
     shiny::uiOutput(ns("status"), class = "region-status"))
 }
 
 #' The line of the block that states the region: the grid cells with data it holds, in words, and
 #' their area, with the notes of the region under it (a box cut at the grid's edge, the cells of a
-#' free region that carry no data); or, in red, why the region cannot be used. Nothing for the
+#' drawn region that carry no data); or, in red, why the region cannot be used. Nothing for the
 #' whole domain, which the choice itself names.
 region_status_tag <- function(rr) {
   if (!isTRUE(rr$ok)) return(htmltools::div(class = "region-status-line region-refused-line", rr$message))
@@ -95,19 +91,19 @@ mod_region_server <- function(id, product) {
   })
 }
 
-#' The region the inputs describe: a box from its four fields, a free region from the field that
+#' The region the inputs describe: a box from its four fields, a drawn region from the field that
 #' holds its cells (one character per grid cell), else the whole domain. Nothing is judged here.
 #' @param input a list of the region's inputs (region, west, east, south, north, cells).
 #' @param n     the number of cells of the grid.
 region_of_inputs <- function(input, n) {
   if (identical(input$region, "box")) region_box(input$west, input$east, input$south, input$north)
-  else if (identical(input$region, "cells")) region_mask(input$cells, n)   # the free region as the browser holds it
+  else if (identical(input$region, "cells")) region_mask(input$cells, n)   # the drawn region as the browser holds it
   else region_domain()
 }
 
 #' The message that draws a region over a map (www/region.js): for a box its four edges as typed,
 #' whether it can be used, and the cells it holds as a string of 0 and 1 in cell order (the data
-#' cells of the region; the script dims the others); for a free region the cells as given
+#' cells of the region; the script dims the others); for a drawn region the cells as given
 #' (`listed`, for its outline: land cells among them) and the data cells among them (`mask`);
 #' nothing to draw for the whole domain. The grid and the plot region of the image travel with it,
 #' so the script needs no other message. The server decides which cells a region holds; the

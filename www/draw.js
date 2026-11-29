@@ -8,7 +8,7 @@
 // follows the pointer, snapped outward to the cells' edges, and at the release the script writes
 // the four fields of the box (west, east, south, north), to four decimals outward. Drawing is
 // another way of typing.
-// A free region (step 6). While "A free region" is chosen, the region is a set of grid cells kept
+// A drawn region (step 6). While "A drawn region" is chosen, the region is a set of grid cells kept
 // as the text of a field that is not shown, one character per cell in cell order ("1" for a cell of
 // the region). Two tools change it, stroke by stroke: the lasso, an outline drawn around an area,
 // takes the cells whose centers lie inside it (a click takes the cell under the pointer); the
@@ -37,7 +37,7 @@
     return r ? r.value : null;
   }
   function draws(wrap) { var c = choice(wrap, "region"); return c === "box" || c === "cells"; }
-  // the map takes a stroke only while a box or a free region is chosen: the class sets the cursor and keeps a finger's drag from scrolling the page
+  // the map takes a stroke only while a box or a drawn region is chosen: the class sets the cursor and keeps a finger's drag from scrolling the page
   function sync() {
     var maps = document.querySelectorAll(".data-map[data-prefix]");
     for (var i = 0; i < maps.length; i++) maps[i].classList.toggle("region-draw", draws(maps[i]));
@@ -91,11 +91,11 @@
     var f = frac(G.g), rect = shape(d, G, "rect", "region-drag");
     rect.setAttribute("x", f.x(b.west).toFixed(5)); rect.setAttribute("y", f.y(b.north).toFixed(5));
     rect.setAttribute("width", (f.x(b.east) - f.x(b.west)).toFixed(5)); rect.setAttribute("height", (f.y(b.south) - f.y(b.north)).toFixed(5));
-    var n = numbers(b), out = window.PortalRegion ? window.PortalRegion.readout(d.wrap) : null;   // the box under the pointer in the map's readout line (www/region.js), where it has one
-    if (out) {
-      out.textContent = "West " + n.west + ", east " + n.east + ", south " + n.south + ", north " + n.north + " (" + b.ncols + " by " + b.nrows + " cells)";
-      out.classList.add("region-reading");
-    }
+    // the box under the pointer, in words: in the map's readout line (www/region.js) where it has one, else in the tip at the pointer (www/hover.js)
+    var n = numbers(b), out = window.PortalRegion ? window.PortalRegion.readout(d.wrap) : null;
+    var text = "West " + n.west + ", east " + n.east + ", south " + n.south + ", north " + n.north + " (" + b.ncols + " by " + b.nrows + " cells)";
+    if (out) { out.textContent = text; out.classList.add("region-reading"); }
+    else if (window.PortalTip && window.PortalTip.say) { window.PortalTip.say(text, d.px, d.py); d.tip = true; }
   }
   // the four fields take the box: a field that holds the focus is left first, since such a field
   // reports when it is left; a field that already holds its number is not touched
@@ -113,7 +113,7 @@
     return changed;
   }
 
-  // ---- a free region ----
+  // ---- a drawn region ----
   // the region as the page holds it: the text of the field, or as many zeros as the grid has cells while the field is empty
   function maskOf(wrap, g) {
     var el = field(wrap, "cells"), v = el ? el.value : "", n = g.ncols * g.nrows;
@@ -181,6 +181,7 @@
   function end() {
     var d = drag; drag = null;
     if (d) { try { d.wrap.releasePointerCapture(d.id); } catch (err) {} d.wrap.classList.remove("region-drawing"); }
+    if (d && d.tip && window.PortalTip) window.PortalTip.hide();   // the tip that said the box under the drag
     return d;
   }
   document.addEventListener("pointerdown", function (e) {
@@ -211,6 +212,7 @@
     if (!d.moved && !far && d.kind !== "brush") return;
     var G = geo(d.wrap) || d.G, p = lonlat(G, e.clientX, e.clientY);   // measured again: the page may have scrolled
     d.moved = d.moved || far;
+    d.px = e.clientX; d.py = e.clientY;
     if (d.kind === "box") { d.box = snap(G.g, d.a, p); showBox(d, G, d.box); }
     else if (d.kind === "brush") { paint(d, G, d.last, p); d.last = p; }
     else { d.path.push(p); trace(d, G); }
@@ -236,7 +238,7 @@
   document.addEventListener("selectstart", function (e) { if (drag) e.preventDefault(); });
   // the hover tip stays away during a stroke (www/hover.js listens on the document, after this listener of the capture phase)
   document.addEventListener("mousemove", function (e) { if (drag) e.stopPropagation(); }, true);
-  // Undo and Clear of the free region: the buttons name the region's inputs by the prefix the maps name them by
+  // Undo and Clear of the drawn region: the buttons name the region's inputs by the prefix the maps name them by
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest(".region-undo, .region-clear") : null;
     if (!b) return;

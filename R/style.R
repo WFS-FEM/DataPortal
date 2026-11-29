@@ -2,7 +2,7 @@
 # band definition, the code vocabularies) laid under the portal's own style file (config/style/*.json:
 # colors, sizes, labels, everything about the look). The style hash names the pre-render cache.
 
-PLOT_VERSION <- "4"   # bump on any visual change of the plot functions; part of the cache key
+PLOT_VERSION <- "5"   # bump on any visual change of the plot functions; part of the cache key (5: the class histogram's axis scales with the month, issue #19)
 
 #' A display label of a code from the style's label sets (labels$use, labels$fit_status); the code itself when unlabeled.
 style_label <- function(style, set, code) {

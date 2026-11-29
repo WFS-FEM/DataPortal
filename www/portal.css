@@ -73,7 +73,7 @@
 .data-map.region-draw img { -webkit-user-drag: none; -webkit-touch-callout: none; }   /* no drag of the image, no menu of the image under a finger held down */
 .region-drag { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .region-drag.region-sent { stroke-dasharray: 6 4; }
-/* a free region (www/draw.js, www/region.js): the outline of its cells as the server holds them, dashed as the box is;
+/* a drawn region (www/draw.js, www/region.js): the outline of its cells as the server holds them, dashed as the box is;
    the lasso's outline and the brush's cells while a stroke is under way, red for a stroke that erases; the tools'
    settings under the region's choice, and the field that holds the region's cells, which is not shown */
 .region-outline { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
@@ -108,7 +108,7 @@
 
 /* the region of the app (issue #19; R/mod_region.R): its block in the sidebar, under the month control.
    The three choices on one row; the fields of a box two to a row, without the indent they had under
-   their choice in the Data Export form; the tools of a free region; one line that states the region
+   their choice in the Data Export form; the tools of a drawn region; one line that states the region
    (red when it cannot be used); the rules of a region in a line that unfolds. */
 .region-block { --shiny-fade-opacity: 1; }
 .region-block .shiny-input-container { margin-bottom: 0; }
@@ -129,7 +129,7 @@
 .region-block .data-box .shiny-input-container { display: flex; align-items: center; gap: .35rem; width: calc(50% - .3rem) !important; }
 .region-block .data-box label { flex: 0 0 2.7rem; margin: 0; font-size: .9rem; }
 .region-block .data-box input[type=number] { flex: 1 1 auto; min-width: 0; padding: .25rem .4rem; }
-/* the tools of a free region: the tool and what a stroke does on one row, the brush's width under them, then Undo and Clear */
+/* the tools of a drawn region: the tool and what a stroke does on one row, the brush's width under them, then Undo and Clear */
 .region-block .data-free { margin: .45rem 0 0 0; }
 .region-tools { display: flex; gap: .6rem; }
 .region-tools .region-seg { flex: 1 1 0; }
@@ -163,11 +163,6 @@
              padding: calc(var(--map-px, 1px) * var(--count-pad-top, 0)) calc(var(--map-px, 1px) * var(--count-pad-left, 0) * 0.25) 0 calc(var(--map-px, 1px) * var(--count-pad-left, 0)); }   /* little room on the right: a long line then stays within the picture's box, the box's least width */
 .map-count[hidden] { display: none; }
 .map-count-head { font-weight: 700; }
-/* the line of the sidebar's block that reads the pointer on the Dashboard's map: room for two lines, so
-   the block keeps its height while it reads (the box under a drag takes two). The Data Export page has
-   its own line under its own map, so this one is not shown while that page is. */
-.region-readout-side { margin-top: .35rem; min-height: 2.4rem; }
-body:has(.tab-pane.active .data-page) .region-readout-side { display: none; }
 
 /* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
    than the page; the arrangement of the approved PNGs */

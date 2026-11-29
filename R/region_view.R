@@ -22,7 +22,7 @@ region_view <- function(product, rr) {
   vm <- product$viewer_months
   tab <- monthly_table(product, rr, vm)
   tab$yrmo <- vm
-  list(rr = rr, type = rr$region$type, label = region_label(rr), head = if (identical(rr$region$type, "box")) "In the box" else "In the free region", table = tab)
+  list(rr = rr, type = rr$region$type, label = region_label(rr), head = if (identical(rr$region$type, "box")) "In the box" else "In the drawn region", table = tab)
 }
 
 #' The row of a view's table for a month, or NULL for a month the product lacks.

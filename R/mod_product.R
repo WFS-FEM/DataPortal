@@ -27,8 +27,9 @@ mod_product_ui <- function(id, product, layout = "auto") {
 #' The Dashboard's map as a map of the region (issue #19, step 2): the cell of the grid is also a
 #' map's wrapper, as the one of the Data Export page is (class data-map), so the scripts of the
 #' region find it: data-prefix names the region's inputs to the script that draws a region
-#' (www/draw.js), data-readout the line of the sidebar's block that reads the pointer's position
-#' (www/region.js). The image and its rules are not touched: it is fitted in the cell, so the
+#' (www/draw.js); data-readout is "none": this map has no line that reads the pointer's place, the
+#' map's hover tip gives it, with the cell's value (www/hover.js; Holden, 28 Nov 2026), and the box
+#' under a drag. The image and its rules are not touched: it is fitted in the cell, so the
 #' picture is smaller than its element, and the overlay lies in a box of its own (map-fit) that
 #' www/regionview.js keeps on the rectangle the picture takes, from the picture's shape (data-w and
 #' data-h, the style's size of the main panel). The overlay is empty until a region other than the
@@ -36,7 +37,7 @@ mod_product_ui <- function(id, product, layout = "auto") {
 #' not shown until a region has one.
 dash_map_ui <- function(id, product) {
   ns <- shiny::NS(id); sz <- product$style$sizes$main
-  htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h, `data-readout` = region_readout_id(id),
+  htmltools::div(class = "dash-map data-map", `data-prefix` = region_inputs_prefix(id), `data-w` = sz$w, `data-h` = sz$h, `data-readout` = "none",
     mod_map_ui(ns("map")),
     htmltools::div(class = "map-fit",
       htmltools::tags$svg(id = ns("map-overlay"), class = "region-overlay", viewBox = "0 0 1 1", preserveAspectRatio = "none", `aria-hidden` = "true"),
@@ -55,10 +56,6 @@ mod_product_sidebar_ui <- function(id, product) {
 #' The prefix of the inputs of a product's region (R/mod_region.R): "<id>-region-". A map's wrapper
 #' carries it (data-prefix), and www/draw.js finds the region's inputs by it.
 region_inputs_prefix <- function(id) shiny::NS(shiny::NS(id, "region"))("")
-
-#' The id of the line of a product's Region block that reads the pointer's position on the
-#' Dashboard's map (mod_region_ui()): "<id>-region-readout".
-region_readout_id <- function(id) paste0(region_inputs_prefix(id), "readout")
 
 #' The product's Data page (issue #3; R/mod_data.R), a page of the navbar beside the maps.
 mod_product_data_ui <- function(id, product, site = NULL) mod_data_ui(shiny::NS(id, "data"), product, site, region_prefix = region_inputs_prefix(id))
@@ -118,7 +115,7 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
       })
     })
     # the region on the Dashboard's map (issue #19, step 2; www/region.js): what the Data page's map shows, the veil, the box
-    # as typed or the outline of a free region, and the graticule. The whole domain draws nothing, so nothing is sent until
+    # as typed or the outline of a drawn region, and the graticule. The whole domain draws nothing, so nothing is sent until
     # another region is chosen: a session that never chooses one sends what it sent before this issue. Sent while the
     # Dashboard shows, and when it shows again after the region changed on another page; never the same message twice.
     if (has("map")) {

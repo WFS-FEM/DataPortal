@@ -11,19 +11,19 @@
 # browser: the server never updates an input, so no echo can replay (the button "All months
 # available" sets the four selects in the browser, www/range.js; a drag on the map writes the four
 # fields of a box in the browser, and a stroke of the lasso or the brush writes the field that
-# holds a free region, www/draw.js).
+# holds a drawn region, www/draw.js).
 # The map is the image module of the Maps page (R/mod_map.R) under another id; it follows the month
 # only while the Data page is shown, so the Maps page sends nothing more than before.
 
 #' The opening state of the app from WFS_PORTAL_OPEN (a check in a headless browser): `data` opens
 #' it on the Data page; `data:box:<west>,<east>,<south>,<north>` there on a box; `data:cells` on a
-#' free region with no cell yet, and `data:cells:<west>,<east>,<south>,<north>` on the free region
+#' drawn region with no cell yet, and `data:cells:<west>,<east>,<south>,<north>` on the drawn region
 #' of the grid cells whose centers lie in that box. The same with `region` in place of `data`
 #' (`region:box:...`, `region:cells`, `region:cells:...`) opens on that region and stays on the
 #' Dashboard (issue #19): the region is the app's, set in the sidebar (R/mod_region.R).
 #' @return list(open, region, box, cells_box): whether the app opens on the Data page; the choice
 #'   of the region ("domain", "box" or "cells"); the four edges of a box; the box whose cells make
-#'   the free region.
+#'   the drawn region.
 data_page_state <- function(hook = Sys.getenv("WFS_PORTAL_OPEN", "")) {
   parts <- strsplit(hook, ":", fixed = TRUE)[[1]]
   open <- length(parts) > 0 && identical(parts[1], "data")
@@ -74,7 +74,7 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available(), r
                              sprintf("All months available (%s to %s)", month_short(vm[1]), month_short(last))),
       # the region is the app's (issue #19): chosen in the sidebar, the same on the Dashboard; the line below names it in the request
       htmltools::div(class = "data-label", "Region"),
-      htmltools::div(class = "export-hint data-region-hint", "Chosen in the sidebar, under Region: the whole domain, a box or a free region, the same as on the Dashboard. A box or a free region can be drawn on the map of this page."),
+      htmltools::div(class = "export-hint data-region-hint", "Chosen in the sidebar, under Region: the whole domain, a box or a drawn region, the same as on the Dashboard. A box or a drawn region can be drawn on the map of this page."),
       shiny::uiOutput(ns("summary")),
       shiny::conditionalPanel("output.ok == 'yes'", ns = ns, class = "data-download", shiny::downloadButton(ns("download"), "Download", class = "btn-primary"))),
     htmltools::div(class = "data-view",
@@ -94,7 +94,7 @@ mod_data_ui <- function(id, product, site = NULL, netcdf = netcdf_available(), r
 data_readme_ui <- function(product, netcdf = netcdf_available()) {
   about <- data_descriptions(product)
   tables <- c(monthly = "The monthly table", values = "The cell values", if (!is.null(product$samples)) c(samples = "The samples"), grid = "The grid cells",
-              region = "The region's cells, in the download of a free region")
+              region = "The region's cells, in the download of a drawn region")
   grids <- c(if (is.null(ascii_refusal(product))) "ascii", if (isTRUE(netcdf)) "netcdf")
   body <- function(x) sub("^[^:]*: ", "", x)   # the description without its leading name, which the heading gives
   columns <- function(k) {
@@ -198,7 +198,7 @@ mod_data_server <- function(id, product, month, site = NULL, root = ".", active 
     shown <- function() is.null(active) || isTRUE(active())
     here <- list(yrmo = shiny::reactive({ shiny::req(shown()); month$yrmo() }), index = month$index)
     mod_map_server("base", if (is.null(current)) product else current, here, root)
-    # the region on the map (www/region.js): the box as typed or the outline of a free region, and the cells it holds, sent when the region changes
+    # the region on the map (www/region.js): the box as typed or the outline of a drawn region, and the cells it holds, sent when the region changes
     plot_region <- map_region(product, root)
     shiny::observeEvent(region$resolved(), {
       send_panel(session, "portal-region", region_overlay_message(product, region$given(), region$resolved(), plot_region, session$ns("overlay")))

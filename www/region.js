@@ -5,22 +5,23 @@
 // A "portal-region" message (R/mod_region.R, region_overlay_message()) carries the grid, the plot
 // region of the image, and for a box its edges as typed, whether it can be used, and the cells it
 // holds as a string of 0 and 1 in cell order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
-// (red when the box cannot be used). For a free region (step 6) the message carries the cells as
+// (red when the box cannot be used). For a drawn region (step 6) the message carries the cells as
 // given, land cells among them, and the outline of that set is drawn, dashed, with the veil over
 // every cell without data. The server decides which cells a region holds; this script only draws
 // what it is told.
-// With a box or a free region come the lines of longitude and latitude at whole degrees, each with
+// With a box or a drawn region come the lines of longitude and latitude at whole degrees, each with
 // its number (the graticule), so that the numbers of the four fields can be found on the map. One
 // line reads the longitude and latitude under the pointer (the readout), for any region: the line
-// the map's wrapper names (data-readout, the id of a line of the page: the Dashboard's map names a
-// line of the sidebar's block), else the line under the map, which is made here.
+// under the map, which is made here (the Data Export page), or a line of the page that the map's
+// wrapper names by its id (data-readout). A wrapper that says "none" has no line and none is made:
+// the Dashboard's map, whose hover tip gives the place under the pointer (www/hover.js).
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var HINT = "Point at the map to read a longitude and a latitude.";
-  // the readout's line of a map: the one its wrapper names, else the element after the wrapper when it is one
+  // the readout's line of a map: the one its wrapper names (none for "none"), else the element after the wrapper when it is one
   function readoutOf(wrap) {
     if (!wrap) return null;
-    if (wrap.dataset.readout) return document.getElementById(wrap.dataset.readout);
+    if (wrap.dataset.readout) return wrap.dataset.readout === "none" ? null : document.getElementById(wrap.dataset.readout);
     var out = wrap.nextElementSibling;
     return out && out.classList.contains("region-readout") ? out : null;
   }
@@ -90,7 +91,7 @@
       svg.appendChild(grat);
       svg.dataset.lines = lines.join(",");
     }
-    // a free region: the outline of the cells as given, the edges between a cell of the set and a cell outside it,
+    // a drawn region: the outline of the cells as given, the edges between a cell of the set and a cell outside it,
     // each run of edges on one line as one stroke, so the dashes run on along it
     if (msg.listed) {
       var L = msg.listed, nc = msg.ncols, nw = msg.nrows, cw = (ext[1] - ext[0]) / nc, ch = (ext[3] - ext[2]) / nw, o = "", count = 0, k, i, start;

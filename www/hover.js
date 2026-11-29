@@ -1,6 +1,7 @@
-// The hover tips. Over the main map the tip names the cell under the pointer: the product's value in
-// its units ("Red tide: 584,321 cells/L"), the off-domain text ("Land / NA") for land and the no-data
-// water, nothing outside the map itself. Over the series plot it names the month under the pointer
+// The hover tips. Over the main map the tip gives the value of the cell under the pointer in its
+// units and the place of the pointer ("584,321 cells/L | -82.91 long, 27.40 lat"), the off-domain
+// text for land and the no-data water ("Land / NA | -81.50 long, 28.00 lat"), nothing outside the
+// map itself. Over the series plot it names the month under the pointer
 // and its value of the metric shown ("2005-08 | 86,800,000 cells/L"). One tip element follows the
 // pointer; it is redrawn in place when the data under a still pointer change (a playing month, a new
 // metric). Everything is computed in the browser from what the messages left on the elements
@@ -49,9 +50,12 @@
     if (lon < e[0] || lon >= e[1] || lat < e[2] || lat >= e[3]) return null;
     var col = Math.floor((lon - e[0]) / ((e[1] - e[0]) / g.ncols)) + 1, rowS = Math.floor((lat - e[2]) / ((e[3] - e[2]) / g.nrows)) + 1;
     var cell = (g.nrows - rowS) * g.ncols + col;
-    if (g.domain.charAt(cell - 1) !== "1") return g.na;
+    // the value of the cell, then the place under the pointer itself, in decimal degrees to two decimals,
+    // west and south negative, as the fields of a box take them (Holden, 28 Nov 2026)
+    var place = " | " + lon.toFixed(2) + " long, " + lat.toFixed(2) + " lat";
+    if (g.domain.charAt(cell - 1) !== "1") return g.na + place;
     var v = img._vals ? img._vals.get(cell) : undefined;
-    return g.label + ": " + fmt(v === undefined ? 0 : v) + " " + g.units;
+    return fmt(v === undefined ? 0 : v) + " " + g.units + place;
   }
   function seriesTip(wrap, x) {
     var tips = wrap._tips, at = window.portalSeriesIndexAt;
@@ -78,6 +82,8 @@
   window.addEventListener("blur", leave);
   window.PortalTip = {
     refresh: function () { if (last) update(last.el, last.x, last.y); },
-    hide: leave
+    hide: leave,
+    // a text of another script's at the pointer: the box under a drag on a map that has no line for it (www/draw.js)
+    say: function (text, x, y) { last = null; show(text, x, y); }
   };
 })();
