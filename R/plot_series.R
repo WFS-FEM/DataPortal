@@ -23,8 +23,10 @@ draw_series <- function(summary, months, style, metric = style$series$default, v
   keep <- summary$yrmo %in% viewer_months
   y <- summary[[metric]][keep] / m$divisor
   idx <- seq_len(sum(keep)); mm <- months[keep, ]; use <- summary$use[keep]
+  # a series that is zero in every month (a region no bloom reached; issue #19) stands on an axis from 0 to 1, which
+  # plot() would else draw from -1 to 1; any other series takes the axis plot() gives it, as before
   plot(idx, y, type = "n", xlab = "", ylab = if (is.null(m$ylab)) m$label else m$ylab, xaxt = "n", las = 1, cex.axis = cex_axis, cex.lab = cex_lab,
-       xaxs = "i", xlim = c(0.5, length(idx) + 0.5))
+       xaxs = "i", xlim = c(0.5, length(idx) + 0.5), ylim = if (any(y != 0, na.rm = TRUE)) NULL else c(0, 1))
   usr <- par("usr")
   era <- if (isTRUE(eras)) style$series$era else NULL
   era_col <- function(u) { e <- era[[u]]; if (is.null(e)) NA_character_ else grDevices::adjustcolor(e[[1]], as.numeric(e[[2]])) }

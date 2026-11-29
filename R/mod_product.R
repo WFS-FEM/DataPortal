@@ -150,7 +150,15 @@ mod_product_server <- function(id, product, month, site, jump = NULL, root = "."
     if (has("bands")) mod_image_server("bands", product, shown, "hist", root)
     if (has("dist")) mod_image_server("dist", current, shown, "dist", root)
     if (has("samples")) mod_image_server("samples", product, shown, "samples", root)
-    if (has("series")) mod_series_server("series", product, shown, root, jump)
+    # the region's series (step 4): the one picture drawn for a region, once per region and metric, into the session's store;
+    # asked for only while the Dashboard shows (a stroke on the Data page draws nothing), and never by a session that keeps
+    # the whole domain, whose series is the cache's with the messages of before
+    store <- region_store(session)
+    dash_view <- shiny::reactive({
+      rr <- region$resolved()
+      if (!isTRUE(rr$ok) || identical(rr$region$type, "domain") || !on_dash()) NULL else view()
+    })
+    if (has("series")) mod_series_server("series", product, shown, root, jump, view = dash_view, store = store)
     # the preload window around the month shown, at most once a second
     vm <- product$viewer_months; n <- length(vm); kinds <- cache_kinds(product)
     # the URLs of months in the palette shown: the palette kinds from its folder, the others from the default's
