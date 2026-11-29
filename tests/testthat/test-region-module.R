@@ -42,7 +42,7 @@ test_that("the Region block offers the three choices on one row, the fields of a
   expect_match(html, "id=\"mini-region-cells\"[^>]*value=\"\""); expect_match(html, "class=\"region-cells-field\"", fixed = TRUE)
   expect_match(html, "Outline or shade the region on the map, stroke by stroke.", fixed = TRUE)
   expect_match(html, "<summary>How a drawn region is read</summary>", fixed = TRUE)
-  expect_match(html, "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so a land cell brings its coastal stations.", fixed = TRUE)
+  expect_match(html, "Draw on the map: the lasso takes the grid cells inside its outline, the brush the cells it passes over. Each stroke adds to the region, or takes from it with Erase. A cell is in the region when it is outlined or shaded; a sample when its cell is, so shading a land cell on the coast includes the samples taken there.", fixed = TRUE)
   # the panels of a box and of a drawn region are shown by the block's own choice, and the line that states the region is an output of the block
   expect_match(html, "data-display-if=\"input.region == &#39;box&#39;\" data-ns-prefix=\"mini-region-\"|data-display-if=\"input.region == 'box'\" data-ns-prefix=\"mini-region-\"")
   expect_match(html, "data-display-if=\"input.region == &#39;cells&#39;\" data-ns-prefix=\"mini-region-\"|data-display-if=\"input.region == 'cells'\" data-ns-prefix=\"mini-region-\"")

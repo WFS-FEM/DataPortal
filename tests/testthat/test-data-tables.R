@@ -211,7 +211,7 @@ test_that("every table of a download has a short description: its name, what it 
   d <- data_descriptions(p)
   expect_equal(names(d), c("monthly", "values", "samples", "grid", "region", "ascii", "netcdf"))   # the tables (the region file of a drawn region last), then the grids
   expect_equal(d[["region"]], paste("The region's cells: a drawn region as given. Each cell outlined or shaded, with its number, row and column, its center and its type (water, land or no_data).",
-                                    "A land cell has no map value but brings the samples of its coastal stations. The same file names the region to the command line."))
+                                    "A land cell has no map value; a land cell on the coast includes the samples taken there. The same file names the region to the command line."))
   expect_equal(d[["ascii"]], "The ESRI ASCII grids: the maps for a GIS. The map of each month on the region's window of whole cells, in cells/L, with NODATA where the region has no data.")
   expect_equal(d[["netcdf"]], paste("The NetCDF file: the maps on time, latitude and longitude. The variable mini in cells/L, missing where the region has no data,",
                                     "with the cell numbers, the cell areas and the months beside it."))

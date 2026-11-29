@@ -146,11 +146,16 @@ test_that("the class histogram of the Dashboard scales its axis with the month, 
   row <- p$summary[p$summary$yrmo == "202402", ]
   panel <- shot(draw_panel(p, "hist", "202402"))
   expect_identical(panel, shot({ par(mar = PANEL_MAR$hist); draw_bands(row, st) }))
-  expect_false(identical(panel, shot({ par(mar = PANEL_MAR$hist); draw_bands(row, st, ymax = 50 * bands_ymax(p)) })))   # a fixed, far higher top flattens the bars: another picture
+  record <- function(x) max(as.matrix(x$summary[x$summary$yrmo %in% x$viewer_months, st$bands$columns]), 1)   # the largest class of the record, the top of before
+  expect_false(identical(panel, shot({ par(mar = PANEL_MAR$hist); draw_bands(row, st, ymax = 50 * record(p)) })))   # a fixed, far higher top flattens the bars: another picture
   # so a month's panel does not change when another month of the record has larger classes
   q <- p; other <- q$summary$yrmo != "202402"; q$summary[other, st$bands$columns] <- q$summary[other, st$bands$columns] + 5000L
-  expect_gt(bands_ymax(q), bands_ymax(p))
+  expect_gt(record(q), record(p))
   expect_identical(shot(draw_panel(q, "hist", "202402")), panel)
-  # the exported one-page dashboard keeps the record's top
-  expect_true(identical(formals(draw_dashboard)$ymax, "record"))
+  # the exported one-page dashboard scales as the panel does (Holden, 29 Nov 2026): no fixed top by default, so the page of a month
+  # does not change when another month of the record has larger classes, and does with a top that is fixed
+  expect_null(formals(draw_dashboard)$ymax); expect_false(exists("bands_ymax"))
+  page <- function(x, ...) { f <- tempfile(fileext = ".png"); on.exit(unlink(f)); render_png(f, 1600, 1800, 100, draw_dashboard(x, "202402", ...)); png::readPNG(f) }
+  whole <- page(p)
+  expect_identical(page(q), whole); expect_false(identical(page(p, ymax = 50 * record(p)), whole))
 })
