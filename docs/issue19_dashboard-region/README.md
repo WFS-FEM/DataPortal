@@ -388,5 +388,28 @@ With a region the median is 0 to 2 ms higher at the fast speed and 4 to 6 ms at 
 
 **Put to Holden.** His word to commit; whether the Data Export page's line under its map should go too, now that the tip gives the place; whether the exported one-page dashboard should take the scaling axis; whether the sentence about land cells should be worded again. The old cache folders, `42c21f97` and `3d4bbc34`, are still on disk and are removed by `scripts/prerender.R redtide --prune`; a deployed copy needs the pre-render run once for the new keys.
 
-**Holden's reply (29 Nov 2026).** Commit and push. The Data Export page's line under its map goes too. The tip is to read "N cells/L | XX.XX °N, YY.YY °W". The class histogram of the exported one-page dashboard scales as well, "to be consistent". The sentence about land cells is to be worded as the explanation words it. The three changes are committed as they stood; these four follow them.
+**Holden's reply (29 Nov 2026).** Commit and push. The Data Export page's line under its map goes too. The tip is to read "N cells/L | XX.XX °N, YY.YY °W". The class histogram of the exported one-page dashboard scales as well, "to be consistent". The sentence about land cells is to be worded as the explanation words it. The three changes are committed as they stood (`95df4a7` feat, `ce04bf8` test, `03cec68` docs); these four follow them.
+
+### The four changes of 29 Nov 2026
+
+**The tip reads "N cells/L | XX.XX °N, YY.YY °W".** The latitude first, then the longitude, each to two decimals, without its sign and with the letter of its side (N or S, E or W): "0 cells/L | 27.41 °N, 82.92 °W", "Land / NA | 28.00 °N, 81.51 °W" (`www/hover.js`, `degrees()`). The four fields of a box still take signed decimal degrees, west negative, as the line that unfolds under them says; the box under a drag is said in that form ("West -83.5, east -82, south 26.5, north 28 (18 by 18 cells)").
+
+**No line reads the pointer, on either map.** The Data Export page's line under its map ("Point at the map to read a longitude and a latitude.", from #3) is gone as the sidebar's went: `www/region.js` makes no line and listens to no pointer (46 lines shorter), `www/draw.js` says the box under a drag in the tip on both maps, the stylesheet loses the line's two rules, and the Dashboard's map no longer has to say that it has none (`data-readout`). The series plot of the Data Export page stands higher by that line. A finger has no hover and so no tip: on a tablet the place is read from the graticule, and the box under a drag is still said at the finger.
+
+**The exported one-page dashboard scales as the app's panel does.** `draw_dashboard()` takes no fixed top for the class histogram any more (its `ymax` is NULL by default; a number still fixes it); `bands_ymax()`, the record's largest class (836 cells), is gone with its last caller. The page of October 2026 from the Export Maps code, 23 cells in one class, has an axis of 0 to 25 (`hoard/checkpoint_C3/export/`). The cache does not change: the panel of the app was already on the month's scale, and `PLOT_VERSION` stays 5.
+
+**The sentence about land cells.** In the sidebar, under "How a drawn region is read": "A cell is in the region when it is outlined or shaded; a sample when its cell is, so shading a land cell on the coast includes the samples taken there." The same idea in the root README, and in the README of a download, where the file of the region's cells is described: "A land cell has no map value; a land cell on the coast includes the samples taken there." The download of a drawn region differs by that sentence: the one of #3's driver is 101,429 bytes where it was 101,433.
+
+**Checks.**
+
+| check | result |
+|---|---|
+| the suite | 3,190 assertions, 0 failed, 0 skipped, in 46 s: `test-dashboard-region.R` 96, `test-plot.R` 72 (the exported page on the month's scale: the same when another month of the record grows, another picture with a fixed top); `test-domain-baseline.R` 24 and `test-export.R` 490 not edited |
+| the tip, in headless Chrome 158 | on the Dashboard's map and on the Data Export page's: the value and the place in the new form; no tip off the map, on the color scale or on the title; no line that reads the pointer anywhere on the page |
+| the region drawn on the Dashboard's map | 51 lines at each of two sizes, no error; the box under a drag in the tip on both maps |
+| the drivers of #3 | 23, 40, 31 and 36 lines, no error; the downloads 93,739, 412,893 and 86,273 bytes as before, the drawn box's 5,288; the drawn region's against the command line's, 29 of 31 files the same by size and checksum, as before |
+| the whole domain's Dashboard | none of the 32 lines of its geometry differs from the last check at the three sizes and with the sidebar folded; its three pictures and the pictures of the Dashboard with a box and with a drawn region identical to the last check's, pixel for pixel; the play at its pace (80 months in 8.0 s, 40 in 8.0 s) |
+| the cached series | each of the four drawn again has the bytes of the cache |
+
+**Put to Holden** with step 4: his word to commit these four.
 
