@@ -37,7 +37,7 @@ test_that("the page offers what the product can give, opens on the year of the l
   # block, which was this page's in issue #3). The page names it as such and has no region input of its own; its map keeps the overlay,
   # and its wrapper names the region's inputs to the script that draws a region, by the prefix the app gives it
   expect_match(html, "<div class=\"data-label\">Region</div>", fixed = TRUE)
-  expect_match(html, "Chosen in the sidebar, under Region: the whole domain, a box or a free region, the same as on the Dashboard. A box or a free region can be drawn on the map of this page.", fixed = TRUE)
+  expect_match(html, "Chosen in the sidebar, under Region: the whole domain, a box or a drawn region, the same as on the Dashboard. A box or a drawn region can be drawn on the map of this page.", fixed = TRUE)
   for (k in c("region", "west", "east", "south", "north", "cells", "tool", "brush", "stroke")) expect_false(grepl(sprintf("\"mini-data-%s\"", k), html, fixed = TRUE), info = k)
   expect_false(grepl("region-undo|region-clear|region-cells-field", html))
   expect_match(html, "class=\"data-map\"[^>]*data-prefix=\"mini-data-\"")
@@ -48,11 +48,11 @@ test_that("the page offers what the product can give, opens on the year of the l
   expect_match(html, "<svg[^>]*id=\"mini-data-overlay\"|id=\"mini-data-overlay\"[^>]*class=\"region-overlay\"")
   expect_match(html, "id=\"mini-data-base-img\"", fixed = TRUE)      # the map: the image module under an id that does not end in "map"
   expect_match(html, "aspect-ratio: 1200 / 1070;", fixed = TRUE)     # the wrapper in the shape of the main panel
-  # the README on the page: a table of the columns of each of the four tables and of the region file of a free region, the cautions, the provenance
+  # the README on the page: a table of the columns of each of the four tables and of the region file of a drawn region, the cautions, the provenance
   expect_match(html, "About the files", fixed = TRUE)
   expect_equal(lengths(regmatches(html, gregexpr("<table class=\"table table-sm data-columns\">", html, fixed = TRUE))), 5)
   for (k in c("monthly", "values", "samples", "grid", "region")) for (col in names(data_columns(p, k))) expect_true(grepl(sprintf("<code>%s</code>", col), html, fixed = TRUE), info = paste(k, col))
-  expect_match(html, "The region&#39;s cells, in the download of a free region|The region's cells, in the download of a free region")
+  expect_match(html, "The region&#39;s cells, in the download of a drawn region|The region's cells, in the download of a drawn region")
   expect_match(html, "<th>Column</th>", fixed = TRUE); expect_match(html, "<th>Description</th>", fixed = TRUE)
   expect_match(html, "the sum of cells/L over the region&#39;s cells, not weighted by area|the sum of cells/L over the region's cells, not weighted by area")
   expect_match(html, "37 columns", fixed = TRUE); expect_match(html, "Before you use the data", fixed = TRUE); expect_match(html, "The maps are model products, not observations", fixed = TRUE)
@@ -90,14 +90,14 @@ test_that("the page's inputs describe a request, and nothing ticked is refused w
   no <- region_message(p, list(region = "box", west = -83, east = -82.9, south = 26, north = 26.625), pr, "o")   # a box on land: drawn as typed, refused, no cells
   expect_false(no$ok); expect_null(no$mask); expect_equal(as.numeric(no$box), c(-83, -82.9, 26, 26.625))
   expect_null(region_message(p, list(region = "box", west = NA, east = -82.9, south = 26, north = 26.625), pr, "o")$box)   # a missing edge: nothing to draw
-  # a free region (step 6): the page's field, one character per cell, makes the request; the message carries the cells as given and the data cells among them
+  # a drawn region (step 6): the page's field, one character per cell, makes the request; the message carries the cells as given and the data cells among them
   mask <- function(cells) paste(as.integer(1:30 %in% cells), collapse = "")
   f <- data_request(p, c(ends, list(items = "monthly", region = "cells", cells = mask(c(7, 8, 9)))))
   expect_true(f$ok); expect_equal(f$region$inside, c(7L, 8L, 9L)); expect_equal(f$region$cells, c(8L, 9L)); expect_match(f$name, "^mini_data_202401-202402_cells_[0-9a-f]{8}[.]zip$")
   expect_equal(f$name, sprintf("mini_data_202401-202402_%s.zip", region_tag(region_cells(c(7, 8, 9)))))
   for (nothing in list(list(cells = ""), list()))                    # nothing drawn yet, or the field has not reported
-    expect_equal(data_request(p, c(ends, list(items = "monthly", region = "cells"), nothing))$message, "The free region holds no cell yet: outline or shade it on the map")
-  expect_equal(data_request(p, c(ends, list(items = "monthly", region = "cells", cells = "011")))$message, "The free region is not a list of this grid's 30 cells: draw it again")
+    expect_equal(data_request(p, c(ends, list(items = "monthly", region = "cells"), nothing))$message, "The drawn region holds no cell yet: outline or shade it on the map")
+  expect_equal(data_request(p, c(ends, list(items = "monthly", region = "cells", cells = "011")))$message, "The drawn region is not a list of this grid's 30 cells: draw it again")
   expect_equal(data_request(p, c(ends, list(items = "monthly", region = "domain", cells = mask(8))))$region$n_cells, 20)   # the field is not read for the whole domain
   fm <- region_message(p, list(region = "cells", cells = mask(c(7, 8, 9))), pr, "o")
   expect_equal(fm$type, "cells"); expect_true(fm$ok); expect_equal(fm$listed, mask(c(7, 8, 9))); expect_equal(fm$mask, mask(c(8, 9))); expect_null(fm$box)
@@ -122,7 +122,7 @@ test_that("the Data page says what the download holds, downloads it under its na
   month <- list(yrmo = shiny::reactiveVal("202402"), index = shiny::reactiveVal(2)); active <- shiny::reactiveVal(FALSE)
   # the app's region, as the module of the sidebar hands it to the page (issue #19): the region as given, and the same resolved
   given <- shiny::reactiveVal(region_domain()); region <- list(given = given, resolved = shiny::reactive(region_resolve(given(), p)))
-  mask <- function(cells) region_mask(paste(as.integer(1:30 %in% cells), collapse = ""), 30)   # a free region as the browser's field holds it
+  mask <- function(cells) region_mask(paste(as.integer(1:30 %in% cells), collapse = ""), 30)   # a drawn region as the browser's field holds it
   shiny::testServer(mod_data_server, args = list(product = p, month = month, site = NULL, root = root, active = active, region = region), {
     session$flushReact()
     msgs <- function() session$userData$panel_msgs
@@ -159,9 +159,9 @@ test_that("the Data page says what the download holds, downloads it under its na
     key <- function(z) { l <- zip::zip_list(z); l <- l[order(l$filename), ]; paste(l$filename, l$uncompressed_size, l$crc32) }
     expect_identical(key(output$download), key(direct))
     expect_match(output$series$src, "^data:image/png;base64,")      # the series of the region over the months chosen
-    # a free region: the summary, the download's name and files, and the message of the overlay follow the region the sidebar gives
+    # a drawn region: the summary, the download's name and files, and the message of the overlay follow the region the sidebar gives
     given(mask(c(7, 8, 9))); session$setInputs(items = "monthly")
-    expect_match(output$summary$html, "3 CSV files in one zip: the monthly table, the grid cells and the region(&#39;|')s cells of Jan 2024 to Feb 2024, 2 grid cells in the free region of 3 cells")
+    expect_match(output$summary$html, "3 CSV files in one zip: the monthly table, the grid cells and the region(&#39;|')s cells of Jan 2024 to Feb 2024, 2 grid cells in the drawn region of 3 cells")
     expect_match(output$summary$html, "1 of its cells lies on land or on water without data: no map value there; the samples taken in it are included.", fixed = TRUE)
     z <- output$download; tag <- region_tag(region_cells(c(7, 8, 9)))
     expect_equal(basename(z), sprintf("mini_data_202401-202402_%s.zip", tag))
@@ -170,7 +170,7 @@ test_that("the Data page says what the download holds, downloads it under its na
     kind <- function() { m <- over(); m[names(m) == "type"][[2]] }   # the region's type: the first `type` of a recorded message is the message's own
     expect_equal(kind(), "cells"); expect_true(over()$ok); expect_equal(which(strsplit(over()$listed, "")[[1]] == "1"), c(7L, 8L, 9L)); expect_equal(which(strsplit(over()$mask, "")[[1]] == "1"), c(8L, 9L))
     given(mask(integer(0))); session$flushReact()                    # the region cleared: refused, no download offered
-    expect_equal(output$ok, "no"); expect_match(output$summary$html, "The free region holds no cell yet: outline or shade it on the map", fixed = TRUE); expect_false(over()$ok)
+    expect_equal(output$ok, "no"); expect_match(output$summary$html, "The drawn region holds no cell yet: outline or shade it on the map", fixed = TRUE); expect_false(over()$ok)
     given(region_domain()); session$setInputs(items = c("ascii", "monthly"))
     expect_equal(output$ok, "yes"); expect_equal(kind(), "domain")
     # a box on the module: the summary, the message of the overlay and the download's name; then three regions one after the other, as quick clicks send them: what stays is the last
@@ -245,9 +245,9 @@ test_that("the Data page keeps its state in the browser: the module never update
   expect_true(any(grepl("dispatchEvent(new Event(\"change\"", draw, fixed = TRUE)))   # a drawn box is written into the four fields in the browser, and they report as typed numbers do
   expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage|addCustomMessageHandler", draw)))   # the script itself sends nothing to the server and takes no message from it
   for (k in c("west", "east", "south", "north")) expect_true(any(grepl(sprintf("\"%s\"", k), draw, fixed = TRUE)), info = k)
-  expect_true(any(grepl("field(wrap, \"cells\")", draw, fixed = TRUE)))   # the free region is the text of the page's field, written in the browser at the end of a stroke
+  expect_true(any(grepl("field(wrap, \"cells\")", draw, fixed = TRUE)))   # the drawn region is the text of the page's field, written in the browser at the end of a stroke
   for (tool in c("lasso", "brush")) expect_true(any(grepl(sprintf("\"%s\"", tool), draw, fixed = TRUE)), info = tool)
   region <- readLines(file.path(portal_root, "www", "region.js"))
-  expect_true(any(grepl("msg.listed", region, fixed = TRUE))); expect_true(any(grepl("region-outline", region, fixed = TRUE)))   # the outline of a free region is drawn from the server's message
+  expect_true(any(grepl("msg.listed", region, fixed = TRUE))); expect_true(any(grepl("region-outline", region, fixed = TRUE)))   # the outline of a drawn region is drawn from the server's message
   expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage", region)))
 })

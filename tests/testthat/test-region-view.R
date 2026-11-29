@@ -30,7 +30,7 @@ test_that("the view of a region is its monthly table over the viewer months; the
   expect_identical(v$table[names(tab)], tab); expect_equal(v$table$yrmo, p$viewer_months); expect_equal(setdiff(names(v$table), names(tab)), "yrmo")
   expect_equal(v$rr$cells, c(8L, 9L, 10L, 14L, 15L, 16L))
   f <- region_view(p, region_resolve(region_mask(mask30(c(7, 8, 9)), 30), p))
-  expect_equal(f$type, "cells"); expect_equal(f$head, "In the free region"); expect_equal(f$label, "the free region of 3 cells"); expect_equal(f$table$n_cells, c(2L, 2L))
+  expect_equal(f$type, "cells"); expect_equal(f$head, "In the drawn region"); expect_equal(f$label, "the drawn region of 3 cells"); expect_equal(f$table$n_cells, c(2L, 2L))
   # a box that spans the grid is a box (R2): it has a view, with the whole domain's numbers
   all <- region_view(p, region_resolve(region_box(-83, -82.25, 26, 26.625), p))
   expect_equal(all$type, "box"); expect_equal(all$table$exposure, p$summary$exposure[match(p$viewer_months, p$summary$yrmo)])
@@ -44,7 +44,7 @@ test_that("the count box of a region has the lines of the map's own box, of the 
   for (m in p$viewer_months) expect_equal(count_box_lines(v, m, st), c("In the box", box_lines_of(p, v$rr$cells, m)), info = m)
   expect_equal(count_box_lines(v, "202402", st)[2:3], c("exposure 5,560,000 cells/L", "5 positives"))
   f <- region_view(p, region_resolve(region_mask(mask30(c(7, 8, 9)), 30), p))                # the land cell 7 and the data cells 8 and 9
-  expect_equal(count_box_lines(f, "202402", st), c("In the free region", box_lines_of(p, c(8, 9), "202402")))
+  expect_equal(count_box_lines(f, "202402", st), c("In the drawn region", box_lines_of(p, c(8, 9), "202402")))
   expect_equal(count_box_lines(f, "202402", st)[2:5], c("exposure 5,500 cells/L", "2 positives", "1 <= 1k", "1 1k to 10k"))
   # the whole domain's cells give the lines of the picture's own box
   all <- region_view(p, region_resolve(region_box(-83, -82.25, 26, 26.625), p))
@@ -72,7 +72,7 @@ test_that("the key information of a region: eight lines, the region's numbers, a
   # a region that holds part of the bloom: its own maximum, areas and rank
   f <- region_view(p, region_resolve(region_mask(mask30(c(7, 8, 9)), 30), p))
   y <- info_lines_redtide(row("202402"), p, f)
-  expect_match(y[1], "^Region: 2 grid cells in the free region of 3 cells, [0-9,]+ km2$"); expect_equal(y[2], "Maximum cell: 5k cells/L")
+  expect_match(y[1], "^Region: 2 grid cells in the drawn region of 3 cells, [0-9,]+ km2$"); expect_equal(y[2], "Maximum cell: 5k cells/L")
   expect_equal(y[3:5], c("Area > 10k: 0 km2 (0 cells)", "Area > 100k: 0 km2 (0 cells)", "Area > 1M: 0 km2 (0 cells)"))
   # the box's module: the region's lines with a view, the lines of before without one or with the whole domain
   html_of <- function(view) {
@@ -204,9 +204,9 @@ test_that("on the Dashboard the count box and the key information follow the reg
     # a month the product lacks: the box is hidden, and comes back with the next month
     to("199001"); expect_false(box()$show); expect_match(info(), "no month", fixed = TRUE)
     to("202402"); expect_true(box()$show)
-    # a free region
+    # a drawn region
     session$setInputs(`region-region` = "cells", `region-cells` = mask30(c(7, 8, 9)))
-    expect_equal(as.character(box()$lines), c("In the free region", box_lines_of(p, c(8, 9), "202402"))); expect_match(info(), "2 grid cells in the free region of 3 cells", fixed = TRUE)
+    expect_equal(as.character(box()$lines), c("In the drawn region", box_lines_of(p, c(8, 9), "202402"))); expect_match(info(), "2 grid cells in the drawn region of 3 cells", fixed = TRUE)
     # a region that cannot be used: the box is hidden once, the key information is the whole domain's, and a month change sends no box
     session$setInputs(`region-cells` = "")
     expect_false(box()$show); expect_identical(info(), whole)

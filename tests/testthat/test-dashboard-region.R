@@ -10,13 +10,14 @@ mask30 <- function(cells) paste(as.integer(1:30 %in% cells), collapse = "")
 test_that("the Dashboard's map is a map of the region: its wrapper names the region's inputs and its readout, and the overlay lies in a box of its own", {
   p <- square_product(); sz <- p$style$sizes$main
   html <- as.character(mod_product_ui("mini", p))
-  # the cell of the grid is the wrapper: the class the scripts look for, the prefix of the region's inputs, the picture's shape, the readout's line
-  expect_match(html, sprintf("<div class=\"dash-map data-map\" data-prefix=\"mini-region-\" data-w=\"%s\" data-h=\"%s\" data-readout=\"mini-region-readout\">", sz$w, sz$h), fixed = TRUE)
+  # the cell of the grid is the wrapper: the class the scripts look for, the prefix of the region's inputs, the picture's shape, and no line
+  # that reads the pointer's place ("none": the map's hover tip gives it; Holden, 28 Nov 2026)
+  expect_match(html, sprintf("<div class=\"dash-map data-map\" data-prefix=\"mini-region-\" data-w=\"%s\" data-h=\"%s\" data-readout=\"none\">", sz$w, sz$h), fixed = TRUE)
   # the image first and as it was, then the box with the overlay and the region's count box, not shown (step 3): the image stays the wrapper's first image, the one the scripts read the grid from
-  expect_match(html, "data-readout=\"mini-region-readout\">\\s*<img id=\"mini-map-img\" class=\"panel-img panel-main\" src=\"[^\"]*\" alt=\"\" draggable=\"false\"/>\\s*<div class=\"map-fit\">\\s*<svg id=\"mini-map-overlay\" class=\"region-overlay\" viewBox=\"0 0 1 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg>\\s*<div id=\"mini-map-count\" class=\"map-count\" hidden></div>\\s*</div>\\s*</div>")
+  expect_match(html, "data-readout=\"none\">\\s*<img id=\"mini-map-img\" class=\"panel-img panel-main\" src=\"[^\"]*\" alt=\"\" draggable=\"false\"/>\\s*<div class=\"map-fit\">\\s*<svg id=\"mini-map-overlay\" class=\"region-overlay\" viewBox=\"0 0 1 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg>\\s*<div id=\"mini-map-count\" class=\"map-count\" hidden></div>\\s*</div>\\s*</div>")
   expect_equal(lengths(regmatches(html, gregexpr("region-overlay", html, fixed = TRUE))), 1L)
   expect_equal(lengths(regmatches(html, gregexpr("<img id=\"mini-map-img\"", html, fixed = TRUE))), 1L)
-  expect_equal(region_inputs_prefix("mini"), "mini-region-"); expect_equal(region_readout_id("mini"), "mini-region-readout")
+  expect_equal(region_inputs_prefix("mini"), "mini-region-")
   # the Data Export page's map names the same inputs, and has an overlay of its own
   page <- as.character(mod_product_data_ui("mini", p))
   expect_match(page, "class=\"data-map\"[^>]*data-prefix=\"mini-region-\""); expect_match(page, "<svg id=\"mini-data-overlay\" class=\"region-overlay\"", fixed = TRUE)
@@ -25,10 +26,28 @@ test_that("the Dashboard's map is a map of the region: its wrapper names the reg
   q <- p; q$panels <- setdiff(p$panels, "map")
   bare <- as.character(mod_product_ui("mini", q))
   expect_match(bare, "<div class=\"dash-map\"></div>", fixed = TRUE); expect_false(grepl("region-overlay", bare, fixed = TRUE))
-  # the readout's line is a line of the sidebar's block, shown with a box or a free region
+  # the sidebar's block has no line that says to point at the map
   block <- as.character(mod_region_ui("mini-region", p))
-  expect_match(block, "<div id=\"mini-region-readout\" class=\"region-readout region-readout-side\">Point at the map to read a longitude and a latitude.</div>", fixed = TRUE)
-  expect_match(block, "data-display-if=\"input.region == (&#39;|')box(&#39;|') \\|\\| input.region == (&#39;|')cells(&#39;|')\" data-ns-prefix=\"mini-region-\">\\s*<div id=\"mini-region-readout\"")
+  expect_false(grepl("readout", block, fixed = TRUE)); expect_false(grepl("Point at the map", block, fixed = TRUE))
+})
+
+test_that("the map's hover tip gives the cell's value and the place under the pointer, and says the box under a drag where a map has no line for it", {
+  www <- function(f) { x <- readLines(file.path(portal_root, "www", f), warn = FALSE); x[!grepl("^\\s*//", x)] }
+  has <- function(x, s) any(grepl(s, x, fixed = TRUE))
+  hover <- www("hover.js")
+  # "584,321 cells/L | -82.91 long, 27.40 lat": the value in its units, then the pointer's own longitude and latitude to two decimals; the same after the off-domain text
+  expect_true(has(hover, "var place = \" | \" + lon.toFixed(2) + \" long, \" + lat.toFixed(2) + \" lat\";"))
+  expect_true(has(hover, "return g.na + place;")); expect_true(has(hover, "return fmt(v === undefined ? 0 : v) + \" \" + g.units + place;"))
+  expect_false(has(hover, "g.label + \": \""))                                   # the product's name no longer leads the tip
+  expect_true(has(hover, "say: function (text, x, y)"))
+  # a map without a line: the wrapper says so, the region's script makes none, and the drawing script says the box in the tip and takes it away at the end of the stroke
+  region <- www("region.js")
+  expect_true(has(region, "wrap.dataset.readout === \"none\" ? null : document.getElementById(wrap.dataset.readout)")); expect_true(has(region, "if (!readout && !wrap.dataset.readout)"))
+  draw <- www("draw.js")
+  expect_true(has(draw, "else if (window.PortalTip && window.PortalTip.say) { window.PortalTip.say(text, d.px, d.py); d.tip = true; }"))
+  expect_true(has(draw, "if (d && d.tip && window.PortalTip) window.PortalTip.hide();"))
+  css <- readLines(file.path(portal_root, "www", "portal.css"), warn = FALSE)
+  expect_false(has(css, "region-readout-side")); expect_false(has(css, ":has("))
 })
 
 test_that("the region is drawn over the Dashboard's map with the message of the Data page's, and a session that keeps the whole domain is sent none", {
@@ -60,7 +79,7 @@ test_that("the region is drawn over the Dashboard's map with the message of the 
     forget(); month$yrmo("202402"); session$flushReact(); session$elapse(150); session$flushReact()
     session$setInputs(`region-brush` = "5")
     expect_null(dash())
-    # a free region, with a land cell among its cells; then emptied, which is refused and still drawn as told
+    # a drawn region, with a land cell among its cells; then emptied, which is refused and still drawn as told
     session$setInputs(`region-region` = "cells", `region-cells` = mask30(c(7, 8, 9)))
     expect_equal(kind(dash()), "cells"); expect_equal(dash()$listed, mask30(c(7, 8, 9))); expect_true(dash()$ok); expect_true(same())
     session$setInputs(`region-cells` = "")
@@ -141,7 +160,7 @@ test_that("the scripts of the region serve two maps: the fitted box, one pile fo
   expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage|addCustomMessageHandler", draw)))
   # www/region.js: the readout a wrapper names, else the line under the map; the numbers of the graticule beside the overlay
   region <- www("region.js")
-  expect_true(has(region, "wrap.dataset.readout")); expect_true(has(region, "document.getElementById(wrap.dataset.readout)"))
+  expect_true(has(region, "wrap.dataset.readout")); expect_true(has(region, "document.getElementById(wrap.dataset.readout)"))   # or none, for a wrapper that says "none" (the Dashboard's map)
   expect_true(has(region, "svg.closest(\".data-map\")")); expect_true(has(region, "box.appendChild(labels)"))
   expect_true(has(region, "window.PortalRegion = { readout: readoutOf }"))
   expect_false(any(grepl("setInputValue|onInputChange|sendInputMessage", region)))
