@@ -11,9 +11,17 @@
 mod_series_controls_ui <- function(id, product) {
   ns <- shiny::NS(id)
   metrics <- product$style$series$metrics
-  choices <- stats::setNames(names(metrics), vapply(names(metrics), function(m) metrics[[m]]$label, character(1)))
+  # the control names a metric by its short name ("Total exposure"), which holds for the whole domain and for a region
+  # alike (Holden, 29 Nov 2026); the picture's title says which it shows
+  choices <- stats::setNames(names(metrics), vapply(names(metrics), function(m) series_metric_name(product, m), character(1)))
   shiny::selectInput(ns("metric"), "Time series", choices = choices, selected = product$style$series$default, width = "100%")
 }
+
+#' The short name of a series metric: its label in the style up to the first comma, which leaves out
+#' what the label says of the whole domain ("Total exposure, summed over the Gulf domain" gives
+#' "Total exposure"). The sidebar's control and the title of a region's series use it; the title
+#' of the whole domain's series is the whole label. The style file itself does not change.
+series_metric_name <- function(product, metric) sub(",.*$", "", product$style$series$metrics[[metric]]$label)
 
 mod_series_ui <- function(id) {
   ns <- shiny::NS(id)

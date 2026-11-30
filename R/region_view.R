@@ -115,10 +115,9 @@ region_store <- function(session, root = region_store_root()) {
 # ---- the region's series (step 4) ----
 
 #' The title of a region's series: the metric, then the region, "Total exposure in the box 83.5W to
-#' 82W, 26.5N to 28N". The metric is its label in the style up to the first comma, which leaves out
-#' what the label says of the whole domain ("Total exposure, summed over the Gulf domain"); the
-#' style file itself does not change.
-region_series_title <- function(product, view, metric) sprintf("%s in %s", sub(",.*$", "", product$style$series$metrics[[metric]]$label), view$label)
+#' 82W, 26.5N to 28N". The metric by its short name (series_metric_name(), R/mod_series.R), which
+#' leaves out what the style's label says of the whole domain.
+region_series_title <- function(product, view, metric) sprintf("%s in %s", series_metric_name(product, metric), view$label)
 
 #' Draw the series of a region for a metric on the open device: draw_series(), the function of the
 #' whole domain's series, with the region's column of the view's table in the place of the
