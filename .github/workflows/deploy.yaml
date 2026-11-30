@@ -1,0 +1,132 @@
+# The deploy of the portal (issue #10). The host tracks the branch `deploy`, never `main`: `main`
+# gains a snapshot commit twice a week, and the pre-rendered cache and manifest.json stay untracked
+# there. This workflow builds the deployable folder (scripts/build_deploy.R: the cache pre-rendered,
+# only what the app reads, the preset written into it, manifest.json), checks that the app answers
+# from that folder and as a container (Dockerfile), and, when started by hand on `main`, publishes the
+# folder as the single commit of `deploy`; Posit Connect Cloud republishes on that push.
+#
+# Start it by hand (Actions, "deploy", Run workflow; or `gh workflow run deploy.yaml --ref main`, which
+# is what `deploy_cmd` of config/local.R holds for `scripts/update.R --deploy`). On a pull request
+# that touches the app or the build it runs the build and the two checks and publishes nothing.
+name: deploy
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "app.R"
+      - "R/**"
+      - "config/**"
+      - "www/**"
+      - "DESCRIPTION"
+      - "Dockerfile"
+      - "scripts/build_deploy.R"
+      - "scripts/check_runtime.R"
+      - "scripts/prerender.R"
+      - ".github/workflows/deploy.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5.1"   # the version the portal is developed on; the manifest carries it to the host
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'   # shiny, bslib, jsonlite, zip (DESCRIPTION, Imports)
+          extra-packages: |
+            any::ragg
+            any::gifski
+            any::ncdf4
+            any::rsconnect
+      - name: The fonts the pictures are drawn in
+        run: |
+          fc-match sans
+          Rscript -e 'f <- systemfonts::font_info("sans"); cat("ragg draws sans as:", f$family, f$style, f$path, "\n")'
+      - name: Build the deployable folder
+        run: Rscript scripts/build_deploy.R "$RUNNER_TEMP/site"
+      - name: What was built
+        run: |
+          cd "$RUNNER_TEMP/site"
+          cat DEPLOY.json
+          echo "packages of manifest.json: $(jq -r '.packages | keys | join(", ")' manifest.json)"
+          echo "package sources: $(jq -r '[.packages[].Repository] | unique | join(" | ")' manifest.json)"
+      - name: The app answers from the built folder
+        run: |
+          cd "$RUNNER_TEMP/site"
+          Rscript -e "shiny::runApp('.', port = 3838, host = '127.0.0.1', launch.browser = FALSE)" > "$RUNNER_TEMP/app.log" 2>&1 &
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused -o "$RUNNER_TEMP/index.html" http://127.0.0.1:3838/
+          title="$(jq -r '.title' DEPLOY.json)"
+          grep -q "<title>$title</title>" "$RUNNER_TEMP/index.html" && echo "the page is titled: $title"
+          png="cache/$(jq -r '.bundles[0].bundle' DEPLOY.json)/$(jq -r '.cache[0].key' DEPLOY.json)/main/$(jq -r '.bundles[0].months[1]' DEPLOY.json).png"
+          curl --fail --silent --show-error -o "$RUNNER_TEMP/map.png" -w "$png: %{http_code}, %{content_type}, %{size_download} bytes\n" "http://127.0.0.1:3838/$png"
+          cmp "$RUNNER_TEMP/map.png" "$png" && echo "the served map is the folder's file"
+          cat "$RUNNER_TEMP/app.log"
+      - name: What this machine draws at run time, against the cache it just drew
+        run: Rscript scripts/check_runtime.R "$RUNNER_TEMP/site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+          retention-days: 7
+          if-no-files-found: error
+
+  # The same folder as a container: the route to a host that runs images (UF PubApps, a VM), kept
+  # working while it is not used.
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Build the image from the deployable folder
+        run: docker build -t wfs-fem-data-portal -f Dockerfile site
+      - name: The app answers on its port, serves the cache, and draws at run time
+        run: |
+          docker run -d --name portal -p 3838:3838 wfs-fem-data-portal
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused -o index.html http://127.0.0.1:3838/
+          title="$(jq -r '.title' site/DEPLOY.json)"
+          grep -q "<title>$title</title>" index.html && echo "the page is titled: $title"
+          png="cache/$(jq -r '.bundles[0].bundle' site/DEPLOY.json)/$(jq -r '.cache[0].key' site/DEPLOY.json)/main/$(jq -r '.bundles[0].months[1]' site/DEPLOY.json).png"
+          curl --fail --silent --show-error -o map.png -w "$png: %{http_code}, %{content_type}, %{size_download} bytes\n" "http://127.0.0.1:3838/$png"
+          cmp map.png "site/$png" && echo "the served map is the folder's file"
+          docker cp scripts/check_runtime.R portal:/tmp/check_runtime.R
+          docker exec portal Rscript /tmp/check_runtime.R /app
+          docker logs portal
+
+  # The folder as the single commit of `deploy`: only when started by hand on main.
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Publish the deploy branch
+        run: |
+          cd site
+          commit="$(jq -r '.commit' DEPLOY.json)"
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "deploy: $(date -u +%F), built from ${commit:0:7} of main (scripts/build_deploy.R; see DEPLOY.json)"
+          git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deploy
+          echo "published $(git rev-parse --short HEAD): $(git ls-files | wc -l) files"
