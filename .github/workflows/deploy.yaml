@@ -45,11 +45,14 @@ jobs:
         with:
           dependencies: '"hard"'   # shiny, bslib, jsonlite, zip (DESCRIPTION, Imports)
           extra-packages: |
-            any::ragg
-            any::gifski
-            any::ncdf4
-            any::rsconnect
-            any::cpp11
+            ragg
+            gifski
+            ncdf4
+            rsconnect
+            cpp11
+          # Plain names, not any::<name>: a package installed through an any:: reference is written
+          # into manifest.json with the repository's name in the place of its address, and the host
+          # cannot download it (scripts/build_deploy.R stops on such a manifest).
           # cpp11: systemfonts and textshaping (under ragg) name it in LinkingTo; a binary install
           # leaves it out, and the manifest's snapshot (renv) stops when a named package is missing.
       - name: The fonts the pictures are drawn in
