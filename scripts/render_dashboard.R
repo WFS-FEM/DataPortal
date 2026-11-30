@@ -17,7 +17,7 @@ for (f in list.files(file.path(.root, "R"), pattern = "[.]R$", full.names = TRUE
 source(file.path(.root, "config", "products.R"))
 def <- products[[args[1]]]
 if (is.null(def)) stop("No product \"", args[1], "\" in config/products.R", call. = FALSE)
-product <- make_product(def, read_bundle(file.path(.root, "data", def$bundle)), root = .root)
+product <- make_product(def, read_bundle(file.path(data_root(.root), "data", def$bundle)), root = .root)
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 sz <- product$style$sizes$dashboard
 for (m in months) {

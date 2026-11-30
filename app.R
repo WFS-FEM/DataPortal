@@ -6,6 +6,9 @@
 # The preset, in this order: the environment variable WFS_PORTAL_CONFIG (a file path), else
 # config/active.R when present (gitignored, local use), else config/redtide.R (the standalone
 # "Red Tide Maps"). Set WFS_PORTAL_PROFILE=1 to print the time of every month change's flush.
+#
+# The data: data/, cache/ and the notes folders are read from this folder, or from the folder the
+# environment variable WFS_PORTAL_DATA names (the same layout elsewhere; R/product.R, data_root()).
 check_packages()
 config_file <- Sys.getenv("WFS_PORTAL_CONFIG", "")
 if (!nzchar(config_file)) config_file <- if (file.exists("config/active.R")) "config/active.R" else "config/redtide.R"
@@ -15,10 +18,10 @@ source("config/products.R", local = TRUE)
 enabled <- lapply(site$products, function(id) {
   def <- products[[id]]
   if (is.null(def)) stop("The preset enables the product \"", id, "\", which config/products.R does not define", call. = FALSE)
-  make_product(def, read_bundle(file.path("data", def$bundle)), root = ".")
+  make_product(def, read_bundle(data_path("data", def$bundle)), root = ".")
 })
 names(enabled) <- site$products
 for (p in enabled) for (nm in palette_names(p)) ensure_cache(with_palette(p, nm), ".")   # every palette's fixed images
-shiny::addResourcePath("cache", "cache")
+shiny::addResourcePath("cache", data_path("cache"))
 region_store_register()   # the pictures drawn for a region (issue #19): a folder under tempdir(), a folder per session in it
 shiny::shinyApp(app_ui(site, enabled), app_server(site, enabled))

@@ -31,7 +31,8 @@ def <- find_product_by_bundle(products, bundle_id)
 fetch_args <- c(file.path("scripts", "fetch_bundle.R"), bundle_id, if (flag("--github")) "--github",
                 if (flag("--commit")) c("--commit", args[which(args == "--commit") + 1]), if (flag("--allow-dirty")) "--allow-dirty")
 run("fetch", fetch_args)
-fetched <- jsonlite::fromJSON(file.path("data", bundle_id, "FETCH.json"))
+elsewhere <- !identical(data_root("."), ".")   # WFS_PORTAL_DATA is set: the bundle and the cache live outside the repository (R/product.R)
+fetched <- jsonlite::fromJSON(data_path("data", bundle_id, "FETCH.json"))
 # 1b. the notes dataset, when asked (--notes): parse the copies that arrived since the last build (the
 #     weekly snapshots), recompile the notes folder and run its quick checks; the dataset's own
 #     scripts/rebuild.R, run from the dataset's folder (datasets/<id>/, the parent of the notes folder)
@@ -45,14 +46,21 @@ if (flag("--notes")) {
   setwd(owd)
   cat(sprintf("   notes: %s in %.0f s\n", if (status == 0) "done" else paste("FAILED with status", status), as.numeric(difftime(Sys.time(), t0, units = "secs"))))
   if (status != 0) stop("the notes rebuild failed; the update stops here", call. = FALSE)
+  if (elsewhere) cat(sprintf("   WFS_PORTAL_DATA is set: the rebuild wrote %s in the repository; the app reads %s, so copy the folder there\n",
+                             def$notes, file.path(data_root("."), def$notes)))
 }
 # 2. the cache (the years whose content changed; the stale key folders removed)
 run("prerender", c(file.path("scripts", "prerender.R"), def$id, "--prune"))
 # 3. the tests
 if (!flag("--no-tests")) run("tests", c("-e", shQuote('res <- as.data.frame(testthat::test_dir("tests/testthat", reporter = "summary", stop_on_failure = TRUE)); cat(sum(res$nb), "assertions\n")')))
 # 4. what to commit, and the deploy when configured
-cat(sprintf("\n== commit\n   git add data/%s\n   git commit -m \"data: %s at %s@%s (fetched %s)\"\n   git push\n",
-            bundle_id, bundle_id, fetched$source_repo, substr(fetched$commit, 1, 7), substr(fetched$fetched_at, 1, 10)))
+if (elsewhere) {
+  cat(sprintf("\n== commit\n   WFS_PORTAL_DATA is set: the bundle (%s at %s@%s, fetched %s) is under %s, outside the repository; there is no data: commit to make\n",
+              bundle_id, fetched$source_repo, substr(fetched$commit, 1, 7), substr(fetched$fetched_at, 1, 10), data_root(".")))
+} else {
+  cat(sprintf("\n== commit\n   git add data/%s\n   git commit -m \"data: %s at %s@%s (fetched %s)\"\n   git push\n",
+              bundle_id, bundle_id, fetched$source_repo, substr(fetched$commit, 1, 7), substr(fetched$fetched_at, 1, 10)))
+}
 if (flag("--notes")) cat(sprintf("   (and the notes rebuild printed its own data: commit for %s)\n", dirname(def$notes)))
 if (flag("--deploy")) {
   local_file <- file.path(.root, "config", "local.R")

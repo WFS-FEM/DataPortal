@@ -2,6 +2,27 @@
 # product_def() is the registry entry (config/products.R); make_product() turns it, with the bundle
 # read from data/<bundle_id>/, into the object every module consumes; validate_product() checks it.
 
+#' The data root: the folder that holds what the portal reads and is not its code, in the layout of
+#' the repository: data/<bundle_id>/ (the bundles), cache/ (the pre-rendered PNGs) and the notes
+#' folders (datasets/<id>/data). It is the portal root, unless the environment variable WFS_PORTAL_DATA
+#' names another folder (a mounted volume on a host; issue #10): the one setting to change for the data
+#' to live apart from the app. The code, config/, www/ and ATTRIBUTION.md stay under the portal root.
+#' This function alone reads the variable.
+#' @param root the portal root, returned as it is when the variable is not set.
+data_root <- function(root = ".") {
+  d <- Sys.getenv("WFS_PORTAL_DATA", "")
+  if (!nzchar(d)) return(root)
+  if (!dir.exists(d)) stop("WFS_PORTAL_DATA names a folder that does not exist: ", d, call. = FALSE)
+  normalizePath(d, winslash = "/")
+}
+
+#' A path under the data root: data_path("data", id) is data/<id> from the app's folder when
+#' WFS_PORTAL_DATA is not set (the path as it always was), and <that folder>/data/<id> when it is.
+data_path <- function(..., root = ".") {
+  d <- data_root(root)
+  if (identical(d, ".")) file.path(...) else file.path(d, ...)
+}
+
 #' A product definition: validated fields, nothing read from disk.
 #' @param id       the product id (a short identifier used in URLs and the cache folder).
 #' @param name     the display name; short, the short form for tabs.
@@ -12,7 +33,8 @@
 #'                 value histogram), "samples", "thumbs", "info".
 #' @param style_file the JSON file of display settings laid over the bundle's style.json.
 #' @param info     the name of the function that writes the key-information lines of a month (R/summary.R).
-#' @param notes    a notes folder (R/notes_read.R; relative to the portal root) for the "notes" panel, or NULL.
+#' @param notes    a notes folder (R/notes_read.R; relative to the data root, which is the portal root unless
+#'                 WFS_PORTAL_DATA is set) for the "notes" panel, or NULL.
 #' @param credit   the fixed wording of the footer of an exported figure (R/provenance.R), or NULL: a list with any of
 #'                 `by` (who made the maps, the first line), `samples` (what the samples are called in the data line),
 #'                 `sources` (the further parts of the data line, one string each) and `funding` (the last line).
@@ -43,10 +65,10 @@ find_product_by_bundle <- function(products, bundle_id) {
 }
 
 #' One product definition per layer of a bundle (the Ecospace case: a species or a fleet per layer).
-#' @param bundle_id the bundle; its layers.csv is read from data/<bundle_id>/.
+#' @param bundle_id the bundle; its layers.csv is read from data/<bundle_id>/ under the data root.
 #' @param layers    the layer ids to include (NULL: all).
 products_from_bundle <- function(bundle_id, source, panels, style_file, info, layers = NULL, root = ".", id_prefix = "") {
-  lf <- file.path(root, "data", bundle_id, "layers.csv")
+  lf <- file.path(data_root(root), "data", bundle_id, "layers.csv")
   if (!file.exists(lf)) stop("No layers.csv for the bundle ", bundle_id, " under data/", call. = FALSE)
   tab <- utils::read.csv(lf, stringsAsFactors = FALSE)
   if (!is.null(layers)) tab <- tab[tab$id %in% layers, ]
@@ -66,8 +88,11 @@ union_months <- function(products) sort(unique(unlist(lapply(products, function(
 #' Build the product object every module consumes.
 #' @param def    a product_def.
 #' @param bundle the bundle read by read_bundle() (data/<def$bundle>/).
-#' @param root   the portal root (the style file and the cache folder are relative to it).
-make_product <- function(def, bundle, root = ".") {
+#' @param root   the portal root (the style file is relative to it).
+#' @param data   the data root (the notes folder and the cache folder are relative to it): the portal
+#'               root, unless WFS_PORTAL_DATA names another folder (data_root()). A product built on
+#'               another folder carries it as `data_root`, and cache_dir() (R/cache.R) follows it.
+make_product <- function(def, bundle, root = ".", data = data_root(root)) {
   if (!identical(bundle$id, def$bundle)) stop("The bundle ", bundle$id, " is not the product's (", def$bundle, ")", call. = FALSE)
   lay <- read_layer(bundle, def$layer)
   style <- merge_style(style_from_bundle(bundle$style), read_style_file(file.path(root, def$style_file)))
@@ -88,7 +113,7 @@ make_product <- function(def, bundle, root = ".") {
   if (is.null(info_fn)) stop("The info function \"", def$info, "\" of product ", def$id, " is not defined", call. = FALSE)
   notes <- NULL
   if (!is.null(def$notes) && "notes" %in% def$panels) {
-    nd <- file.path(root, def$notes)
+    nd <- file.path(data, def$notes)
     if (!dir.exists(nd)) stop("The notes folder of product ", def$id, " is missing: ", nd, " (build it, or drop \"notes\" from its panels)", call. = FALSE)
     notes <- read_notes(nd)
   }
@@ -115,6 +140,7 @@ make_product <- function(def, bundle, root = ".") {
   if (!("samples" %in% def$panels) || is.null(p$samples)) p$panels <- setdiff(p$panels, "samples")
   if (is.null(p$notes)) p$panels <- setdiff(p$panels, "notes")
   if (is.null(p$style$bands)) p$panels <- setdiff(p$panels, "bands")
+  if (!identical(data, root)) p$data_root <- data   # the data lives apart from the code: the cache is under this folder
   validate_product(p)
   p
 }

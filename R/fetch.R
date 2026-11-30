@@ -82,7 +82,7 @@ check_schema <- function(dir, major = 1L, minor = 1L) {
 
 # The fetch ---------------------------------------------------------------------------------------
 
-#' Fetch a bundle into data/<bundle_id>/.
+#' Fetch a bundle into data/<bundle_id>/ (under the data root: the portal root, or the folder WFS_PORTAL_DATA names).
 #' @param bundle_id  the bundle to fetch (the product registry names its source).
 #' @param mode       "auto" (local when config/local.R names a clone that holds the bundle, else github), "local", "github".
 #' @param commit     a commit sha for github mode (the documented reproducible path); NULL resolves the branch head.
@@ -100,9 +100,10 @@ fetch_bundle <- function(bundle_id, mode = c("auto", "local", "github"), commit 
   local_file <- file.path(root, "config", "local.R")
   clone <- NULL
   if (file.exists(local_file)) { lenv <- new.env(); source(local_file, local = lenv); clone <- lenv$redtidemaps_dir }
-  dir_dest <- file.path(root, "data", bundle_id)
-  dir.create(file.path(root, "data"), showWarnings = FALSE)
-  tmp <- file.path(root, "data", paste0(bundle_id, ".fetch_tmp"))
+  data_dir <- env$data_root(root)   # the portal root, or the folder WFS_PORTAL_DATA names (R/product.R)
+  dir_dest <- file.path(data_dir, "data", bundle_id)
+  dir.create(file.path(data_dir, "data"), showWarnings = FALSE)
+  tmp <- file.path(data_dir, "data", paste0(bundle_id, ".fetch_tmp"))
   if (dir.exists(tmp) && unlink(tmp, recursive = TRUE) != 0) stop("Cannot remove ", tmp, call. = FALSE)
   if (mode == "auto") mode <- if (!is.null(clone) && dir.exists(file.path(clone, src$path))) "local" else "github"
 

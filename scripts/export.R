@@ -51,7 +51,7 @@ for (f in sort(list.files(file.path(.root, "R"), pattern = "[.]R$", full.names =
 source(file.path(.root, "config", "products.R"))
 def <- products[[pos[1]]]
 if (is.null(def)) stop("No product \"", pos[1], "\" in config/products.R", call. = FALSE)
-product <- make_product(def, read_bundle(file.path(.root, "data", def$bundle)), root = .root)
+product <- make_product(def, read_bundle(file.path(data_root(.root), "data", def$bundle)), root = .root)
 if (identical(pos[2], "data")) {   # the data downloads: the tables of a region
   vm <- product$viewer_months; all <- identical(pos[3], "all")
   limits <- export_limits_data()
