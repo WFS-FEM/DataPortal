@@ -14,11 +14,11 @@ The decision is made and documented (19 Nov), and the issues it waited for are c
 |---|---|---|---|
 | H0 | the decision: options compared (Posit Connect Cloud, UF PubApps, Jetstream2, a cloud VM, NOAA Fisheries Connect, shinyapps.io, Shinylive, others), staged plan agreed | `issue10-hosting-plan.md`; first written in RedTideMaps `docs/hosting/` (commit `4ab757b`) | this folder |
 | H2 | the repository name (#11) | `DataPortal`, decided 23 Nov 2026 and renamed on GitHub 24 Nov 2026; the app's public name "WFS-FEM Data Portal" (`docs/issue11_repository-name/`) | the branch of #11 |
-| 0 | the state at the start: readiness, the Connect Cloud documentation read, the four decisions of 30 Nov, the baseline, the search of the history before the repository becomes public | "Step 0" below; the plan's section 12 | |
-| 1 | the data-root setting, `WFS_PORTAL_DATA` | "Step 1" below; checklist item 11 | |
-| 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow, its build half run on the pull request | "Steps 2 to 4" below: built and checked on the machine; the workflow not yet run | |
-| 3 | the Dockerfile and its check in CI | "Steps 2 to 4" below: written; not yet built anywhere | |
-| 4 | the landing page as a file, the Pages workflow, the opening sentence of `ATTRIBUTION.md` | "Steps 2 to 4" below: the page as a file; not published | |
+| 0 | the state at the start: readiness, the Connect Cloud documentation read, the four decisions of 30 Nov, the baseline, the search of the history before the repository becomes public | "Step 0" below; the plan's section 12 | `bd4dc49` |
+| 1 | the data-root setting, `WFS_PORTAL_DATA` | "Step 1" below; checklist item 11 | `afadd47`, `a9dd414`, `3936aea` |
+| 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow, its build half run on the pull request | "Steps 2 to 4" below: built and checked on the machine, and on GitHub in the `build` job (run 46490474032); the `publish` job not yet run; checklist items 8 and 9 | `1847d42`, `b363fab`, `acb5032`, `bd18c2e` |
+| 3 | the Dockerfile and its check in CI | "Steps 2 to 4" below: the image built and checked in the `docker` job (the same run); checklist item 10 | `ea58b91`, `14b9811` |
+| 4 | the landing page as a file, the Pages workflow, the opening sentence of `ATTRIBUTION.md` | "Steps 2 to 4" below: the page as a file; not published | `593b311`, `6066fda` |
 | 5 | the first deploy: the repository public, the host connected, the `deploy` branch published, the landing page live | | |
 | 6 | the measurements on the host (cold start, memory, the exports), and the update path | | |
 | 7 | the READMEs, the checklist complete | | |
@@ -134,3 +134,32 @@ Built in 41 s with the pre-render finding all 502 months up to date, in 20 s wit
 **`ATTRIBUTION.md`**: the opening sentence now says the providers' wording is provisional and names #13. The paragraphs the app shows are unchanged.
 
 **Checkpoints A to D (30 Nov 2026)** were put to Holden together, with what did not work yet first (the workflows and the Dockerfile never run, the landing page a file, the host not connected), the search of the history, and three things told: one identical one-line substitution made with `sed -i` in three tracked scripts in the place of the Edit tool (the diffs are that line; not to be repeated), the folder `landing/` in the place of `site/`, and the local RedTideMaps clone being ahead of the fetched bundle. His reply: "1) Please commit and push. Open a draft PR please. 2) I created a Posit Connect Cloud account, and have also set the repo settings for WFS-FEM/DataPortal to now be public, 3) Please keep "provisional"". Point 3 answered whether the app itself should show the word; read here as: the word stays where it is, in `ATTRIBUTION.md` and on the landing page, and the app's text is not changed (the reading is Claude's). Seen on GitHub after his reply: the repository is public, and the app `posit-connect-cloud` is installed on WFS-FEM for selected repositories. So the repository became public before the first pull request merged, earlier than the order of step 5; the Pages workflow was changed for that (above).
+
+**On GitHub: the deploy workflow's first runs (30 Nov 2026, pull request [#21](https://github.com/WFS-FEM/DataPortal/pull/21)).**
+
+*What does not work yet.* The `publish` job has never run: it runs only when the workflow is started by hand on `main`, so there is no `deploy` branch (step 5). The Pages workflow has never run. Nothing is on the host.
+
+Four runs; the first three each showed a fault, and each is mended in the workflow.
+
+| run | at | what it showed |
+|---|---|---|
+| [46487117280](https://github.com/WFS-FEM/DataPortal/actions/runs/46487117280) | `6066fda` | `build` failed where the manifest is written: "required package(s) not installed: cpp11". systemfonts and textshaping (under ragg) name cpp11 in LinkingTo, the runner's binary install leaves such a package out, and the manifest's snapshot (renv) refuses. Mended: cpp11 among the workflow's packages (`acb5032`). The machine has cpp11 installed, so it did not show there |
+| [46487944845](https://github.com/WFS-FEM/DataPortal/actions/runs/46487944845) | `acb5032` | `build` passed. `docker`: the image built for the first time; the check's first request failed ("Recv failure: Connection reset by peer") and the step ended before it printed the container's log. Supposed then: the app slow to listen. Mended: every error tried again for a minute, and the log printed by a step that always runs (`14b9811`) |
+| [46489069932](https://github.com/WFS-FEM/DataPortal/actions/runs/46489069932) | `14b9811` | `docker` failed again, and the log said why: the app had stopped at its start, "The bundle at data/redtide_5min does not match its manifest (0 mismatched, 1 missing, 0 extra)". The artifact that carries the folder from `build` to the other jobs leaves out files whose names begin with a dot, so the bundle's `.gitattributes` did not arrive: the fault of the script's first trial, one stage later, and the supposition of the run before was wrong. The `publish` job reads the same artifact, so the `deploy` branch would have held a bundle the app refuses. Mended: the upload takes hidden files, and `docker` and `publish` begin with "The folder arrived whole", which stops unless the files present are exactly those `manifest.json` lists (`bd18c2e`) |
+| [46490474032](https://github.com/WFS-FEM/DataPortal/actions/runs/46490474032) | `bd18c2e` | `build` passed (3 min 24 s) and `docker` passed (65 s); `publish` skipped, as on every pull request |
+
+What the last run shows:
+
+| what | result |
+|---|---|
+| the pre-render on the runner | 502 months drawn for each palette, none up to date (the runner starts with no cache): 61 s and 38 s. The cache of the earlier deploy does not need to be restored first (the plan's step 2 had that in reserve) |
+| the folder built on the runner | 4,194 files, 106.71 MB, the cache 92.16 MB of it (on the machine 106.93 and 92.39; the pictures there are drawn in another font, below); the same two cache keys; built in 107 s with the pre-render. `DEPLOY.json` names the commit the run checked out, which on a pull request is GitHub's merge of the branch into `main` (`3895cca`), not a commit of the branch |
+| the manifest written in CI | R 4.5.1, 39 packages: the machine's 38 and cpp11; shiny, bslib, jsonlite, zip, ragg, gifski and ncdf4 among them, none of testthat, png, pdftools, rsconnect and renv; 4,193 files listed, and the folder that reached the other job is those files and the manifest |
+| the app from the folder, on the runner | the page titled "WFS-FEM Data Portal"; the map of October 2026 served from the cache, 43,836 bytes, the folder's file byte for byte |
+| `scripts/check_runtime.R` on the runner | the five panels of October 2026 drawn at run time are the cached files, byte for byte; every export kind and the data download with the NetCDF file written; ragg 1.5.2; the app's folder can be written to |
+| the image | built from the folder; pak installed the seven packages with their system libraries (ragg 1.5.0, from the image's own package snapshot) |
+| the app in the container | answers on port 3838 with the same title; the same map served, byte for byte |
+| `scripts/check_runtime.R` in the container | the five panels are the cached files, byte for byte, with ragg 1.5.0 against the 1.5.2 that drew the cache; every export kind and the data download written. The top of the app's folder cannot be written to by the app's user in the image (the script tests that folder only, not `cache/` under it); nothing needs to be written there, the cache being whole and the region's pictures going under the temporary folder |
+| the font | the runner and the image both draw "sans" as DejaVu Sans Book; the machine draws it as Arial. So the cache a deploy carries is drawn in DejaVu Sans, not in the font of the pictures seen on the machine so far, and whether the host draws a region's panels in the same font at run time is to be seen at step 6 |
+
+The logs of the four runs are under `hoard/checkpoint_C/ci/`.
