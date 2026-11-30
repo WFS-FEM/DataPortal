@@ -66,7 +66,7 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   if ("values" %in% items) rows$values <- if (zeros) rr$n_cells * n else sum(product$values[rr$cells, months] > 0)
   if ("samples" %in% items) rows$samples <- length(region_samples(rr, product, months))
   rows$grid <- rr$n_cells
-  free <- identical(rr$region$type, "cells")   # a free region: its list of cells travels with the download
+  free <- identical(rr$region$type, "cells")   # a drawn region: its list of cells travels with the download
   if (free) rows$region <- length(rr$inside)
   size <- if (zeros) sprintf(" (%s x %s)", count_of(rr$n_cells, "cell"), count_of(n, "month")) else " (the values above zero)"
   if (!is.null(rows$values) && rows$values > limits$max_rows)
@@ -97,7 +97,7 @@ export_spec_data <- function(product, from, to = from, region = region_domain(),
   if (length(grids)) notes <- c(notes, sprintf("The grids hold %s by %s, the region's window.", count_of(rr$window$ncols, "column"), count_of(rr$window$nrows, "row")))
   list(ok = TRUE, message = "", what = "data", items = items, zeros = zeros, months = months, n = n, region = rr, rows = rows, files = files, grids = grids,
        name = sprintf("%s_data_%s%s.zip", product$id, span, mark), zip = TRUE,
-       n_steps = 1 + free + ("monthly" %in% items) + (if ("values" %in% items) n else 0) + ("samples" %in% items) +   # the tables (the cell values month by month; the region file of a free region),
+       n_steps = 1 + free + ("monthly" %in% items) + (if ("values" %in% items) n else 0) + ("samples" %in% items) +   # the tables (the cell values month by month; the region file of a drawn region),
                  (if ("ascii" %in% items) n else 0) + ("netcdf" %in% items) + 2,                               # the grids (the ASCII grids month by month), the check, the zip
        notes = notes, label = label)
 }
@@ -127,7 +127,7 @@ export_verify_data <- function(dir, product, spec) {
   if (!all(cell_at(C$lon[g$cell], C$lat[g$cell], product$grid) == g$cell)) return(fail("grid", "a center lies outside its cell"))
   if (!all(region_holds(rr, C$lon[g$cell], C$lat[g$cell], g$cell))) return(fail("grid", "a cell outside the region"))
   lines <- sprintf("The table of the grid cells holds the region's %s with data; each center lies in its own cell and in the region.", count_of(rr$n_cells, "cell"))
-  # the region file of a free region: the cells as given, each with its center and its type
+  # the region file of a drawn region: the cells as given, each with its center and its type
   if (!is.null(spec$files$region)) {
     q <- read_table_csv(file.path(dir, spec$files$region))
     if (!identical(as.integer(q$cell), as.integer(rr$inside))) return(fail("region", "its cells are not the region's"))

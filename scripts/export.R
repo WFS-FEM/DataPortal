@@ -29,7 +29,7 @@
 # cell belongs to the box when its center is inside, the edges included; a sample by its own
 # longitude and latitude. The grids are cropped to the whole cells around the box. A box that cannot
 # be used (edges in the wrong order, outside the grid, no cell with data) stops with its reason.
-# --region cells:<file> is a free region, a list of grid cells: a CSV file with a column `cell`
+# --region cells:<file> is a drawn region, a list of grid cells: a CSV file with a column `cell`
 # (the region file of a download made on the Data Export page with the lasso or the brush, or the
 # grid table of any download), or a file of cell numbers. A cell belongs to it when it is listed; a
 # sample when the grid cell it falls in is listed. The download carries the list as its region file.

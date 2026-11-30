@@ -90,7 +90,7 @@ grid_table <- function(product, rr) {
   out
 }
 
-#' The type of a grid cell in words, for the region file of a free region: "water", a water cell of
+#' The type of a grid cell in words, for the region file of a drawn region: "water", a water cell of
 #' the grid with map values; "land", a cell the grid treats as land (no map value; a sample taken in
 #' it is a coastal station, cell_type coastal in the samples table); "no_data", a water cell without
 #' map values (the Atlantic-side box).
@@ -99,7 +99,7 @@ grid_cell_type <- function(product, cell) {
   ifelse(C$domain[cell], "water", ifelse(C$water[cell], "no_data", "land"))
 }
 
-#' The region file of a free region: every cell listed, whether it carries data or not, with its
+#' The region file of a drawn region: every cell listed, whether it carries data or not, with its
 #' place on the grid, its center and its type. The grid table lists the cells with data among them;
 #' this file is the region as given, and names it to the command line (scripts/export.R --region
 #' cells:<file>).
@@ -205,7 +205,7 @@ read_table_csv <- function(file) {
 
 #' The definitions of the columns of a table, one string per column in the order of the file, for the
 #' README of a download. The wording follows the bundle's SCHEMA.md where the column is the bundle's.
-#' @param table "monthly", "values", "samples", "grid" or "region" (the region file of a free region).
+#' @param table "monthly", "values", "samples", "grid" or "region" (the region file of a drawn region).
 data_columns <- function(product, table) {
   u <- product$units; b <- product$style$bands; total <- product$total_column
   date <- c(year_month = "the month as YYYY-MM", year = "the year", month = "the month of the year in two digits, 01 to 12")
@@ -257,7 +257,7 @@ data_columns <- function(product, table) {
 }
 
 #' A short description of each file of a download, by table ("monthly", "values", "samples", "grid",
-#' and "region", the region file of a free region) and by grid format ("ascii", "netcdf"), for the
+#' and "region", the region file of a drawn region) and by grid format ("ascii", "netcdf"), for the
 #' list of the files in the README: the file's name
 #' in words, what it is, then what it carries. The wording follows what the product carries (the
 #' classes, the samples and their source, the columns on how a map was made, the optional columns of
@@ -281,8 +281,8 @@ data_descriptions <- function(product, zeros = TRUE) {
                              if (!is.null(product$credit$samples)) sprintf(" (%s)", product$credit$samples) else "", u),
            grid = sprintf("The grid cells: the region as resolved. Each grid cell of the region that carries data: %s. The other tables name a cell by this number.",
                           join(c("its number", "row and column", "the longitude and latitude of its center", unname(extra[intersect(names(extra), names(product$cells))])))),
-           region = sprintf(paste("The region's cells: a free region as given. Each cell outlined or shaded, with its number, row and column, its center and its type (%s).",
-                                  "A land cell has no map value but brings the samples of its coastal stations. The same file names the region to the command line."),
+           region = sprintf(paste("The region's cells: a drawn region as given. Each cell outlined or shaded, with its number, row and column, its center and its type (%s).",
+                                  "A land cell has no map value; a land cell on the coast includes the samples taken there. The same file names the region to the command line."),
                             if (any(product$cells$water & !product$cells$domain)) "water, land or no_data" else "water or land"),
            ascii = sprintf("The ESRI ASCII grids: the maps for a GIS. The map of each month on the region's window of whole cells, in %s, with NODATA where the region has no data.", u),
            netcdf = sprintf("The NetCDF file: the maps on time, latitude and longitude. The variable %s in %s, missing where the region has no data, with the cell numbers, the cell areas and the months beside it.",

@@ -10,10 +10,12 @@
   function playButton() { return document.querySelector(".month-play"); }
   function dialogOpen() { return !!document.querySelector(".modal.show, .modal-backdrop"); }
   function isPlaying() { var a = animButton(); return !!(a && a.classList.contains("playing")); }
+  var told = false;   // the playing state the server holds (input$playing): the panels of a region are not drawn while the months play (issue #19, step 5)
   function syncPlay() {
     var a = animButton(), p = playButton();
     if (!p) return;
     var playing = !!(a && a.classList.contains("playing"));
+    if (playing !== told && window.Shiny && Shiny.setInputValue) { told = playing; Shiny.setInputValue("playing", playing); }
     var i = p.querySelector("i"), c = p.querySelector(".btn-caption");
     if (i) i.className = playing ? "fa fa-pause" : "fa fa-play";
     if (c) c.textContent = playing ? "pause" : "play";

@@ -80,7 +80,9 @@ PANEL_MAR <- list(main = c(0.6, 0.6, 2.2, 5.0), thumb = c(0.4, 0.4, 1.8, 0.4), h
                   dist = c(3.6, 4.6, 2.4, 0.8), samples = c(0.6, 0.6, 2.0, 0.6), series = c(2.8, 4.4, 2.2, 1.2))
 
 #' Draw one panel of one month on the current device (the same look as the dashboard's panels).
-draw_panel <- function(product, kind, yrmo, ymax = bands_ymax(product)) {
+#' The class histogram's axis scales with the month (Holden, 28 Nov 2026; PLOT_VERSION 5): until
+#' then it was fixed over the record, and a month of a few cells showed no bar.
+draw_panel <- function(product, kind, yrmo) {
   p <- product; st <- p$style; g <- p$geometry
   row <- p$summary[p$summary$yrmo == yrmo, ]
   if (nrow(row) != 1) stop("No summary row for ", yrmo, call. = FALSE)
@@ -90,7 +92,7 @@ draw_panel <- function(product, kind, yrmo, ymax = bands_ymax(product)) {
     main = draw_map(p$values[, yrmo], g, p$palette, st, main = month_name(yrmo), info = map_info_lines(row, st),
                     info_pos = st$map$info$position, info_inset = st$map$info$inset, cbar = TRUE),
     thumb = draw_map(p$values[, yrmo], g, p$palette, st, main = month_short(yrmo), cbar = FALSE, cex_main = 0.85 * st$text$cex_main),
-    hist = draw_bands(row, st, ymax = ymax),
+    hist = draw_bands(row, st),
     dist = draw_dist(p$values[, yrmo], p$palette, st),
     samples = {
       pts <- if (is.null(p$samples)) NULL else p$samples[p$samples$yrmo == yrmo, ]
@@ -113,14 +115,64 @@ measure_map_region <- function(product) {
   c(region, list(w = sz$w, h = sz$h))
 }
 
-#' The plot region of the main map from the cache folder (map_geometry.json, written by the pre-render);
-#' measured and written now when the file is missing (a cache built before it existed).
+#' Measure the count box of the main map as the cache draws it (issue #19, step 3): where the box
+#' sits in the image and where its lines stand, so that the Dashboard can lay the count box of a
+#' region over it, in place (R/region_view.R). The legend() call of draw_map() (R/plot_map.R) is
+#' repeated here without plotting, on the device and in the frame of the main panel, for every
+#' viewer month, and the largest rectangle is kept: the box grows with its longest line, so the
+#' one of the month with the largest numbers holds every month's text. Nothing is drawn and no PNG
+#' of the cache changes.
+#' @param at where it is measured: "prerender", on the machine that draws the PNGs, whose fonts are
+#'   the fonts of the pictures; "start", by the app, when the cache was built before this existed
+#'   (the fonts may then differ a little: the box laid over takes a margin).
+#' @return list(left, right, top, bottom, text_left, first, pitch, font, lines, months, at): the
+#'   rectangle and the left edge of the text as fractions of the image's width, from the left, and
+#'   of its height, from the top; the middle of the first line and the distance between two lines,
+#'   fractions of the height; the text's size in pixels of the image; the number of lines.
+measure_info_box <- function(product, at = "prerender") {
+  st <- product$style; g <- product$geometry; sz <- panel_size(product, "main")
+  vm <- product$viewer_months
+  S <- product$summary[match(vm, product$summary$yrmo), , drop = FALSE]
+  pos <- if (is.null(st$map$info$position)) "left" else st$map$info$position        # the defaults of draw_map()
+  inset <- if (is.null(st$map$info$inset)) 0.01 else st$map$info$inset
+  tmp <- tempfile("map_info_", fileext = ".png")
+  on.exit(unlink(tmp))
+  out <- NULL
+  render_png(tmp, sz$w, sz$h, sz$res, {
+    par(mar = PANEL_MAR$main); map_frame(g)
+    plt <- par("plt"); usr <- par("usr")
+    fx <- function(x) plt[1] + (x - usr[1]) / (usr[2] - usr[1]) * (plt[2] - plt[1])
+    fy <- function(y) 1 - (plt[3] + (y - usr[3]) / (usr[4] - usr[3]) * (plt[4] - plt[3]))   # from the top of the image
+    L <- lapply(seq_along(vm), function(i) legend(pos, legend = map_info_lines(S[i, ], st), bty = "o", cex = st$text$cex_info, inset = inset, x.intersp = 0.3, y.intersp = 0.9, plot = FALSE))
+    R <- vapply(L, function(l) c(fx(l$rect$left), fx(l$rect$left + l$rect$w), fy(l$rect$top), fy(l$rect$top - l$rect$h), fx(min(l$text$x))), numeric(5))
+    y <- fy(L[[1]]$text$y); n <- length(y)
+    out <- list(left = min(R[1, ]), right = max(R[2, ]), top = min(R[3, ]), bottom = max(R[4, ]), text_left = min(R[5, ]), first = y[1],
+                pitch = if (n > 1) y[2] - y[1] else 0.9 * st$text$cex_info * par("cra")[2] / sz$h,
+                font = st$text$cex_info * par("cex") * par("ps") * sz$res / 72, lines = n, months = length(vm), at = at)
+  })
+  out
+}
+
+#' The geometry of the main map as the pre-render writes it to map_geometry.json: the plot region
+#' (measure_map_region()) and, under `info`, the count box (measure_info_box()).
+measure_map_geometry <- function(product, at = "prerender") c(measure_map_region(product), list(info = measure_info_box(product, at)))
+
+#' The geometries measured by the app for a cache folder it could not write to: kept for the
+#' process, so that they are measured once.
+MAP_GEOMETRY_MEMO <- new.env(parent = emptyenv())
+
+#' The plot region of the main map from the cache folder (map_geometry.json, written by the pre-render),
+#' with the count box under `info`; measured and written now when the file is missing, and the count
+#' box alone when the file has none (a cache built before either existed). A folder that cannot be
+#' written keeps its file: what was measured is then kept for the process.
 map_region <- function(product, root = ".") {
   f <- file.path(cache_dir(product, root), "map_geometry.json")
-  if (file.exists(f)) return(jsonlite::fromJSON(f, simplifyVector = TRUE))
-  region <- measure_map_region(product)
+  region <- if (file.exists(f)) jsonlite::fromJSON(f, simplifyVector = TRUE) else NULL
+  if (!is.null(region$info)) return(region)
+  if (!is.null(MAP_GEOMETRY_MEMO[[f]])) return(MAP_GEOMETRY_MEMO[[f]])
+  region <- if (is.null(region)) measure_map_geometry(product, at = "start") else c(region, list(info = measure_info_box(product, at = "start")))
   dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
-  write_json_lf(region, f)
+  if (inherits(tryCatch(write_json_lf(region, f), error = function(e) e, warning = function(w) w), "condition")) MAP_GEOMETRY_MEMO[[f]] <- region
   region
 }
 
@@ -133,13 +185,13 @@ panel_size <- function(product, kind) {
 }
 
 #' Render the panels of one month to the cache; returns the files written (named by kind).
-render_month <- function(product, yrmo, kinds = cache_kinds(product), root = ".", ymax = bands_ymax(product)) {
+render_month <- function(product, yrmo, kinds = cache_kinds(product), root = ".") {
   out <- character(0)
   for (k in kinds) {
     f <- cache_file(product, k, yrmo, root)
     dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
     sz <- panel_size(product, k)
-    render_png(f, sz$w, sz$h, sz$res, draw_panel(product, k, yrmo, ymax))
+    render_png(f, sz$w, sz$h, sz$res, draw_panel(product, k, yrmo))
     out[k] <- f
   }
   out
@@ -221,13 +273,12 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
     }
     write_json_lf(geoms, file.path(dir, "series_geometry.json"))
   }
-  if ("main" %in% kinds) write_json_lf(measure_map_region(product), file.path(dir, "map_geometry.json"))
+  if ("main" %in% kinds) write_json_lf(measure_map_geometry(product), file.path(dir, "map_geometry.json"))   # the plot region and the count box, measured where the PNGs are drawn
   t_fixed <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
   # the months: by year, where the digest changed or a file is missing
   vm <- product$viewer_months
   if (!is.null(months)) vm <- vm[vm %in% months]
   years <- sort(unique(as.integer(substr(vm, 1, 4))))
-  ymax <- bands_ymax(product)
   done <- list(); n_rendered <- 0L; n_skipped <- 0L; t_months <- 0
   for (y in years) {
     m <- vm[substr(vm, 1, 4) == as.character(y)]
@@ -236,7 +287,7 @@ prerender_product <- function(product, root = ".", force = FALSE, prune = FALSE,
     fresh <- !force && !is.null(o) && !anyNA(o$file) && all(o$digest == digests[[as.character(y)]]) && all(file.exists(file.path(dir, rel)))
     if (fresh) { n_skipped <- n_skipped + length(m); next }
     t0 <- Sys.time()
-    for (mm in m) render_month(product, mm, kinds, root, ymax)
+    for (mm in m) render_month(product, mm, kinds, root)
     dt <- as.numeric(difftime(Sys.time(), t0, units = "secs")); t_months <- t_months + dt
     n_rendered <- n_rendered + length(m)
     say("%d: %d months, %.1f s (%.0f ms per month)", y, length(m), dt, 1000 * dt / length(m))

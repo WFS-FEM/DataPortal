@@ -6,11 +6,11 @@
 #' @param product the product object (make_product).
 #' @param yrmo    the month to draw.
 #' @param metric  the series metric (style$series$default).
-#' @param ymax    the top of the class histogram axis: "record" (the largest class count over the viewer months), a number, or NULL (this month).
+#' @param ymax    the top of the class histogram axis: NULL, this month's largest class, as on the app's Dashboard (Holden, 29 Nov 2026), or a number.
 #' @param notes   add the reports of the month as a text row under the series (the product's notes; the
 #'                export of issue #2). The approved rows keep their heights: the page is taller by the row (dashboard_inches).
 #' @param footer  the footer printed in a strip at the foot of the page (an export: a footer_layout(), or plain lines), or NULL.
-draw_dashboard <- function(product, yrmo, metric = product$style$series$default, ymax = "record", notes = FALSE, footer = NULL) {
+draw_dashboard <- function(product, yrmo, metric = product$style$series$default, ymax = NULL, notes = FALSE, footer = NULL) {
   p <- product; st <- p$style; g <- p$geometry; tx <- st$text
   if (!(yrmo %in% p$months$yrmo)) stop("No month ", yrmo, " in the product", call. = FALSE)
   notes <- isTRUE(notes) && !is.null(p$notes)
@@ -18,7 +18,6 @@ draw_dashboard <- function(product, yrmo, metric = product$style$series$default,
   i <- match(yrmo, vm)
   row <- p$summary[p$summary$yrmo == yrmo, ]
   neighbor <- function(k) if (!is.na(i) && i + k >= 1 && i + k <= length(vm)) vm[i + k] else NA
-  if (identical(ymax, "record")) ymax <- bands_ymax(p)
   op <- par(no.readonly = TRUE); on.exit(par(op))
   par(oma = c(footer_rows(footer), 0, DASHBOARD_TOP_LINES, 0))
   # columns at 4, 7, 8, 9.5, 12 inches: the map 7 wide; the info and the thumbnails (2.5 each) 5 wide; the middle row three 4-inch panels
@@ -40,7 +39,7 @@ draw_dashboard <- function(product, yrmo, metric = product$style$series$default,
   # the key-information box, untitled, its top edge level with the map's
   par(mar = c(0.4, 0.8, 2.2, 0.4))
   draw_info(p$info(row, p), st)
-  # C: the class histogram (the record scale) and the value histogram (this month's scale)
+  # C: the class histogram and the value histogram, each on this month's scale
   par(mar = c(3.4, 4.6, 2.4, 0.8))
   draw_bands(row, st, ymax = ymax)
   par(mar = c(3.6, 4.6, 2.4, 0.8))

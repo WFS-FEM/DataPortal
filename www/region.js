@@ -1,32 +1,30 @@
-// The region over the map of the Data Export page (issue #3, step 4). The overlay is an <svg> that
-// covers the map's image, in fractions of the image (viewBox 0 0 1 1). A "portal-region" message
-// (R/mod_data.R, region_message()) carries the grid, the plot region of the image, and for a box
-// its edges as typed, whether it can be used, and the cells it holds as a string of 0 and 1 in cell
-// order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
-// (red when the box cannot be used). For a free region (step 6) the message carries the cells as
+// The region over a map: the map of the Data Export page (issue #3, step 4) and the Dashboard's
+// (issue #19, step 2). The overlay is an <svg> that covers the map's picture, in fractions of the
+// picture (viewBox 0 0 1 1): on the Data Export page it fills the map's wrapper, which has the
+// picture's shape; on the Dashboard it fills a box that www/regionview.js keeps on the picture.
+// A "portal-region" message (R/mod_region.R, region_overlay_message()) carries the grid, the plot
+// region of the image, and for a box its edges as typed, whether it can be used, and the cells it
+// holds as a string of 0 and 1 in cell order. Drawn here: a veil over every cell the region does not hold, and the box as typed, dashed
+// (red when the box cannot be used). For a drawn region (step 6) the message carries the cells as
 // given, land cells among them, and the outline of that set is drawn, dashed, with the veil over
 // every cell without data. The server decides which cells a region holds; this script only draws
 // what it is told.
-// With a box or a free region come the lines of longitude and latitude at whole degrees, each with
-// its number (the graticule), so that the numbers of the four fields can be found on the map. Under
-// the map one line reads the longitude and latitude under the pointer (the readout), for any region.
+// With a box or a drawn region come the lines of longitude and latitude at whole degrees, each with
+// its number (the graticule), so that the numbers of the four fields can be found on the map. The
+// place under the pointer is read in the map's hover tip, with the cell's value (www/hover.js); the
+// line under the map that read it until then is gone from both maps (Holden, 29 Nov 2026).
 (function () {
   var NS = "http://www.w3.org/2000/svg";
-  var HINT = "Point at the map to read a longitude and a latitude.";
-  // the layer of the graticule's numbers over the map, and the readout's line under it, made once
-  function parts(svg) {
-    var wrap = svg.parentNode, labels = wrap.querySelector(".region-labels"), readout = wrap.nextElementSibling;
-    if (!labels) { labels = document.createElement("div"); labels.className = "region-labels"; labels.setAttribute("aria-hidden", "true"); wrap.appendChild(labels); }
-    if (!readout || !readout.classList.contains("region-readout")) {
-      readout = document.createElement("div"); readout.className = "region-readout"; readout.textContent = HINT;
-      wrap.insertAdjacentElement("afterend", readout);
-    }
-    return { labels: labels, readout: readout };
+  // the layer of the graticule's numbers over the picture, beside the overlay, made once
+  function labelsOf(svg) {
+    var box = svg.parentNode, labels = box.querySelector(".region-labels");
+    if (!labels) { labels = document.createElement("div"); labels.className = "region-labels"; labels.setAttribute("aria-hidden", "true"); box.appendChild(labels); }
+    return labels;
   }
   Shiny.addCustomMessageHandler("portal-region", function (msg) {
     var svg = document.getElementById(msg.id);
     if (!svg) return;
-    var p = parts(svg);
+    var p = { labels: labelsOf(svg) };
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     while (p.labels.firstChild) p.labels.removeChild(p.labels.firstChild);
     svg.dataset.type = msg.type;
@@ -34,7 +32,6 @@
     svg.dataset.box = "";
     svg.dataset.lines = "";
     svg.dataset.listed = "";
-    svg._geo = { plt: msg.plt, usr: msg.usr };   // the readout turns a place on the image into a longitude and a latitude with it
     if (msg.type !== "box" && msg.type !== "cells") return;
     var plt = msg.plt, usr = msg.usr, ext = msg.extent;
     // longitude and latitude to fractions of the image: through the plot region, the y axis downward
@@ -79,7 +76,7 @@
       svg.appendChild(grat);
       svg.dataset.lines = lines.join(",");
     }
-    // a free region: the outline of the cells as given, the edges between a cell of the set and a cell outside it,
+    // a drawn region: the outline of the cells as given, the edges between a cell of the set and a cell outside it,
     // each run of edges on one line as one stroke, so the dashes run on along it
     if (msg.listed) {
       var L = msg.listed, nc = msg.ncols, nw = msg.nrows, cw = (ext[1] - ext[0]) / nc, ch = (ext[3] - ext[2]) / nw, o = "", count = 0, k, i, start;
@@ -114,26 +111,4 @@
       svg.dataset.box = b.join(",");
     }
   });
-  // the readout: the longitude and latitude under the pointer (a mouse that moves, a finger or a pen
-  // that touches), to two decimals, in the form the fields of a box take; the hint when the pointer
-  // is off the map
-  var shown = null;   // the readout that shows a position
-  function read(e) {
-    var wrap = e.target && e.target.closest ? e.target.closest(".data-map") : null;
-    var svg = wrap ? wrap.querySelector(".region-overlay") : null, out = wrap ? wrap.nextElementSibling : null;
-    var text = null;
-    if (svg && svg._geo && out && out.classList.contains("region-readout")) {
-      var r = svg.getBoundingClientRect(), geo = svg._geo;
-      if (r.width > 0 && r.height > 0) {
-        var x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
-        var lon = geo.usr[0] + (x - geo.plt[0]) / (geo.plt[1] - geo.plt[0]) * (geo.usr[1] - geo.usr[0]);
-        var lat = geo.usr[2] + (y - geo.plt[2]) / (geo.plt[3] - geo.plt[2]) * (geo.usr[3] - geo.usr[2]);
-        if (lon >= geo.usr[0] && lon <= geo.usr[1] && lat >= geo.usr[2] && lat <= geo.usr[3]) text = "Longitude " + lon.toFixed(2) + ", latitude " + lat.toFixed(2);
-      }
-    }
-    if (shown && (shown !== out || text === null)) { shown.textContent = HINT; shown.classList.remove("region-reading"); shown = null; }
-    if (text !== null) { out.textContent = text; out.classList.add("region-reading"); out.dataset.lon = lon.toFixed(4); out.dataset.lat = lat.toFixed(4); shown = out; }
-  }
-  document.addEventListener("pointermove", read);
-  document.addEventListener("pointerdown", read);
 })();

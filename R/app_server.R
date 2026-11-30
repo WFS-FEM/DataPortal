@@ -8,7 +8,8 @@ app_server <- function(site, products) {
     jump <- shiny::reactiveVal(NULL)
     month <- mod_month_server("month", months, site, keys = shiny::reactive(input$keys), jump = jump)
     nav <- shiny::reactive(input$nav)   # the page shown: a product's Data page follows the month only while it shows
-    for (p in products) mod_product_server(p$id, p, month, site, jump, nav = nav)
+    playing <- shiny::reactive(isTRUE(input$playing))   # the play is on (www/keys.js): a region's panels wait for its end (issue #19, step 5)
+    for (p in products) mod_product_server(p$id, p, month, site, jump, nav = nav, playing = playing)
     if (nzchar(Sys.getenv("WFS_PORTAL_PROFILE", ""))) profile_flushes(month, session)
   }
 }

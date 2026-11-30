@@ -1,5 +1,6 @@
-// Drawing a region on the map of the Data Export page (issue #3, steps 5 and 6), with a mouse, a
-// finger or a pen (pointer events). What is drawn becomes inputs of the page, written here in the
+// Drawing a region on a map: the map of the Data Export page (issue #3, steps 5 and 6) and the
+// Dashboard's (issue #19, step 2), which share the region and its inputs, in the sidebar. With a
+// mouse, a finger or a pen (pointer events). What is drawn becomes inputs of the page, written here in the
 // browser, which report as typed values do: nothing goes to the server while the pointer moves, the
 // server sets no input, and it answers each stroke with the cells the region holds, which
 // www/region.js draws in place of the stroke.
@@ -7,17 +8,24 @@
 // follows the pointer, snapped outward to the cells' edges, and at the release the script writes
 // the four fields of the box (west, east, south, north), to four decimals outward. Drawing is
 // another way of typing.
-// A free region (step 6). While "A free region" is chosen, the region is a set of grid cells kept
+// A drawn region (step 6). While "A drawn region" is chosen, the region is a set of grid cells kept
 // as the text of a field that is not shown, one character per cell in cell order ("1" for a cell of
 // the region). Two tools change it, stroke by stroke: the lasso, an outline drawn around an area,
 // takes the cells whose centers lie inside it (a click takes the cell under the pointer); the
 // brush takes the cells it passes over, in a width of 1, 3 or 5 cells. A stroke adds its cells to
 // the region or, with "Erase", takes them from it; the field is written once, at the end of the
 // stroke. "Undo" puts back the region as it was before the last stroke, "Clear" empties it.
-// The map's wrapper names the page's inputs by the prefix of their ids (data-prefix, the module's
-// namespace). The grid and the plot region of the image are those of the map's hover, kept on the
-// image by www/panels.js (el._grid). A drag of a box shorter than MIN pixels is a click and draws
-// nothing; Escape, a pointer the browser takes away and a window left in mid-stroke abandon a stroke.
+// A map's wrapper names the region's inputs by the prefix of their ids (data-prefix, the namespace
+// of the region's module). Two maps that name the same inputs draw the same region: the pile that
+// Undo takes from is kept on the field of the cells, not on a map, so Undo takes back the last
+// stroke whichever map it was made on. The grid and the plot region of the image are those of the
+// map's hover, kept on the image by www/panels.js (el._grid). A drag of a box shorter than MIN
+// pixels is a click and draws nothing; Escape, a pointer the browser takes away and a window left
+// in mid-stroke abandon a stroke.
+// The keyboard: a choice of the region's block (the region, the tool, what a stroke does) made with
+// a mouse or a finger does not keep the focus, and a choice that holds it is left when a stroke
+// starts; else the arrow keys, which step the months (www/keys.js), would move among the choices.
+// A choice reached with the keyboard keeps the focus, and its arrows.
 (function () {
   var NS = "http://www.w3.org/2000/svg", MIN = 4, EDGES = ["west", "east", "south", "north"];
   var drag = null;   // the stroke under way: its wrapper, pointer, kind (box, lasso, brush), first place and shape
@@ -29,7 +37,7 @@
     return r ? r.value : null;
   }
   function draws(wrap) { var c = choice(wrap, "region"); return c === "box" || c === "cells"; }
-  // the map takes a stroke only while a box or a free region is chosen: the class sets the cursor and keeps a finger's drag from scrolling the page
+  // the map takes a stroke only while a box or a drawn region is chosen: the class sets the cursor and keeps a finger's drag from scrolling the page
   function sync() {
     var maps = document.querySelectorAll(".data-map[data-prefix]");
     for (var i = 0; i < maps.length; i++) maps[i].classList.toggle("region-draw", draws(maps[i]));
@@ -83,11 +91,10 @@
     var f = frac(G.g), rect = shape(d, G, "rect", "region-drag");
     rect.setAttribute("x", f.x(b.west).toFixed(5)); rect.setAttribute("y", f.y(b.north).toFixed(5));
     rect.setAttribute("width", (f.x(b.east) - f.x(b.west)).toFixed(5)); rect.setAttribute("height", (f.y(b.south) - f.y(b.north)).toFixed(5));
-    var n = numbers(b), out = d.wrap.nextElementSibling;   // the box under the pointer in the readout's line, where the page has one
-    if (out && out.classList.contains("region-readout")) {
-      out.textContent = "West " + n.west + ", east " + n.east + ", south " + n.south + ", north " + n.north + " (" + b.ncols + " by " + b.nrows + " cells)";
-      out.classList.add("region-reading");
-    }
+    // the box under the pointer, in words, as the four fields will take it: in the tip at the pointer (www/hover.js)
+    var n = numbers(b);
+    var text = "West " + n.west + ", east " + n.east + ", south " + n.south + ", north " + n.north + " (" + b.ncols + " by " + b.nrows + " cells)";
+    if (window.PortalTip && window.PortalTip.say) { window.PortalTip.say(text, d.px, d.py); d.tip = true; }
   }
   // the four fields take the box: a field that holds the focus is left first, since such a field
   // reports when it is left; a field that already holds its number is not touched
@@ -105,17 +112,17 @@
     return changed;
   }
 
-  // ---- a free region ----
+  // ---- a drawn region ----
   // the region as the page holds it: the text of the field, or as many zeros as the grid has cells while the field is empty
   function maskOf(wrap, g) {
     var el = field(wrap, "cells"), v = el ? el.value : "", n = g.ncols * g.nrows;
     return v.length === n ? v : new Array(n + 1).join("0");
   }
-  // the field takes a region and reports it; the region it held goes on the pile that Undo takes from
-  function setMask(wrap, mask, remember) {
-    var el = field(wrap, "cells");
+  // the field takes a region and reports it; the region it held goes on the pile that Undo takes from,
+  // which is the field's: every map that names the field shares it
+  function setMask(el, mask, remember) {
     if (!el || el.value === mask) return false;
-    if (remember !== false) { wrap._undo = wrap._undo || []; wrap._undo.push(el.value); if (wrap._undo.length > 100) wrap._undo.shift(); }
+    if (remember !== false) { el._undo = el._undo || []; el._undo.push(el.value); if (el._undo.length > 100) el._undo.shift(); }
     el.value = mask;
     el.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
@@ -167,12 +174,13 @@
     var out = maskOf(d.wrap, g).split(""), v = d.erase ? "0" : "1", changed = 0;
     for (var i = 0; i < out.length; i++) if (d.touched[i] && out[i] !== v) { out[i] = v; changed++; }
     d.wrap.dataset.stroke = d.kind + (d.erase ? " erase" : " add") + ": " + d.count + " cells, " + changed + " changed";   // the last stroke (a browser check reads it)
-    return changed > 0 && setMask(d.wrap, out.join(""));
+    return changed > 0 && setMask(field(d.wrap, "cells"), out.join(""));
   }
 
   function end() {
     var d = drag; drag = null;
     if (d) { try { d.wrap.releasePointerCapture(d.id); } catch (err) {} d.wrap.classList.remove("region-drawing"); }
+    if (d && d.tip && window.PortalTip) window.PortalTip.hide();   // the tip that said the box under the drag
     return d;
   }
   document.addEventListener("pointerdown", function (e) {
@@ -183,6 +191,7 @@
     if (!G) return;
     var a = lonlat(G, e.clientX, e.clientY);
     if (!a.inside) return;                                       // the title and the color scale are not the map
+    if (isChoice(document.activeElement)) document.activeElement.blur();   // the arrow keys go back to the months
     var kind = choice(wrap, "region") === "box" ? "box" : choice(wrap, "tool") === "brush" ? "brush" : "lasso";
     drag = { wrap: wrap, id: e.pointerId, kind: kind, x0: e.clientX, y0: e.clientY, a: a, last: a, G: G, rect: null, box: null, moved: false };
     if (kind !== "box") {
@@ -202,6 +211,7 @@
     if (!d.moved && !far && d.kind !== "brush") return;
     var G = geo(d.wrap) || d.G, p = lonlat(G, e.clientX, e.clientY);   // measured again: the page may have scrolled
     d.moved = d.moved || far;
+    d.px = e.clientX; d.py = e.clientY;
     if (d.kind === "box") { d.box = snap(G.g, d.a, p); showBox(d, G, d.box); }
     else if (d.kind === "brush") { paint(d, G, d.last, p); d.last = p; }
     else { d.path.push(p); trace(d, G); }
@@ -227,14 +237,24 @@
   document.addEventListener("selectstart", function (e) { if (drag) e.preventDefault(); });
   // the hover tip stays away during a stroke (www/hover.js listens on the document, after this listener of the capture phase)
   document.addEventListener("mousemove", function (e) { if (drag) e.stopPropagation(); }, true);
-  // Undo and Clear of the free region
+  // Undo and Clear of the drawn region: the buttons name the region's inputs by the prefix the maps name them by
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest(".region-undo, .region-clear") : null;
     if (!b) return;
-    var wrap = document.querySelector('.data-map[data-prefix="' + b.dataset.prefix + '"]'), el = wrap ? field(wrap, "cells") : null;
+    var el = document.getElementById(b.dataset.prefix + "cells");
     if (!el) return;
-    if (b.classList.contains("region-undo")) { if (wrap._undo && wrap._undo.length) setMask(wrap, wrap._undo.pop(), false); }
-    else if (el.value.indexOf("1") > -1) setMask(wrap, el.value.replace(/1/g, "0"));
+    if (b.classList.contains("region-undo")) { if (el._undo && el._undo.length) setMask(el, el._undo.pop(), false); }
+    else if (el.value.indexOf("1") > -1) setMask(el, el.value.replace(/1/g, "0"));
+  });
+  // a choice of the region's block made with a mouse or a finger gives the focus back (see the head)
+  var pressed = 0;   // when a pointer last went down or came up in the region's block: the click of a pointer follows its release at once, however long it was held
+  function isChoice(t) { return !!(t && t.matches && t.matches(".region-block input[type=radio]")); }
+  ["pointerdown", "pointerup"].forEach(function (k) {
+    document.addEventListener(k, function (e) { if (e.target && e.target.closest && e.target.closest(".region-block")) pressed = Date.now(); }, true);
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (isChoice(t) && Date.now() - pressed < 700) setTimeout(function () { if (document.activeElement === t) t.blur(); }, 0);
   });
   document.addEventListener("change", function (e) { if (e.target && e.target.name && /region$/.test(e.target.name)) sync(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync); else sync();

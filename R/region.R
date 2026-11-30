@@ -1,6 +1,6 @@
 # The region of a data download (issue #3): the part of the grid that the tables and the grids of a
 # download cover. A region is first what the user gave (region_domain(), the whole domain;
-# region_box(), a bounding box by its coordinates; region_cells(), a free region, a set of grid
+# region_box(), a bounding box by its coordinates; region_cells(), a drawn region, a set of grid
 # cells that a lasso or a brush of the Data Export page made, or a file on the command line) and is
 # then resolved against a product: region_resolve() is the one place that judges a region and turns
 # it into cells. The selection is the data cells among the region's cells (grid.csv$domain): land
@@ -29,7 +29,7 @@ region_box <- function(west, east, south, north) {
   structure(list(type = "box", west = num(west), east = num(east), south = num(south), north = num(north)), class = "region")
 }
 
-#' A free region: a set of grid cells, whatever made it (the lasso or the brush of the Data Export
+#' A drawn region: a set of grid cells, whatever made it (the lasso or the brush of the Data Export
 #' page, a file on the command line). A cell belongs to it when it is listed; a sample when the grid
 #' cell it falls in is listed, so a coastal station comes with its cell, which the grid treats as
 #' land and which has no map value. Nothing is judged here: region_resolve() refuses a list that
@@ -52,7 +52,7 @@ cells_hash <- function(cells) {
   substr(unname(tools::md5sum(f)), 1, 8)
 }
 
-#' A free region from the form the Data Export page holds it in: one character per grid cell in
+#' A drawn region from the form the Data Export page holds it in: one character per grid cell in
 #' cell order, "1" for a cell of the region and "0" for the others (www/draw.js writes it at the
 #' end of every stroke). Text of another length or with another character is not a list of this
 #' grid's cells: the region carries that as its problem, and region_resolve() refuses it.
@@ -60,7 +60,7 @@ cells_hash <- function(cells) {
 region_mask <- function(mask, n) {
   mask <- if (is.character(mask) && length(mask) == 1 && !is.na(mask)) mask else ""
   if (!nzchar(mask)) return(region_cells(integer(0)))
-  if (nchar(mask) != n || grepl("[^01]", mask)) return(region_cells(integer(0), problem = sprintf("The free region is not a list of this grid's %s cells: draw it again", fmt_n(n))))
+  if (nchar(mask) != n || grepl("[^01]", mask)) return(region_cells(integer(0), problem = sprintf("The drawn region is not a list of this grid's %s cells: draw it again", fmt_n(n))))
   region_cells(which(strsplit(mask, "", fixed = TRUE)[[1]] == "1"))
 }
 
@@ -95,7 +95,7 @@ region_parse <- function(text) {
   stop("Unknown region: ", paste(text, collapse = " "), " (available: domain, box:<west>,<east>,<south>,<north>, cells:<file>)", call. = FALSE)
 }
 
-#' The form of a region on the command line, read back by region_parse(). A free region is named
+#' The form of a region on the command line, read back by region_parse(). A drawn region is named
 #' by a file: the one it came from, or the region file of its download.
 region_arg <- function(region) switch(region$type, domain = "domain",
   box = sprintf("box:%s", paste(fmt_num(c(region$west, region$east, region$south, region$north)), collapse = ",")),
@@ -110,7 +110,7 @@ degrees_text <- function(x, axis = c("lon", "lat")) {
 
 #' The mark of a region in the names of a download: nothing for the whole domain, so those names
 #' stay plain (as the default palette leaves the names of the figures unmarked); the edges of a box
-#' ("box_83.5W-82W_26.5N-28N"); for a free region the first eight characters of the md5 of its list
+#' ("box_83.5W-82W_26.5N-28N"); for a drawn region the first eight characters of the md5 of its list
 #' of cells ("cells_1a2b3c4d"), so two different regions share a name only if those eight characters
 #' coincide (one chance in 4.3 billion for a pair); the region file inside a download lists the cells.
 region_tag <- function(region) switch(region$type, domain = "",
@@ -179,13 +179,13 @@ region_resolve <- function(region, product) {
     if (ext[2] < 0 && region$east > 0)   # an east edge typed without its minus sign still gives a box, a wider one than meant: say so
       notes <- c(notes, sprintf("The east edge (%s) lies east of Greenwich: longitudes west of Greenwich are negative.", fmt_num(region$east)))
   }
-  if (identical(region$type, "cells")) {   # a free region: a list of this grid's cells
+  if (identical(region$type, "cells")) {   # a drawn region: a list of this grid's cells
     if (!is.null(region$problem)) return(refused(region$problem))
     v <- region$cells
-    if (!length(v)) return(refused(if (is.null(region$source)) "The free region holds no cell yet: outline or shade it on the map"   # the page: nothing drawn so far
+    if (!length(v)) return(refused(if (is.null(region$source)) "The drawn region holds no cell yet: outline or shade it on the map"   # the page: nothing drawn so far
                                    else sprintf("The file of cells lists no cell: %s", region$source)))                            # the command line: an empty file
     wrong <- is.na(v) | v != round(v) | v < 1 | v > nrow(C)
-    if (any(wrong)) return(refused(sprintf("The free region lists %s not a cell of this grid (the cells are the whole numbers from 1 to %s)", if (sum(wrong) == 1) "1 entry that is" else sprintf("%s entries that are", fmt_n(sum(wrong))), fmt_n(nrow(C)))))
+    if (any(wrong)) return(refused(sprintf("The drawn region lists %s not a cell of this grid (the cells are the whole numbers from 1 to %s)", if (sum(wrong) == 1) "1 entry that is" else sprintf("%s entries that are", fmt_n(sum(wrong))), fmt_n(nrow(C)))))
   }
   inside <- switch(region$type,
     domain = seq_len(nrow(C)),
@@ -198,7 +198,7 @@ region_resolve <- function(region, product) {
   }
   cells <- inside[C$domain[inside]]
   if (region$type %in% c("box", "cells") && !length(cells))
-    return(refused(sprintf("The %s holds no grid cell with data: its %s on land or on water without data", if (identical(region$type, "box")) "box" else "free region",
+    return(refused(sprintf("The %s holds no grid cell with data: its %s on land or on water without data", if (identical(region$type, "box")) "box" else "drawn region",
                            if (length(inside) == 1) "cell lies" else sprintf("%s cells lie", fmt_n(length(inside))))))
   if (identical(region$type, "cells") && length(cells) < length(inside))   # the cells listed that carry no data: in no table, but their samples are the region's
     notes <- c(notes, sprintf("%s of its %s on land or on water without data: no map value there; the samples taken in %s are included.",
@@ -245,7 +245,7 @@ region_near_samples <- function(rr, product, months, tol = 5e-7) {
 #' A resolved region in a few words, for the line that says what a download holds: "the whole domain".
 region_label <- function(rr) switch(rr$region$type, domain = "the whole domain",
   box = { b <- rr$region; sprintf("the box %s to %s, %s to %s", degrees_text(b$west), degrees_text(b$east), degrees_text(b$south, "lat"), degrees_text(b$north, "lat")) },
-  cells = sprintf("the free region of %s cell%s", fmt_n(length(rr$inside)), if (length(rr$inside) == 1) "" else "s"),
+  cells = sprintf("the drawn region of %s cell%s", fmt_n(length(rr$inside)), if (length(rr$inside) == 1) "" else "s"),
   stop("Unknown region type: ", rr$region$type, call. = FALSE))
 
 #' A resolved region as its README states it: what was given and the rule that makes a cell and a
@@ -255,7 +255,7 @@ region_given <- function(rr) switch(rr$region$type,
   box = { b <- rr$region
     c(sprintf("As given: a bounding box, west %s, east %s, south %s, north %s (decimal degrees; west of Greenwich is negative).", fmt_num(b$west), fmt_num(b$east), fmt_num(b$south), fmt_num(b$north)),
       "The rule: a grid cell is included when its center lies in the box, the four edges included; a sample is included when its own longitude and latitude lie in the box, compared as the bundle stores them, so a sample may lie in the box while the center of its cell does not.") },
-  cells = c(sprintf("As given: a free region, a list of %s grid cell%s%s; the region file of the download lists them, and %s in the names of the files marks this list.", fmt_n(length(rr$inside)),
+  cells = c(sprintf("As given: a drawn region, a list of %s grid cell%s%s; the region file of the download lists them, and %s in the names of the files marks this list.", fmt_n(length(rr$inside)),
                     if (length(rr$inside) == 1) "" else "s", if (is.null(rr$region$source)) "" else sprintf(" read from %s", rr$region$source), region_tag(rr$region)),
             "The rule: a grid cell is included when it is listed; a sample is included when the grid cell it falls in is listed, so the samples of a coastal station come with its cell, which the grid treats as land."),
   stop("Unknown region type: ", rr$region$type, call. = FALSE))

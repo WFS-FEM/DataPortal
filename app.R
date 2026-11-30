@@ -20,4 +20,5 @@ enabled <- lapply(site$products, function(id) {
 names(enabled) <- site$products
 for (p in enabled) for (nm in palette_names(p)) ensure_cache(with_palette(p, nm), ".")   # every palette's fixed images
 shiny::addResourcePath("cache", "cache")
+region_store_register()   # the pictures drawn for a region (issue #19): a folder under tempdir(), a folder per session in it
 shiny::shinyApp(app_ui(site, enabled), app_server(site, enabled))

@@ -68,12 +68,24 @@ product_fn <- function(product) if (is.function(product)) product else function(
 #'        follows the month and the product.
 #' @param root  the folder the cache lives under (the app directory; a temp folder in the tests).
 #' @param hover send the grid once and the values with every month (the main map).
-mod_image_server <- function(id, product, month, kind, root = ".", hover = FALSE) {
+#' @param frames the frames of a region for this kind of panel (region_frames(), R/region_view.R; issue
+#'        #19, step 5), or NULL: with a region chosen the image shows the region's frame of the month,
+#'        or is marked as waiting for it; without one, and for a module without frames, the message
+#'        is the cache's picture, as before.
+mod_image_server <- function(id, product, month, kind, root = ".", hover = FALSE, frames = NULL) {
   pr <- product_fn(product)
   shiny::moduleServer(id, function(input, output, session) {
     # the grid and the plot region are the same in every palette (the sizes and the margins do not change)
     if (hover) { p0 <- shiny::isolate(pr()); send_panel(session, "portal-map-grid", map_grid_message(p0, map_region(p0, root), session$ns("img"))) }
-    shiny::observeEvent(list(month$yrmo(), pr()$key), send_panel(session, "portal-img", image_message(pr(), kind, month$yrmo(), session$ns("img"), root, hover = hover)))
+    if (is.null(frames)) {
+      shiny::observeEvent(list(month$yrmo(), pr()$key), send_panel(session, "portal-img", image_message(pr(), kind, month$yrmo(), session$ns("img"), root, hover = hover)))
+    } else {
+      shiny::observeEvent(list(month$yrmo(), pr()$key, frames$view()), {
+        id <- session$ns("img")
+        msg <- frames$message(kind, pr(), month$yrmo(), id, plain = function() image_message(pr(), kind, month$yrmo(), id, root, hover = hover))
+        if (!is.null(msg)) send_panel(session, "portal-img", msg)
+      })
+    }
   })
 }
 
