@@ -49,6 +49,9 @@ jobs:
             any::gifski
             any::ncdf4
             any::rsconnect
+            any::cpp11
+          # cpp11: systemfonts and textshaping (under ragg) name it in LinkingTo; a binary install
+          # leaves it out, and the manifest's snapshot (renv) stops when a named package is missing.
       - name: The fonts the pictures are drawn in
         run: |
           fc-match sans
