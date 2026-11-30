@@ -24,7 +24,7 @@ test_that("the view of a region is its monthly table over the viewer months; the
   expect_null(region_view(p, region_resolve(region_mask(mask30(1), 30), p)))   # land alone: refused
   expect_null(region_view(p, NULL))
   rr <- test_box(p); v <- region_view(p, rr)
-  expect_equal(names(v), c("rr", "type", "label", "head", "table"))
+  expect_equal(names(v), c("rr", "type", "label", "head", "name", "table", "samples"))   # the name and the samples: step 5 (test-region-panels.R)
   expect_equal(v$type, "box"); expect_equal(v$label, "the box 82.9W to 82.5W, 26.25N to 26.5N"); expect_equal(v$head, "In the box")
   tab <- monthly_table(p, rr, p$viewer_months)
   expect_identical(v$table[names(tab)], tab); expect_equal(v$table$yrmo, p$viewer_months); expect_equal(setdiff(names(v$table), names(tab)), "yrmo")
@@ -236,5 +236,5 @@ test_that("the script writes the count box it is told and the stylesheet gives i
   expect_true(has(css, ".map-count { position: absolute; z-index: 1;"))        # above the veil and the lines of the graticule
   src <- readLines(file.path(portal_root, "R", "region_view.R")); code <- src[!grepl("^\\s*#", src)]
   expect_false(any(grepl("update[A-Za-z]*Input|plot\\(|png::", code)))            # the view sets no input; the count box and the key information draw nothing
-  expect_equal(sum(grepl("render_png", code, fixed = TRUE)), 1L)                # one picture is drawn for a region: its series, once per region and metric (step 4; test-region-series.R)
+  expect_equal(sum(grepl("render_png", code, fixed = TRUE)), 2L)                # two kinds of picture are drawn for a region: its series (step 4; test-region-series.R) and the frames of its three panels (step 5; test-region-panels.R)
 })
