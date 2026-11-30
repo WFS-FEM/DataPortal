@@ -10,6 +10,8 @@ Decision D1 of RedTideMaps #23 left hosting "undecided until a constraint forces
 
 **How the figures were sourced.** The Posit, UF Research Computing and other vendor pages could not be opened from the session that wrote this plan. Every price and limit below comes from search-result summaries of the cited pages. Section 10 lists what must be confirmed on the live pages before money or dates are committed. The Claude Code and GitHub documentation pages cited were opened in full.
 
+**Brought up to date on 30 Nov 2026.** The Posit Connect Cloud documentation was read page by page before the build, and Holden made four more decisions (H7 to H10). Section 12 holds both, and says where sections 1 to 11 no longer stand.
+
 ## 1. Decisions (Holden, 19 Nov 2026)
 
 - H1 Staged hosting. Start on the Free plan of Posit Connect Cloud, built so the app can move without code changes. Move to a dedicated host only when a trigger of section 6 is met.
@@ -201,7 +203,7 @@ Parquet readers and a COG reader are new dependencies. Pre-rendered PNGs keep th
 
 Any one of these moves the portal off the Free plan. The first step is usually stage 1.5 or a paid Connect Cloud plan, not a new host.
 
-- Active hours or memory limits are reached in two consecutive months.
+- Usage credits (active hours, in the figures of 19 Nov; section 12) or memory limits are reached in two consecutive months.
 - App data no longer fits GitHub's limits (100 MiB per file, about 1 GB per repository).
 - A user session needs more memory than the plan allows.
 - Cold starts draw complaints, or the app must be always on.
@@ -288,3 +290,59 @@ Data, storage and GitHub
 - Zenodo versioning: <https://zenodo.org/help/versioning>
 - GCOOS ERDDAP data provider form: <https://gcoos5.geos.tamu.edu/erddap/dataProviderForm.html>
 - GRIIDC model data guidance: <https://griidc.org/media/model_data_guidance.pdf>
+
+## 12. Brought up to date, 30 Nov 2026
+
+Sections 1 to 11 stand as agreed on 19 Nov 2026, except where this section says otherwise. The repository is `WFS-FEM/DataPortal` since 24 Nov 2026 (#11); the issue is <https://github.com/WFS-FEM/DataPortal/issues/10>.
+
+### Decisions (Holden, 30 Nov 2026)
+
+- H7 The first deploy is made on 30 Nov 2026, once the build of section C is merged. The attribution wording goes live as it stands, as provisional; #13 stays open and no longer gates the deploy.
+- H8 The landing page is the project page of this repository, `https://wfs-fem.github.io/DataPortal/`. An organization site (`wfs-fem.github.io`) was the other choice.
+- H9 The first deploy carries the integrated preset, `config/portal.R`: the public name is "WFS-FEM Data Portal" from day one.
+- H10 The repository becomes public just before the first deploy, after its history has been searched for anything private and the result put to him.
+
+### What the Posit Connect Cloud documentation says
+
+Read on 30 Nov 2026, page by page, through the session's page fetcher (the pages under <https://docs.posit.co/connect-cloud/>); nothing in this table comes from a search summary. The plans page itself (<https://connect.posit.cloud/plans>) is drawn in the browser and could not be read that way; what it alone holds is marked open.
+
+| Point | 19 Nov 2026 | 30 Nov 2026 | Page |
+|---|---|---|---|
+| Private repositories | Free: public only, to confirm | Confirmed. Free publishes from public repositories; Basic is the first plan that publishes from private ones | `user/account/plans.html`, `how-to/r/shiny-r.html` |
+| Usage limit | 20 active hours a month | Counted in usage credits: credits per hour = CPU cores x 0.75 + memory GB x 0.25. Every plan has a monthly maximum. The limits apply from the first usage period that begins on or after 1 Nov 2026; at the limit the applications do not run, and nothing new is published, until the next period | `user/usage.html` |
+| The Free plan's figures | 4 GB, 2 CPU | Open: the credits a month, the memory and the CPU of the Free plan are on the plans page only. Memory is set per application from 1 GB and CPU from 1, up to the plan's limit | `user/manage/content_settings.html` |
+| Files written at run time | Whether the folder is writable, to confirm | Kept only while the application runs. At a start or a republish the disk is set back to the repository's files. So the cache ships with the deploy (H3), and a lazy render is never kept | `user/platform/system.html` |
+| Idle | Idle sleep; a cold start of 10 to 30 s in one forum report | The worker idle timeout is a setting of the application: 5 s by default, 60 s at most. No cold-start time is given | `user/manage/content_settings.html` |
+| Publishing from GitHub | A manifest or an `renv.lock` | Confirmed: `manifest.json` or `renv.lock` beside the primary file, the manifest used when both exist. The branch is chosen at publish. The Posit Connect Cloud GitHub App must be installed. Every push to that branch republishes. Nothing is said of a force-push | `how-to/r/dependencies.html`, `user/publish/github.html`, `user/publish/republish.html`, `user/account/github.html` |
+| R | | Versions 4.0.0 to 4.6.0 | `user/platform/r.html` |
+| Publishing without GitHub | rsconnect, "recent releases" | rsconnect 1.6.0 and later deploys to Connect Cloud after `connectCloudUser()`; from CI with a client id and secret. An upload is limited to 1 GiB on Free; publishing from GitHub has no such limit. The fallback of section 4 stands | the rsconnect release notes, `user/publish/console-or-terminal.html`, `user/publish/` |
+| Who can view | | Free content is public and carries a "Powered by Connect Cloud" badge; access control starts at Enhanced | `user/account/plans.html`, `user/publish/github.html` |
+| Custom domain | Enhanced | Enhanced and above | `user/manage/content_settings.html` |
+| shinyapps.io | Free accounts migrate from 2027-01-28 | Free accounts are migrated automatically on 28 Jan 2027 | `user/shinyapps-migration.html` |
+| Prices | Basic $19, Enhanced $59 a month | Not on the pages read; still unconfirmed | |
+
+### What follows for sections 1 to 11
+
+- **Section 3, item 1.** The public repository is confirmed as a requirement of the Free plan. The other half is open and Holden's: the Free plan's credits a month, memory and CPU, read on the plans page.
+- **Section 6.** The first trigger reads "usage credits". Hours a month follow from the credits once the allowance is read: at 1 CPU and 2 GB an hour costs 1.25 credits.
+- **Section 4, the idle timeout.** With a timeout of 5 to 60 s, a visit after a short pause can meet a stopped application, so the time the app takes to start counts for every such visit. On this machine (R 4.5.1, the code of `main` at `d6deb1d`, the cache complete) the app answers 3.6 to 3.9 s after R is started, under either preset, and the R process holds 186 MB at rest (three runs each; the README of this folder, step 0). The host's own figures are measured at the first deploy.
+- **Section 4, the lazy render.** It still keeps the app from failing for want of a PNG, but on this host what it draws is lost at the next start. The deploy carries the whole cache. The pictures of a chosen region (#19) are drawn under `tempdir()` and were never meant to be kept.
+- **Section 2, the sizes.** The cache is 92.0 MB, not about 29 MB: two key folders since the second palette, 61.0 MB in 2,515 files (`b2ab7733`) and 31.0 MB in 1,507 files (`589f2c2b`), as `scripts/prerender.R redtide` reports them on 30 Nov 2026. With the bundle (9.5 MB) and the notes folder (4.1 MB) the deployable folder is about 106 MB; its measured size is recorded when it is first built.
+- **Section 4, the packages.** The app imports `shiny`, `bslib`, `jsonlite` and `zip`, and uses `ragg` (the TIFF and JPG exports), `gifski` (the GIF) and `ncdf4` (the NetCDF file of the data downloads) where they are installed. The manifest written in CI names all seven, so the host offers every export.
+- **Section 4, the templates.** They predate #2, #3 and #19 and are replaced by what is built and tested: one script that assembles the deployable folder, run on a machine and in CI alike; the preset written into that folder (H9), so the host needs no variable; the workflow's build half run on the pull request, its publish half by hand from `main` only.
+- **Docker.** It is not installed on the machine the portal is developed on. The image is built and tried in CI only.
+
+### The order of the work
+
+Steps 0 to 7 with checkpoints A to F, each recorded in the README of this folder. Two pull requests, because a workflow started by hand runs only once its file is on `main`: the first carries sections A to C of the issue and merges before the first deploy; the second carries section D.
+
+| step | what |
+|---|---|
+| 0 | the state at the start: this section, the baseline, the search of the history |
+| 1 | the data-root setting, `WFS_PORTAL_DATA` |
+| 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow |
+| 3 | the Dockerfile and its check in CI |
+| 4 | the landing page as a file, and the Pages workflow |
+| 5 | the first deploy: the repository public, the host connected, the `deploy` branch published, the landing page live |
+| 6 | the measurements on the host, and the update path |
+| 7 | the READMEs, the checklist complete |
