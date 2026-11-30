@@ -607,3 +607,5 @@ The whole domain's Dashboard differs from the one of before the issue in what Ho
 
 **`main` merged into the branch (30 Nov 2026).** Holden edited the root README on `main` that morning (`d7a1e6c`: the opening paragraph, and the section "The app", now "About the DataPortal"), in the paragraphs step 7 changes. `main` is merged into the branch after the docs commit of this step so that the pull request has no conflict: his wording is kept, and the regional view is added to it. The other commits `main` gained are the automated snapshots of the reports dataset.
 
+**The merge (30 Nov 2026), recorded at step 0 of #10.** Holden merged pull request #20 with a merge commit (`d6deb1d`, 14:18 UTC) and deleted the branch; the cache holds the two current key folders only (`b2ab7733`, `589f2c2b`). On `main` at that commit, the same day: the suite 3,590 assertions, 0 failed, 0 skipped (107 s), and the dataset's suite 337; `scripts/prerender.R redtide` renders 0 months and finds 502 up to date under each key; the app starts under both presets (`docs/issue10_hosting/`, step 0).
+

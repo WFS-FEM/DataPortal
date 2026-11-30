@@ -21,7 +21,7 @@ source(file.path(.root, "config", "products.R"))
 def <- products[[args[1]]]
 if (is.null(def)) stop("No product \"", args[1], "\" in config/products.R", call. = FALSE)
 t0 <- Sys.time()
-product <- make_product(def, read_bundle(file.path(.root, "data", def$bundle)), root = .root)
+product <- make_product(def, read_bundle(file.path(data_root(.root), "data", def$bundle)), root = .root)
 cat(sprintf("%s: %d x %d values, %d viewer months, key %s, loaded in %.1f s\n", product$id, nrow(product$values), ncol(product$values),
             length(product$viewer_months), product$key, as.numeric(difftime(Sys.time(), t0, units = "secs"))))
 # every palette of the product (bundle schema 1.1): the default with every panel, the others with the panels drawn in the map palette

@@ -7,6 +7,8 @@
 *.log
 hoard/
 *.html
+# ... except the landing page (published by .github/workflows/pages.yaml)
+!landing/*.html
 
 # Local settings (copy the .example files; see config/)
 config/active.R

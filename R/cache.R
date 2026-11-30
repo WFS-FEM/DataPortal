@@ -22,8 +22,9 @@
 CACHE_KINDS <- c("main", "thumb", "hist", "dist", "samples")
 PALETTE_KINDS <- c("main", "thumb", "dist")   # the kinds drawn in the map palette
 
-#' The cache folder of a product under a root.
-cache_dir <- function(product, root = ".") file.path(root, product$cache)
+#' The cache folder of a product under a root: under the product's own data root when it has one (a
+#' product built with WFS_PORTAL_DATA set; R/product.R, make_product()), whatever the root given.
+cache_dir <- function(product, root = ".") file.path(if (is.null(product$data_root)) root else product$data_root, product$cache)
 
 #' The file of one panel of one month: cache/<bundle_id>/<key8>/<kind>/<yrmo>.png.
 cache_file <- function(product, kind, yrmo, root = ".") file.path(cache_dir(product, root), kind, paste0(yrmo, ".png"))
