@@ -83,6 +83,9 @@ jobs:
           path: ${{ runner.temp }}/site
           retention-days: 7
           if-no-files-found: error
+          # The bundle's manifest lists its .gitattributes; without this the artifact leaves
+          # files whose names begin with a dot out, and the app refuses the bundle.
+          include-hidden-files: true
 
   # The same folder as a container: the route to a host that runs images (UF PubApps, a VM), kept
   # working while it is not used.
@@ -95,6 +98,13 @@ jobs:
         with:
           name: site
           path: site
+      - name: The folder arrived whole
+        run: |
+          cd site
+          jq -r '.files | keys[]' manifest.json | LC_ALL=C sort > ../listed.txt
+          find . -type f ! -path ./manifest.json | sed 's|^\./||' | LC_ALL=C sort > ../present.txt
+          if ! diff ../listed.txt ../present.txt; then echo "the folder is not what its manifest.json lists (< listed, > present)"; exit 1; fi
+          echo "$(wc -l < ../present.txt) files and manifest.json, as manifest.json lists"
       - name: Build the image from the deployable folder
         run: docker build -t wfs-fem-data-portal -f Dockerfile site
       - name: The app answers on its port, serves the cache, and draws at run time
@@ -126,6 +136,13 @@ jobs:
         with:
           name: site
           path: site
+      - name: The folder arrived whole
+        run: |
+          cd site
+          jq -r '.files | keys[]' manifest.json | LC_ALL=C sort > ../listed.txt
+          find . -type f ! -path ./manifest.json | sed 's|^\./||' | LC_ALL=C sort > ../present.txt
+          if ! diff ../listed.txt ../present.txt; then echo "the folder is not what its manifest.json lists (< listed, > present)"; exit 1; fi
+          echo "$(wc -l < ../present.txt) files and manifest.json, as manifest.json lists"
       - name: Publish the deploy branch
         run: |
           cd site
