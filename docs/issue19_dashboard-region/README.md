@@ -12,8 +12,8 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 | 1 | the region as a module in the sidebar; the Data Export page reads it | A (put to Holden on 27 Nov 2026; his word to commit on 28 Nov, with B's): the block in its three states at three sizes; the four driver pages of #3 on the new ids, with the cells and the downloads of #3; the whole domain's Dashboard unchanged in its messages, its geometry and, pixel for pixel, its pictures; the play as fast | e830029 (feat), 3fc4147 (test), 46dc73c (docs) |
 | 2 | the region on the Dashboard's map: the fitted overlay with the veil, the box or the outline and the graticule, drawing with the three tools, the scripts made safe for two maps, the arrow keys after a click on a choice | B (with Holden, 28 Nov 2026): the overlay on the picture at three sizes, in both layouts, with the sidebar folded and after a resize; a region chosen and drawn on the Dashboard's map with a mouse and a finger; the same lasso on the two maps giving the same cells, and Undo across them; the hover, the series and the keys as before; the driver pages of #3 again; the whole domain's Dashboard unchanged | af5fbc6 (feat), 1c8068b (test), a2fbca2 (docs) |
 | 3 | the region's numbers: the regional view (the region's download table over the viewer months), the count box on the map in the place of the picture's own, the key information of the region | C (put to Holden, 28 Nov 2026): the count box and the key information against the monthly table of the region's download, 32 months compared and equal; the picture's own box read off its pixels and covered by the region's at three sizes; the room the key information takes; the play with a region at its pace; the whole domain's Dashboard unchanged | 4608941 (feat), 18a3de4 (test), 91fdc51 (docs) |
-| 4 | the region's series for each metric: one picture drawn once per region and metric into a folder of the session, shown by the message, the month line, the slider and the hover tips of the whole domain's series | D (put to Holden, 29 Nov 2026): the hover tips of every month for the four metrics against the monthly table of the region's download, for a box at two sizes and for a drawn region (27 sets of 502, all equal); the line on its month, the hover, the pick and the keys; the time of a metric change; the play with a region at its pace; the whole domain's Dashboard unchanged | |
-| 5 | the three panels of the region, drawn when the month settles | E | |
+| 4 | the region's series for each metric: one picture drawn once per region and metric into a folder of the session, shown by the message, the month line, the slider and the hover tips of the whole domain's series | D (put to Holden, 29 Nov 2026): the hover tips of every month for the four metrics against the monthly table of the region's download, for a box at two sizes and for a drawn region (27 sets of 502, all equal); the line on its month, the hover, the pick and the keys; the time of a metric change; the play with a region at its pace; the whole domain's Dashboard unchanged | 22622a3 (feat), c4f2780 (test), 893b725 (docs) |
+| 5 | the three panels of the region, the class histogram, the value histogram and the samples panel, drawn when the month settles and kept for the session; the sidebar's shorter metric names; the Export dialog's line about the whole domain | E (put to Holden, 29 Nov 2026): a month step, a month seen before, a held key, the palette, the whole domain and back, a play at each speed, each with what the app drew; the plays at their pace; the whole domain's Dashboard unchanged but for the sidebar's control | |
 | 6 | the checks at the final code: the Dashboard's numbers against the download's, the whole domain unchanged, the timings | F | |
 | 7 | the root README, this folder's results, the checklist, the figures; the pull request ready | G | |
 
@@ -23,7 +23,7 @@ The conventions of the docs folders apply: one folder per issue with the plan, t
 |---|---|
 | `issue19-dashboard-region-plan.md` | the plan as approved on 27 Nov 2026 |
 | `checklist.md` | the verification of the plan's section 6, filled in as the steps complete |
-| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page (step 1, when the Dashboard's map did not yet show the region); `step2_dashboard_box_1500x1100.png` and `step2_dashboard_free_1500x1100.png`: the Dashboard with a box and with a free region on its map; `step3_dashboard_box_1500x1100.png` and `step3_dashboard_free_1500x1100.png`: the same with the region's count box on the map and the region's key information; `after_C_dashboard_drawn_1500x1100.png`: the Dashboard with a drawn region after the changes that followed checkpoint C (the name, no line in the sidebar, the class histogram on an axis that scales); `step4_dashboard_box_1500x1100.png` and `step4_dashboard_drawn_1500x1100.png`: the Dashboard with a box and with a drawn region, the series the region's |
+| `figures/` | the pictures of the checkpoints; `step1_sidebar_box_1500x1100.png` and `step1_data_free_1500x1100.png`: the Region block of the sidebar with a box, on the Dashboard, and with a free region, on the Data Export page (step 1, when the Dashboard's map did not yet show the region); `step2_dashboard_box_1500x1100.png` and `step2_dashboard_free_1500x1100.png`: the Dashboard with a box and with a free region on its map; `step3_dashboard_box_1500x1100.png` and `step3_dashboard_free_1500x1100.png`: the same with the region's count box on the map and the region's key information; `after_C_dashboard_drawn_1500x1100.png`: the Dashboard with a drawn region after the changes that followed checkpoint C (the name, no line in the sidebar, the class histogram on an axis that scales); `step4_dashboard_box_1500x1100.png` and `step4_dashboard_drawn_1500x1100.png`: the Dashboard with a box and with a drawn region, the series the region's; `step5_dashboard_box_1500x1100.png` and `step5_dashboard_drawn_1500x1100.png`: the same with the region's class histogram, value histogram and samples panel, and "Total exposure" in the sidebar's control |
 | `hoard/` | local copies (gitignored): the evidence of each checkpoint under `hoard/checkpoint_<X>/`, and under `hoard/browser_check/` the driver pages, the runners and the logs of the checks in headless Chrome (the geometry and the play of the Dashboard, the pictures of the opening states, the four driver pages of #3 with the region's new ids, and from step 2 `fit_check.html`, the overlay against the picture, and `dash_region.html`, a region chosen and drawn on the Dashboard's map) |
 
 ## Results
@@ -464,4 +464,85 @@ No script and no rule of the stylesheet changes: `www/panels.js`, `www/series.js
 **Checkpoint D.** Put to Holden on 29 Nov 2026, with the four changes above: the region's series (`figures/step4_*.png`). The questions: the title's wording; the sidebar's control, whose first choice still reads "Total exposure, summed over the Gulf domain" while the picture's title names the region; the y axis, which is the region's own. What does not answer yet: the two histograms and the samples panel still show the whole domain (step 5).
 
 **Holden's reply (29 Nov 2026).** Commit and push, and continue. The title's wording "looks good". The sidebar's control is to read "Total exposure", the label shortened for every region, the whole domain too. The region's own y axis stays. The four changes and this step are committed as they stood; the shorter label follows with step 5.
+
+### The sidebar's metric names (29 Nov 2026)
+
+Holden's word at checkpoint D. The "Time series" control names each metric by its short name, the style's label up to its first comma (`series_metric_name()`, `R/mod_series.R`): "Total exposure" where it read "Total exposure, summed over the Gulf domain"; the three other names have no comma and do not change. The name holds for the whole domain and for a region alike; the picture's title says which is shown: the whole domain's series keeps its whole title, a region's is "Total exposure in the box ...". The style file does not change, so neither do the cache's keys. The control is one line shorter: the sidebar's content is 45 px shorter at each of the three sizes (3 of the 32 lines of the whole domain's geometry, the sidebar's own), and the whole domain's three pictures are the pictures of checkpoint D pixel for pixel right of the sidebar. Committed on Holden's word at checkpoint E: `a516cdd` (feat), `5b75773` (test); its docs with step 5's.
+
+### Step 5: the region's class histogram, value histogram and samples panel (29 Nov 2026)
+
+With a box or a drawn region chosen, the three panels that depend on the month are the region's: "Grid cells by class" counts the region's cells, on the month's own scale; "Grid cells by value" bins the region's cells; the samples panel shows the samples the region holds, with its counts in the legend and its outline on the map. They are drawn when the month settles (D3, Holden's choice): while the months run nothing is drawn and the three panels keep the picture they have, dimmed; about a quarter of a second after the month stops, the pictures of that month are drawn and shown. A month seen before in the session shows at once.
+
+**The code.**
+
+| file | change |
+|---|---|
+| `R/region_view.R` | the view gains `name` ("Box", "Drawn region") and `samples`, the region's samples by month; `region_panel_title()`, `title_cex()`, `draw_region_outline()`, `draw_region_panel()`; `region_frame_name()`, `region_frame_drawn()`, `region_frame()`; `region_frames()`, what an image is told and what the drawer draws; `REGION_PANEL_KINDS` |
+| `R/mod_map.R` | `mod_image_server(..., frames)` |
+| `R/mod_product.R` | the frames of the session, the watch of the settling and the drawer; `playing`; the Export dialog told the region |
+| `R/app_server.R` | `input$playing` handed to the products |
+| `R/mod_series.R` | `series_metric_name()`, used by the sidebar's control |
+| `R/mod_export.R` | `export_region_note()`; `export_dialog(..., note)`; `mod_export_server(..., region)` |
+| `www/panels.js` | the `portal-img` message learns `wait` |
+| `www/keys.js` | the play's state reported as `input$playing` |
+| `www/portal.css` | two rules added: the dimming of a waiting panel, the Export dialog's line |
+| `config/redtide.R` | `settle_ms = 250` |
+| `tests/testthat/test-region-panels.R` (new) | 265 assertions |
+| `tests/testthat/test-region-series.R`, `test-region-view.R` | the control's names (124, from 115); the view's two new parts and the two kinds of picture the regional file draws (148) |
+
+**The pictures.** `draw_region_panel()` calls the plot functions of the cache's panels, with the cache's sizes and margins: `draw_bands()` on the region's row of the view's table (the monthly table of the region's download), `draw_dist()` on the month's values with every cell outside the region set to NA, `draw_samples()` on the rows of the samples the region holds, the rows the table's sample columns count, and then `draw_region_outline()`: the box as typed, or the edge of the cells a drawn region lists, dashed, each run of edges along one line as one stroke. The titles name the region by the sidebar's name (R7): "Box: grid cells by class, cells/L", "Drawn region: grid cells by value", "Box: FWC samples, October 2026"; a title wider than its picture is made smaller to fit (`title_cex()`: "Drawn region: grid cells by class, cells/L" is the one that needs it). In R alone a frame takes 10 to 11 ms (the class histogram), 9 to 10 ms (the value histogram) and 34 to 39 ms (the samples panel) once the process has drawn one.
+
+**The frames** (R9). A frame is a file in the region's folder of the session's store (step 4): `hist_<month>.png`, `samples_<month>.png`, and `dist_<key>_<month>.png` with the key of the palette shown, since the value histogram is drawn in the map's colors. A frame is drawn once per session, region and month.
+
+**The pace.** At the panels' pace (the 100 ms throttle of before) each of the three image modules asks `region_frames()` what to tell its image: the frame's picture when the session has drawn it; else a mark that the image waits, sent once (`wait: true`: `www/panels.js` adds the class `panel-wait`, the stylesheet dims the picture to 35%, and the picture stays); and for the whole domain, a region that cannot be used, another page showing or a month the product lacks, the cache's picture, the message of before. The drawer, an observer of lower priority than every panel, draws what the month lacks once neither the month nor the region has changed for `site$settle_ms` (250 ms) and the play is off (R8), and sends each frame with `wait: false`; the dimming goes when the new picture has loaded. The play's state comes from the browser: `www/keys.js` reports `input$playing` when the slider's own animation starts or stops. The palette, the play stopping and the Dashboard showing again bring the drawer too, at once when the month and the region stand still.
+
+**The settling, and a fault found on the way.** The first build watched the settling with `shiny::debounce()`. In a play with a region the server slowed down as the play went on: at 100 ms a month its flushes grew from about 20 ms to more than 150 ms within 6 s, and the page fell twelve months behind its own slider. The cause: while its input keeps changing, `debounce()` leaves one more timer running for every change, and a play never pauses. The settling is now watched by one timer at a time, which looks twice in `settle_ms`; two looks in a row that find no change settle it. So the frames are drawn 250 ms after a single step, and at most half as much again after the last of many. The whole domain is not watched at all: what is watched is NULL then and reads no month. With this the same play has flushes of 14 ms at the median and keeps its pace. `shiny::testServer`, whose clock is a mock, shows none of it: only the run in the browser did.
+
+**In the browser** (headless Chrome 158, `panels_check.html`: a watcher samples the three images every 20 ms; the app prints every draw; `panels_draws.R` sets the draws against the months the Dashboard rested on). The test box at 1500 by 1100 and at 1100 by 800, the drawn region of its cells at 1500 by 1100:
+
+| what | result |
+|---|---|
+| a month step, the session warm | the three frames shown 448 to 486 ms after the key (six steps); the panels marked meanwhile; the first step of a session takes 702 to 997 ms, its month change being the slow first of every session |
+| back to a month seen before | its three frames shown 90 to 121 ms after the key, and no panel ever marked |
+| a key held for twelve steps (1.2 s) | no frame drawn for the months passed; the frames of the last shown 444 to 538 ms after the last step |
+| the palette switched | the value histogram alone takes a new picture, 106 to 148 ms after the click; switched back, the frame of before in 23 ms |
+| "Whole domain" and the region again | the cache's pictures, no mark; then the region's frames of before under their addresses of before, 191 to 287 ms after the click |
+| the Data Export page and back | the cache's pictures behind that page; the region's frames of before 92 to 151 ms after the click |
+| what the app drew | 16 frames in each run, each of a month the Dashboard rested on (the month it opened on, the stepped ones, the last of the held key) and the value histogram once more for the other palette: none of a month passed through |
+
+**The plays** (the same driver, the box, 6 s from January 2017 at each speed):
+
+| speed | during the play | after the stop |
+|---|---|---|
+| a month every 500 ms | 12 months; no panel takes a new picture; marked in 271 to 273 of 301 samples | the three frames of the month it stops on 403 ms after the click |
+| every 200 ms | 30 months; no new picture; marked in 285 to 287 of 299 samples | 406 ms after the click |
+| every 100 ms | 60 months; no new picture; marked in 292 to 294 of 301 samples; the flush of a month change 14 ms at the median, 90% under 25 ms | 465 ms after the click |
+
+In each run the app drew nine frames: three for the month it opened on, three for January 2017, three for the month the play stopped on. Over the six runs a class histogram took 11 to 64 ms to draw, a value histogram 11 to 83 ms, a samples panel 37 to 138 ms.
+
+**The plays at their pace** (`play_repeat.sh`, three plays of each at each speed, 8 s): every play ran its 80 or 40 months, with the whole domain and with the box. The medians of the flush: the whole domain 14, 13 and 14 ms at the fast speed and 54, 79 and 63 ms at the normal; with the box 16, 14 and 16 ms and 62, 59 and 62 ms. The machine was slower in the evening of these runs than in the morning's (the whole domain's normal play had 40 ms at step 4); in R alone, the product's module stepped through the same 80 months on `shiny::testServer` takes the same time per month with the code of step 4 and with this step's first build, for the whole domain and for the box (35 to 53 ms a month at the median in twelve runs of each, no difference beyond the spread).
+
+**The Export dialog** (R12). With a region chosen the dialog opens with one line: "These figures show the whole domain, not the box 83.5W to 82W, 26.5N to 28N. The region's numbers are a download of the Data Export page." With the whole domain it is the dialog of before, with no line (`test-export.R` not edited, 490).
+
+**The whole domain's records.** The stored log of its messages reproduced (`test-domain-baseline.R`, 24 assertions, not edited): a session that keeps the whole domain is told nothing of waiting, and nothing watches its months. Its geometry and pictures: as under the sidebar's metric names above. `scripts/prerender.R redtide` reports 0 months rendered and 502 up to date under both keys. `www/portal.css` gains 4 lines; none is removed or changed.
+
+**Checks.**
+
+| check | result |
+|---|---|
+| the suite | 3,580 assertions, 0 failed, 0 skipped: `test-region-panels.R` 265 (new), `test-region-series.R` 124, `test-region-view.R` 148; `test-domain-baseline.R` 24, `test-modules.R` and `test-export.R` (490) not edited |
+| the series against the download (step 4) | 9 sets of 502 tips, 9 equal |
+| the count box and the key information against the download (step 3) | 8 months compared, 8 equal |
+| the region drawn on the Dashboard's map (step 2) | 51 lines, no error, in 12 runs of 13 |
+| headless Chrome 158 | no console line in the runs of this step |
+
+**The thirteenth run.** One run of the step 2 driver stopped at its drag of a box: the fields held the drawn box and the app never answered. It was the browser, not the app: that run's page had opened in a headless Chrome left alive by a run 110 minutes earlier with the same profile folder (one log holds lines of both times under one process id), and that browser's network service crashed during the run. The driver's runner now gives every run a profile folder of its own; the twelve other runs, on the same code, are complete.
+
+**A picture taken too early.** The runner of the pictures lets Chrome run the page's clock ahead (`--virtual-time-budget`); the server's quarter of a second is real time, so a picture of the app opened on a region showed the three panels still waiting. `shot_wait.html` holds the page's clock until the panels are drawn; the figures of this step are taken through it.
+
+**Changes to the plan.** The class histogram of a region scales with the month, as the whole domain's does since checkpoint C (R7 had its axis fixed over the region's record). The titles name the region by the sidebar's name, "Box:" or "Drawn region:", which fits the small panels, where the count box's "In the drawn region" did not. The settling covers the region as well as the month, so a burst of strokes draws the last region once. `R/mod_thumbs.R`, `R/mod_notes.R`, `R/mod_month.R`, `www/series.js`, `www/preload.js` and `www/range.js` do not differ from `main`.
+
+**Checkpoint E.** Put to Holden on 29 Nov 2026 (`figures/step5_*.png`): the three panels of a region and their pace; the shorter names of the sidebar's control; the Export dialog's line. The questions: the titles ("Box: grid cells by class, cells/L"); the dimming while a panel waits (35%); the quarter of a second. What does not answer to the region: the thumbnails and the red tide reports, which stay the whole domain's by the plan (R10), and the exported figures (D4).
+
+**Holden's reply (29 Nov 2026).** Commit and push. "The panel titles, the dimming, and the wait all seem appropriate. Please continue." The shorter names and this step are committed as they stood.
 
