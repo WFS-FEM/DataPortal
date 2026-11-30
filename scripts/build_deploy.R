@@ -156,6 +156,16 @@ if (!flag("--no-manifest")) {
   lacking <- setdiff(need_pkgs, manifest_pkgs)
   if (length(lacking)) stop("manifest.json does not name: ", paste(lacking, collapse = ", "), call. = FALSE)
   if (!identical(m$metadata$appmode, "shiny")) stop("manifest.json is not of a Shiny application (appmode ", m$metadata$appmode, ")", call. = FALSE)
+  # The host downloads each package from the address the manifest gives for it. A package installed
+  # here through a pak reference such as any::ragg is written with the repository's name ("RSPM") in
+  # the place of its address, and the host then cannot fetch it (the first publish on Connect Cloud
+  # stopped there, 30 Nov 2026: 'Get "RSPM/src/contrib/...": unsupported protocol scheme').
+  repo_of <- vapply(m$packages, function(x) if (is.character(x$Repository) && length(x$Repository) == 1) x$Repository else NA_character_, character(1))
+  no_address <- names(repo_of)[is.na(repo_of) | !grepl("^https?://", repo_of)]
+  if (length(no_address)) stop("manifest.json gives no address a host can download from for: ",
+                               paste(sprintf("%s (Repository \"%s\")", no_address, repo_of[no_address]), collapse = ", "),
+                               "; install these from a repository by their plain names (not any::<name>) and build again", call. = FALSE)
+  say("manifest.json: every package has the address of a repository (%s)", paste(sort(unique(repo_of)), collapse = ", "))
   not_app <- intersect(manifest_pkgs, c("testthat", "png", "pdftools", "rsconnect", "renv"))
   say("manifest.json: R %s, %d packages, %d files listed; names %s%s", m$platform, length(manifest_pkgs), length(m$files), paste(need_pkgs, collapse = ", "),
       if (length(not_app)) paste0("; ALSO names packages the app does not use: ", paste(not_app, collapse = ", ")) else "; none of testthat, png, pdftools, rsconnect, renv")
