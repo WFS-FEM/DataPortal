@@ -6,7 +6,7 @@ The conventions of the docs folders apply: one folder per issue with the plan an
 
 ## Status (30 Nov 2026)
 
-The decision is made and documented (19 Nov), and the issues it waited for are closed: #2 (exports), #11 (the repository name), #3 and #19. The build has started on the branch. Nothing is deployed yet: the repository is private, the host is not connected, and there is no `deploy` branch and no landing page. Holden decided on 30 Nov that the first deploy is made that day (the plan's H7 to H10).
+The decision is made and documented (19 Nov), and the issues it waited for are closed: #2 (exports), #11 (the repository name), #3 and #19. Steps 0 to 4 are on the branch. Nothing is deployed yet: there is no `deploy` branch, no content on the host and no landing page. Holden decided on 30 Nov that the first deploy is made that day (the plan's H7 to H10); the same day he made the repository public, created the Connect Cloud account and installed the Posit Connect Cloud app on WFS-FEM.
 
 ## Steps
 
@@ -16,9 +16,9 @@ The decision is made and documented (19 Nov), and the issues it waited for are c
 | H2 | the repository name (#11) | `DataPortal`, decided 23 Nov 2026 and renamed on GitHub 24 Nov 2026; the app's public name "WFS-FEM Data Portal" (`docs/issue11_repository-name/`) | the branch of #11 |
 | 0 | the state at the start: readiness, the Connect Cloud documentation read, the four decisions of 30 Nov, the baseline, the search of the history before the repository becomes public | "Step 0" below; the plan's section 12 | |
 | 1 | the data-root setting, `WFS_PORTAL_DATA` | "Step 1" below; checklist item 11 | |
-| 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow, its build half run on the pull request | | |
-| 3 | the Dockerfile and its check in CI | | |
-| 4 | the landing page as a file, the Pages workflow, the opening sentence of `ATTRIBUTION.md` | | |
+| 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow, its build half run on the pull request | "Steps 2 to 4" below: built and checked on the machine; the workflow not yet run | |
+| 3 | the Dockerfile and its check in CI | "Steps 2 to 4" below: written; not yet built anywhere | |
+| 4 | the landing page as a file, the Pages workflow, the opening sentence of `ATTRIBUTION.md` | "Steps 2 to 4" below: the page as a file; not published | |
 | 5 | the first deploy: the repository public, the host connected, the `deploy` branch published, the landing page live | | |
 | 6 | the measurements on the host (cold start, memory, the exports), and the update path | | |
 | 7 | the READMEs, the checklist complete | | |
@@ -89,3 +89,48 @@ One environment variable beside `WFS_PORTAL_CONFIG`: `WFS_PORTAL_DATA` names a f
 | the Data Export page there | the driver of #3, 23 lines as before: the summaries, the two refusals, and two downloads fetched, the monthly table with the NetCDF file (93,740 bytes) and everything for 2018 (412,894 bytes), each a zip; no console message |
 
 A first run of the browser check printed three console lines ("An unknown error occurred when fetching the script"). They came from the browser, not the app: the folder of the browser's profile had a path too long for Chrome to create its own folders in. With a shorter path the same check prints none.
+
+### Steps 2 to 4: the deployable folder, the workflows, the Dockerfile, the landing page (30 Nov 2026)
+
+**What does not work yet.** Nothing here has run on GitHub: the two workflows and the Dockerfile are written and are first tried when the branch is pushed and the pull request opened. Docker is not installed on the machine, so the image has not been built at all. The landing page is a file; its link to the app holds a placeholder until the app has an address (step 5).
+
+**The deployable folder.** `scripts/build_deploy.R <out_dir>` builds, outside the repository, the folder a host runs: `app.R`, `R/`, `config/`, `www/`, `DESCRIPTION`, `ATTRIBUTION.md`, `LICENSE`; the bundle and the notes folder of every product the preset enables; the cache folders of their current keys, after `scripts/prerender.R` has brought them up to date, and only when every panel of every month is there; `config/active.R`, which names the preset (`config/portal.R` unless `--preset` says otherwise), so the host needs no setting; `DEPLOY.json` (the commit, the preset, the bundles with their commits, the cache keys); and `manifest.json` from `rsconnect::writeManifest()`. It stops when the manifest lacks one of shiny, bslib, jsonlite, zip, ragg, gifski and ncdf4, when the folder holds anything of `raw/`, `checks/`, `docs/`, `tests/`, `hoard/` or `scripts/`, and when the manifest and the folder do not list the same files.
+
+On the machine, 30 Nov 2026, from the working tree at `d6deb1d` with this branch's changes:
+
+| entry | files | MB |
+|---|---|---|
+| `cache/` | 4,029 | 92.39 |
+| `data/` | 95 | 9.49 |
+| `datasets/` (the notes folder) | 10 | 4.07 |
+| `R/` | 37 | 0.35 |
+| `www/` | 10 | 0.07 |
+| `config/` | 7 | 0.01 |
+| `manifest.json` | 1 | 0.56 |
+| `app.R`, `DESCRIPTION`, `ATTRIBUTION.md`, `LICENSE`, `DEPLOY.json` | 5 | under 0.01 |
+| total | 4,194 | 106.93 |
+
+Built in 41 s with the pre-render finding all 502 months up to date, in 20 s without it. The manifest names 38 packages for R 4.5.1, the seven among them, and none of testthat, png, pdftools, rsconnect and renv.
+
+**Two faults the first trial showed, both mended in the script.**
+
+- The bundle's own manifest lists its `.gitattributes`; the copy left out files whose names begin with a dot, and the app, started from the folder, stopped with "The bundle at data/redtide_5min does not match its manifest (0 mismatched, 1 missing, 0 extra)". The copy now takes every file, and the test reads the bundle back from the built folder.
+- `rsconnect::writeManifest()` listed a `.Rbuildignore` that is not in the folder: it lists the files of its own temporary copy, where renv writes that file because the folder has a `DESCRIPTION`. A host that deploys from git takes the files the manifest lists, so the entry is taken out, and the manifest written again is compared with rsconnect's: the same in everything else.
+
+**Checks on the machine.**
+
+| what | result |
+|---|---|
+| the suite | 3,687 assertions, 0 failed, 0 skipped, 73 s: 49 in the new `tests/testthat/test-build-deploy.R` (the folder built without the pre-render and the manifest and read back; the refusals of a folder inside the repository, a folder that is not empty and a preset that is not one) |
+| the app from the built folder, no setting given | headless Chrome 158, window 1500 by 1100: the title "WFS-FEM Data Portal"; the 32 lines of the Dashboard's geometry those of the whole domain in #19, line for line; no console message |
+| `scripts/check_runtime.R` on the built folder | the five panels of October 2026 drawn at run time are the cached files, byte for byte; a map as PNG, TIFF and JPG, a dashboard, the PDF pages of 2026, a GIF of three months and a data download with the NetCDF file are each written (0.1 to 0.6 s each); the font is Arial; ragg 1.5.0, gifski 1.32.0-2, ncdf4 1.24 |
+
+**The deploy workflow**, `.github/workflows/deploy.yaml`, three jobs. `build`: R 4.5.1, the four imports and ragg, gifski, ncdf4 and rsconnect; the font the pictures are drawn in; the script; the app started from the built folder (the page's title, a cached map served and compared with the file); `scripts/check_runtime.R` on the runner; the folder kept as an artifact for 7 days. `docker`: the image built from that folder, the same three looks through the container's port, and `scripts/check_runtime.R` inside it. `publish`: only when the workflow is started by hand on `main`; the folder pushed as the single commit of `deploy`. On a pull request that touches the app or the build, the first two jobs run and nothing is published.
+
+**The Dockerfile**: `rocker/r-ver:4.5.1`, the seven packages installed by pak with their system libraries, the DejaVu and Liberation fonts, a user of its own, port 3838; built from the deployable folder, so the image carries the cache and the preset.
+
+**The landing page**, `landing/index.html` (the plan said `site/`; that name is the built folder's in the workflow): one static page with no outside file: the name, what the portal shows and exports, the link to the app (one place, `id="app-link"`), the request to link to this page, the short attribution with "provisional", the two repositories, the authors' and the funding lines. `.github/workflows/pages.yaml` publishes the folder on a push to `main` that touches it; its jobs are skipped while the repository is private, and while the link still holds the placeholder the run says so and publishes nothing (it does not fail, so that the merge of the first pull request, with the repository public by then, leaves no failed run on `main`). `.gitignore` excepts `landing/*.html` from its `*.html`.
+
+**`ATTRIBUTION.md`**: the opening sentence now says the providers' wording is provisional and names #13. The paragraphs the app shows are unchanged.
+
+**Checkpoints A to D (30 Nov 2026)** were put to Holden together, with what did not work yet first (the workflows and the Dockerfile never run, the landing page a file, the host not connected), the search of the history, and three things told: one identical one-line substitution made with `sed -i` in three tracked scripts in the place of the Edit tool (the diffs are that line; not to be repeated), the folder `landing/` in the place of `site/`, and the local RedTideMaps clone being ahead of the fetched bundle. His reply: "1) Please commit and push. Open a draft PR please. 2) I created a Posit Connect Cloud account, and have also set the repo settings for WFS-FEM/DataPortal to now be public, 3) Please keep "provisional"". Point 3 answered whether the app itself should show the word; read here as: the word stays where it is, in `ATTRIBUTION.md` and on the landing page, and the app's text is not changed (the reading is Claude's). Seen on GitHub after his reply: the repository is public, and the app `posit-connect-cloud` is installed on WFS-FEM for selected repositories. So the repository became public before the first pull request merged, earlier than the order of step 5; the Pages workflow was changed for that (above).
