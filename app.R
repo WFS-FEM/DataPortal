@@ -22,6 +22,7 @@ enabled <- lapply(site$products, function(id) {
 })
 names(enabled) <- site$products
 for (p in enabled) for (nm in palette_names(p)) ensure_cache(with_palette(p, nm), ".")   # every palette's fixed images
+message(runtime_line(enabled))   # one line for the host's log: R, the renderer, the font, the cache's folder, a thumbnail against the cache
 shiny::addResourcePath("cache", data_path("cache"))
 region_store_register()   # the pictures drawn for a region (issue #19): a folder under tempdir(), a folder per session in it
 shiny::shinyApp(app_ui(site, enabled), app_server(site, enabled))
