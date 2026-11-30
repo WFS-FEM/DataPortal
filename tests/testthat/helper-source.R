@@ -1,4 +1,5 @@
 # Source the application code for the tests (the app itself auto-sources R/ through shiny).
+Sys.unsetenv("WFS_PORTAL_DATA")   # the tests read the repository's own data, cache and fixtures; the tests of the data root set the variable themselves
 portal_root <- normalizePath(testthat::test_path("..", ".."), winslash = "/")
 for (f in sort(list.files(file.path(portal_root, "R"), pattern = "[.]R$", full.names = TRUE))) source(f)
 fixture_dir <- file.path(portal_root, "tests", "testthat", "fixtures", "mini_bundle")
