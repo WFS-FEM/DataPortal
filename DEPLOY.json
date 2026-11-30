@@ -1,0 +1,42 @@
+{
+  "built_at": "2026-11-30T22:48:05Z",
+  "commit": "5919428812554375be87bfbda75ee55d1ef94e6f",
+  "uncommitted_changes": false,
+  "preset": "config/portal.R",
+  "title": "WFS-FEM Data Portal",
+  "products": [
+    "redtide"
+  ],
+  "bundles": [
+    {
+      "bundle": "redtide_5min",
+      "schema": "1.1",
+      "source": "WFS-FEM/RedTideMaps",
+      "commit": "9d1641192a15821c37164452cd5629420131a8a5",
+      "fetched_at": "2026-11-21T04:48:32Z",
+      "notes": "redtide_reports",
+      "notes_built_at": "2026-11-18T21:35:40Z",
+      "months": ["198501", "202610"]
+    }
+  ],
+  "cache": [
+    {
+      "product": "redtide",
+      "palette": "rainbow",
+      "key": "b2ab7733",
+      "renderer": "ragg",
+      "plot_version": "5",
+      "viewer_months": 502
+    },
+    {
+      "product": "redtide",
+      "palette": "red",
+      "key": "589f2c2b",
+      "renderer": "ragg",
+      "plot_version": "5",
+      "viewer_months": 502
+    }
+  ],
+  "r_version": "4.5.1",
+  "platform": "x86_64-pc-linux-gnu"
+}

@@ -1,0 +1,277 @@
+/* The portal's layout: the month control in the sidebar, the panels in a CSS grid that follows the
+   approved dashboard (the map with the key information and the thumbnails to its right; the class
+   histogram, the value histogram and the samples across the middle; the series across the bottom).
+   The grid takes the window's height and the dashboard's proportions (12 x 13.5), so every panel shows
+   on one screen; the images fit their cells. The images carry their own titles and legends; nothing
+   here draws a frame. */
+
+/* the month control */
+.month-label { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0 0 .4rem 0; }
+.month-buttons { display: flex; gap: .25rem; margin: .4rem 0 .9rem 0; }
+.month-buttons .btn { flex: 1 1 0; min-width: 0; padding: .3rem .15rem; line-height: 1.1; font-size: .9rem; }
+.month-buttons .btn-caption { display: block; font-size: .7rem; margin-top: .15rem; white-space: nowrap; }
+.month-help { font-size: .85rem; color: #666; margin-top: .5rem; }
+/* the slider's own numbers are month indexes; the month name above the slider says where we are */
+.irs--shiny .irs-min, .irs--shiny .irs-max, .irs--shiny .irs-single { display: none; }
+/* Shiny's animate button stays in the page (the play button and Space press it) but off screen */
+.slider-animate-container { position: absolute; left: -9999px; top: 0; }
+.slider-years { position: relative; height: 1.1rem; margin: 0 11px .2rem 11px; font-size: .72rem; color: #555; }
+.slider-year { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.slider-year::before { content: ""; position: absolute; left: 50%; top: -.35rem; width: 1px; height: .3rem; background: #999; }
+
+/* the Export button of the sidebar and its dialog (issue #2) */
+.export-open { margin-top: .2rem; }
+.export-range { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 0 0 .3rem 1.6rem; }
+.export-end { display: flex; align-items: center; gap: .35rem; }
+.export-end-label { min-width: 2.6rem; }
+.export-end .form-group, .export-end .shiny-input-container { margin-bottom: 0; width: auto; }
+.export-hint { font-size: .85rem; color: #666; margin: 0 0 .8rem 1.6rem; }
+.export-region-note { margin-left: 0; color: #444; }   /* with a region chosen: the figures show the whole domain (issue #19) */
+.export-image { display: flex; gap: 1.4rem; }
+.export-summary { margin-top: .4rem; padding: .5rem .7rem; border-left: 3px solid #0d6efd; background: #f4f7fb; }
+.export-summary.export-refused { border-left-color: #b02a37; background: #fbf3f4; color: #842029; }
+
+/* the Data page (issue #3): the form on the left; the map of the month shown and the series of the
+   region on the right. The map's wrapper takes the main panel's shape from the style (an inline
+   aspect-ratio), so the image fills it and an overlay can share its coordinates. */
+.data-page { display: grid; grid-template-columns: minmax(20rem, 28rem) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.data-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 .7rem 0; }
+.data-label { font-weight: 500; margin: .7rem 0 .3rem 0; }
+.data-form .export-range { margin-left: 0; }
+.data-form .range-all { margin: .1rem 0 .1rem 0; }
+.data-form .shiny-input-container { margin-bottom: .3rem; }
+.data-zeros { margin: 0 0 0 1.5rem; }
+.data-region { color: #333; }
+.data-note { font-size: .9rem; color: #444; margin-top: .25rem; }
+.data-form .export-summary { margin-top: .9rem; }
+.data-download { margin-top: .7rem; }
+.data-view { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.data-series { height: 230px; max-width: 100%; }
+/* a window too narrow for the two columns beside the sidebar: the map and the series go under the form, and the map may be taller */
+@media (max-width: 1300px) {
+  .data-page { grid-template-columns: minmax(0, 1fr); --data-map-room: 200px; }
+  .data-form { max-width: 34rem; }
+}
+/* the region on the map (www/region.js): an overlay over the image, a veil outside the region, the box as typed */
+.data-map { position: relative; }
+.region-overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.region-veil { fill: rgba(255, 255, 255, .62); stroke: none; }
+.region-box { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.region-box.region-refused { stroke: #b02a37; }
+/* with a box, the lines of longitude and latitude at whole degrees and their numbers (the graticule) */
+.region-graticule { fill: none; stroke: rgba(0, 0, 0, .2); stroke-width: 1px; vector-effect: non-scaling-stroke; }   /* a light gray, 20% of black (Holden, 25 Nov 2026) */
+.region-labels { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.region-labels span { position: absolute; font-size: .7rem; line-height: 1; color: #666; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }   /* the numbers a medium gray, 60% of black */
+.region-labels .lon { transform: translate(3px, calc(-100% - 3px)); }                    /* right of its line, on the map's lower edge */
+.region-labels .lat { transform: translate(calc(-100% - 3px), calc(-100% - 2px)); }      /* above its line, at the map's right edge */
+/* drawing the box (www/draw.js): while a box is chosen the map takes a drag, with a mouse, a finger or a
+   pen (no scrolling of the page by a finger on the map then); the rectangle under the pointer, and the
+   same dashed once the pointer is released and the fields are written, until the server's answer replaces it */
+.data-map.region-draw { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.data-map.region-draw img { -webkit-user-drag: none; -webkit-touch-callout: none; }   /* no drag of the image, no menu of the image under a finger held down */
+.region-drag { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.region-drag.region-sent { stroke-dasharray: 6 4; }
+/* a drawn region (www/draw.js, www/region.js): the outline of its cells as the server holds them, dashed as the box is;
+   the lasso's outline and the brush's cells while a stroke is under way, red for a stroke that erases; the tools'
+   settings under the region's choice, and the field that holds the region's cells, which is not shown */
+.region-outline { fill: none; stroke: #111; stroke-width: 2px; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.region-outline.region-refused { stroke: #b02a37; }
+.region-lasso { fill: rgba(13, 110, 253, .14); stroke: #0d6efd; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.region-lasso.region-sent { stroke-dasharray: 6 4; }
+.region-paint { fill: rgba(13, 110, 253, .38); stroke: none; }
+.region-lasso.region-erase { fill: rgba(176, 42, 55, .12); stroke: #b02a37; }
+.region-paint.region-erase { fill: rgba(176, 42, 55, .32); }
+.data-free { margin-left: 1.5rem; }
+.data-free .shiny-input-container { margin-bottom: 0; }
+.data-free .shiny-options-group { margin-bottom: .15rem; }
+.data-free-buttons { display: flex; gap: .5rem; margin: .25rem 0 .1rem 0; }
+.region-cells-field { display: none; }
+.data-box { display: flex; flex-wrap: wrap; gap: .2rem .6rem; margin-left: 1.5rem; }
+.data-box .shiny-input-container { margin-bottom: 0; width: 6rem !important; }   /* the four fields on one row */
+/* the fields hold typed or drawn numbers of up to four decimals (-84.6667): the room of the small arrows goes to the digits */
+.data-box input[type=number] { -moz-appearance: textfield; appearance: textfield; padding-left: .5rem; padding-right: .5rem; }
+.data-box input[type=number]::-webkit-outer-spin-button, .data-box input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.data-box-hint { margin: .3rem 0 0 1.5rem; }
+/* the README on the page, under the form and the map: what each file is and a table of its columns */
+.data-readme { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid #ddd; max-width: 70rem; }
+.data-file { font-size: 1.1rem; font-weight: 700; margin: 1.3rem 0 .4rem 0; }
+.data-file-count { font-weight: 400; font-size: .9rem; color: #555; margin-left: .6rem; }
+.data-columns { font-size: .95rem; }
+.data-columns td:first-child { white-space: nowrap; width: 1%; padding-right: 1.2rem; }
+.data-provenance { font-size: .95rem; color: #333; margin: .15rem 0; }
+/* as on the Maps page, nothing fades while the server works: the line and the plot are replaced when
+   the new ones are ready. Shiny fades the children of an output that is being recalculated through
+   this variable (its busy indicators), so the variable is set, not the opacity. */
+.data-page { --shiny-fade-opacity: 1; }
+
+/* the region of the app (issue #19; R/mod_region.R): its block in the sidebar, under the month control.
+   The three choices on one row; the fields of a box two to a row, without the indent they had under
+   their choice in the Data Export form; the tools of a drawn region; one line that states the region
+   (red when it cannot be used); the rules of a region in a line that unfolds. */
+.region-block { --shiny-fade-opacity: 1; }
+.region-block .shiny-input-container { margin-bottom: 0; }
+/* a choice among a few as one row of buttons: the radio buttons stay (the keyboard and www/draw.js
+   use them) and are not drawn; the name of each is its button, filled for the one chosen */
+.region-block .region-seg .shiny-options-group { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; }   /* three classes: the theme's own rules for a group of radio buttons have two */
+.region-block .region-seg .shiny-options-group .radio-inline { flex: 1 0 auto; margin: 0; padding: 0; position: relative; }
+.region-block .region-seg .radio-inline input[type=radio] { position: absolute; left: 0; top: 0; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.region-block .region-seg .radio-inline > span { display: block; padding: .28rem .4rem; text-align: center; white-space: nowrap; font-size: .9rem; line-height: 1.35;
+                                                 color: #0d6efd; background: #fff; border: 1px solid #0d6efd; border-left-width: 0; cursor: pointer; user-select: none; }
+.region-block .region-seg .radio-inline:first-child > span { border-left-width: 1px; border-radius: .3rem 0 0 .3rem; }
+.region-block .region-seg .radio-inline:last-child > span { border-radius: 0 .3rem .3rem 0; }
+.region-block .region-seg .radio-inline > span:hover { background: #eef4ff; }
+.region-block .region-seg .radio-inline input:checked + span { color: #fff; background: #0d6efd; }
+.region-block .region-seg .radio-inline input:focus-visible + span { outline: 2px solid #86b7fe; outline-offset: 1px; position: relative; }
+/* the four edges of a box, two to a row, each with its name beside it */
+.region-block .data-box { margin: .45rem 0 0 0; gap: .35rem .6rem; }
+.region-block .data-box .shiny-input-container { display: flex; align-items: center; gap: .35rem; width: calc(50% - .3rem) !important; }
+.region-block .data-box label { flex: 0 0 2.7rem; margin: 0; font-size: .9rem; }
+.region-block .data-box input[type=number] { flex: 1 1 auto; min-width: 0; padding: .25rem .4rem; }
+/* the tools of a drawn region: the tool and what a stroke does on one row, the brush's width under them, then Undo and Clear */
+.region-block .data-free { margin: .45rem 0 0 0; }
+.region-tools { display: flex; gap: .6rem; }
+.region-tools .region-seg { flex: 1 1 0; }
+.region-block .data-free .shiny-panel-conditional .region-seg { margin-top: .35rem; }
+.region-block .data-free-buttons { margin: .35rem 0 0 0; }
+.region-hint { font-size: .85rem; color: #666; margin: .3rem 0 0 0; }
+.region-rules { font-size: .85rem; color: #666; margin: .2rem 0 0 0; }
+.region-rules summary { cursor: pointer; color: #555; }
+.region-rules summary:hover { color: #222; }
+.region-status { display: block; margin-top: .4rem; font-size: .9rem; line-height: 1.3; }
+.region-status:empty { margin-top: 0; }   /* the whole domain has no line: no room kept for one. Not display: none, which would keep shiny from ever filling a line it takes for hidden */
+.region-status-line { padding: .3rem .55rem; border-left: 3px solid #0d6efd; background: #f4f7fb; }
+.region-status-line.region-refused-line { border-left-color: #b02a37; background: #fbf3f4; color: #842029; }
+.region-status .data-note { font-size: .85rem; }
+/* the Data Export form names the region and points to the sidebar */
+.data-form .data-region-hint { margin: 0 0 .3rem 0; }
+/* the region on the Dashboard's map (issue #19, step 2). The map's image is fitted in its cell, so the
+   picture is smaller than its element: the overlay, the numbers of the graticule and whatever else is
+   laid over the picture live in one box that www/regionview.js keeps on the rectangle the picture
+   takes (no size until the script has measured it). The box takes no pointer: the image under it keeps
+   its hover and takes the strokes. The image's own rules are not touched. */
+.map-fit { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+/* the count box of a region (step 3; www/regionview.js), laid over the picture's own count box, which is
+   the whole domain's: white, at least as large as the picture's box, above the veil and the lines of the
+   graticule, with its lines where the picture's stand. Its lengths come from the message in pixels of the
+   picture and are turned into pixels of the screen by --map-px, so the text has the size of the picture's
+   text at every size of the window; the font is the pictures' (the device's sans: Arial on Windows). */
+.map-count { position: absolute; z-index: 1; box-sizing: border-box; width: max-content; background: #fff; color: #000; white-space: nowrap;
+             font-family: Arial, Helvetica, "Liberation Sans", sans-serif; font-size: calc(var(--map-px, 1px) * var(--count-font, 31));
+             line-height: calc(var(--map-px, 1px) * var(--count-pitch, 35));
+             padding: calc(var(--map-px, 1px) * var(--count-pad-top, 0)) calc(var(--map-px, 1px) * var(--count-pad-left, 0) * 0.25) 0 calc(var(--map-px, 1px) * var(--count-pad-left, 0)); }   /* little room on the right: a long line then stays within the picture's box, the box's least width */
+.map-count[hidden] { display: none; }
+.map-count-head { font-weight: 700; }
+
+/* the dashboard, portrait: the window's height, the dashboard's proportions (12 x 13.5), never wider
+   than the page; the arrangement of the approved PNGs */
+.dash {
+  display: grid;
+  grid-template-columns: 4fr 3fr 1fr 1.5fr 2.5fr;
+  grid-template-rows: 6.6fr 4.2fr 2.7fr;
+  gap: 8px;
+  height: calc(100vh - 150px);
+  min-height: 560px;
+  aspect-ratio: 12 / 13.5;
+  max-width: 100%;
+}
+.dash > div { min-width: 0; min-height: 0; }
+.dash-map { grid-column: 1 / 3; grid-row: 1; }
+.dash-side { grid-column: 3 / 6; grid-row: 1; display: flex; flex-direction: column; gap: 8px; }
+.dash-hist { grid-column: 1; grid-row: 2; }
+.dash-dist { grid-column: 2 / 4; grid-row: 2; }
+.dash-samples { grid-column: 4 / 6; grid-row: 2; }
+.dash-series { grid-column: 1 / 6; grid-row: 3; }
+
+/* the dashboard, landscape: fills a wide screen; the map with the series under it on the left (three
+   fifths), the key information, the two histograms, the samples and the thumbnails on the right */
+/* The last row holds the series (left) and the red tide reports (right, columns 2 to 4, to the
+   thumbnails' edge). That row is sized by its content: the reports box grows with its text and the
+   page scrolls when a bloom month fills it (Holden, 7 Nov 2026); the series keeps at least 22vh and
+   the histogram and samples rows at least 24vh each, so the grid is one screen when the box is short
+   and taller than the screen when it is long. */
+.dash.landscape {
+  grid-template-columns: 3fr 1fr 1fr;
+  grid-template-rows: auto minmax(24vh, 1fr) minmax(24vh, 1fr) auto;
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  min-height: calc(100vh - 150px);
+}
+.dash.landscape .dash-map { grid-column: 1; grid-row: 1 / 4; }
+.dash.landscape .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
+.dash.landscape .dash-info { grid-column: 2 / 4; grid-row: 1; }
+.dash.landscape .dash-thumbs { grid-column: 3; grid-row: 3; }
+.dash.landscape .dash-hist { grid-column: 2; grid-row: 2; }
+.dash.landscape .dash-dist { grid-column: 3; grid-row: 2; }
+.dash.landscape .dash-samples { grid-column: 2; grid-row: 3; }
+.dash.landscape .dash-series { grid-column: 1; grid-row: 4; min-height: 22vh; }
+.dash.landscape .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; overflow: visible; min-width: 0; }
+.dash.landscape .dash-thumbs, .dash.landscape .dash-info { min-width: 0; min-height: 0; }
+@media (min-aspect-ratio: 5/4) {
+  .dash.auto { grid-template-columns: 3fr 1fr 1fr; grid-template-rows: auto minmax(24vh, 1fr) minmax(24vh, 1fr) auto; aspect-ratio: auto; width: 100%; height: auto; min-height: calc(100vh - 150px); }
+  .dash.auto .dash-map { grid-column: 1; grid-row: 1 / 4; }
+  .dash.auto .dash-side { grid-column: 2 / 4; grid-row: 1; display: contents; }
+  .dash.auto .dash-info { grid-column: 2 / 4; grid-row: 1; }
+  .dash.auto .dash-thumbs { grid-column: 3; grid-row: 3; }
+  .dash.auto .dash-hist { grid-column: 2; grid-row: 2; }
+  .dash.auto .dash-dist { grid-column: 3; grid-row: 2; }
+  .dash.auto .dash-samples { grid-column: 2; grid-row: 3; }
+  .dash.auto .dash-series { grid-column: 1; grid-row: 4; min-height: 22vh; }
+  .dash.auto .dash-notes { grid-column: 2 / 4; grid-row: 4; max-height: none; overflow: visible; min-width: 0; }
+  .dash.auto .dash-thumbs, .dash.auto .dash-info { min-width: 0; min-height: 0; }
+}
+
+.panel-img { width: 100%; height: 100%; object-fit: contain; object-position: top center; display: block; }
+/* a panel of a region that waits for its picture (www/panels.js; issue #19, step 5): the picture it shows stays, dimmed,
+   while the months run and until the picture of the month it stops on is drawn */
+.panel-img.panel-wait { opacity: .35; }
+/* the panels are swapped in place; no output fades while the server works */
+.dash .recalculating { opacity: 1; }
+
+/* shiny 1.12 makes a uiOutput wrapper with children display: contents (a pass-through); every wrapper
+   styled here sets its own display so that its border, size and grid placement hold */
+.dash-info { display: block; flex: 0 0 auto; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.8rem, 1.45vh, 1.05rem); line-height: 1.3; overflow: hidden; }
+.info-line { margin: 0; }
+.info-key { font-weight: 700; }
+/* the notes box (R/mod_notes.R): the agency reports of the month. Landscape (the presets): beside the series,
+   columns 2 to 4 of the last row, as tall as its text (the rules above). Portrait: in the right column under
+   the thumbnails, at most 46% of the column, scrolling when a bloom month fills it (the thumbnails keep 28%). */
+.dash-notes { display: block; border: 1px solid #999; padding: .4rem .7rem; font-size: clamp(.75rem, 1.3vh, 1rem); line-height: 1.3; overflow-y: auto; }
+.dash-side .dash-notes { flex: 0 1 auto; max-height: 46%; }
+.dash-side .dash-thumbs { min-height: 28%; }
+.notes-title { font-weight: 700; margin-bottom: .15rem; }
+.notes-line { margin: 0; }
+.notes-links a { margin-right: .1rem; }
+
+.dash-thumbs { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.thumb-grid { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.thumb { display: flex; flex-direction: column; min-height: 0; cursor: pointer; text-align: center; }
+.thumb-none { cursor: default; }
+.thumb:hover .thumb-img { outline: 2px solid #888; }
+.thumb-none:hover .thumb-img { outline: none; }
+.thumb-caption { flex: 0 0 auto; font-weight: 700; font-size: clamp(.8rem, 1.4vh, 1.05rem); line-height: 1.2; }
+.thumb-img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; object-position: top center; }
+
+/* the series: the image at its own aspect, the month line at a percentage of the image's width */
+.series-wrap { position: relative; display: inline-block; height: 100%; max-width: 100%; cursor: pointer; user-select: none; }
+.series-img { height: 100%; width: auto; max-width: 100%; display: block; -webkit-user-drag: none; }
+.month-line { position: absolute; width: 2px; margin-left: -1px; background: red; pointer-events: none; }
+
+/* the hover tips (www/hover.js): one element that follows the pointer over the map and the series */
+.portal-tip { position: fixed; z-index: 2000; pointer-events: none; background: rgba(255, 255, 255, .96); border: 1px solid #888; border-radius: 3px;
+              padding: .15rem .45rem; font-size: .9rem; line-height: 1.3; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.panel-main { cursor: crosshair; }
+
+.about { max-width: 60rem; font-size: 1.05rem; line-height: 1.5; }
+.about-note { color: #555; }
+.portal-footer { font-size: .8rem; color: #555; padding: .4rem 1rem; border-top: 1px solid #ddd; }
+.footer-line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The palette toggle of a product with two palettes: a palette named on each side of the switch. */
+.palette-switch { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.palette-switch .control-label { margin-bottom: 0; font-weight: 500; }
+.palette-sides { display: flex; align-items: center; gap: .5rem; }
+.palette-sides .shiny-input-container { width: auto !important; margin-bottom: 0; }
+.palette-sides .form-check.form-switch { margin-bottom: 0; padding-left: 2.5em; min-height: 0; }
+.palette-sides .form-check-label { display: none; }
+.palette-side { font-size: .95rem; }

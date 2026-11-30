@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "notes_id": "redtide_reports",
+  "title": "Florida red tide status reports: a monthly record from FWC and NOAA bulletins",
+  "title_short": "Red tide reports",
+  "version": "0.9.1",
+  "built_at": "2026-11-18T21:35:40Z",
+  "months": {
+    "first": "198501",
+    "last": "202611",
+    "n": 503
+  },
+  "sources": [
+    {
+      "id": "fwc_web",
+      "label": "FWC-FWRI Red Tide Current Status page (archived captures and weekly snapshots)",
+      "kind": "primary",
+      "home_url": "https://myfwc.com/research/redtide/statewide/",
+      "n_reports": 623,
+      "date_from": "2001-04-09",
+      "date_to": "2026-11-13"
+    },
+    {
+      "id": "fwc_govdelivery",
+      "label": "FWC-FWRI red tide status bulletins (GovDelivery)",
+      "kind": "primary",
+      "home_url": "https://content.govdelivery.com/accounts/FLFFWCC/bulletins/",
+      "n_reports": 70,
+      "date_from": "2013-11-01",
+      "date_to": "2025-03-14"
+    },
+    {
+      "id": "noaa_habofs",
+      "label": "NOAA NOS Harmful Algal Bloom Operational Forecast System bulletins (NCEI archive)",
+      "kind": "second",
+      "home_url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:NOS-HABOFS-FL-TX",
+      "n_reports": 1550,
+      "date_from": "2004-01-12",
+      "date_to": "2021-07-29"
+    }
+  ],
+  "counts": {
+    "n_reports": 2243,
+    "n_copies": 2731,
+    "n_months_with_fwc": 250,
+    "n_months_noaa_only": 37,
+    "n_months_gap": 24,
+    "n_months_pre2001": 192
+  },
+  "citation": {
+    "cff": "CITATION.cff",
+    "doi": null
+  },
+  "license": "Provisional: scripts MIT; the compiled tables' license is settled at version 1.0; FWC text is a Florida public record, NOAA text a US Government work.",
+  "provenance": {
+    "repo": "WFS-FEM/WFS-Portal",
+    "path": "datasets/redtide_reports/data",
+    "parser_versions": {
+      "fwc": "3",
+      "noaa": "1",
+      "extractor": "1"
+    }
+  }
+}

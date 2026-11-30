@@ -1,0 +1,51 @@
+{
+  "_comment": "The look of the red tide product: every display setting of the portal, laid over the facts of the bundle's style.json (units, the palette recipe, the band definition). Change this file, then re-run scripts/prerender.R; the style hash gives the cache a new key.",
+  "frame": false,
+  "palette_labels": {"rainbow": "ROYGB", "red": "Red"},
+  "bands": {
+    "colors": ["#FDE725", "#5DC863", "#21908C", "#3B528B", "#440154"]
+  },
+  "map": {
+    "land": "wheat",
+    "sea": "white",
+    "nodata": "gray88",
+    "placeholder": "gray30",
+    "asp_lat": 27.5,
+    "colorbar": {"scale": "sqrt", "at": [0, 10000, 100000, 1000000, 2000000, 3000000], "labels": ["0", "10k", "100k", "1M", "2M", "3M"], "above": "4M+", "title": "cells/L"},
+    "info": {"position": "bottomleft", "inset": [0.012, 0.03], "border": false}
+  },
+  "dist": {"bin": 100000},
+  "samples": {
+    "zero_color": "gray50", "zero_pch": 16, "zero_cex": 0.35,
+    "pch": 21, "cex": 1.15, "alpha": 0.75, "border": "black", "border_alpha": 0.45, "lwd": 0.4,
+    "legend": {"position": "bottomleft", "inset": [0.012, 0.03], "cex": 1.0, "zero": "= 0 cells/L", "zero_cex": 0.5}
+  },
+  "series": {
+    "default": "exposure",
+    "metrics": {
+      "exposure":  {"label": "Total exposure, summed over the Gulf domain", "ylab": "million cells/L", "divisor": 1000000},
+      "n_ge10k":   {"label": "Grid cells at or above 10k cells/L", "ylab": "grid cells", "divisor": 1},
+      "km2_ge10k": {"label": "Area at or above 10k cells/L", "ylab": "km2", "divisor": 1},
+      "n_gt1M":    {"label": "Grid cells above 1M cells/L", "ylab": "grid cells", "divisor": 1}
+    },
+    "era": {"hybrid": ["gold", 0.22], "viirs": ["gold", 0.22], "hybrid_modis": ["steelblue", 0.18], "modis": ["steelblue", 0.18], "pred": ["gray40", 0.12]},
+    "legend": {"position": "topleft", "items": {"viirs": "VIIRS-served months", "modis": "MODIS-served months", "pred": "hull-served months (no satellite)"}},
+    "line": "purple3",
+    "month_line": "red"
+  },
+  "labels": {
+    "use": {"hybrid": "VIIRS + hulls nearshore", "viirs": "VIIRS", "hybrid_modis": "MODIS + hulls nearshore", "modis": "MODIS", "pred": "hulls (no satellite coverage)"},
+    "fit_status": {"fitted": "fitted", "failed": "fit failed", "none": "no fit"}
+  },
+  "sizes": {
+    "main":      {"w": 1200, "h": 1070, "res": 170},
+    "thumb":     {"w": 320,  "h": 340,  "res": 110},
+    "hist":      {"w": 640,  "h": 640,  "res": 140},
+    "dist":      {"w": 640,  "h": 640,  "res": 140},
+    "samples":   {"w": 800,  "h": 810,  "res": 140},
+    "series":    {"w": 1800, "h": 440,  "res": 140},
+    "dashboard": {"w": 12,   "h": 13.5, "res": 150},
+    "export":    {"w": 2400, "h": 2140, "res": 300}
+  },
+  "text": {"cex_main": 1.4, "cex_info": 1.1, "cex_axis": 1.0, "cex_small": 0.85, "font_family": ""}
+}

@@ -1,0 +1,133 @@
+{
+  "product": "redtide",
+  "bundle_id": "redtide_5min",
+  "key": "b2ab7733",
+  "plot_version": "5",
+  "renderer": "ragg",
+  "sizes": {
+    "main": {
+      "w": 1200,
+      "h": 1070,
+      "res": 170
+    },
+    "thumb": {
+      "w": 320,
+      "h": 340,
+      "res": 110
+    },
+    "hist": {
+      "w": 640,
+      "h": 640,
+      "res": 140
+    },
+    "dist": {
+      "w": 640,
+      "h": 640,
+      "res": 140
+    },
+    "samples": {
+      "w": 800,
+      "h": 810,
+      "res": 140
+    },
+    "series": {
+      "w": 1800,
+      "h": 440,
+      "res": 140
+    }
+  },
+  "built_at": "2026-11-30T22:47:32+0000",
+  "r_version": "R version 4.5.1 (2025-06-13)",
+  "viewer_months": 502,
+  "first": "198501",
+  "last": "202610",
+  "kinds": ["main", "thumb", "hist", "dist", "samples"],
+  "metrics": ["exposure", "n_ge10k", "km2_ge10k", "n_gt1M"],
+  "n_rendered": 502,
+  "n_skipped": 0,
+  "force": false,
+  "seconds": {
+    "total": 48.7,
+    "fixed": 0.7,
+    "months": 47.3,
+    "per_month_ms": 94
+  },
+  "files": 2515,
+  "total_mb": 60.87,
+  "by_kind": {
+    "dist": {
+      "n": 502,
+      "mean_kb": 18.3,
+      "total_mb": 8.96
+    },
+    "hist": {
+      "n": 502,
+      "mean_kb": 17.9,
+      "total_mb": 8.8
+    },
+    "main": {
+      "n": 502,
+      "mean_kb": 41.8,
+      "total_mb": 20.48
+    },
+    "samples": {
+      "n": 502,
+      "mean_kb": 42,
+      "total_mb": 20.6
+    },
+    "series": {
+      "n": 4,
+      "mean_kb": 79.9,
+      "total_mb": 0.31
+    },
+    "thumb": {
+      "n": 503,
+      "mean_kb": 3.5,
+      "total_mb": 1.73
+    }
+  },
+  "year_digests": {
+    "1985": "613e83d853e787d36de07eb8435785ca",
+    "1986": "4407735dbd286b5daedba15d87795da8",
+    "1987": "d940232cc0410f8c2436e4d77557fffb",
+    "1988": "6050638bc707cd075d7aaebbdeb18adc",
+    "1989": "b55562221a01013701694049894e64da",
+    "1990": "cee0cb697157929680ac0a7bb1e1277e",
+    "1991": "41eccef85bbdacf52f433ed482c94fd2",
+    "1992": "1e638fd4b100516f4e4b59ff5aeff4bb",
+    "1993": "b1cecb96576d6e1f94f49d7d7f3d80ce",
+    "1994": "0dd848fe1c510c74d37584f4ab7cddcd",
+    "1995": "51bb59fd951a3db00ef455877af7bf3b",
+    "1996": "13c00af1a92b9c529f555e94a5ddb4f8",
+    "1997": "3f918ef5d1fbe7c1d3043f1c479081c2",
+    "1998": "638eae95648adb881c1ad9f21bcc08e2",
+    "1999": "7cdcccf78a0009f88ce56ed95b1eeb82",
+    "2000": "2ea6478a96368b97f24f053a7babba66",
+    "2001": "f78da5931659e5b04f588114179eac22",
+    "2002": "f1a092e5643931b2c1c67979662925a3",
+    "2003": "8629bc1f1bf294f3c7229e67bd62ff28",
+    "2004": "bc3cbd44de2585acd712a5a247db5fde",
+    "2005": "7839fbe087ee5170fba8cb1ba5fdcce5",
+    "2006": "df73a65e4d35bb59f15f7eecbb2db8d7",
+    "2007": "305a49bb8422df1e2a8b03db6441b930",
+    "2008": "cef08bc699fe71828ef98b5757fb9789",
+    "2009": "edcb9263e3bf41845e2582d8b537e9a3",
+    "2010": "76ebdcbc8203cf5237c8714fd95ac486",
+    "2011": "332ddb2b902442ae7dec43d0e6db4077",
+    "2012": "5243dc9fae57f93ba498051c5d2b9494",
+    "2013": "c56f21682ce3e12c3ab158eafca4b787",
+    "2014": "c42ac313e8e8c4f111337893f32cb630",
+    "2015": "29173a9ede7d725d887114a38ac278d8",
+    "2016": "fa9e194a17f3327da928788b9905e256",
+    "2017": "811d44cd7fe8202fc26e8faf8ab0504a",
+    "2018": "771a9c6d772dab0a8d69edef5102ddb9",
+    "2019": "e2d0f0a89f74c9931970ecbbe12b8279",
+    "2020": "43335051293f32e909dc83d1c6e3fd9f",
+    "2021": "d2e881c204e67cb603222a42f543d081",
+    "2022": "244afa909d6a512e5ad68acdddb4d0d4",
+    "2023": "ef4e605ed3284f0acb7c75ab9015a527",
+    "2024": "533ac0ef77781173be2b4a3429a89550",
+    "2025": "472acaa1bc049467b228e93f5451cba7",
+    "2026": "180425aa785fa6a31024846a6e728d37"
+  }
+}
