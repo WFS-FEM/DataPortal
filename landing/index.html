@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- The landing page of the WFS-FEM Data Portal (issue #10): the address to cite and to share,
+     https://wfs-fem.github.io/DataPortal/. The app itself is hosted elsewhere and its address can
+     change with the host; that address is in one place on this page, the link with id="app-link".
+     Published by .github/workflows/pages.yaml from this folder. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WFS-FEM Data Portal</title>
+<meta name="description" content="Monthly red tide maps of the West Florida Shelf, 1985 to the present, to view month by month and to export as figures and data. West Florida Shelf Fisheries Ecosystem Modeling project.">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2a33; background: #f6f8fa; line-height: 1.55; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
+  h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+  .project { margin: 0 0 1.75rem; color: #51606d; }
+  .open { display: inline-block; margin: 0.5rem 0 1.5rem; padding: 0.8rem 1.4rem; border-radius: 0.4rem; background: #0b5cad; color: #fff; font-weight: 600; text-decoration: none; }
+  .open:hover, .open:focus { background: #08467f; }
+  a { color: #0b5cad; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 0.4rem; }
+  ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+  .small { font-size: 0.9rem; color: #51606d; }
+  footer { max-width: 46rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; border-top: 1px solid #d8dee4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WFS-FEM Data Portal</h1>
+  <p class="project">West Florida Shelf Fisheries Ecosystem Modeling project</p>
+
+  <p>The portal shows the monthly red tide maps of the West Florida Shelf, from 1985 to the present, month by month with their summary metrics, the FWC samples and the red tide reports of each month. The maps and the tables behind them can be exported as figures (PNG, TIFF, JPG, PDF, GIF) and as data (CSV, ESRI ASCII grids, NetCDF), for the whole domain, a bounding box or a drawn region.</p>
+
+  <p><a class="open" id="app-link" href="APP_ADDRESS">Open the Data Portal</a></p>
+
+  <p class="small">The app sleeps when nobody is using it, so the first page can take a moment to open. Please link to this page rather than to the app: the app's own address can change with its host.</p>
+
+  <h2>About the maps</h2>
+  <p>The red tide maps are produced by the <a href="https://github.com/WFS-FEM/RedTideMaps">WFS-FEM/RedTideMaps</a> pipeline on the West Florida Shelf Ecospace grid, from the <em>Karenia brevis</em> cell counts of the Florida Fish and Wildlife Conservation Commission's Fish and Wildlife Research Institute and the satellite bloom detection of the University of South Florida Optical Oceanography Laboratory. The maps are model products, not observations, and not an FWC or USF product. The full attribution, whose wording is provisional, is in the app's About page and in <a href="https://github.com/WFS-FEM/DataPortal/blob/main/ATTRIBUTION.md">ATTRIBUTION.md</a>.</p>
+
+  <h2>Code and data</h2>
+  <ul>
+    <li><a href="https://github.com/WFS-FEM/DataPortal">WFS-FEM/DataPortal</a>: the portal's code, and the dataset of red tide status reports it shows</li>
+    <li><a href="https://github.com/WFS-FEM/RedTideMaps">WFS-FEM/RedTideMaps</a>: the pipeline that makes the maps, with its method and its limits</li>
+  </ul>
+</main>
+<footer class="small">
+  <p>Chagaris, Harris, Vilas, Yao, Hu, et al., West Florida Shelf Fisheries Ecosystem Modeling (WFS-FEM) Project.</p>
+  <p>Supported by the NOAA RESTORE Science Program, NA23NOS4510303, Operationalizing the West Florida Shelf ecosystem model and application to red tides, stock assessment, and catch advice for Gulf of Mexico reef fish.</p>
+</footer>
+</body>
+</html>

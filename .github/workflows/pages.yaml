@@ -1,0 +1,62 @@
+# The landing page of the portal (issue #10): the folder landing/ published as the project page of
+# this repository, https://wfs-fem.github.io/DataPortal/, the address to cite and to share. The app
+# is hosted elsewhere; its address is the one link with id="app-link" in landing/index.html, so a
+# move of the app to another host is one edit there.
+# It runs on a push to main that touches the page, and by hand. While the repository is private the
+# jobs are skipped: GitHub does not offer Pages for it. Pages is set to "GitHub Actions" as its source
+# (Settings, Pages) once, when the repository is public.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "landing/**"
+      - ".github/workflows/pages.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Until the app has an address the page's link holds the placeholder APP_ADDRESS: the run then
+  # says so and publishes nothing (it does not fail: the page is not ready, not broken).
+  address:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    outputs:
+      set: ${{ steps.look.outputs.set }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: look
+        name: The page names the app's address
+        run: |
+          if grep -q 'href="APP_ADDRESS"' landing/index.html; then
+            echo "::notice::landing/index.html still holds the placeholder APP_ADDRESS (the link with id=\"app-link\"): nothing is published"
+            echo "set=false" >> "$GITHUB_OUTPUT"
+          else
+            grep -o '<a class="open" id="app-link" href="[^"]*"' landing/index.html
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: address
+    if: ${{ needs.address.outputs.set == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: landing
+      - id: deployment
+        uses: actions/deploy-pages@v4
