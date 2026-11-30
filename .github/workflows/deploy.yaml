@@ -100,7 +100,9 @@ jobs:
       - name: The app answers on its port, serves the cache, and draws at run time
         run: |
           docker run -d --name portal -p 3838:3838 wfs-fem-data-portal
-          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused -o index.html http://127.0.0.1:3838/
+          # Until the app listens, Docker's port answers and drops the connection ("reset by peer",
+          # not "refused"), so every error is tried again, for up to a minute.
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors -o index.html http://127.0.0.1:3838/
           title="$(jq -r '.title' site/DEPLOY.json)"
           grep -q "<title>$title</title>" index.html && echo "the page is titled: $title"
           png="cache/$(jq -r '.bundles[0].bundle' site/DEPLOY.json)/$(jq -r '.cache[0].key' site/DEPLOY.json)/main/$(jq -r '.bundles[0].months[1]' site/DEPLOY.json).png"
@@ -108,7 +110,9 @@ jobs:
           cmp map.png "site/$png" && echo "the served map is the folder's file"
           docker cp scripts/check_runtime.R portal:/tmp/check_runtime.R
           docker exec portal Rscript /tmp/check_runtime.R /app
-          docker logs portal
+      - name: What the app in the container printed
+        if: always()
+        run: docker logs portal
 
   # The folder as the single commit of `deploy`: only when started by hand on main.
   publish:
