@@ -44,6 +44,9 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: '"hard"'   # shiny, bslib, jsonlite, zip (DESCRIPTION, Imports)
+          # 2: the library cached before the plain names (version 1) holds the three installed through
+          # any::, and pak keeps an installed package of the right version however it was installed.
+          cache-version: 2
           extra-packages: |
             ragg
             gifski
