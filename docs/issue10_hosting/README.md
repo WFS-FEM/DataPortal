@@ -15,7 +15,7 @@ The decision is made and documented (19 Nov), and the issues it waited for are c
 | H0 | the decision: options compared (Posit Connect Cloud, UF PubApps, Jetstream2, a cloud VM, NOAA Fisheries Connect, shinyapps.io, Shinylive, others), staged plan agreed | `issue10-hosting-plan.md`; first written in RedTideMaps `docs/hosting/` (commit `4ab757b`) | this folder |
 | H2 | the repository name (#11) | `DataPortal`, decided 23 Nov 2026 and renamed on GitHub 24 Nov 2026; the app's public name "WFS-FEM Data Portal" (`docs/issue11_repository-name/`) | the branch of #11 |
 | 0 | the state at the start: readiness, the Connect Cloud documentation read, the four decisions of 30 Nov, the baseline, the search of the history before the repository becomes public | "Step 0" below; the plan's section 12 | |
-| 1 | the data-root setting, `WFS_PORTAL_DATA` | | |
+| 1 | the data-root setting, `WFS_PORTAL_DATA` | "Step 1" below; checklist item 11 | |
 | 2 | the deployable folder (`scripts/build_deploy.R`) and the deploy workflow, its build half run on the pull request | | |
 | 3 | the Dockerfile and its check in CI | | |
 | 4 | the landing page as a file, the Pages workflow, the opening sentence of `ATTRIBUTION.md` | | |
@@ -69,3 +69,23 @@ Steps 0 to 4 are sections A to C of the issue and make the first pull request; s
 - What becomes public with the code: the record of every issue under `docs/`, with Holden's replies at the checkpoints as they are quoted there; and the 5,462 files of FWC's and NOAA's stored pages under `datasets/redtide_reports/raw/` (17.3 MB), which the dataset's README describes as a Florida public record and a work of the United States Government.
 
 The search's own output is kept under `hoard/checkpoint_A/` (not tracked).
+
+### Step 1: the data-root setting (30 Nov 2026)
+
+One environment variable beside `WFS_PORTAL_CONFIG`: `WFS_PORTAL_DATA` names a folder that holds `data/`, `cache/` and the notes folders in the layout of the repository. Not set, the folder is the app's own and every path is what it was. The code, `config/`, `www/` and `ATTRIBUTION.md` stay in the app's folder either way.
+
+**How it is built.** `data_root()` in `R/product.R` is the one function that reads the variable; `data_path()` beside it gives the app its paths (`data/<bundle_id>`, `cache`) unchanged when the variable is not set. `make_product()` takes the data root for the notes folder, and a product built on another folder carries it (`data_root`); `cache_dir()` in `R/cache.R` follows the product's folder whatever root a module passes, so no module changed. `app.R` reads the bundle and serves `cache/` through `data_path()`. The scripts that read the bundle (`scripts/prerender.R`, `scripts/export.R`, `scripts/render_dashboard.R`) and the fetch (`R/fetch.R`) use the same folder, so a fetch and a pre-render run with the variable set fill it. `scripts/update.R` says so when the bundle lands outside the repository, and that the notes folder, which the dataset's scripts build in the repository, is to be copied there. The tests unset the variable at their start (`tests/testthat/helper-source.R`).
+
+**Checks.**
+
+| what | result |
+|---|---|
+| the suite | 3,638 assertions, 0 failed, 0 skipped, 96 s: the 3,590 of before and 48 in the new `tests/testthat/test-data-root.R` |
+| the whole domain | the stored message log of #19 is reproduced (`test-domain-baseline.R`, its 24 assertions) |
+| the pre-render script with the variable set | in the suite: the bundle copied to another folder, the script stops for the notes folder until it is there too, then writes the cache there; the repository's own cache is not touched |
+| the fetch with the variable set | `scripts/fetch_bundle.R redtide_5min` into an empty folder: 94 files and `FETCH.json` there, manifest verified; `git status` of the repository the same before and after |
+| the app with its data outside its folder | run from a folder that holds the code alone (`app.R`, `R/`, `config/`, `www/`, `DESCRIPTION`, `ATTRIBUTION.md`; 0.6 MB) with `WFS_PORTAL_DATA` naming a second folder (the bundle, the cache and the notes folder; 4,134 files), under `config/portal.R`, headless Chrome 158 |
+| the Dashboard there, window 1500 by 1100 | every picture loaded (the map, the two histograms, the samples, the four thumbnails, the series), the key information and the red tide reports filled; the 32 lines of the page's geometry are those of the whole domain at checkpoint E of #19, line for line; no console message |
+| the Data Export page there | the driver of #3, 23 lines as before: the summaries, the two refusals, and two downloads fetched, the monthly table with the NetCDF file (93,740 bytes) and everything for 2018 (412,894 bytes), each a zip; no console message |
+
+A first run of the browser check printed three console lines ("An unknown error occurred when fetching the script"). They came from the browser, not the app: the folder of the browser's profile had a path too long for Chrome to create its own folders in. With a shorter path the same check prints none.

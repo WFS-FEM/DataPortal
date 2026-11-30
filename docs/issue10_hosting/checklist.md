@@ -14,7 +14,7 @@ The verification of the plan (`issue10-hosting-plan.md`), filled in as the steps
 | 8 | The `deploy` branch holds only what the app reads; `datasets/redtide_reports/raw/`, `checks/`, `docs/` and `tests/` absent; its size recorded | |
 | 9 | `manifest.json` written in CI lists the cache and names `shiny`, `bslib`, `jsonlite` and what the exports need | |
 | 10 | The Docker image builds in CI and the app answers on its port; the image draws a PNG at run time (the lazy render and the exports) | |
-| 11 | The data-root setting: the app starts with the bundle and the cache outside the app folder; the tests pass with it unset | |
+| 11 | The data-root setting: the app starts with the bundle and the cache outside the app folder; the tests pass with it unset | checked, 30 Nov 2026: with `WFS_PORTAL_DATA` naming a second folder, the app run from a folder of the code alone shows the Dashboard (every picture loaded, the page's geometry that of the whole domain in #19, no console message) and the Data Export page (two downloads fetched), headless Chrome 158; the suite with the variable unset 3,638 assertions, 0 failed, 48 of them the new tests of the setting (the README, step 1) |
 | 12 | The landing page is live under WFS-FEM and links to the app | |
 | 13 | The app on Connect Cloud from the `deploy` branch: the map, the series, the thumbnails and the reports box work; the console clean | |
 | 14 | Cold-start time after idle sleep, and memory at rest | |
