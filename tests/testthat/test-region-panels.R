@@ -268,6 +268,13 @@ test_that("on the Dashboard a region's panels are drawn when the month and the r
     for (k in names(whole)) expect_true(img(k)$wait, info = k)
     rest()
     for (k in names(whole)) { expect_match(img(k)$src, "^regional/", info = k); expect_false(img(k)$wait, info = k) }
+    # a region that cannot be used (the drawn region emptied): the whole domain's pictures, nothing drawn; the region again, its frames of before
+    folders_now <- list.files(home, recursive = TRUE)
+    session$setInputs(`region-cells` = ""); rest()
+    for (k in names(whole)) expect_match(img(k)$src, "^cache/", info = k)
+    expect_equal(list.files(home, recursive = TRUE), folders_now)
+    session$setInputs(`region-cells` = mask30(c(9, 10)))
+    for (k in names(whole)) { expect_match(img(k)$src, "^regional/", info = k); expect_false(img(k)$wait, info = k) }
     # back to the whole domain while the images show their frames: the cache's pictures, as before
     forget(); session$setInputs(`region-region` = "domain")
     expect_equal(img("bands")$src, cache_url(p, "hist", "202401")); expect_equal(img("samples")$src, cache_url(p, "samples", "202401"))
