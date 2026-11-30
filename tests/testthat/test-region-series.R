@@ -23,6 +23,14 @@ test_that("the title of a region's series names the metric and the region", {
   # what the default metric's label says of the whole domain, after its comma, is left out
   expect_equal(region_series_title(p, v, p$style$series$default), "Total exposure in the box 82.9W to 82.5W, 26.25N to 26.5N")
   expect_equal(region_series_title(p, f, "n_ge10k"), "Grid cells at or above 10k cells/L in the drawn region of 3 cells")
+  # the sidebar's control names the metrics by the same short names, for the whole domain and a region alike (Holden, 29 Nov 2026);
+  # the title of the whole domain's series keeps the whole label
+  expect_equal(series_metric_name(p, "exposure"), "Total exposure"); expect_equal(series_metric_name(p, "km2_ge10k"), "Area at or above 10k cells/L")
+  ui <- as.character(mod_series_controls_ui("mini-series", p))
+  for (m in names(labels)) expect_match(ui, sprintf("<option value=\"%s\"[^>]*>%s</option>", m, sub(",.*$", "", labels[[m]])), info = m)
+  expect_false(grepl("summed over the Gulf domain", ui, fixed = TRUE))
+  expect_equal(labels[["exposure"]], "Total exposure, summed over the Gulf domain")
+  expect_match(series_message(p, list(exposure = list(x0 = 0.1, x1 = 0.9, y0 = 0.2, y1 = 0.8, n = 2)), "exposure", "202402", "w")$alt, "^Total exposure, summed over the Gulf domain;")
 })
 
 test_that("the picture of a region's series is the whole domain's series function with the region's numbers and title", {
