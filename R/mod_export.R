@@ -29,7 +29,9 @@ mod_export_ui <- function(id) {
 #' @param palette the palette the dialog opens on, by name (the one the screen shows); the product's
 #'               default when NULL or unknown. A product with one palette has no palette choice.
 #' @param gif    offer the animation (export_gif_available(): the gifski package is installed).
-export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "map", span = "one", palette = NULL, gif = export_gif_available()) {
+#' @param note   a line for the head of the dialog, or NULL: with a region chosen in the sidebar, that the
+#'               exported figures show the whole domain (issue #19, R12; export_region_note()).
+export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "map", span = "one", palette = NULL, gif = export_gif_available(), note = NULL) {
   pals <- palette_names(product)
   if (is.null(palette) || !(palette %in% pals)) palette <- product$palette_default
   kinds <- c("The map" = "map", "The dashboard (one page: map, charts, reports)" = "dashboard", "Year pages (one PDF, twelve maps a page)" = "pdf",
@@ -47,6 +49,7 @@ export_dialog <- function(ns, product, yrmo, limits = export_limits(), what = "m
   mm <- limits$max_months
   shiny::modalDialog(
     title = sprintf("Export: %s", product$name), easyClose = TRUE, size = "m",
+    if (!is.null(note)) htmltools::div(class = "export-hint export-region-note", note),
     shiny::radioButtons(ns("what"), "What", selected = what, width = "100%", choices = kinds),
     # the images: the month shown or a range; the animation: always a range, with the same From and To
     shiny::conditionalPanel("input.what == 'map' || input.what == 'dashboard'", ns = ns,
@@ -114,7 +117,19 @@ export_request <- function(product, input, yrmo, limits = export_limits()) {
 #' @param root  the portal root (ATTRIBUTION.md), the app directory.
 #' @param palette a reactive that gives the name of the palette the screen shows (the dialog opens on
 #'              it), or NULL: the dialog opens on the product's default palette.
-mod_export_server <- function(id, product, month, site = NULL, root = ".", palette = NULL) {
+#' The line the Export dialog opens with while a region is chosen in the sidebar: the figures it
+#' exports are the whole domain's (a region's figures are parked for an issue of their own, D4),
+#' and the region's numbers are a download of the Data Export page. NULL for the whole domain and
+#' for a region that cannot be used.
+#' @param rr the resolved region (region_resolve()), or NULL.
+export_region_note <- function(rr) {
+  if (is.null(rr) || !isTRUE(rr$ok) || identical(rr$region$type, "domain")) return(NULL)
+  sprintf("These figures show the whole domain, not %s. The region's numbers are a download of the Data Export page.", region_label(rr))
+}
+
+#' @param region a function that gives the resolved region of the app when the dialog opens (R/mod_region.R),
+#'   or NULL: the dialog then says that its figures show the whole domain (export_region_note()).
+mod_export_server <- function(id, product, month, site = NULL, root = ".", palette = NULL, region = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     limits <- export_limits(site)
     opened <- shiny::reactiveVal(NULL)           # the month shown when the dialog opened
@@ -124,7 +139,8 @@ mod_export_server <- function(id, product, month, site = NULL, root = ".", palet
       if (!(m %in% product$viewer_months)) m <- product$viewer_months[length(product$viewer_months)]
       pal <- if (is.function(palette)) shiny::isolate(palette()) else product$palette_default
       opened(m); opened_palette(pal)
-      shiny::showModal(export_dialog(session$ns, product, m, limits, what = what, span = span, palette = pal))
+      note <- if (is.function(region)) export_region_note(shiny::isolate(region())) else NULL
+      shiny::showModal(export_dialog(session$ns, product, m, limits, what = what, span = span, palette = pal, note = note))
     }
     shiny::observeEvent(input$open, open())
     # WFS_PORTAL_OPEN=export opens the dialog when a session starts (a check in a headless browser):

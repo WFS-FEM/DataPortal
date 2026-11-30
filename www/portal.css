@@ -26,6 +26,7 @@
 .export-end-label { min-width: 2.6rem; }
 .export-end .form-group, .export-end .shiny-input-container { margin-bottom: 0; width: auto; }
 .export-hint { font-size: .85rem; color: #666; margin: 0 0 .8rem 1.6rem; }
+.export-region-note { margin-left: 0; color: #444; }   /* with a region chosen: the figures show the whole domain (issue #19) */
 .export-image { display: flex; gap: 1.4rem; }
 .export-summary { margin-top: .4rem; padding: .5rem .7rem; border-left: 3px solid #0d6efd; background: #f4f7fb; }
 .export-summary.export-refused { border-left-color: #b02a37; background: #fbf3f4; color: #842029; }
@@ -221,6 +222,9 @@
 }
 
 .panel-img { width: 100%; height: 100%; object-fit: contain; object-position: top center; display: block; }
+/* a panel of a region that waits for its picture (www/panels.js; issue #19, step 5): the picture it shows stays, dimmed,
+   while the months run and until the picture of the month it stops on is drawn */
+.panel-img.panel-wait { opacity: .35; }
 /* the panels are swapped in place; no output fades while the server works */
 .dash .recalculating { opacity: 1; }
 

@@ -14,20 +14,30 @@
 #   the whole domain's series (R/mod_series.R, www/series.js, www/hover.js), with the region's numbers.
 #   The picture lives in the session's store (region_store()): a folder of the session under
 #   tempdir(), served by one resource path, gone when the session ends. Nothing is written to cache/.
+# - The class histogram, the value histogram and the samples panel (step 5): the three pictures that
+#   depend on the month. They are drawn for the region when the month settles (Holden's choice, D3):
+#   nothing is drawn while the months run, the panels are marked as waiting meanwhile, and a frame
+#   drawn once is kept in the session's store, so a month seen before shows at once
+#   (draw_region_panel(), region_frame(); the pace is R/mod_product.R's).
 # The whole domain has no view (NULL), and every caller then does what it did before this issue.
 
 #' The view of a region: NULL for the whole domain and for a region that cannot be used (the
 #' Dashboard then shows the whole domain); else the region's table over the viewer months.
 #' @param rr a resolved region (region_resolve()).
-#' @return NULL, or list(rr, type, label, head, table): the region; "box" or "cells"; its label
-#'   ("the box 83.5W to 82W, 26.5N to 28N"); the heading of its count box; monthly_table() of the
-#'   viewer months with the month as `yrmo`.
+#' @return NULL, or list(rr, type, label, head, name, table, samples): the region; "box" or "cells";
+#'   its label ("the box 83.5W to 82W, 26.5N to 28N"); the heading of its count box; its short name,
+#'   the sidebar's ("Box", "Drawn region"), for the titles of its panels; monthly_table() of the
+#'   viewer months with the month as `yrmo`; and the rows of product$samples the region holds, by
+#'   month (region_samples(), the rows the table counts; NULL for a product without samples).
 region_view <- function(product, rr) {
   if (is.null(rr) || !isTRUE(rr$ok) || identical(rr$region$type, "domain")) return(NULL)
   vm <- product$viewer_months
   tab <- monthly_table(product, rr, vm)
   tab$yrmo <- vm
-  list(rr = rr, type = rr$region$type, label = region_label(rr), head = if (identical(rr$region$type, "box")) "In the box" else "In the drawn region", table = tab)
+  box <- identical(rr$region$type, "box")
+  rows <- if (is.null(product$samples)) NULL else { i <- region_samples(rr, product, vm); split(i, factor(product$samples$yrmo[i], levels = vm)) }
+  list(rr = rr, type = rr$region$type, label = region_label(rr), head = if (box) "In the box" else "In the drawn region", name = if (box) "Box" else "Drawn region",
+       table = tab, samples = rows)
 }
 
 #' The row of a view's table for a month, or NULL for a month the product lacks.
@@ -150,4 +160,152 @@ region_series <- function(product, view, metric, store) {
     if (nzchar(Sys.getenv("WFS_PORTAL_PROFILE", ""))) cat(sprintf("draw series %s of %s: %.0f ms\n", metric, view$label, 1000 * as.numeric(difftime(Sys.time(), t0, units = "secs"))))
   }
   list(src = store$url(view, name), geom = geom, title = region_series_title(product, view, metric), values = view$table[[metric]])
+}
+
+# ---- the region's three panels of a month (step 5) ----
+
+#' The kinds of panel drawn for a region by month, by the name of their module in the product's
+#' page: the class histogram, the value histogram and the samples panel.
+REGION_PANEL_KINDS <- c(bands = "hist", dist = "dist", samples = "samples")
+
+#' The title of a region's panel: the region by its short name, then the whole domain's title
+#' ("Box: grid cells by class, cells/L", "Drawn region: FWC samples, September 2018").
+region_panel_title <- function(product, view, kind, yrmo) {
+  what <- switch(kind, hist = sprintf("grid cells by class, %s", product$style$units), dist = "grid cells by value", samples = sprintf("FWC samples, %s", month_name(yrmo)),
+                 stop("No panel of a region of kind ", kind, call. = FALSE))
+  sprintf("%s: %s", view$name, what)
+}
+
+#' The text size of a title that has to fit the open device: the style's size, or less for a title
+#' wider than the picture (the titles of a region's panels are longer than the whole domain's). A
+#' title is centered on the plot region, which the margins set off the picture's middle, so the room
+#' is twice the shorter way from the plot region's middle to an edge of the picture. Call it once
+#' the margins are set.
+title_cex <- function(title, cex, room = 0.96) {
+  w <- graphics::strwidth(title, units = "inches", cex = cex, font = 2)
+  mid <- mean(graphics::par("plt")[1:2])
+  have <- room * 2 * min(mid, 1 - mid) * graphics::par("din")[1]
+  if (w > have) cex * have / w else cex
+}
+
+#' The outline of a region on the map frame of the open device (the samples panel): the box as
+#' typed, or the edges between the cells a drawn region lists and the cells it does not, each run of
+#' edges along one line drawn as one stroke, so that the dashes run on along it (as www/region.js
+#' draws it over the app's maps).
+draw_region_outline <- function(product, view, col = "#111111", lwd = 1.6, lty = 2) {
+  rr <- view$rr
+  if (identical(view$type, "box")) {
+    b <- rr$region
+    graphics::rect(b$west, b$south, b$east, b$north, border = col, lwd = lwd, lty = lty)
+    return(invisible(NULL))
+  }
+  g <- product$grid; nc <- g$ncols; nr <- g$nrows; e <- as.numeric(g$extent); cw <- (e[2] - e[1]) / nc; ch <- (e[4] - e[3]) / nr
+  m <- matrix(seq_len(nr * nc) %in% rr$inside, nrow = nr, ncol = nc, byrow = TRUE)   # m[row, col], the first row the northern one
+  runs <- function(edge) { r <- rle(edge); end <- cumsum(r$lengths); cbind(start = end - r$lengths, end = end)[r$values, , drop = FALSE] }   # the runs of TRUE, as positions before and after
+  for (k in 0:nr) {                                    # the lines between two rows, and the grid's north and south edges
+    s <- runs((if (k > 0) m[k, ] else FALSE) != (if (k < nr) m[k + 1, ] else FALSE))
+    if (nrow(s)) graphics::segments(e[1] + s[, "start"] * cw, e[4] - k * ch, e[1] + s[, "end"] * cw, e[4] - k * ch, col = col, lwd = lwd, lty = lty)
+  }
+  for (k in 0:nc) {                                    # the lines between two columns, and the grid's west and east edges
+    s <- runs((if (k > 0) m[, k] else FALSE) != (if (k < nc) m[, k + 1] else FALSE))
+    if (nrow(s)) graphics::segments(e[1] + k * cw, e[4] - s[, "start"] * ch, e[1] + k * cw, e[4] - s[, "end"] * ch, col = col, lwd = lwd, lty = lty)
+  }
+  invisible(NULL)
+}
+
+#' Draw a panel of a region for a month on the open device, with the plot functions and the margins
+#' of the cache's panels (draw_panel(), R/cache.R) and the region's numbers in the place of the whole
+#' domain's: the class histogram of the region's row of the view's table, on the month's own scale;
+#' the value histogram of the region's cells; the samples the region holds, with its counts in the
+#' legend and its outline on the map.
+#' @param product the product, in the palette shown for the value histogram.
+#' @param kind "hist", "dist" or "samples".
+draw_region_panel <- function(product, view, kind, yrmo) {
+  p <- product; st <- p$style
+  row <- view_row(view, yrmo)
+  if (is.null(row)) stop("No month ", yrmo, " in the region's table", call. = FALSE)
+  if (is.null(PANEL_MAR[[kind]])) stop("Unknown panel kind: ", kind, call. = FALSE)
+  graphics::par(mar = PANEL_MAR[[kind]])
+  title <- region_panel_title(p, view, kind, yrmo); cex <- title_cex(title, st$text$cex_main)
+  switch(kind,
+    hist = draw_bands(row, st, main = title, cex_main = cex),
+    dist = {
+      v <- rep(NA_real_, nrow(p$values)); v[view$rr$cells] <- p$values[view$rr$cells, yrmo]
+      draw_dist(v, p$palette, st, main = title, cex_main = cex)
+    },
+    samples = {
+      i <- view$samples[[yrmo]]
+      draw_samples(if (length(i)) p$samples[i, , drop = FALSE] else NULL, p$geometry, st, main = title, row = row, cex_main = cex)
+      draw_region_outline(p, view)
+    },
+    stop("No panel of a region of kind ", kind, call. = FALSE))
+  invisible(NULL)
+}
+
+#' The name of a region's frame in its folder of the store: the kind and the month, and for the
+#' value histogram, which is drawn in the map's colors, the key of the palette shown.
+region_frame_name <- function(product, kind, yrmo) if (kind %in% PALETTE_KINDS) sprintf("%s_%s_%s.png", kind, product$key, yrmo) else sprintf("%s_%s.png", kind, yrmo)
+
+#' Is the frame of a region's panel for a month drawn already, in this session?
+region_frame_drawn <- function(product, view, kind, yrmo, store) isTRUE(store$get(view, region_frame_name(product, kind, yrmo)))
+
+#' The frame of a region's panel for a month, as the app shows it: drawn into the session's store
+#' at the size of the cache's panel unless it is there already, and what the image's message needs.
+#' @return list(src, alt, title): the picture's address, and the texts the cache's picture carries.
+region_frame <- function(product, view, kind, yrmo, store) {
+  name <- region_frame_name(product, kind, yrmo)
+  if (!isTRUE(store$get(view, name))) {
+    t0 <- Sys.time(); sz <- panel_size(product, kind)
+    render_png(store$file(view, name), sz$w, sz$h, sz$res, draw_region_panel(product, view, kind, yrmo))
+    store$set(view, name, TRUE)
+    if (nzchar(Sys.getenv("WFS_PORTAL_PROFILE", ""))) cat(sprintf("draw %s %s of %s: %.0f ms\n", kind, yrmo, view$label, 1000 * as.numeric(difftime(Sys.time(), t0, units = "secs"))))
+  }
+  list(src = store$url(view, name), alt = sprintf("%s, %s, %s", kind, month_name(yrmo), view$label), title = month_name(yrmo))
+}
+
+#' What the Dashboard's image modules ask of a region's frames (R/mod_map.R, mod_image_server(...,
+#' frames)), and the drawer that draws them when the month settles: one object per session, made by
+#' the product's module (R/mod_product.R), which gives it the reactives.
+#' - message(kind, product, yrmo, id, plain): the message of an image for a month. Without a view
+#'   (the whole domain, a region that cannot be used, another page showing) and for a month the
+#'   product lacks it is plain(), the message of before, with `wait = FALSE` only when the image
+#'   was marked as waiting. With a view: the frame's picture when it is drawn already; else the
+#'   image is marked as waiting once (`wait = TRUE`, the picture it shows stays, dimmed), and NULL
+#'   when it is marked already: nothing is sent again while the months run.
+#' - draw(v, product_of, yrmo, send): draws the frames the month lacks for the view v and sends each
+#'   (the drawer's work, when the month and the region have settled); product_of(kind) gives the
+#'   product in the palette the kind is drawn in, send(module, message) sends to a module's image.
+#' @param view  a reactive: the view while the Dashboard shows (dash_view).
+#' @param store the session's store.
+#' @param kinds the kinds the product's page has, named by module (a subset of REGION_PANEL_KINDS).
+region_frames <- function(view, store, kinds = REGION_PANEL_KINDS) {
+  waiting <- stats::setNames(rep(FALSE, length(kinds)), unname(kinds))   # the images marked as waiting
+  list(
+    view = view, kinds = kinds,
+    message = function(kind, product, yrmo, id, plain) {
+      v <- view()
+      if (is.null(v) || is.null(view_row(v, yrmo))) {
+        msg <- plain()
+        if (waiting[[kind]]) { msg$wait <- FALSE; waiting[[kind]] <<- FALSE }
+        return(msg)
+      }
+      if (region_frame_drawn(product, v, kind, yrmo, store)) { waiting[[kind]] <<- FALSE; return(c(list(id = id), region_frame(product, v, kind, yrmo, store), list(wait = FALSE))) }
+      if (waiting[[kind]]) return(NULL)
+      waiting[[kind]] <<- TRUE
+      list(id = id, wait = TRUE)
+    },
+    draw = function(v, product_of, yrmo, send) {
+      if (is.null(v) || is.null(view_row(v, yrmo))) return(invisible(0L))
+      n <- 0L
+      for (module in names(kinds)) {
+        kind <- kinds[[module]]; p <- product_of(kind)
+        if (region_frame_drawn(p, v, kind, yrmo, store)) next
+        f <- region_frame(p, v, kind, yrmo, store)
+        waiting[[kind]] <<- FALSE
+        send(module, c(f, list(wait = FALSE)))
+        n <- n + 1L
+      }
+      invisible(n)
+    },
+    waiting = function() waiting)
 }
