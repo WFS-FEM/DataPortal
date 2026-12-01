@@ -5,5 +5,9 @@
 # from GitHub at a pinned commit instead.
 redtidemaps_dir <- "C:/Repos/WFS-FEM/RedTideMaps"
 
-# Later (scripts/update.R): the command that deploys the app on this machine, if any.
-# deploy_cmd <- NULL
+# The command that deploys the app, run from the repository root by scripts/update.R --deploy.
+# The portal is deployed by the workflow .github/workflows/deploy.yaml, which builds the deployable
+# folder from `main` on GitHub and publishes it as the branch `deploy`, the branch the host follows.
+# It reads GitHub, not this folder: push the data: commits of an update to `main` first. It needs
+# the GitHub CLI signed in with the `workflow` scope.
+# deploy_cmd <- "gh workflow run deploy.yaml --ref main"
