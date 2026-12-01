@@ -1,8 +1,10 @@
 # The monthly update of the portal, step 2 of the three (README, "Monthly update"): fetch the bundle,
 # pre-render what changed, run the tests, and print the commit to make. Step 1 (the RedTideMaps
-# pipeline and its data: commit) and step 3 (the deploy) stay outside unless config/local.R names a
-# deploy command. Run from the repository root:
-#   Rscript scripts/update.R <bundle_id> [--github] [--commit <sha>] [--allow-dirty] [--no-tests] [--deploy]
+# pipeline and its data: commit) stays outside; step 3 (the deploy) is this script again, with --deploy
+# alone, once the data: commits are on main on GitHub (it runs the deploy_cmd of config/local.R).
+# Run from the repository root:
+#   Rscript scripts/update.R <bundle_id> [--github] [--commit <sha>] [--notes] [--allow-dirty] [--no-tests] [--deploy]
+#   Rscript scripts/update.R --deploy
 # Every step runs in its own R process (the scripts as a user would run them); the first failure stops
 # the update and leaves the files as that step left them (a failed fetch leaves the previous bundle;
 # a failed prerender leaves a partial cache the next run completes).
@@ -13,7 +15,9 @@
   stop("Run from the repository root: Rscript scripts/update.R <bundle_id>", call. = FALSE)
 })
 args <- commandArgs(TRUE)
-if (length(args) == 0 || grepl("^--", args[1])) stop("Usage: Rscript scripts/update.R <bundle_id> [--github] [--commit <sha>] [--allow-dirty] [--no-tests] [--deploy]", call. = FALSE)
+usage <- "Usage: Rscript scripts/update.R <bundle_id> [--github] [--commit <sha>] [--notes] [--allow-dirty] [--no-tests] [--deploy]\n       Rscript scripts/update.R --deploy   (the deploy alone, once the data: commits are on main on GitHub)"
+deploy_only <- identical(args, "--deploy")
+if (length(args) == 0 || (grepl("^--", args[1]) && !deploy_only)) stop(usage, call. = FALSE)
 bundle_id <- args[1]
 flag <- function(x) x %in% args
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
@@ -25,7 +29,38 @@ run <- function(what, script_args) {
   if (status != 0) stop(what, " failed; the update stops here", call. = FALSE)
 }
 setwd(.root)
-source(file.path(.root, "R", "product.R")); source(file.path(.root, "config", "products.R"))
+source(file.path(.root, "R", "product.R")); source(file.path(.root, "R", "fetch.R")); source(file.path(.root, "config", "products.R"))
+# The deploy (--deploy): the deploy_cmd of config/local.R, run only when a deploy would publish what
+# this folder holds. The portal's deploy command starts a workflow that builds from `main` on GitHub,
+# not from this folder, so the command is refused while a bundle or a notes folder has changes that
+# are not committed or are not on that branch (deploy_ready(), R/fetch.R); the update's own data:
+# commits are in that state when the update ends, so the deploy is a second run, `--deploy` alone,
+# after they are pushed and merged. A deploy command that reads this folder itself sets
+# deploy_checks_remote <- FALSE in config/local.R.
+deploy_step <- function() {
+  local_file <- file.path(.root, "config", "local.R")
+  e <- new.env()
+  if (file.exists(local_file)) sys.source(local_file, envir = e)
+  deploy_cmd <- get0("deploy_cmd", envir = e, inherits = FALSE)
+  if (is.null(deploy_cmd)) stop("--deploy needs deploy_cmd in config/local.R (a shell command run from the repository root; config/local.example.R has the portal's)", call. = FALSE)
+  cat("\n== deploy\n")
+  if (!isFALSE(get0("deploy_checks_remote", envir = e, inherits = FALSE))) {
+    paths <- unique(unlist(lapply(products, function(p) c(file.path("data", p$bundle), p$notes))))
+    ready <- deploy_ready(.root, paths)
+    if (!ready$ok) {
+      cat(sprintf("   NOT deployed: the deploy builds from %s on GitHub, and that is not what this folder holds.\n", ready$ref))
+      cat(paste0("   - ", ready$reasons, "\n"), sep = "")
+      cat("   Commit, push and merge to main, then run:\n     Rscript scripts/update.R --deploy\n")
+      return(invisible(FALSE))
+    }
+    cat(sprintf("   %s: the same here and on %s; deploying\n", paste(paths, collapse = ", "), ready$ref))
+  }
+  cat("   ", deploy_cmd, "\n")
+  status <- system(deploy_cmd)
+  if (status != 0) stop("The deploy command failed with status ", status, call. = FALSE)
+  invisible(TRUE)
+}
+if (deploy_only) quit(save = "no", status = if (isTRUE(deploy_step())) 0 else 1)   # a refusal is this run's failure; after an update it is the expected next step, and the update has still succeeded
 def <- find_product_by_bundle(products, bundle_id)
 # 1. the bundle
 fetch_args <- c(file.path("scripts", "fetch_bundle.R"), bundle_id, if (flag("--github")) "--github",
@@ -62,13 +97,5 @@ if (elsewhere) {
               bundle_id, bundle_id, fetched$source_repo, substr(fetched$commit, 1, 7), substr(fetched$fetched_at, 1, 10)))
 }
 if (flag("--notes")) cat(sprintf("   (and the notes rebuild printed its own data: commit for %s)\n", dirname(def$notes)))
-if (flag("--deploy")) {
-  local_file <- file.path(.root, "config", "local.R")
-  deploy_cmd <- NULL
-  if (file.exists(local_file)) { e <- new.env(); sys.source(local_file, envir = e); deploy_cmd <- get0("deploy_cmd", envir = e, inherits = FALSE) }
-  if (is.null(deploy_cmd)) stop("--deploy needs deploy_cmd in config/local.R (a shell command run from the repository root)", call. = FALSE)
-  cat("\n== deploy\n   ", deploy_cmd, "\n")
-  status <- system(deploy_cmd)
-  if (status != 0) stop("The deploy command failed with status ", status, call. = FALSE)
-}
+if (flag("--deploy")) deploy_step()
 cat("\nUpdate done.\n")

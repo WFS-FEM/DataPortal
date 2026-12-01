@@ -224,3 +224,30 @@ fetch_bundle <- function(bundle_id, mode = c("auto", "local", "github"), commit 
   invisible(list(bundle_id = bundle_id, dir = dir_dest, commit = sha, mode = mode, n_files = v$n_files, bytes = v$bytes,
                  previous_commit = previous, changes = changes, months_changed = months_changed, report = report))
 }
+
+# Before a deploy ---------------------------------------------------------------------------------
+
+#' Whether a deploy that builds from the remote branch would publish what this folder holds (issue #10).
+#' The deploy workflow builds from `main` on GitHub, not from this folder: data that is not committed,
+#' or committed and not yet on that branch, would be left out and the old data published again.
+#' @param root   the repository's folder
+#' @param paths  the folders to compare, relative to root (each product's bundle and notes folder)
+#' @param fetch  read the branch from the remote first (FALSE compares with what was last read)
+#' @return list(ok, ref, uncommitted, differs, reasons): uncommitted are the `git status` lines under
+#'   paths; differs the files under paths that are not the same in HEAD and on the remote branch;
+#'   reasons the sentences to print, empty when ok.
+deploy_ready <- function(root, paths, remote = "origin", branch = "main", fetch = TRUE) {
+  ref <- paste0(remote, "/", branch)
+  no <- function(why) list(ok = FALSE, ref = ref, uncommitted = character(0), differs = character(0), reasons = why)
+  if (is.null(git_in(root, "rev-parse", "--git-dir"))) return(no("git is absent, or this folder is not a git repository, so what is on GitHub cannot be compared"))
+  if (fetch && is.null(git_in(root, "fetch", "--quiet", remote, branch))) return(no(sprintf("the branch %s could not be read from the remote %s", branch, remote)))
+  if (is.null(git_in(root, "rev-parse", "--verify", "--quiet", ref))) return(no(sprintf("%s is not known here (git fetch %s %s)", ref, remote, branch)))
+  quoted <- shQuote(paths)
+  uncommitted <- git_in(root, "status", "--porcelain", "--", quoted)
+  differs <- git_in(root, "diff", "--name-only", ref, "HEAD", "--", quoted)
+  if (is.null(uncommitted) || is.null(differs)) return(no("git could not compare this folder with the remote branch"))
+  some <- function(x) paste0(paste(utils::head(x, 5), collapse = ", "), if (length(x) > 5) sprintf(" and %d more", length(x) - 5) else "")
+  reasons <- c(if (length(uncommitted)) sprintf("%d change(s) not committed: %s", length(uncommitted), some(trimws(uncommitted))),
+               if (length(differs)) sprintf("%d file(s) differ between this branch and %s (not pushed or not merged yet, or %s is ahead): %s", length(differs), ref, ref, some(differs)))
+  list(ok = length(reasons) == 0, ref = ref, uncommitted = uncommitted, differs = differs, reasons = as.character(reasons))
+}
