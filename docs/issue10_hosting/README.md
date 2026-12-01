@@ -163,3 +163,80 @@ What the last run shows:
 | the font | the runner and the image both draw "sans" as DejaVu Sans Book; the machine draws it as Arial. So the cache a deploy carries is drawn in DejaVu Sans, not in the font of the pictures seen on the machine so far, and whether the host draws a region's panels in the same font at run time is to be seen at step 6 |
 
 The logs of the four runs are under `hoard/checkpoint_C/ci/`.
+
+**The merge of the first pull request.** #21 was marked ready with its checks green at the head (`a1b5e0d`, run 46491708071) and Holden merged it on 30 Nov 2026 with a merge commit, `5c3594e`; the merged tree is the branch head's. The Pages workflow ran on that push and published nothing, saying that the link still holds the placeholder (run 46504602261: the job `address` passed, `publish` skipped).
+
+### Step 5: the first deploy (30 Nov 2026)
+
+**The `deploy` branch.** On Holden's word ("Please start the deploy workflow") the deploy workflow was started by hand on `main` (`gh workflow run deploy.yaml --ref main`), run [46505240773](https://github.com/WFS-FEM/DataPortal/actions/runs/46505240773): `build`, `docker` and, for the first time, `publish` passed.
+
+| what | result |
+|---|---|
+| the folder built from `main` at `5c3594e` | 4,194 files, 106.71 MB, built in 82 s (the pre-render of 502 months 46 s and 30 s for the two palettes); the manifest R 4.5.1 and 39 packages; the panels drawn at run time the cached files, byte for byte, on the runner and in the container |
+| the branch `deploy` | one commit with no parent, `ac92ad2`, by github-actions[bot]: "deploy: 2026-11-30, built from 5c3594e of main (scripts/build_deploy.R; see DEPLOY.json)" |
+| its files, read from GitHub | 4,194: `cache/` 4,029, `data/` 95, `datasets/` 10 (the notes folder), `R/` 37, `www/` 10, `config/` 7, and `app.R`, `DESCRIPTION`, `ATTRIBUTION.md`, `LICENSE`, `DEPLOY.json`, `manifest.json`; 106.71 MB; no `raw`, `checks`, `docs`, `tests`, `hoard`, `scripts` or `.github` anywhere in a path; the bundle's `.gitattributes` there |
+| against `main`, blob for blob | each of the 162 files that `main` also has is the same blob on both; the others are the cache, `config/active.R` (which names `config/portal.R`), `DEPLOY.json` and `manifest.json` |
+| `main` | still `5c3594e`: no cache and no manifest gained |
+
+**The first publish on Connect Cloud failed, at the packages.** Holden published from GitHub (`WFS-FEM/DataPortal`, branch `deploy`, `app.R`) at 16:15 EST. The log he sent: the branch read at `ac92ad2`; "Connect Cloud is providing the following 36 R packages" (among them shiny 1.15.0, bslib 0.12.0, systemfonts 1.3.4, textshaping 1.1.0, cpp11 0.5.5, zip 3.0.2); "3 additional packages will be installed from the Internet"; and, sixteen minutes later, `Error downloading RSPM/src/contrib/Archive/ragg/ragg_1.5.2.tar.gz: Get "RSPM/src/contrib/Archive/ragg/ragg_1.5.2.tar.gz": unsupported protocol scheme ""`, "Failed to publish content: Download of the ragg package has failed. Check your manifest.json."
+
+The cause, read from the manifest of `ac92ad2`: ragg, gifski and ncdf4 have `Source` "any" and `Repository` "RSPM", the repository's name in the place of its address; the other 36 have `Repository` "https://packagemanager.posit.co/cran/latest". The workflow installed those three through the pak references `any::ragg`, `any::gifski` and `any::ncdf4`; a package installed so records `RemoteType: any`, and the manifest's snapshot then writes it without an address. Neither the runner nor the container could show this: both install their packages themselves and do not read the manifest. The manifest built on the machine has an address for every package (`https://cloud.r-project.org`).
+
+Mended (`cdb3b11`, pull request [#22](https://github.com/WFS-FEM/DataPortal/pull/22)): the workflow installs the extra packages by their plain names, and `scripts/build_deploy.R` stops, after the manifest is written, unless every package's `Repository` is an http or https address, naming those that have none. Applied to the manifest of `ac92ad2` the check names the three.
+
+The plain names alone did not mend it: in run 46518582726 the new check stopped the build with the same three packages. The workflow had restored the package library cached by the earlier runs, and pak keeps an installed package of the right version however it was installed ("kept 53, added 1"; "ragg 1.5.2 ... any (@1.5.2)"). With the cache versioned afresh (`82a87e8`), run [46519406862](https://github.com/WFS-FEM/DataPortal/actions/runs/46519406862) installed the three again ("ragg 1.5.2 ... RSPM") and passed `build` and `docker`: "manifest.json: every package has the address of a repository (https://packagemanager.posit.co/cran/latest)", 39 packages.
+
+**The second publish worked.** On Holden's word the start-up line of step 6 (`R/runtime.R`) was added to #22, Claude merged it with a merge commit (`5919428`; the merged tree is the branch head's) and started the deploy workflow on `main` (run [46530056343](https://github.com/WFS-FEM/DataPortal/actions/runs/46530056343), all three jobs passed). `deploy` is one commit, `606b53d`: 4,195 files (`R/runtime.R` the one more), each of the 163 that `main` also has the same blob, every one of the manifest's 39 packages with its address. Holden published again and the app answers at
+
+> https://01a22ea8-77ba-f7f1-eb09-ecc0f03dce03.share.connect.posit.cloud/
+
+(the content's own page, for its holder: `https://connect.posit.cloud/holden-harris/content/01a22ea8-77ba-f7f1-eb09-ecc0f03dce03`).
+
+**The app on the host, in headless Chrome 158 (30 Nov 2026, about 23:00 UTC).** A driver page cannot be put on the host, and this Chrome does not let a local page read a page of another site (tried: the driver as a local file with the app in its frame; the frame's document stayed out of reach, with the same-origin rule and site isolation switched off). So the drivers' scripts are run inside the app's own page through the browser's debugging port (`hoard/browser_check/host_cdp.ps1`): the same scripts as on the machine, the app's document in the place of the frame's. A picture taken with a virtual clock (`--virtual-time-budget`) showed "Disconnected from the server"; that was the clock running ahead of the network, not the app, and the pictures here are taken through the debugging port at the real time.
+
+| what | result |
+|---|---|
+| the page | titled "WFS-FEM Data Portal"; three requests from the machine answered in 0.5 to 0.7 s (69,367 bytes); none of them met a sleeping app, so a start after sleep is not measured yet |
+| the Dashboard, window 1500 by 1100 | Shiny connected; every picture loaded (the map, the two histograms, the samples, the four thumbnails, the series), the key information and the red tide reports filled; the map's picture loaded 2.3 s after the page was asked for, the last of the Dashboard's by 2.8 s |
+| its geometry against the whole domain's of #19 | 28 of the 32 lines the same, every panel and every picture among them. Four differ: the sidebar's content is 26.4 px shorter (869.23 against 895.63, so the Export Maps button and the keys' hint stand 26.4 px higher) and the footer stands 24 px higher. The host runs shiny 1.15.0 and bslib 0.12.0, the versions the runner installed and the manifest names; the machine has shiny 1.12.0 and bslib 0.9.0 |
+| the Data Export page | the driver of #3, 23 lines as on the machine: the summaries, the two refusals, and two downloads fetched, the monthly table with the NetCDF file (93,676 bytes, 0.4 s) and everything for 2018 (412,414 bytes, 1.4 s), each a zip; so zip and ncdf4 work on the host. The month stepped with the keys on both pages |
+| the console | one message in each run, from the host's own script and not the app's: "Permissions policy violation: unload is not allowed in this document" (`__assets__/sockjs.min.js`) |
+| the pictures' text | DejaVu Sans, the runner's font: the cache the host serves was drawn there |
+| the host's badge | "Powered by Connect Cloud", bottom right, over the corner of the red tide reports box and the end of the footer until it is closed |
+
+Not yet looked at on the host: a region's pictures (drawn there at run time), the exports of the Export Maps dialog, and what a visitor waits when the app has stopped. The start-up line, the starts after a stop and the memory are read from the host's own records in step 6. Real downloads in a browser are Holden's.
+
+### Step 6: what the host's own records say (1 Dec 2026)
+
+On 1 Dec 2026 Holden downloaded the app's log and its usage table for the week from Connect Cloud, and read the plan page. Copies of the log and the table are under `hoard/checkpoint_F/host_logs/`. The log covers 30 Nov 2026 22:52 UTC to 1 Dec 2026 15:10 UTC; the table has 239 rows, most of them one minute of serving each, to 17:06 UTC.
+
+**The start-up line.** The app started three times (the publish, and twice after a stop), and printed the same line each time, the temporary folder and the time apart:
+
+```
+runtime: R 4.5.1 on x86_64-pc-linux-gnu; ragg 1.5.2; font (sans) DejaVu Sans Book; the cache's folder can be written to: yes; the thumb of 202610 drawn now is the cached file; temporary folder /tmp/RtmpyaDMbK; this line took 0.08 s
+```
+
+So the host draws in the font the cache was drawn in, a thumbnail drawn there is the cached file byte for byte, and the app's folder can be written to. The line took 0.08, 0.07 and 0.10 s. The log shows it as `[ERROR]`, as it shows everything R writes with `message()`, "Listening on" among them; no line of the log is a fault of the app.
+
+**The packages.** At this publish the log reads "Connect Cloud is providing all 39 required R packages", ragg 1.5.2, gifski 1.32.0-2 and ncdf4 1.24 among them: with an address in the manifest nothing was downloaded.
+
+**Starts after a stop.**
+
+| | stopped | last connection closed before it | started again | "Loading the previously published content" to "Connected to worker" |
+|---|---|---|---|---|
+| 1 | 1 Dec 00:13:18 | 00:07:32 (5 min 46 s before) | 02:15:25 | 2.4 s |
+| 2 | 1 Dec 02:24:14 | 02:18:27 (5 min 47 s before) | 14:45:42 | 3.0 s |
+
+In the usage table the same two starts are 2.7 s and 3.4 s (the `restore` and `publish` rows). These are the host's times, from the moment it begins to load the app to the app answering; what a visitor waits in the browser has not been timed. The app stopped a little under six minutes after its last connection closed, both times, which is longer than the 5 to 60 s the documentation gives for the worker idle timeout; Holden has not found a setting for it.
+
+**Memory and processor, from the usage table.** Every row has a limit of 1 core and 2,147,483,648 bytes (2 GB), where the plan page says 4 GB.
+
+| run | from | to | hours | core-seconds | memory, the largest in a minute (MB): lowest, median, highest |
+|---|---|---|---|---|---|
+| 1 (the publish) | 30 Nov 22:52 | 1 Dec 00:13 | 1.35 | 56.5 | 614, 686, 718 |
+| 2 | 1 Dec 02:15 | 1 Dec 02:24 | 0.15 | 16.5 | 454, 485, 492 |
+| 3 | 1 Dec 14:45 | 1 Dec 17:06 (the table's end) | 2.35 | 108.8 | 455, 644, 717 |
+
+In all, 3.85 hours running and 181.8 core-seconds, 1.3% of one core over that time; in 31 of the 232 minutes of serving the app used more than one core-second, and the most in one minute was 12.0. The memory is 454 to 492 MB after a start and up to 718 MB once pages and exports have been asked for, about a third of the limit. The third run was still going at the table's end, 1 h 57 min after the last closed connection in the log: the log records connections closing and not opening, so a page left open is the likely reason and it is not shown.
+
+**The plan, as its page read on 1 Dec 2026 (Holden's copy).** Free: 4 GB memory, 1 CPU, 20 monthly usage credits, 5 applications; "Memory and processing are used per application and document. Usage credit limits are not currently enforced." The documentation read on 30 Nov 2026 says the limit is enforced from the first usage period on or after 1 Nov 2026; the two do not agree, and the plan page is the later reading. How the credits of an hour are counted for this app is not shown in the table: by the documentation's formula at the limits in the table (1 core, 2 GB) an hour running would be 1.25 credits, and 20 credits 16 hours a month; the 3.85 hours above would be 4.8. That is a calculation, not a figure read from the account.
