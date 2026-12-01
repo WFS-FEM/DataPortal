@@ -11,3 +11,6 @@ redtidemaps_dir <- "C:/Repos/WFS-FEM/RedTideMaps"
 # It reads GitHub, not this folder: push the data: commits of an update to `main` first. It needs
 # the GitHub CLI signed in with the `workflow` scope.
 # deploy_cmd <- "gh workflow run deploy.yaml --ref main"
+# Before it runs the command, --deploy compares each bundle and notes folder here with `main` on
+# GitHub and refuses when they differ. A command that deploys this folder itself turns that off:
+# deploy_checks_remote <- FALSE
