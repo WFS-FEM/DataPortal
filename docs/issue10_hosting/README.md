@@ -4,7 +4,9 @@ Where the portal is hosted and how it is deployed: start on the Free plan of Pos
 
 The conventions of the docs folders apply: one folder per issue with the plan and the checklist. One difference from #1 and #5: the prices and plan limits in the plan of 19 Nov were read from search-result summaries of the vendor pages, not from the pages opened in full. The plan's section 12 (30 Nov 2026) holds what the Posit Connect Cloud documentation itself says, and what is still open.
 
-## Status (30 Nov 2026)
+## Status (1 Dec 2026)
+
+The portal is public: the landing page is <https://wfs-fem.github.io/DataPortal/> and the app runs on Posit Connect Cloud, Free plan, from the branch `deploy` (steps 5 to 7 below). What stays open is Holden's: the attribution wording (#13), the HiPerGator question, and the first update from the pipeline to the site, which he moved to #24. The paragraph below is the status of 30 Nov 2026, at the start of the build.
 
 The decision is made and documented (19 Nov), and the issues it waited for are closed: #2 (exports), #11 (the repository name), #3 and #19. Steps 0 to 4 are on the branch. Nothing is deployed yet: there is no `deploy` branch, no content on the host and no landing page. Holden decided on 30 Nov that the first deploy is made that day (the plan's H7 to H10); the same day he made the repository public, created the Connect Cloud account and installed the Posit Connect Cloud app on WFS-FEM.
 
@@ -239,4 +241,23 @@ In the usage table the same two starts are 2.7 s and 3.4 s (the `restore` and `p
 
 In all, 3.85 hours running and 181.8 core-seconds, 1.3% of one core over that time; in 31 of the 232 minutes of serving the app used more than one core-second, and the most in one minute was 12.0. The memory is 454 to 492 MB after a start and up to 718 MB once pages and exports have been asked for, about a third of the limit. The third run was still going at the table's end, 1 h 57 min after the last closed connection in the log: the log records connections closing and not opening, so a page left open is the likely reason and it is not shown.
 
-**The plan, as its page read on 1 Dec 2026 (Holden's copy).** Free: 4 GB memory, 1 CPU, 20 monthly usage credits, 5 applications; "Memory and processing are used per application and document. Usage credit limits are not currently enforced." The documentation read on 30 Nov 2026 says the limit is enforced from the first usage period on or after 1 Nov 2026; the two do not agree, and the plan page is the later reading. How the credits of an hour are counted for this app is not shown in the table: by the documentation's formula at the limits in the table (1 core, 2 GB) an hour running would be 1.25 credits, and 20 credits 16 hours a month; the 3.85 hours above would be 4.8. That is a calculation, not a figure read from the account.
+**The plan, as its page read on 1 Dec 2026 (Holden's copy).** Free: 4 GB memory, 1 CPU, 20 monthly usage credits, 5 applications; "Memory and processing are used per application and document. Usage credit limits are not currently enforced." The documentation read on 30 Nov 2026 says the limit is enforced from the first usage period on or after 1 Nov 2026; the two do not agree, and the plan page is the later reading. How the credits of an hour are counted for this app is not shown in the table: by the documentation's formula at the limits in the table (1 core, 2 GB) an hour running would be 1.25 credits, and 20 credits 16 hours a month; the 3.85 hours above would be 4.8. That is a calculation, not a figure read from the account. The account's usage page, read by Holden later that day, agrees with it: 5.81 credits for 4 h 38 min of compute time, 1.25 credits an hour; the period resets on 30 Dec 2026.
+
+### Step 7: the landing page live, the deploy step, the close (1 Dec 2026)
+
+**The landing page.** After the merge of pull request #23 (`628a14d`) Pages was enabled with GitHub Actions as its source. The Pages run of that merge (46702378575) had started before and failed at "configure-pages"; run again, it published `landing/`. `https://wfs-fem.github.io/DataPortal/` answers with `landing/index.html` byte for byte (3,977 bytes), and the address of its link answers 200.
+
+**The deploy step of the monthly update.** `scripts/update.R --deploy` ran the deploy command at the end of the update, when the new data is in the local folder only; the deploy workflow builds from `main` on GitHub, so it would have published the old data again and reported success. Holden's decision of 1 Dec 2026 (of two put to him): the flag refuses in that state. `deploy_ready()` (`R/fetch.R`) reads `main` from the remote and compares each product's bundle folder and notes folder with it: changes not committed, and files that differ between the local branch and `origin/main`, are named and the command is not run. `Rscript scripts/update.R --deploy`, alone, is the deploy step once the data: commits are merged; `deploy_checks_remote <- FALSE` in `config/local.R` turns the comparison off for a command that deploys the local folder itself.
+
+| check | result |
+|---|---|
+| `tests/testthat/test-deploy-ready.R`, on a repository with its own remote under the temporary folder | 30 assertions: the same as the remote, ready; a changed file and a new one not committed, named; a commit not pushed, named, and ready after the push; a commit on another branch, not ready until it is on the remote's `main`; changes outside the data folders do not stop a deploy; the remote ahead, a difference; no git or no such remote, not ready with the reason |
+| the suite | 3,733 assertions, 0 failed, 0 skipped |
+| the script in a throwaway clone, with `echo` as the deploy command | the folders the same: the command ran, status 0; a file added under the notes folder: "NOT deployed", the file named, the command to run afterwards printed, status 1; with `deploy_checks_remote <- FALSE`: the command ran |
+| this repository on 1 Dec 2026 | `data/redtide_5min` and `datasets/redtide_reports/data` the same here and on `origin/main` |
+
+No deploy was started by these checks.
+
+**The exports on the host.** Holden tried them in his browser on 1 Dec 2026: all that he tried work. No times were taken there; the times on the development machine are in the checklist (item 15).
+
+**Moved out of this issue.** The update end to end, from the RedTideMaps pipeline to the deployed app (the checklist's item 17), is #24, by Holden's decision of 1 Dec 2026.
