@@ -1,0 +1,170 @@
+Red Tide Status - Florida Northwest Coast
+December 4, 2026
+Present Status: The red tide organism, Karenia brevis, was observed at very low to high concentrations
+in 11 samples collected from Bay County, medium concentrations in five samples collected from Gulf
+County, and very low to low concentrations in four samples collected from Franklin County. Karenia
+brevis was not observed in samples collected from or offshore of Escambia, Taylor, Dixie, or Levy
+counties. No samples from Santa Rosa, Okaloosa, Walton, Wakulla, Jefferson, Citrus, Hernando, or Pasco
+counties were analyzed this week.
+Coastal Sample
+Date or Karenia brevis Depth
+County Collected Offshore* Levels (m) Site Location Collector
+Escambia 11/30 Coastal Not Present 0.5 Fishing Bend ECR
+Palafox Pier
+Escambia 11/30 Coastal Not Present 0.5 ECR
+(Pensacola Bay)
+Escambia 11/30 Coastal Not Present 0.5 Pensacola Beach Pier ECR
+Earl Gilbert Park Boat
+Bay 11/30 Coastal MEDIUM 0.5 CS
+Ramp (East Bay)
+Little Oyster Bar
+Bay 11/30 Coastal LOW 0.3 Point; NW of (North FDACS
+Bay)
+West Bay Point; SE of
+Bay 11/30 Coastal MEDIUM 0.3 FDACS
+(North Bay)
+Panama City Marina
+Bay 11/30 Coastal MEDIUM 0.5 Boat Ramp (St. CS
+Andrew Bay)
+Little Oyster Bar
+Bay 11/30 Coastal LOW 0.3 Point; NE of (East FDACS
+Bay)
+Leslie Porter Wayside
+Bay 11/30 Coastal Not Present 0.5 Park Boat Ramp CS
+(North Bay)
+Cedar Point; NE of
+Bay 11/30 Coastal MEDIUM 0.3 FDACS
+(East Bay)
+Bailey Bridge; E of
+Bay 11/30 Coastal LOW 0.3 FDACS
+(North Bay)
+Cedar Hammock; W
+Bay 11/30 Coastal MEDIUM 0.3 FDACS
+of (West Bay)
+Military Point; W of
+Bay 11/30 Coastal HIGH 0.3 FDACS
+(East Bay)
+
+Coastal Sample
+Date or Karenia brevis Depth
+County Collected Offshore* Levels (m) Site Location Collector
+Posten Bayou; NW of
+Bay 11/30 Coastal MEDIUM 0.3 FDACS
+(West Bay)
+Coon Point; 1.1 mi
+Bay 11/30 Coastal VERY LOW 0.3 FDACS
+SW of (West Bay)
+Blacks Island; E of (St.
+Gulf 12/01 Coastal MEDIUM 0.5 FDACS
+Joseph Bay)
+Gulf 12/01 Coastal MEDIUM 0.5 Mid-St. Joseph Bay FDACS
+Pig Island; 0.7 mi E of
+Gulf 12/01 Coastal MEDIUM 0.5 FDACS
+(St. Joseph Bay)
+Patton Bayou; W of
+Gulf 12/01 Coastal MEDIUM 0.5 FDACS
+(St. Joseph Bay)
+Eagle Harbor; SE of
+Gulf 12/01 Coastal MEDIUM 0.5 FDACS
+(St. Joseph Bay)
+Old St. George Island
+FDEP-
+Franklin 12/01 Coastal Not Present 1.5 Causeway; E of (St.
+ANERR
+George Sound)
+FDEP-
+Franklin 12/01 Coastal LOW 0.5 Sikes Cut; SE of
+ANERR
+Long Point; S of (East FDEP-
+Franklin 12/01 Coastal Not Present 0.5
+Bay) ANERR
+FDEP-
+Franklin 12/01 Coastal VERY LOW 0.5 Mid-Apalachicola Bay
+ANERR
+West Pass; NE of FDEP-
+Franklin 12/01 Coastal LOW 0.5
+(Apalachicola Bay) ANERR
+St. Vincent Point; E of FDEP-
+Franklin 12/01 Coastal VERY LOW 1.5
+(Apalachicola Bay) ANERR
+Dark Island; 3.4 mi W
+Taylor 12/01 Offshore Not Present 0.1 FDEP
+of
+Pine Log Island; 3.3
+Dixie 12/01 Offshore Not Present 0.1 FDEP
+mi SW of
+Butler-Douglas
+Dixie 12/01 Offshore Not Present 0.1 Memorial Park; 2.9 FDEP
+mi W of
+Deadmans Key; 2.5 FWRI-
+Levy 11/30 Offshore Not Present 0.5
+mi SW of Crustaceans
+Alligator Pass; 4.2 mi
+Levy 12/01 Offshore Not Present 0.1 FDEP
+SW of
+
+*Coastal samples, including all estuarine samples, are collected within 1 mile of the coastline. Offshore
+samples are collected 1 or more miles from the coastline.
+Note: CS = Community Scientist; ECR = Escambia County Reef; FDEP-ANERR = FDEP - Apalachicola
+National Estuarine Research Reserve; FDACS = Florida Department of Agriculture and Consumer
+Services; FDEP = Florida Department of Environmental Protection; FWRI-Crustaceans = FWRI-Crustacean
+Group
+Key for Results
+Description Karenia brevis abundance Possible effects (Karenia brevis only)
+NOT PRESENT-
+0 - 1,000 cells/L no effects anticipated
+BACKGROUND
+possible respiratory irritation; shellfish
+VERY LOW > 1,000 - 10,000 cells/L harvesting closures when cell abundance
+equals or exceeds 5,000 cells/L
+respiratory irritation; shellfish harvesting
+closures; possible fish kills; probable detection
+LOW > 10,000 - 100,000 cells/L
+of chlorophyll by satellites at upper range of
+cell abundance
+respiratory irritation; shellfish harvesting
+MEDIUM > 100,000 - 1,000,000 cells/L closures; probable fish kills; detection of
+surface chlorophyll by satellites
+HIGH > 1,000,000 cells/L as above, plus water discoloration
+Red Tide-Related Hotlines and Information Sources
+Latest Red Tide Status Report by Phone
+Call (866) 300-9399 at anytime from anywhere to hear a recording about red tide conditions throughout
+the state. FWRI updates the recording each Friday by 5 p.m. Standard calling charges apply.
+Fish and Wildlife Hotlines and Reporting Contacts
+FWRI Fish Kill Hotline
+The FWC's Fish and Wildlife Research Institute (FWRI) maintains this hotline through a federally funded
+project to survey fish-related diseases and mortalities.
+Call (800) 636-0511 (toll-free) to report fish kills, diseased fish, or fish with other abnormalities. Leave a
+detailed report and contact information on the recorded message. A biologist will contact the caller,
+
+usually the following workday, if more information is needed. Please do not call the FWRI Fish Kill
+Hotline to request dead fish cleanup; local municipalities are responsible for dead fish cleanup, usually
+only on public beaches.
+FWC Wildlife Alert Hotline: (888) 404-3922 (toll-free)
+If you find a dead, sick, or injured manatee or sea turtle, or you would like to report a wildlife law
+violation, please call FWC's 24-hour Wildlife Alert Number.
+Hotlines and Reporting Sites for Effects on Humans
+Florida Poison Information Center: (800) 222-1222 (toll-free)
+If you would like to report health issues related to exposure to red tide, please call the Florida Poison
+Information Center at 800-222-1222. Additional information on the health effects of Florida red tide can
+be found on the Florida Department of Health website.
+Shellfish Harvesting Closures
+To protect public health, the Fish and Wildlife Research Institute's Harmful Algal Bloom (HAB) group
+closely monitors the status of K. brevis on Florida's coasts, providing technical support to the Florida
+Department of Agriculture and Consumer Services (FDACS), the agency that regulates approved shellfish
+harvesting areas. Before harvesting in Florida waters, determine open or closed status by visiting the
+Department's Division of Aquaculture website or calling a field office.
+Information Sources
+Mote Marine Laboratory's Beach Conditions Reporting System provides up-to-date information about
+the effects of red tide on Florida Gulf coast beaches, including reports of dead fish, respiratory irritation
+among beachgoers, water color, and wind direction. The site also provides information on red drift algae
+and rip currents.
+At the University of South Florida (USF) College Of Marine Science, the Collaboration for the Prediction
+of Red Tides uses forecast models to track and predict harmful algal blooms (HABs) in the southeastern
+United States and reports current conditions. Experimental products include Karenia flag maps of bloom
+locations and 4.5-day HAB trajectory forecasts. The center is a cooperative venture with the FWC.
+The National Oceanic and Atmospheric Administration (NOAA) uses satellite imagery, field
+observations, and buoy data to assess harmful algal blooms. A report of regional conditions and
+additional information appears on the Gulf Coast Harmful Algal Bloom Forecast website.
+Outreach and social media products about red tide in Florida are available for viewing and download.
+Report prepared by Mary Harper, FWC/FWRI, St. Petersburg, (727) 896-8626.
