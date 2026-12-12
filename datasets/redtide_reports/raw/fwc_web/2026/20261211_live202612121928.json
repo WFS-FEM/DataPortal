@@ -1,0 +1,31 @@
+{
+  "source": "fwc_web",
+  "key": "statewide_live_202612121928",
+  "page": "statewide_live",
+  "url": "https://myfwc.com/research/redtide/statewide/",
+  "archive_url": null,
+  "archive_timestamp": null,
+  "capture_date": "2026-12-12",
+  "era_guess": "current",
+  "snapshot": true,
+  "report_date": "2026-12-11",
+  "fetched_at": "2026-12-12T19:28:59Z",
+  "http_status": 200,
+  "final_url": "https://myfwc.com/research/redtide/statewide/",
+  "bytes_raw": 172234,
+  "sha256_raw": "5de47e4a2744b0983e8b0c17445163b91f4c5bd01a4fbac85029da1f41d68253",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [
+    {
+      "format": "current",
+      "date": "2026-12-11",
+      "start": 312
+    }
+  ],
+  "flags": [],
+  "text_path": "raw/fwc_web/2026/20261211_live202612121928.txt",
+  "sha256_text": "059bebd40490864c733bb714000704acad0cef4338f5e0f47cbc5311d1977175",
+  "n_chars": 5134,
+  "extractor_version": "1"
+}
