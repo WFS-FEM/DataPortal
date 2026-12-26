@@ -1,0 +1,23 @@
+{
+  "source": "noaa_web",
+  "key": "noaa_web_202612261054",
+  "url": "https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-of-mexico/",
+  "archive_url": null,
+  "archive_timestamp": null,
+  "capture_date": "2026-12-26",
+  "report_date": "2026-12-26",
+  "issued": null,
+  "fetched_at": "2026-12-26T10:54:46Z",
+  "http_status": 200,
+  "final_url": "https://coastalscience.noaa.gov/science-areas/habs/hab-forecasts/gulf-coast/",
+  "bytes_raw": 244794,
+  "sha256_raw": "eebc817e11bf487c44eca8357d8b22cbd1741abb095cdb12d5fa1b6679dddf9b",
+  "charset": "UTF-8",
+  "extractor": "html_to_text",
+  "headings": [],
+  "flags": [],
+  "text_path": "raw/noaa_web/2026/20261226_noaaweb_202612261054.txt",
+  "sha256_text": "2dbd0b1004f136c132da63e10a635bd5ebb2c332474df97332c607a08501d63c",
+  "n_chars": 1691,
+  "extractor_version": "1"
+}
